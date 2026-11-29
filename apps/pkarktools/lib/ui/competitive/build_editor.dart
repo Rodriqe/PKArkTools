@@ -155,6 +155,9 @@ class _ChampionsBuildEditorState extends State<ChampionsBuildEditor> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // Aire arriba: la etiqueta flotante sobresale del campo y, dentro de un
+        // ExpansionTile (que recorta a su contenido), se cortaba.
+        const SizedBox(height: 10),
         Row(
           children: [
             if (b.battleSpecies?.iconKey case (final sp, final f))
