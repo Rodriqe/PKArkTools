@@ -55,13 +55,38 @@ IconData _categoryIcon(String c) => switch (c) {
   _ => Icons.shield_outlined,
 };
 
-/// «Físico · Pot. 90» (o «Estado» sin potencia).
-String moveSummary(ChampionsMove m, bool es) {
-  final c = moveCategoryLabel(m.category, es);
-  return m.basePower > 0 ? '$c · ${es ? 'Pot.' : 'Power'} ${m.basePower}' : c;
+/// «+1 prioridad» / «−4 prioridad» (null si es 0).
+String? movePriorityLabel(ChampionsMove m, bool es) {
+  if (!m.hasPriority) return null;
+  final n = m.priority > 0 ? '+${m.priority}' : '\u2212${-m.priority}';
+  return es ? '$n prioridad' : '$n priority';
 }
 
-/// Línea con icono de categoría, tipo y potencia de un movimiento.
+/// «Físico · Pot. 90 · +1 prioridad» (o «Estado» sin potencia).
+String moveSummary(ChampionsMove m, bool es) {
+  final c = moveCategoryLabel(m.category, es);
+  final base = m.basePower > 0 ? '$c · ${es ? 'Pot.' : 'Power'} ${m.basePower}' : c;
+  final pr = movePriorityLabel(m, es);
+  return pr == null ? base : '$base · $pr';
+}
+
+/// Detalle completo (precisión, PP, contacto, objetivo, descripción) para el tooltip.
+String moveDetail(ChampionsMove m, bool es, DataLanguage lang) {
+  final acc = m.accuracy == 0 ? (es ? 'no falla' : 'never misses') : '${m.accuracy}%';
+  final target = m.isSpread ? (es ? 'varios objetivos en dobles' : 'spread in doubles') : (es ? 'un objetivo' : 'single target');
+  final contact = m.isContact ? (es ? 'hace contacto' : 'makes contact') : (es ? 'sin contacto' : 'no contact');
+  return [
+    ?movePriorityLabel(m, es),
+    '${es ? 'Precisión' : 'Accuracy'} $acc',
+    'PP ${m.pp}',
+    contact,
+    target,
+    ChampionsDex.moveDesc(m, lang),
+  ].where((x) => x.isNotEmpty).join('\n');
+}
+
+/// Línea con icono de categoría, tipo y potencia de un movimiento y, debajo,
+/// prioridad (resaltada si no es 0) y descripción en una línea; el resto, en el tooltip.
 class MoveInfoLine extends StatelessWidget {
   const MoveInfoLine(this.move, {super.key});
   final ChampionsMove move;
@@ -69,23 +94,52 @@ class MoveInfoLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final es = context.isSpanish;
-    return Wrap(
-      spacing: 8,
-      runSpacing: 2,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        TypeChip(_type(move.type), dense: true),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(_categoryIcon(move.category), size: 14, color: context.tokens.muted),
-            const SizedBox(width: 3),
-            Flexible(
-              child: Text(moveSummary(move, es), style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
+    final muted = context.text.bodySmall!.copyWith(color: context.tokens.muted);
+    final pr = movePriorityLabel(move, es);
+    final desc = ChampionsDex.moveDesc(move, context.dataLang);
+    final base = move.basePower > 0 ? '${moveCategoryLabel(move.category, es)} · ${es ? 'Pot.' : 'Power'} ${move.basePower}' : moveCategoryLabel(move.category, es);
+    return Tooltip(
+      message: moveDetail(move, es, context.dataLang),
+      child: Column(
+        key: const ValueKey('move-info'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 2,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              TypeChip(_type(move.type), dense: true),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(_categoryIcon(move.category), size: 14, color: context.tokens.muted),
+                  const SizedBox(width: 3),
+                  Flexible(child: Text(base, style: muted)),
+                ],
+              ),
+            ],
+          ),
+          if (pr != null || desc.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text.rich(
+                TextSpan(children: [
+                  if (pr != null)
+                    TextSpan(
+                      text: desc.isEmpty ? pr : '$pr · ',
+                      style: TextStyle(fontWeight: FontWeight.w700, color: context.colors.primary),
+                    ),
+                  if (desc.isNotEmpty) TextSpan(text: desc),
+                ]),
+                key: const ValueKey('move-info-desc'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: muted,
+              ),
             ),
-          ],
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -16,6 +16,7 @@ developer documentation in `docs/` is in Spanish.
 - Event, Shadow and shiny marks on box slots and team cards are now three same-size round badges in separate corners (event: top-left, shiny: top-right, Shadow: bottom-right, with a black flame centred on purple), always fully visible; event and Shadow slots get a clear 2 dp border and glow. The legality dot moved to the bottom-left.
 
 - The floating "Species" label (and the other fields) of the Competitive member editor is no longer cut off at the top.
+- Competitive now shows full move information (move picker, member cards, damage calculator): priority (highlighted when not 0, e.g. +1 for Bullet Punch), accuracy, PP, contact, target and a one-line effect description (Spanish from PokeAPI, English from Showdown), with the details in a tooltip.
 
 ## [2.2.0] — 2026-11-29
 

@@ -16,6 +16,7 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 - Las marcas de evento, Pokémon oscuro y variocolor en los huecos de caja y las tarjetas del equipo son ahora tres insignias redondas del mismo tamaño en esquinas distintas (evento: arriba a la izquierda, variocolor: arriba a la derecha, oscuro: abajo a la derecha, con llama negra centrada sobre morado), siempre completas; los huecos de evento y oscuro llevan borde de 2 dp y resplandor claros. El punto de legalidad pasa abajo a la izquierda.
 
 - La etiqueta flotante «Especie» (y las demás) del editor de miembros de Competitivo ya no se corta por arriba.
+- Competitivo muestra ahora la información completa de los movimientos (selector, tarjetas de miembro y calculadora de daño): prioridad (resaltada si no es 0, p. ej. +1 en Puño bala), precisión, PP, contacto, objetivo y una descripción del efecto en una línea (en español de PokeAPI, en inglés de Showdown), con el detalle en un tooltip.
 
 ## [2.2.0] — 2026-11-29
 
