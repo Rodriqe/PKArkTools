@@ -9,6 +9,16 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
+## [Unreleased]
+
+### Añadido
+- Arca: búsqueda global sobre la copia más reciente de cada partida: especie/forma, variocolor, rango de nivel, objeto equipado, cinta, juego/generación, evento y oscuro; los resultados muestran sprite, partida y caja/hueco, y al tocar uno se abre el Pokémon en su partida.
+- Dex: tarjeta «Todas mis partidas» con los totales de todas las partidas del Arca (especies, formas, variocolor, las que faltan) junto a los filtros de generación/región y variocolor que ya había.
+- Los Pokémon de evento se marcan solos en todos los juegos (halo dorado e insignia de regalo en cajas y equipo, etiqueta «Evento: nombre de la carta» en la cabecera del editor), solo si coincide una distribución real con encuentro fatídico. Convive con la marca de oscuro y la de variocolor.
+
+### Cambiado
+- La caché de escaneo de la Dex pasa al formato 3 (oscuro y evento por Pokémon); se recalcula en segundo plano desde las copias del Arca, sin tocar los saves.
+
 ## [2.1.2] — 2026-11-29
 
 ### Corregido

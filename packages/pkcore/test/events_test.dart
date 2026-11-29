@@ -188,6 +188,35 @@ void main() {
     });
   });
 
+  group('marca de evento en la interfaz (EventMatch.marked)', () {
+    test('solo con encuentro fatídico y carta real; nunca por suposición', () {
+      final (game, raw) = syntheticFor(PkFormat.pk6, _trainers.first.$1);
+      final ed = SaveEditor.open(raw);
+      final g = EventDb.creatableIn(game).firstWhere((g) => !g.recipientOt && !g.isEgg && g.species == 151);
+      final pk = EventFactory.create(g, game, ed.readTrainer(), random: Random(1));
+      expect(pk.fatefulEncounter, isTrue);
+      expect(EventMatch.marked(pk), isNotNull);
+      expect(EventMatch.cardName(EventMatch.marked(pk)!), isNotEmpty);
+      // Sin la marca fatídica no se marca, aunque la carta cuadre.
+      final sinMarca = pk.clone()..fatefulEncounter = false;
+      expect(EventMatch.best(sinMarca), isNotNull);
+      expect(EventMatch.marked(sinMarca), isNull);
+      // Con el OT cambiado ya no hay carta que cuadre.
+      expect(EventMatch.marked(pk.clone()..otName = 'Hacker'), isNull);
+    });
+
+    test('el escaneo de la Dex guarda el evento y el oscuro, y sobrevive al JSON', () {
+      const sp = DexSpecimen(species: 151, level: 10, event: 'Mew', shadow: true, ribbons: ['RibbonChampionKalos']);
+      final back = DexSpecimen.fromJson(sp.toJson());
+      expect(back.event, 'Mew');
+      expect(back.shadow, isTrue);
+      expect(back.ribbons, ['RibbonChampionKalos']);
+      final plain = DexSpecimen.fromJson(const DexSpecimen(species: 25).toJson());
+      expect(plain.event, isNull);
+      expect(plain.shadow, isFalse);
+    });
+  });
+
   final out = io.Platform.environment['EVENTS_OUT'];
   test('archivos para el oráculo PKHeX', skip: out == null ? 'sin EVENTS_OUT' : null, () {
     io.Directory(out!).createSync(recursive: true);

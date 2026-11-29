@@ -4817,4 +4817,77 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get compAddMember => 'Añadir Pokémon';
+
+  @override
+  String eventMarkTooltip(String name) {
+    return 'Evento: $name';
+  }
+
+  @override
+  String get gsTitle => 'Buscar en todas mis partidas';
+
+  @override
+  String get gsSpeciesHint => 'Especie o número';
+
+  @override
+  String get gsForm => 'Forma';
+
+  @override
+  String get gsAnyForm => 'Cualquier forma';
+
+  @override
+  String get gsEvent => 'Evento';
+
+  @override
+  String get gsShadow => 'Oscuro';
+
+  @override
+  String get gsLevelMin => 'Nivel desde';
+
+  @override
+  String get gsLevelMax => 'Nivel hasta';
+
+  @override
+  String get gsAnyItem => 'Cualquier objeto';
+
+  @override
+  String get gsRibbon => 'Cinta';
+
+  @override
+  String get gsAnyRibbon => 'Cualquier cinta';
+
+  @override
+  String gsResults(int count) {
+    return '$count Pokémon';
+  }
+
+  @override
+  String gsAllCount(int count) {
+    return '$count Pokémon en tus partidas';
+  }
+
+  @override
+  String gsMore(int count) {
+    return '+$count más: afina la búsqueda';
+  }
+
+  @override
+  String get gsNoSaves => 'Aún no hay partidas en el Arca.';
+
+  @override
+  String get dexCombinedTitle => 'Todas mis partidas';
+
+  @override
+  String dexCombinedBody(int count) {
+    return 'Suma la copia más reciente de cada una de tus $count partidas.';
+  }
+
+  @override
+  String get dexCombinedSpecies => 'Especies';
+
+  @override
+  String get dexCombinedForms => 'Formas';
+
+  @override
+  String get dexCombinedShowMissing => 'Ver las que faltan';
 }

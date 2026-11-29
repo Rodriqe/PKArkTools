@@ -6,6 +6,7 @@ import '../edit/save_editor.dart';
 import '../model/game.dart';
 import '../model/save.dart';
 import '../legal/ribbons.dart';
+import '../events/event_match.dart';
 import '../pkm/pkm.dart';
 import 'special_forms.dart';
 
@@ -23,6 +24,8 @@ class DexSpecimen {
     this.heldItem = 0,
     this.nickname,
     this.ribbons = const [],
+    this.shadow = false,
+    this.event,
   });
 
   final int species;
@@ -45,18 +48,27 @@ class DexSpecimen {
   /// Cintas y marcas que tiene (claves de PKHeX, p. ej. `RibbonChampionKalos`).
   final List<String> ribbons;
 
+  /// Pokémon oscuro (Colosseum/XD) que sigue oscuro.
+  final bool shadow;
+
+  /// Nombre de la carta de evento de la que sale (coincidencia fiable), o null.
+  final String? event;
+
+  bool get isEvent => event != null;
+
   bool get inParty => box < 0;
 
   List<Object?> toJson() => [
         species,
         form,
-        (shiny ? 1 : 0) | (egg ? 2 : 0) | (gigantamax ? 4 : 0),
+        (shiny ? 1 : 0) | (egg ? 2 : 0) | (gigantamax ? 4 : 0) | (shadow ? 8 : 0) | (event != null ? 16 : 0),
         level,
         box,
         slot,
         heldItem,
-        if (nickname != null || ribbons.isNotEmpty) nickname,
-        if (ribbons.isNotEmpty) ribbons.map((k) => k.replaceFirst('Ribbon', '')).join(' '),
+        if (nickname != null || ribbons.isNotEmpty || event != null) nickname,
+        if (ribbons.isNotEmpty || event != null) ribbons.map((k) => k.replaceFirst('Ribbon', '')).join(' '),
+        if (event != null) event,
       ];
 
   static DexSpecimen fromJson(List<dynamic> j) {
@@ -67,6 +79,8 @@ class DexSpecimen {
       shiny: flags & 1 != 0,
       egg: flags & 2 != 0,
       gigantamax: flags & 4 != 0,
+      shadow: flags & 8 != 0,
+      event: flags & 16 != 0 && j.length > 9 ? j[9] as String? : null,
       level: j[3] as int,
       box: j[4] as int,
       slot: j[5] as int,
@@ -99,7 +113,7 @@ class SaveDexScan {
   });
 
   /// Versión del formato de caché: si cambia, se recalcula.
-  static const int formatVersion = 2; // 2: cintas de cada ejemplar
+  static const int formatVersion = 3; // 2: cintas de cada ejemplar; 3: oscuro y evento
 
   final GameVersion game;
   final int? versionId;
@@ -148,6 +162,8 @@ class SaveDexScan {
           heldItem: pk.heldItem,
           nickname: nick,
           ribbons: _ribbons(pk),
+          shadow: game.isColosseumOrXd && !pk.isEgg && (pk.gc?.isShadow ?? false),
+          event: _event(pk),
         ));
       } catch (_) {}
     }
@@ -217,6 +233,11 @@ class SaveDexScan {
       specimens: specimens,
       items: items,
     );
+  }
+
+  static String? _event(Pkm pk) {
+    final g = EventMatch.marked(pk);
+    return g == null ? null : EventMatch.cardName(g);
   }
 
   static List<String> _ribbons(Pkm pk) {

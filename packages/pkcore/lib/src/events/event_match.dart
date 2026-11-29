@@ -53,6 +53,21 @@ abstract final class EventMatch {
     return all.isEmpty ? null : all.first;
   }
 
+  /// Evento para marcar en la interfaz: solo con coincidencia fiable, es
+  /// decir, encuentro fatídico (lo activan las distribuciones) y una carta
+  /// real que cuadra con OT, ID, Ball, lugar y nivel. Nunca por suposición.
+  static EventGift? marked(Pkm pk) {
+    try {
+      if (pk.isEgg || !pk.fatefulEncounter) return null;
+      return best(pk);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Nombre corto de la carta de [g] para mostrar («Event: …»).
+  static String cardName(EventGift g) => g.title.trim().isNotEmpty ? g.title.trim() : '#${g.species}';
+
   static bool _matches(EventGift g, Pkm pk) {
     if (g.versions.isNotEmpty && !g.versions.contains(pk.version)) return false;
     final k = _key(g);

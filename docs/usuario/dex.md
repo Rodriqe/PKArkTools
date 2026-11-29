@@ -178,6 +178,15 @@ En Android (emulador) y iPhone (simulador):
   <img src="../screenshots/ios/dex_05_progress.png" width="24%" alt="iPhone: progreso">
 </p>
 
+## Todas mis partidas
+
+Arriba de la cuadrícula, la tarjeta **Todas mis partidas** suma la copia más
+reciente de cada partida del Arca: especies y formas que tienes en total,
+cuántas son variocolor y cuántas te faltan (**Ver las que faltan** aplica el
+filtro). Los filtros de generación/región y variocolor se combinan con ella;
+la ficha de cada especie dice en qué partidas está. La lupa abre la
+[búsqueda global](arca.md#buscar-en-todas-las-partidas).
+
 <details><summary>Más capturas</summary>
 <p>
   <img src="../screenshots/android/dex_02_species.png" width="24%" alt="Android: ficha">

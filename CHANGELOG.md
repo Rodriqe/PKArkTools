@@ -9,6 +9,16 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
+## [Unreleased]
+
+### Added
+- Ark: global search over the latest copy of every save: species/form, shiny, level range, held item, ribbon, game/generation, event and Shadow; results show sprite, save and box/slot, and tapping opens the Pokémon in its save.
+- Dex: "All my saves" card with totals across every save in the Ark (species, forms, shiny, missing) next to the existing generation/region and shiny filters.
+- Event Pokémon are marked automatically in every game (gold halo + gift badge in box slots and team, "Event: <card name>" chip in the editor header), only when a real distribution matches with the fateful-encounter flag. It coexists with the Shadow and shiny marks.
+
+### Changed
+- The Dex scan cache moves to format 3 (Shadow and event per Pokémon); it is recalculated in the background from the Ark copies, save files are never touched.
+
 ## [2.1.2] — 2026-11-29
 
 ### Fixed

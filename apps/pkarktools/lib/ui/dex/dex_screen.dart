@@ -120,6 +120,12 @@ class _DexBody extends ConsumerWidget {
                 ]),
               ),
               IconButton(
+                key: const ValueKey('dex-global-search'),
+                tooltip: l10n.gsTitle,
+                onPressed: () => context.go('/arca/buscar'),
+                icon: const Icon(Icons.manage_search_rounded),
+              ),
+              IconButton(
                 key: const ValueKey('dex-progress'),
                 tooltip: l10n.dexProgress,
                 onPressed: () => context.go('/dex/progreso'),
@@ -152,6 +158,11 @@ class _DexBody extends ConsumerWidget {
             child: DexStatsRow(progress: progress, living: living, onTap: () => context.go('/dex/progreso')),
           ),
         ),
+        if (!empty)
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(pad, 12, pad, 0),
+            sliver: SliverToBoxAdapter(child: _CombinedCard(dex: dex, living: living, onFilter: onFilter)),
+          ),
         if (empty)
           SliverPadding(
             padding: EdgeInsets.fromLTRB(pad, 18, pad, 0),
@@ -239,6 +250,51 @@ class _DexBody extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// «Todas mis partidas»: lo que hay en total sumando la copia más reciente de
+/// cada partida del Arca, con atajos a lo que falta y a los variocolor.
+class _CombinedCard extends StatelessWidget {
+  const _CombinedCard({required this.dex, required this.living, required this.onFilter});
+  final GlobalDex dex;
+  final bool living;
+  final void Function(DexFilter Function(DexFilter)) onFilter;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final c = dex.combined(living: living);
+    Widget stat(String value, String label) => Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          Text(value, style: context.text.titleLarge),
+          Text(label, style: context.text.labelMedium!.copyWith(color: tokens.muted)),
+        ]);
+    return Container(
+      key: const ValueKey('dex-combined'),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: tokens.raised, borderRadius: BorderRadius.circular(16), border: Border.all(color: tokens.hairline)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(l10n.dexCombinedTitle, style: context.text.titleMedium),
+        const SizedBox(height: 2),
+        Text(l10n.dexCombinedBody(c.saves), style: context.text.bodySmall!.copyWith(color: tokens.muted)),
+        const SizedBox(height: 12),
+        Wrap(spacing: 24, runSpacing: 10, children: [
+          stat('${c.species}/${dex.entries.length}', l10n.dexCombinedSpecies),
+          stat('${c.formsOwned}/${c.formsTotal}', l10n.dexCombinedForms),
+          stat('${c.shiny}', l10n.dexFilterShiny),
+          stat('${c.missing}', l10n.dexMissingSpecies),
+        ]),
+        const SizedBox(height: 8),
+        Wrap(spacing: 8, children: [
+          TextButton(
+            key: const ValueKey('dex-combined-missing'),
+            onPressed: () => onFilter((f) => f.copyWith(status: DexStatusFilter.missing)),
+            child: Text(l10n.dexCombinedShowMissing),
+          ),
+        ]),
+      ]),
     );
   }
 }

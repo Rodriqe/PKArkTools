@@ -7742,6 +7742,132 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Añadir Pokémon'**
   String get compAddMember;
+
+  /// No description provided for @eventMarkTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento: {name}'**
+  String eventMarkTooltip(String name);
+
+  /// No description provided for @gsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar en todas mis partidas'**
+  String get gsTitle;
+
+  /// No description provided for @gsSpeciesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Especie o número'**
+  String get gsSpeciesHint;
+
+  /// No description provided for @gsForm.
+  ///
+  /// In es, this message translates to:
+  /// **'Forma'**
+  String get gsForm;
+
+  /// No description provided for @gsAnyForm.
+  ///
+  /// In es, this message translates to:
+  /// **'Cualquier forma'**
+  String get gsAnyForm;
+
+  /// No description provided for @gsEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento'**
+  String get gsEvent;
+
+  /// No description provided for @gsShadow.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro'**
+  String get gsShadow;
+
+  /// No description provided for @gsLevelMin.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel desde'**
+  String get gsLevelMin;
+
+  /// No description provided for @gsLevelMax.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel hasta'**
+  String get gsLevelMax;
+
+  /// No description provided for @gsAnyItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Cualquier objeto'**
+  String get gsAnyItem;
+
+  /// No description provided for @gsRibbon.
+  ///
+  /// In es, this message translates to:
+  /// **'Cinta'**
+  String get gsRibbon;
+
+  /// No description provided for @gsAnyRibbon.
+  ///
+  /// In es, this message translates to:
+  /// **'Cualquier cinta'**
+  String get gsAnyRibbon;
+
+  /// No description provided for @gsResults.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} Pokémon'**
+  String gsResults(int count);
+
+  /// No description provided for @gsAllCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} Pokémon en tus partidas'**
+  String gsAllCount(int count);
+
+  /// No description provided for @gsMore.
+  ///
+  /// In es, this message translates to:
+  /// **'+{count} más: afina la búsqueda'**
+  String gsMore(int count);
+
+  /// No description provided for @gsNoSaves.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay partidas en el Arca.'**
+  String get gsNoSaves;
+
+  /// No description provided for @dexCombinedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas mis partidas'**
+  String get dexCombinedTitle;
+
+  /// No description provided for @dexCombinedBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Suma la copia más reciente de cada una de tus {count} partidas.'**
+  String dexCombinedBody(int count);
+
+  /// No description provided for @dexCombinedSpecies.
+  ///
+  /// In es, this message translates to:
+  /// **'Especies'**
+  String get dexCombinedSpecies;
+
+  /// No description provided for @dexCombinedForms.
+  ///
+  /// In es, this message translates to:
+  /// **'Formas'**
+  String get dexCombinedForms;
+
+  /// No description provided for @dexCombinedShowMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver las que faltan'**
+  String get dexCombinedShowMissing;
 }
 
 class _AppLocalizationsDelegate

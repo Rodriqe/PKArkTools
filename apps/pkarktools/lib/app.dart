@@ -11,6 +11,7 @@ import 'theme/app_theme.dart';
 import 'ui/events/event_explorer.dart';
 import 'ui/activity/activity_screen.dart';
 import 'ui/arca/arca_screen.dart';
+import 'ui/arca/global_search_screen.dart';
 import 'ui/detail/save_detail_screen.dart';
 import 'ui/dex/dex_progress_screen.dart';
 import 'ui/dex/dex_screen.dart';
@@ -48,6 +49,7 @@ GoRouter buildRouter({String initialLocation = '/arca', ValueNotifier<ArcaSetup>
                 path: '/arca',
                 builder: (_, _) => const ArcaScreen(),
                 routes: [
+                  GoRoute(path: 'buscar', builder: (_, _) => const GlobalSearchScreen()),
                   GoRoute(
                     path: 'save/:id',
                     builder: (_, state) {

@@ -109,3 +109,13 @@ Celebi, Jirachi, Deoxys, Manaphy, Shaymin, Arceus, Magearna, Zarude…)
 muestran «Solo por evento · distribución terminada». En Ribbon Hunter, las
 cintas de evento cuentan como cintas de origen y aparecen en «No disponibles
 hoy».
+
+## Marca de evento en las cajas
+
+Los Pokémon que vienen de una distribución real se marcan solos en todos los
+juegos: halo dorado e insignia de regalo en las casillas de caja y del equipo,
+y una etiqueta «Evento: nombre de la carta» en la cabecera del editor
+(mantén pulsado o pasa el ratón para leerla). Solo se marcan con encuentro
+fatídico **y** una carta que cuadre (OT, ID, Ball, lugar y nivel); si hay
+duda, no se marca. Convive con la marca de oscuro (en Colosseum/XD) y con el
+brillo variocolor, sin taparlas.
