@@ -9,7 +9,7 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
-## [Unreleased]
+## [2.2.1] — 2026-11-29
 
 ### Corregido
 - El seguimiento de cintas elegía el Pokémon equivocado en partidas de Gen 1–2 (no tienen PID/EC ni SID, así que todos los Pokémon del mismo entrenador compartían clave y se seguía el primero, p. ej. Chikorita, en vez del Cyndaquil elegido). La clave ahora incluye DVs y familia evolutiva, los gemelos idénticos de una partida se distinguen y los Gen 1–2 ya seguidos se migran solos (esquema 2). Límite: un Pokémon de Gen 1/2 pasado a Gen 7 por Consola Virtual/Banco recibe un PID nuevo y no se reconoce como el mismo.
@@ -17,6 +17,11 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ### Añadido
 - **Living Dex en Pokémon Colosseum y XD**: llena las cajas (Colosseum 90 huecos, XD 240; el resumen dice cuántos no cupieron) en orden de la Pokédex nacional hasta los 386 de Gen 3. Cada especie usa el encuentro propio del juego si lo hay (Poké Spot y regalos estáticos de XD, con PID/IV de GameCube y variocolor donde se permite), un Pokémon oscuro ya purificado (normal, nunca variocolor) o un origen GBA legal (Esmeralda; si no, Rubí/Zafiro o Rojo Fuego/Verde Hoja) guardado como CK3/XK3 como si se hubiera intercambiado, con tu entrenador. Todo el plan (normal y variocolor) pasa PKHeX con 0 inválidos; `tool/check_living_dex_pkhex.sh` cubre ya los dos juegos.
+
+- Las marcas de evento, Pokémon oscuro y variocolor en los huecos de caja y las tarjetas del equipo son ahora tres insignias redondas del mismo tamaño en esquinas distintas (evento: arriba a la izquierda, variocolor: arriba a la derecha, oscuro: abajo a la derecha, con llama negra centrada sobre morado), siempre completas; los huecos de evento y oscuro llevan borde de 2 dp y resplandor claros. El punto de legalidad pasa abajo a la izquierda.
+
+- La etiqueta flotante «Especie» (y las demás) del editor de miembros de Competitivo ya no se corta por arriba.
+- Competitivo muestra ahora la información completa de los movimientos (selector, tarjetas de miembro y calculadora de daño): prioridad (resaltada si no es 0, p. ej. +1 en Puño bala), precisión, PP, contacto, objetivo y una descripción del efecto en una línea (en español de PokeAPI, en inglés de Showdown), con el detalle en un tooltip.
 
 ## [2.2.0] — 2026-11-29
 

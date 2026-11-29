@@ -9,7 +9,7 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
-## [Unreleased]
+## [2.2.1] — 2026-11-29
 
 ### Fixed
 - Ribbon tracking picked the wrong Pokémon in Gen 1–2 saves (Gen 1–2 have no PID/EC or SID, so every Pokémon of the same trainer shared one key and the first one, e.g. Chikorita, was tracked instead of the Cyndaquil you picked). The key now includes DVs and the evolutionary family, identical twins in one save are told apart, and existing tracked Gen 1–2 entries are migrated automatically (tracking schema 2). Limit: a Gen 1/2 Pokémon moved to Gen 7 through Virtual Console/Bank gets a new PID and is not recognised as the same one.
@@ -17,6 +17,11 @@ developer documentation in `docs/` is in Spanish.
 
 ### Added
 - **Living Dex in Pokémon Colosseum and XD**: fills the boxes (Colosseum 90 slots, XD 240; the summary says how many did not fit) in National Dex order up to the 386 of Gen 3. Each species uses the game's own encounter when there is one (XD Poké Spots and static gifts, with GameCube PID/IV and shiny where allowed), a purified Shadow Pokémon (normal, never shiny), or a legal GBA origin (Emerald, else Ruby/Sapphire or FireRed/LeafGreen) stored as CK3/XK3 as if traded in, with your trainer. The whole plan (normal and shiny) passes PKHeX with 0 invalid; `tool/check_living_dex_pkhex.sh` now covers both games.
+
+- Event, Shadow and shiny marks on box slots and team cards are now three same-size round badges in separate corners (event: top-left, shiny: top-right, Shadow: bottom-right, with a black flame centred on purple), always fully visible; event and Shadow slots get a clear 2 dp border and glow. The legality dot moved to the bottom-left.
+
+- The floating "Species" label (and the other fields) of the Competitive member editor is no longer cut off at the top.
+- Competitive now shows full move information (move picker, member cards, damage calculator): priority (highlighted when not 0, e.g. +1 for Bullet Punch), accuracy, PP, contact, target and a one-line effect description (Spanish from PokeAPI, English from Showdown), with the details in a tooltip.
 
 ## [2.2.0] — 2026-11-29
 

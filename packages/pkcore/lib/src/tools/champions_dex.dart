@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../data/game_data.dart';
 import '../data/generated/ability_es.dart';
+import '../data/generated/move_es.dart';
 import '../data/generated/champions_dex.dart';
 import '../model/game.dart';
 import 'champions.dart';
@@ -82,6 +83,9 @@ class ChampionsMove {
     this.maxHits,
     this.critRatio,
     this.extra,
+    this.accuracy,
+    this.pp,
+    this.shortDesc,
   );
   final int index;
   final String id;
@@ -103,6 +107,19 @@ class ChampionsMove {
 
   /// Propiedades especiales (`recoil`, `offStat`, `fixed`…).
   final Map<String, Object?> extra;
+
+  /// Precisión en %, o 0 si no falla nunca.
+  final int accuracy;
+  final int pp;
+
+  /// Descripción corta en inglés (Showdown); en español, ver [ChampionsDex.moveDesc].
+  final String shortDesc;
+
+  /// Prioridad distinta de 0 (+1, −4…).
+  bool get hasPriority => priority != 0;
+
+  /// Hace contacto.
+  bool get isContact => flags.contains('contact');
 
   bool get isStatus => category == 'Status';
   bool get isPhysical => category == 'Physical';
@@ -173,6 +190,9 @@ abstract final class ChampionsDex {
         e[9] is List ? (e[9] as List)[1] as int : 1,
         e[10] as int,
         (e[11] as Map).cast<String, Object?>(),
+        e[12] as int,
+        e[13] as int,
+        e[14] as String,
       ),
   ];
   static final Map<String, ChampionsMove> _moves = {for (final m in allMoves) m.id: m};
@@ -245,6 +265,18 @@ abstract final class ChampionsDex {
   static String moveName(ChampionsMove m, DataLanguage lang) {
     final n = m.num > 0 ? GameStrings.move(m.num, lang) : '';
     return n.isEmpty ? m.name : n;
+  }
+
+  static final Map<String, String> _moveEs = (jsonDecode(kMoveEsJson) as Map).cast<String, String>();
+
+  /// Commit de PokeAPI de donde salen las descripciones de movimientos en español.
+  static String get moveEsCommit => kMoveEsCommit;
+
+  /// Descripción de un movimiento: en español, el texto oficial de los juegos
+  /// (PokeAPI); en inglés, o si no hay traducción, la corta de Showdown.
+  static String moveDesc(ChampionsMove m, DataLanguage lang) {
+    if (lang == DataLanguage.es) return _moveEs[m.id] ?? m.shortDesc;
+    return m.shortDesc;
   }
 
   static final Map<String, String> _abilityEs = (jsonDecode(kAbilityEsJson) as Map).cast<String, String>();

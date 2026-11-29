@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:pkcore/pkcore.dart';
 
@@ -13,6 +11,9 @@ import 'sprite_image.dart';
 /// tipos y, encima, el sprite del Pokémon descargado bajo demanda (no se
 /// distribuye arte con copyright). Sin conexión o mientras carga se ven las
 /// iniciales del nombre.
+/// Cian de la insignia de variocolor (esquina superior izquierda).
+const shinyBadgeColor = Color(0xFF7FE3FF);
+
 class SpeciesAvatar extends StatelessWidget {
   const SpeciesAvatar({
     super.key,
@@ -103,22 +104,10 @@ class SpeciesAvatar extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(egg ? size : radius),
-                  boxShadow: shiny ? [BoxShadow(color: tokens.shiny.withValues(alpha: 0.5), blurRadius: size * 0.3)] : null,
                 ),
                 child: tile,
               ),
             ),
-            if (shiny && !egg)
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(radius),
-                      border: Border.all(color: tokens.shiny, width: math.max(1.5, size * 0.035)),
-                    ),
-                  ),
-                ),
-              ),
             if (showNumber && size >= 72 && !egg)
               Positioned(
                 left: size * 0.08,
@@ -142,18 +131,18 @@ class SpeciesAvatar extends StatelessWidget {
             // cualquier padre que recorte (listas, AppBar, safe area) la corta.
             if (shiny)
               Positioned(
-                right: 0,
+                left: 0,
                 top: 0,
                 child: Container(
                   key: const ValueKey('shiny-badge'),
                   width: size * 0.36,
                   height: size * 0.36,
                   decoration: BoxDecoration(
-                    color: tokens.shiny,
+                    color: shinyBadgeColor,
                     shape: BoxShape.circle,
                     border: Border.all(color: tokens.base, width: 2),
                   ),
-                  child: Icon(Icons.auto_awesome, size: size * 0.21, color: const Color(0xFF3A2A00)),
+                  child: Icon(Icons.star_rounded, size: size * 0.24, color: const Color(0xFF06303D)),
                 ),
               ),
           ],

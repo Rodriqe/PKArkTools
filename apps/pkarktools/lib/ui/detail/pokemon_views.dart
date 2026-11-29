@@ -452,19 +452,18 @@ class _PartyTile extends StatelessWidget {
     final l10n = context.l10n;
     final name = p.isEgg ? l10n.egg : pokemonName(context, p.species, p.form, p.dataGame);
     final nick = p.isNicknamed && !p.isEgg ? p.nickname : null;
-    return Material(
+    return MarkGlow(
+      color: slotMarkColor(context, shadow: shadow, event: event != null),
+      radius: 18,
+      child: Material(
       color: hover ? context.colors.primary.withValues(alpha: 0.12) : tokens.raised,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
         side: BorderSide(
           color: hover
               ? context.colors.primary
-              : (event != null
-                  ? EventMark.color(context)
-                  : shadow
-                  ? ShadowMark.color(context).withValues(alpha: 0.6)
-                  : (p.isShiny ? tokens.shiny.withValues(alpha: 0.6) : tokens.hairline)),
-          width: hover || event != null ? 2 : 1,
+              : (slotMarkColor(context, shadow: shadow, event: event != null) ?? tokens.hairline),
+          width: hover || shadow || event != null ? 2 : 1,
         ),
       ),
       child: InkWell(
@@ -480,8 +479,7 @@ class _PartyTile extends StatelessWidget {
                 const Positioned(left: -8, top: -8, right: -8, bottom: -8, child: EventAura(size: 68)),
               SpeciesAvatar(species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: 52),
               if (warnings > 0) Positioned(left: -5, bottom: -5, child: LegalityDot(count: warnings)),
-              if (shadow) const Positioned(right: -5, bottom: -5, child: ShadowBadge()),
-              if (event != null) Positioned(right: -5, top: -5, child: EventBadge(name: event!)),
+              SlotMarkBadges(avatar: 52, shadow: shadow, event: event),
             ]),
             const SizedBox(width: 14),
             Expanded(
@@ -503,6 +501,7 @@ class _PartyTile extends StatelessWidget {
             Icon(Icons.chevron_right_rounded, color: tokens.muted, size: 20),
           ]),
         ),
+      ),
       ),
     );
   }
@@ -731,17 +730,21 @@ class _BoxSlot extends StatelessWidget {
     }
     final name = p.isEgg ? context.l10n.egg : pokemonName(context, p.species, p.form, p.dataGame);
     final nick = p.isNicknamed && !p.isEgg ? p.nickname : null;
+    final markColor = slotMarkColor(context, shadow: shadow, event: event != null);
     return Tooltip(
       message: '${nick ?? name}\n${p.isEgg ? '' : context.l10n.level(p.level)}${p.isShiny ? '  ${context.l10n.shiny}' : ''}'
           '${shadow ? '\n${context.l10n.shadowMarkTooltip}' : ''}'
           '${event != null ? '\n${context.l10n.eventMarkTooltip(event!)}' : ''}',
-      child: Material(
+      child: MarkGlow(
+        color: markColor,
+        radius: 14,
+        child: Material(
         color: hover ? context.colors.primary.withValues(alpha: 0.14) : Colors.transparent,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
             side: hover
                 ? BorderSide(color: border, width: 2)
-                : (event != null ? BorderSide(color: EventMark.color(context), width: 2) : BorderSide.none)),
+                : (markColor != null ? BorderSide(color: markColor, width: 2) : BorderSide.none)),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
@@ -761,13 +764,13 @@ class _BoxSlot extends StatelessWidget {
                     child: Text('${p.level}', style: context.text.labelSmall!.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
                   ),
                 ),
-              if (warnings > 0) Positioned(left: 0, top: 0, child: LegalityDot(count: warnings, size: 14)),
-              if (locked) Positioned(right: 2, bottom: 2, child: Icon(Icons.lock_rounded, size: 14, color: tokens.muted)),
-              if (shadow) const Positioned(left: 0, bottom: 0, child: ShadowBadge(size: 14)),
-              if (event != null) Positioned(right: 0, top: 0, child: EventBadge(name: event!, size: 14)),
+              SlotMarkBadges(avatar: c.maxWidth * 0.86, shadow: shadow, event: event),
+              if (warnings > 0) Positioned(left: 0, bottom: 0, child: LegalityDot(count: warnings, size: 14)),
+              if (locked) Positioned(left: 0, child: Icon(Icons.lock_rounded, size: 14, color: tokens.muted)),
             ]),
           ),
         ),
+      ),
       ),
     );
   }

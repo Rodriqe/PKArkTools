@@ -19,6 +19,7 @@ const out = path.resolve(__dirname, '../packages/pkcore/lib/src/data/generated/c
 const { Dex } = require(path.join(ps, 'dist/sim'));
 const dex = Dex.mod('champions');
 const abilityText = require(path.join(ps, 'dist/data/text/abilities')).AbilitiesText;
+const moveText = require(path.join(ps, 'dist/data/text/moves')).MovesText;
 const commit = execFileSync('git', ['-C', ps, 'rev-parse', 'HEAD']).toString().trim();
 
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
@@ -61,7 +62,8 @@ const data = {
     Object.values(s.abilities).map(a => dex.abilities.get(a).id), s.weightkg,
     s.isMega ? dex.species.get(s.baseSpecies).id : '', s.requiredItem ? dex.items.get(s.requiredItem).id : '',
   ]),
-  // [id, nombre, num, tipo, categoría, potencia, objetivo, prioridad, flags, golpes, crit, extra]
+  // [id, nombre, num, tipo, categoría, potencia, objetivo, prioridad, flags, golpes, crit, extra,
+  //  precisión (0 = no falla), PP, descripción corta en inglés]
   moves: moves.map(m => {
     const extra = {};
     if (m.willCrit) extra.willCrit = 1;
@@ -85,6 +87,7 @@ const data = {
       FLAGS.filter(f => m.flags[f]).join(' '),
       m.multihit ? (Array.isArray(m.multihit) ? m.multihit : [m.multihit, m.multihit]) : 0,
       m.critRatio || 1, extra,
+      m.accuracy === true ? 0 : m.accuracy, m.pp, (moveText[m.id] || {}).shortDesc || '',
     ];
   }),
   // [id, nombre, num]

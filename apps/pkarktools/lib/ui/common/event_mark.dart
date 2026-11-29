@@ -12,6 +12,9 @@ abstract final class EventMark {
   static const _light = Color(0xFF1E9E5A);
   static const _dark = Color(0xFF3DDC84);
 
+  /// Regalo oscuro sobre el esmeralda (los dos temas).
+  static const ink = Color(0xFF07301A);
+
   static Color color(BuildContext context) => Theme.of(context).brightness == Brightness.dark ? _dark : _light;
 
   /// Nombre de la carta de [pk], o null si no se marca.
@@ -45,7 +48,7 @@ class EventAura extends StatelessWidget {
 
 /// Insignia redonda de regalo con «Evento: carta» al mantener pulsado o pasar el ratón.
 class EventBadge extends StatelessWidget {
-  const EventBadge({super.key, required this.name, this.size = 16});
+  const EventBadge({super.key, required this.name, this.size = 20});
   final String name;
   final double size;
 
@@ -62,8 +65,7 @@ class EventBadge extends StatelessWidget {
             border: Border.all(color: context.tokens.base, width: 2),
           ),
           alignment: Alignment.center,
-          child: Icon(Icons.card_giftcard_rounded, size: size * 0.6,
-              color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF07301A) : Colors.white),
+          child: Icon(Icons.card_giftcard_rounded, size: size * 0.6, color: EventMark.ink),
         ),
       );
 }
@@ -89,8 +91,14 @@ class EventStateChip extends StatelessWidget {
           border: Border.all(color: color.withValues(alpha: 0.8)),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.card_giftcard_rounded, size: 13, color: color),
-          const SizedBox(width: 5),
+          Container(
+            width: 18,
+            height: 18,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: const Icon(Icons.card_giftcard_rounded, size: 12, color: EventMark.ink),
+          ),
+          const SizedBox(width: 6),
           Flexible(child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelMedium!.copyWith(color: color))),
         ]),
       ),
