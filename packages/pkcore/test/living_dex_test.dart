@@ -219,8 +219,41 @@ void main() {
     }
   });
 
+  test('Let\'s Go: fecha de recepción = fecha de encuentro con cualquier «hoy» y zona horaria', () {
+    final days = [
+      DateTime(2026, 11, 29, 23, 30), // UTC-3 de noche (el día UTC ya es el siguiente)
+      DateTime.utc(2026, 11, 29, 10).add(const Duration(hours: 14)), // UTC+14
+      DateTime(2028, 2, 29, 0, 5),
+    ];
+    for (final d in days) {
+      final ed = SaveEditor.open(SyntheticSaves.letsGo(trainer: _v(_trainers[1].$1, 42)));
+      final plan = LivingDex.plan(ed);
+      final b = LivingDex.generate(ed, plan, today: d, random: Random(1));
+      for (final pk in b.pokemon.take(60)) {
+        expect([pk.data[0xCB], pk.data[0xCC], pk.data[0xCD]], [d.year - 2000, d.month, d.day], reason: '$d ${pk.species}');
+        expect(pk.metDate, DateTime(d.year, d.month, d.day));
+      }
+    }
+  });
+
   test('archivos para el oráculo PKHeX', skip: out == null ? 'sin LIVINGDEX_OUT' : null, () {
     io.Directory(out!).createSync(recursive: true);
+    // Let's Go con distintos «hoy» (fecha de recepción coherente con la de encuentro).
+    final days = [DateTime(2026, 11, 29, 23, 30), DateTime.utc(2026, 11, 29, 10).add(const Duration(hours: 14)), DateTime(2028, 2, 29, 0, 5)];
+    for (var di = 0; di < days.length; di++) {
+      final ed = SaveEditor.open(SyntheticSaves.letsGo(trainer: _v(_trainers[0].$1, 42)));
+      final plan = LivingDex.plan(ed);
+      final batch = LivingDex.generate(ed, plan, today: days[di], language: 2, random: Random(di));
+      batch.edit().applyTo(ed);
+      final again = SaveEditor.open(ed.build());
+      for (var b = 0; b < again.boxCount; b++) {
+        for (var sl = 0; sl < again.boxSlotCount; sl++) {
+          final pk = again.get(SlotRef.box(b, sl));
+          if (pk == null) continue;
+          io.File('$out/ld_lgpeday${di}_0_${pk.species.toString().padLeft(4, '0')}_${pk.form}_${b * 100 + sl}.${pk.format.extension}').writeAsBytesSync(pk.toFile());
+        }
+      }
+    }
     // Colosseum y XD: sus cajas no caben los 386, así que además se escribe el plan entero
     // (sin límite de cajas) para que PKHeX compruebe todos los huecos.
     for (var ti = 0; ti < _trainers.length; ti++) {

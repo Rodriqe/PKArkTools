@@ -539,6 +539,14 @@ abstract final class LivingDexFactory {
       final t = DateTime(d.year, d.month, d.day);
       if (!t.isBefore(pk.metDate!)) pk.metDate = t;
     }
+    // Let's Go guarda también la fecha de recepción: sin intercambiar debe coincidir con la de
+    // encuentro (PKHeX `DateLocalInvalidDate`); la de la plantilla es la del día en que se generó la tabla.
+    if (f == PkFormat.pb7 && pk.metDate != null && !pk.isEgg) {
+      final m = pk.metDate!;
+      pk.data[0xCB] = m.year - 2000;
+      pk.data[0xCC] = m.month;
+      pk.data[0xCD] = m.day;
+    }
     if (!f.isGameBoy) pk.refreshPartyStats();
     if (f == PkFormat.pb7) EventFactory.resetCp(pk);
     pk.refreshChecksum();

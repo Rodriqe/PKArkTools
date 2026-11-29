@@ -11,6 +11,9 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+### Corregido
+- Living Dex en Let's Go: la fecha de recepción coincide ya con la de encuentro (conservaba la del día en que se generó la tabla y PKHeX la daba por fecha inválida).
+
 ### Añadido
 - **Living Dex en Pokémon Colosseum y XD**: llena las cajas (Colosseum 90 huecos, XD 240; el resumen dice cuántos no cupieron) en orden de la Pokédex nacional hasta los 386 de Gen 3. Cada especie usa el encuentro propio del juego si lo hay (Poké Spot y regalos estáticos de XD, con PID/IV de GameCube y variocolor donde se permite), un Pokémon oscuro ya purificado (normal, nunca variocolor) o un origen GBA legal (Esmeralda; si no, Rubí/Zafiro o Rojo Fuego/Verde Hoja) guardado como CK3/XK3 como si se hubiera intercambiado, con tu entrenador. Todo el plan (normal y variocolor) pasa PKHeX con 0 inválidos; `tool/check_living_dex_pkhex.sh` cubre ya los dos juegos.
 
