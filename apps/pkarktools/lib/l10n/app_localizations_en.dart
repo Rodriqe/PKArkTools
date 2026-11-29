@@ -5430,4 +5430,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stClose => 'Close';
+
+  @override
+  String get originSymbolPentagon => 'Pentagon';
+
+  @override
+  String get originSymbolAlola => 'Alola symbol';
+
+  @override
+  String get originSymbolGameBoy => 'Game Boy symbol';
+
+  @override
+  String get originSymbolGo => 'GO symbol';
+
+  @override
+  String get originSymbolLetsGo => 'Let\'s Go symbol';
+
+  @override
+  String get originSymbolGalar => 'Galar symbol';
+
+  @override
+  String get originSymbolSinnoh => 'Sinnoh symbol';
+
+  @override
+  String get originSymbolHisui => 'Hisui symbol';
+
+  @override
+  String get originSymbolPaldea => 'Paldea symbol';
+
+  @override
+  String get originSymbolLuminalia => 'Luminalia symbol';
+
+  @override
+  String get originTipPentagon =>
+      'Pentagon: the Pokémon was caught or bred in Pokémon X/Y or Omega Ruby/Alpha Sapphire (Gen 6).';
+
+  @override
+  String get originTipAlola =>
+      'Alola symbol: originates from Sun/Moon or Ultra Sun/Ultra Moon.';
+
+  @override
+  String get originTipGameBoy =>
+      'Game Boy symbol: comes from a Virtual Console Game Boy game (Red, Green, Blue, Yellow, Gold, Silver or Crystal) and was transferred to a later game.';
+
+  @override
+  String get originTipGo => 'GO symbol: the Pokémon was caught in Pokémon GO.';
+
+  @override
+  String get originTipLetsGo =>
+      'Let\'s Go symbol: originates from Let\'s Go, Pikachu! / Eevee!. Only shown after transferring it to another game, not inside Let\'s Go itself.';
+
+  @override
+  String get originTipGalar =>
+      'Galar symbol: originates from Sword/Shield. Inside Sword/Shield it is also shown for Pokémon from Sinnoh, Hisui or Paldea while they are there.';
+
+  @override
+  String get originTipSinnoh =>
+      'Sinnoh symbol: originates from Brilliant Diamond / Shining Pearl.';
+
+  @override
+  String get originTipHisui =>
+      'Hisui symbol: originates from Pokémon Legends: Arceus.';
+
+  @override
+  String get originTipPaldea =>
+      'Paldea symbol: originates from Scarlet/Violet.';
+
+  @override
+  String get originTipLuminalia =>
+      'Luminalia symbol: originates from Pokémon Legends: Z-A.';
+
+  @override
+  String originChipText(String symbol, String game) {
+    return '$symbol · $game';
+  }
+
+  @override
+  String originGameVc(String game) {
+    return '$game (Virtual Console)';
+  }
+
+  @override
+  String get battleReadyChip => 'Battle-ready';
+
+  @override
+  String get battleReadyTip =>
+      'Battle-ready: this Pokémon can be used in Sword/Shield battles (eight-pointed star). It is not a regional symbol.';
 }

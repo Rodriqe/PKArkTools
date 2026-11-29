@@ -4101,5 +4101,46 @@
   "stCompareB": "B (ahora)",
   "stCompareHint": "Fija el reparto actual como A, cambia puntos o naturaleza y compáralos.",
   "stPin": "Fijar como A",
-  "stClose": "Cerrar"
+  "stClose": "Cerrar",
+  "originSymbolPentagon": "Pentágono",
+  "originSymbolAlola": "Símbolo de Alola",
+  "originSymbolGameBoy": "Símbolo de Game Boy",
+  "originSymbolGo": "Símbolo GO",
+  "originSymbolLetsGo": "Símbolo de Let's Go",
+  "originSymbolGalar": "Símbolo de Galar",
+  "originSymbolSinnoh": "Símbolo de Sinnoh",
+  "originSymbolHisui": "Símbolo de Hisui",
+  "originSymbolPaldea": "Símbolo de Paldea",
+  "originSymbolLuminalia": "Símbolo de Luminalia",
+  "originTipPentagon": "Pentágono: el Pokémon se capturó o crió en Pokémon X/Y o Rubí Omega/Zafiro Alfa (6.ª generación).",
+  "originTipAlola": "Símbolo de Alola: origen en Sol/Luna o Ultrasol/Ultraluna.",
+  "originTipGameBoy": "Símbolo de Game Boy: viene de un juego de Game Boy de la Consola Virtual (Rojo, Verde, Azul, Amarillo, Oro, Plata o Cristal) y se transfirió a un juego posterior.",
+  "originTipGo": "Símbolo GO: el Pokémon se capturó en Pokémon GO.",
+  "originTipLetsGo": "Símbolo de Let's Go: origen en Let's Go, Pikachu! / Eevee!. Solo se ve tras transferirlo a otro juego, no dentro del propio Let's Go.",
+  "originTipGalar": "Símbolo de Galar: origen en Espada/Escudo. En Espada/Escudo también se ve en Pokémon de Sinnoh, Hisui o Paldea mientras están ahí.",
+  "originTipSinnoh": "Símbolo de Sinnoh: origen en Diamante Brillante / Perla Reluciente.",
+  "originTipHisui": "Símbolo de Hisui: origen en Leyendas Pokémon: Arceus.",
+  "originTipPaldea": "Símbolo de Paldea: origen en Escarlata/Púrpura.",
+  "originTipLuminalia": "Símbolo de Luminalia: origen en Leyendas Pokémon: Z-A.",
+  "originChipText": "{symbol} · {game}",
+  "@originChipText": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "originGameVc": "{game} (Consola Virtual)",
+  "@originGameVc": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "battleReadyChip": "Listo para combatir",
+  "battleReadyTip": "Listo para combatir: este Pokémon puede usarse en combates de Espada/Escudo (estrella de ocho puntas). No es un símbolo regional."
 }

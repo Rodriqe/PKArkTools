@@ -12,6 +12,7 @@ import '../common/game_icons.dart';
 import 'legality_view.dart';
 import 'origin_panel.dart';
 import '../common/event_mark.dart';
+import '../common/origin_chip.dart';
 import '../common/shadow_mark.dart';
 import 'shadow_panel.dart';
 import 'pickers.dart';
@@ -338,6 +339,8 @@ class _Specimen extends StatelessWidget {
               else if (ShadowMark.purified(pk, game))
                 const ShadowStateChip(purified: true),
               if (EventMark.nameOf(pk) case final ev?) EventStateChip(name: ev),
+              if (OriginSymbols.of(pk, game) case final sym?) OriginSymbolChip(symbol: sym, version: pk.version),
+              if (game == GameVersion.swordShield && OriginSymbols.battleReady(pk)) const BattleReadyChip(),
             ]),
             if (ShadowMark.applies(pk, game)) ...[
               const SizedBox(height: 8),

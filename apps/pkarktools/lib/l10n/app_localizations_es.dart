@@ -5466,4 +5466,90 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stClose => 'Cerrar';
+
+  @override
+  String get originSymbolPentagon => 'Pentágono';
+
+  @override
+  String get originSymbolAlola => 'Símbolo de Alola';
+
+  @override
+  String get originSymbolGameBoy => 'Símbolo de Game Boy';
+
+  @override
+  String get originSymbolGo => 'Símbolo GO';
+
+  @override
+  String get originSymbolLetsGo => 'Símbolo de Let\'s Go';
+
+  @override
+  String get originSymbolGalar => 'Símbolo de Galar';
+
+  @override
+  String get originSymbolSinnoh => 'Símbolo de Sinnoh';
+
+  @override
+  String get originSymbolHisui => 'Símbolo de Hisui';
+
+  @override
+  String get originSymbolPaldea => 'Símbolo de Paldea';
+
+  @override
+  String get originSymbolLuminalia => 'Símbolo de Luminalia';
+
+  @override
+  String get originTipPentagon =>
+      'Pentágono: el Pokémon se capturó o crió en Pokémon X/Y o Rubí Omega/Zafiro Alfa (6.ª generación).';
+
+  @override
+  String get originTipAlola =>
+      'Símbolo de Alola: origen en Sol/Luna o Ultrasol/Ultraluna.';
+
+  @override
+  String get originTipGameBoy =>
+      'Símbolo de Game Boy: viene de un juego de Game Boy de la Consola Virtual (Rojo, Verde, Azul, Amarillo, Oro, Plata o Cristal) y se transfirió a un juego posterior.';
+
+  @override
+  String get originTipGo => 'Símbolo GO: el Pokémon se capturó en Pokémon GO.';
+
+  @override
+  String get originTipLetsGo =>
+      'Símbolo de Let\'s Go: origen en Let\'s Go, Pikachu! / Eevee!. Solo se ve tras transferirlo a otro juego, no dentro del propio Let\'s Go.';
+
+  @override
+  String get originTipGalar =>
+      'Símbolo de Galar: origen en Espada/Escudo. En Espada/Escudo también se ve en Pokémon de Sinnoh, Hisui o Paldea mientras están ahí.';
+
+  @override
+  String get originTipSinnoh =>
+      'Símbolo de Sinnoh: origen en Diamante Brillante / Perla Reluciente.';
+
+  @override
+  String get originTipHisui =>
+      'Símbolo de Hisui: origen en Leyendas Pokémon: Arceus.';
+
+  @override
+  String get originTipPaldea =>
+      'Símbolo de Paldea: origen en Escarlata/Púrpura.';
+
+  @override
+  String get originTipLuminalia =>
+      'Símbolo de Luminalia: origen en Leyendas Pokémon: Z-A.';
+
+  @override
+  String originChipText(String symbol, String game) {
+    return '$symbol · $game';
+  }
+
+  @override
+  String originGameVc(String game) {
+    return '$game (Consola Virtual)';
+  }
+
+  @override
+  String get battleReadyChip => 'Listo para combatir';
+
+  @override
+  String get battleReadyTip =>
+      'Listo para combatir: este Pokémon puede usarse en combates de Espada/Escudo (estrella de ocho puntas). No es un símbolo regional.';
 }

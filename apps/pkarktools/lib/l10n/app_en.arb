@@ -1502,5 +1502,46 @@
   "stCompareB": "B (now)",
   "stCompareHint": "Pin the current spread as A, change points or nature and compare them.",
   "stPin": "Pin as A",
-  "stClose": "Close"
+  "stClose": "Close",
+  "originSymbolPentagon": "Pentagon",
+  "originSymbolAlola": "Alola symbol",
+  "originSymbolGameBoy": "Game Boy symbol",
+  "originSymbolGo": "GO symbol",
+  "originSymbolLetsGo": "Let's Go symbol",
+  "originSymbolGalar": "Galar symbol",
+  "originSymbolSinnoh": "Sinnoh symbol",
+  "originSymbolHisui": "Hisui symbol",
+  "originSymbolPaldea": "Paldea symbol",
+  "originSymbolLuminalia": "Luminalia symbol",
+  "originTipPentagon": "Pentagon: the Pokémon was caught or bred in Pokémon X/Y or Omega Ruby/Alpha Sapphire (Gen 6).",
+  "originTipAlola": "Alola symbol: originates from Sun/Moon or Ultra Sun/Ultra Moon.",
+  "originTipGameBoy": "Game Boy symbol: comes from a Virtual Console Game Boy game (Red, Green, Blue, Yellow, Gold, Silver or Crystal) and was transferred to a later game.",
+  "originTipGo": "GO symbol: the Pokémon was caught in Pokémon GO.",
+  "originTipLetsGo": "Let's Go symbol: originates from Let's Go, Pikachu! / Eevee!. Only shown after transferring it to another game, not inside Let's Go itself.",
+  "originTipGalar": "Galar symbol: originates from Sword/Shield. Inside Sword/Shield it is also shown for Pokémon from Sinnoh, Hisui or Paldea while they are there.",
+  "originTipSinnoh": "Sinnoh symbol: originates from Brilliant Diamond / Shining Pearl.",
+  "originTipHisui": "Hisui symbol: originates from Pokémon Legends: Arceus.",
+  "originTipPaldea": "Paldea symbol: originates from Scarlet/Violet.",
+  "originTipLuminalia": "Luminalia symbol: originates from Pokémon Legends: Z-A.",
+  "originChipText": "{symbol} · {game}",
+  "@originChipText": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "originGameVc": "{game} (Virtual Console)",
+  "@originGameVc": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "battleReadyChip": "Battle-ready",
+  "battleReadyTip": "Battle-ready: this Pokémon can be used in Sword/Shield battles (eight-pointed star). It is not a regional symbol."
 }

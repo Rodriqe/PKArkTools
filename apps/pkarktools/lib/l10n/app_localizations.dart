@@ -8834,6 +8834,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Cerrar'**
   String get stClose;
+
+  /// No description provided for @originSymbolPentagon.
+  ///
+  /// In es, this message translates to:
+  /// **'Pentágono'**
+  String get originSymbolPentagon;
+
+  /// No description provided for @originSymbolAlola.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Alola'**
+  String get originSymbolAlola;
+
+  /// No description provided for @originSymbolGameBoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Game Boy'**
+  String get originSymbolGameBoy;
+
+  /// No description provided for @originSymbolGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo GO'**
+  String get originSymbolGo;
+
+  /// No description provided for @originSymbolLetsGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Let\'s Go'**
+  String get originSymbolLetsGo;
+
+  /// No description provided for @originSymbolGalar.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Galar'**
+  String get originSymbolGalar;
+
+  /// No description provided for @originSymbolSinnoh.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Sinnoh'**
+  String get originSymbolSinnoh;
+
+  /// No description provided for @originSymbolHisui.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Hisui'**
+  String get originSymbolHisui;
+
+  /// No description provided for @originSymbolPaldea.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Paldea'**
+  String get originSymbolPaldea;
+
+  /// No description provided for @originSymbolLuminalia.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Luminalia'**
+  String get originSymbolLuminalia;
+
+  /// No description provided for @originTipPentagon.
+  ///
+  /// In es, this message translates to:
+  /// **'Pentágono: el Pokémon se capturó o crió en Pokémon X/Y o Rubí Omega/Zafiro Alfa (6.ª generación).'**
+  String get originTipPentagon;
+
+  /// No description provided for @originTipAlola.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Alola: origen en Sol/Luna o Ultrasol/Ultraluna.'**
+  String get originTipAlola;
+
+  /// No description provided for @originTipGameBoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Game Boy: viene de un juego de Game Boy de la Consola Virtual (Rojo, Verde, Azul, Amarillo, Oro, Plata o Cristal) y se transfirió a un juego posterior.'**
+  String get originTipGameBoy;
+
+  /// No description provided for @originTipGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo GO: el Pokémon se capturó en Pokémon GO.'**
+  String get originTipGo;
+
+  /// No description provided for @originTipLetsGo.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Let\'s Go: origen en Let\'s Go, Pikachu! / Eevee!. Solo se ve tras transferirlo a otro juego, no dentro del propio Let\'s Go.'**
+  String get originTipLetsGo;
+
+  /// No description provided for @originTipGalar.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Galar: origen en Espada/Escudo. En Espada/Escudo también se ve en Pokémon de Sinnoh, Hisui o Paldea mientras están ahí.'**
+  String get originTipGalar;
+
+  /// No description provided for @originTipSinnoh.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Sinnoh: origen en Diamante Brillante / Perla Reluciente.'**
+  String get originTipSinnoh;
+
+  /// No description provided for @originTipHisui.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Hisui: origen en Leyendas Pokémon: Arceus.'**
+  String get originTipHisui;
+
+  /// No description provided for @originTipPaldea.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Paldea: origen en Escarlata/Púrpura.'**
+  String get originTipPaldea;
+
+  /// No description provided for @originTipLuminalia.
+  ///
+  /// In es, this message translates to:
+  /// **'Símbolo de Luminalia: origen en Leyendas Pokémon: Z-A.'**
+  String get originTipLuminalia;
+
+  /// No description provided for @originChipText.
+  ///
+  /// In es, this message translates to:
+  /// **'{symbol} · {game}'**
+  String originChipText(String symbol, String game);
+
+  /// No description provided for @originGameVc.
+  ///
+  /// In es, this message translates to:
+  /// **'{game} (Consola Virtual)'**
+  String originGameVc(String game);
+
+  /// No description provided for @battleReadyChip.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo para combatir'**
+  String get battleReadyChip;
+
+  /// No description provided for @battleReadyTip.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo para combatir: este Pokémon puede usarse en combates de Espada/Escudo (estrella de ocho puntas). No es un símbolo regional.'**
+  String get battleReadyTip;
 }
 
 class _AppLocalizationsDelegate

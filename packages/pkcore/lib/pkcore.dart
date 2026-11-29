@@ -50,6 +50,7 @@ export 'src/formats/stadium.dart';
 export 'src/formats/gc_saves.dart' show GcSaveData;
 export 'src/formats/switch_saves.dart' show SCKeys;
 export 'src/model/game.dart';
+export 'src/model/origin_symbol.dart';
 export 'src/model/save.dart';
 export 'src/pkm/gc_pkm.dart';
 export 'src/pkm/pk_format.dart';
