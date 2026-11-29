@@ -270,6 +270,16 @@ del Arca. **Mostrar ignorados (N)** los lista para dejar de ignorarlos.
 > reescriben con el actual al pasar las copias a `historial/`; antes salían
 > todos como «.json dañado».
 
+## Buscar en todas las partidas
+
+El botón de la lupa de la cabecera (o el de la Dex) abre un único buscador
+sobre la **copia más reciente de cada partida**: especie y forma, variocolor,
+rango de nivel, objeto equipado, cinta, juego o generación, Pokémon de evento
+y Pokémon oscuro. Cada resultado muestra su sprite, la partida y la caja y el
+hueco; al tocarlo se abre ese Pokémon en su partida. Usa el índice local
+(el mismo de la Dex): no abre ni modifica los saves, y las copias nuevas se
+indexan solas en segundo plano.
+
 El SHA-256 se comprueba cada vez que se lee una copia.
 
 Siguiente: [Editor](editor.md).

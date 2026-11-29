@@ -11,6 +11,7 @@ import '../common/species_avatar.dart';
 import '../common/game_icons.dart';
 import 'legality_view.dart';
 import 'origin_panel.dart';
+import '../common/event_mark.dart';
 import '../common/shadow_mark.dart';
 import 'shadow_panel.dart';
 import 'pickers.dart';
@@ -336,6 +337,7 @@ class _Specimen extends StatelessWidget {
                 const ShadowStateChip(purified: false)
               else if (ShadowMark.purified(pk, game))
                 const ShadowStateChip(purified: true),
+              if (EventMark.nameOf(pk) case final ev?) EventStateChip(name: ev),
             ]),
             if (ShadowMark.applies(pk, game)) ...[
               const SizedBox(height: 8),

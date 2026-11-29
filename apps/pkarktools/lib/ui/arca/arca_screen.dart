@@ -241,8 +241,14 @@ class _Header extends StatelessWidget {
         onPressed: () => context.go('/actividad'),
         icon: const Icon(Icons.history_rounded),
       );
+      final globalSearch = IconButton(
+        key: const ValueKey('arca-global-search'),
+        tooltip: l10n.gsTitle,
+        onPressed: () => context.go('/arca/buscar'),
+        icon: const Icon(Icons.manage_search_rounded),
+      );
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), activity]),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), globalSearch, activity]),
         const SizedBox(height: 18),
         field,
       ]);
@@ -253,6 +259,13 @@ class _Header extends StatelessWidget {
         Expanded(child: title),
         Flexible(child: field),
         const SizedBox(width: 12),
+        IconButton(
+          key: const ValueKey('arca-global-search'),
+          tooltip: l10n.gsTitle,
+          onPressed: () => context.go('/arca/buscar'),
+          icon: const Icon(Icons.manage_search_rounded),
+        ),
+        const SizedBox(width: 4),
         FilledButton.icon(onPressed: onImport, icon: const Icon(Icons.add_rounded), label: Text(l10n.importAction)),
       ],
     );

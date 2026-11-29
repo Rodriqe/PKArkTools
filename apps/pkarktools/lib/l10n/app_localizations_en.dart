@@ -5067,4 +5067,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String compSpeedListTitleTr(int n) {
     return 'Under Trick Room: slowest to fastest ($n)';
   }
+
+  @override
+  String eventMarkTooltip(String name) {
+    return 'Event: $name';
+  }
+
+  @override
+  String get gsTitle => 'Search all my saves';
+
+  @override
+  String get gsSpeciesHint => 'Species or number';
+
+  @override
+  String get gsForm => 'Form';
+
+  @override
+  String get gsAnyForm => 'Any form';
+
+  @override
+  String get gsEvent => 'Event';
+
+  @override
+  String get gsShadow => 'Shadow';
+
+  @override
+  String get gsLevelMin => 'Level from';
+
+  @override
+  String get gsLevelMax => 'Level to';
+
+  @override
+  String get gsAnyItem => 'Any item';
+
+  @override
+  String get gsRibbon => 'Ribbon';
+
+  @override
+  String get gsAnyRibbon => 'Any ribbon';
+
+  @override
+  String gsResults(int count) {
+    return '$count Pokémon';
+  }
+
+  @override
+  String gsAllCount(int count) {
+    return '$count Pokémon in your saves';
+  }
+
+  @override
+  String gsMore(int count) {
+    return '+$count more: narrow the search';
+  }
+
+  @override
+  String get gsNoSaves => 'There are no saves in the Ark yet.';
+
+  @override
+  String get dexCombinedTitle => 'All my saves';
+
+  @override
+  String dexCombinedBody(int count) {
+    return 'Adds up the latest copy of each of your $count saves.';
+  }
+
+  @override
+  String get dexCombinedSpecies => 'Species';
+
+  @override
+  String get dexCombinedForms => 'Forms';
+
+  @override
+  String get dexCombinedShowMissing => 'Show missing';
+
+  @override
+  String eventMatchesCard(String name) {
+    return 'Matches the official card: $name';
+  }
+
+  @override
+  String get eventOpenExplorer => 'Open events explorer';
 }

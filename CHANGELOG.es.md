@@ -21,6 +21,13 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 - Competitivo › Mis equipos › equipo: **cobertura y debilidades** (botón ⊞): 18 tipos × miembros con el multiplicador de daño (×4, ×2, ½, ¼, 0) incluidas las habilidades que lo cambian (Levitación, Absorbe Agua…), totales de debilidades/resistencias por tipo y los tipos que los movimientos de ataque del equipo golpean supereficaz.
 - Competitivo › **Orden de velocidad**: los Pokémon de la regulación vigente por Velocidad a nivel 50 (mín., neutra y máx. con 32 puntos y naturaleza +) con la calculadora de estadísticas de Champions; al elegir un Pokémon o un miembro de tu equipo, quién se mueve antes y a quién se adelanta; Pañuelo Elegido, Viento Afín, parálisis y Espacio Raro.
 - Descripciones de habilidades en **español** (textos oficiales de los juegos de PokeAPI, BSD-3-Clause, generadas con `tool/gen_ability_es.py` e incrustadas en pkcore); en inglés si no hay traducción.
+- Arca: búsqueda global sobre la copia más reciente de cada partida: especie/forma, variocolor, rango de nivel, objeto equipado, cinta, juego/generación, evento y oscuro; los resultados muestran sprite, partida y caja/hueco, y al tocar uno se abre el Pokémon en su partida.
+- Dex: tarjeta «Todas mis partidas» con los totales de todas las partidas del Arca (especies, formas, variocolor, las que faltan) junto a los filtros de generación/región y variocolor que ya había.
+- Los Pokémon de evento se marcan solos en todos los juegos (borde y halo verde esmeralda con insignia de regalo arriba a la derecha en cajas y equipo, etiqueta «Evento: nombre de la carta» en la cabecera del editor y la carta oficial que coincide con enlace al explorador de eventos), solo si coincide una distribución real con encuentro fatídico. Convive con la marca de oscuro y la de variocolor.
+
+### Cambiado
+- La marca de Pokémon oscuro ahora es una llama negra centrada en la insignia morada (y en el chip del editor); el halo morado, el texto y el medidor de corazón no cambian.
+- La caché de escaneo de la Dex pasa al formato 3 (oscuro y evento por Pokémon); se recalcula en segundo plano desde las copias del Arca, sin tocar los saves.
 
 ## [2.1.2] — 2026-11-29
 

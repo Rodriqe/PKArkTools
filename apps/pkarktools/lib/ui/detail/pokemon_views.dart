@@ -12,6 +12,7 @@ import '../common/format.dart';
 import '../common/species_avatar.dart';
 import '../editor/legality_view.dart';
 import '../editor/pokemon_editor.dart';
+import '../common/event_mark.dart';
 import '../common/shadow_mark.dart';
 import '../editor/shadow_panel.dart';
 import '../events/event_explorer.dart';
@@ -408,6 +409,7 @@ class _PartyGridState extends State<PartyGrid> {
                     builder: (context, hover) => _PartyTile(
                       p: party[i],
                       shadow: ShadowMark.applies(party[i], actions.game),
+                      event: party[i].isEgg ? null : EventMark.nameOf(party[i]),
                       hover: hover || widget.focusSlot == i,
                       warnings: _warnings(party[i], actions.game),
                       onTap: () => actions.edit(SlotRef.party(i), party[i]),
@@ -432,8 +434,11 @@ class _PartyGridState extends State<PartyGrid> {
 }
 
 class _PartyTile extends StatelessWidget {
-  const _PartyTile({required this.p, required this.hover, required this.warnings, required this.onTap, this.shadow = false});
+  const _PartyTile({required this.p, required this.hover, required this.warnings, required this.onTap, this.shadow = false, this.event});
   final Pkm p;
+
+  /// Carta de evento reconocida (halo dorado e insignia de regalo).
+  final String? event;
 
   /// Pokémon oscuro en Colosseum/XD: halo, borde morado e insignia.
   final bool shadow;
@@ -454,10 +459,12 @@ class _PartyTile extends StatelessWidget {
         side: BorderSide(
           color: hover
               ? context.colors.primary
-              : (shadow
+              : (event != null
+                  ? EventMark.color(context)
+                  : shadow
                   ? ShadowMark.color(context).withValues(alpha: 0.6)
                   : (p.isShiny ? tokens.shiny.withValues(alpha: 0.6) : tokens.hairline)),
-          width: hover ? 2 : 1,
+          width: hover || event != null ? 2 : 1,
         ),
       ),
       child: InkWell(
@@ -467,10 +474,14 @@ class _PartyTile extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Row(children: [
             Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
-              if (shadow) const Positioned(left: -8, top: -8, right: -8, bottom: -8, child: ShadowAura(size: 68)),
+              if (shadow)
+                const Positioned(left: -8, top: -8, right: -8, bottom: -8, child: ShadowAura(size: 68))
+              else if (event != null)
+                const Positioned(left: -8, top: -8, right: -8, bottom: -8, child: EventAura(size: 68)),
               SpeciesAvatar(species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: 52),
               if (warnings > 0) Positioned(left: -5, bottom: -5, child: LegalityDot(count: warnings)),
               if (shadow) const Positioned(right: -5, bottom: -5, child: ShadowBadge()),
+              if (event != null) Positioned(right: -5, top: -5, child: EventBadge(name: event!)),
             ]),
             const SizedBox(width: 14),
             Expanded(
@@ -666,6 +677,7 @@ class _BoxBrowserState extends State<BoxBrowser> {
                 builder: (context, hover) => _BoxSlot(
                   p: pk,
                   shadow: pk != null && ShadowMark.applies(pk, widget.actions.game),
+                  event: pk == null || pk.isEgg ? null : EventMark.nameOf(pk),
                   hover: hover || (widget.focus?.box == box && widget.focus?.slot == i && pk != null),
                   locked: locked,
                   warnings: pk == null ? 0 : _warnings(pk, widget.actions.game),
@@ -688,8 +700,11 @@ class _BoxBrowserState extends State<BoxBrowser> {
 }
 
 class _BoxSlot extends StatelessWidget {
-  const _BoxSlot({required this.p, required this.hover, required this.locked, required this.warnings, required this.onTap, this.shadow = false});
+  const _BoxSlot({required this.p, required this.hover, required this.locked, required this.warnings, required this.onTap, this.shadow = false, this.event});
   final Pkm? p;
+
+  /// Carta de evento reconocida (halo dorado e insignia de regalo).
+  final String? event;
 
   /// Pokémon oscuro en Colosseum/XD: halo e insignia.
   final bool shadow;
@@ -718,17 +733,24 @@ class _BoxSlot extends StatelessWidget {
     final nick = p.isNicknamed && !p.isEgg ? p.nickname : null;
     return Tooltip(
       message: '${nick ?? name}\n${p.isEgg ? '' : context.l10n.level(p.level)}${p.isShiny ? '  ${context.l10n.shiny}' : ''}'
-          '${shadow ? '\n${context.l10n.shadowMarkTooltip}' : ''}',
+          '${shadow ? '\n${context.l10n.shadowMarkTooltip}' : ''}'
+          '${event != null ? '\n${context.l10n.eventMarkTooltip(event!)}' : ''}',
       child: Material(
         color: hover ? context.colors.primary.withValues(alpha: 0.14) : Colors.transparent,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14), side: hover ? BorderSide(color: border, width: 2) : BorderSide.none),
+            borderRadius: BorderRadius.circular(14),
+            side: hover
+                ? BorderSide(color: border, width: 2)
+                : (event != null ? BorderSide(color: EventMark.color(context), width: 2) : BorderSide.none)),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
           child: LayoutBuilder(
             builder: (context, c) => Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: [
-              if (shadow) ShadowAura(size: c.maxWidth * 0.96),
+              if (shadow)
+                ShadowAura(size: c.maxWidth * 0.96)
+              else if (event != null)
+                EventAura(size: c.maxWidth * 0.96),
               SpeciesAvatar(species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: c.maxWidth * 0.86),
               if (!p.isEgg && c.maxWidth > 56)
                 Positioned(
@@ -742,6 +764,7 @@ class _BoxSlot extends StatelessWidget {
               if (warnings > 0) Positioned(left: 0, top: 0, child: LegalityDot(count: warnings, size: 14)),
               if (locked) Positioned(right: 2, bottom: 2, child: Icon(Icons.lock_rounded, size: 14, color: tokens.muted)),
               if (shadow) const Positioned(left: 0, bottom: 0, child: ShadowBadge(size: 14)),
+              if (event != null) Positioned(right: 0, top: 0, child: EventBadge(name: event!, size: 14)),
             ]),
           ),
         ),

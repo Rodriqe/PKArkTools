@@ -3753,5 +3753,70 @@
         "type": "int"
       }
     }
-  }
+  },
+  "eventMarkTooltip": "Evento: {name}",
+  "@eventMarkTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gsTitle": "Buscar en todas mis partidas",
+  "gsSpeciesHint": "Especie o número",
+  "gsForm": "Forma",
+  "gsAnyForm": "Cualquier forma",
+  "gsEvent": "Evento",
+  "gsShadow": "Oscuro",
+  "gsLevelMin": "Nivel desde",
+  "gsLevelMax": "Nivel hasta",
+  "gsAnyItem": "Cualquier objeto",
+  "gsRibbon": "Cinta",
+  "gsAnyRibbon": "Cualquier cinta",
+  "gsResults": "{count} Pokémon",
+  "@gsResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gsAllCount": "{count} Pokémon en tus partidas",
+  "@gsAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gsMore": "+{count} más: afina la búsqueda",
+  "@gsMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gsNoSaves": "Aún no hay partidas en el Arca.",
+  "dexCombinedTitle": "Todas mis partidas",
+  "dexCombinedBody": "Suma la copia más reciente de cada una de tus {count} partidas.",
+  "@dexCombinedBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dexCombinedSpecies": "Especies",
+  "dexCombinedForms": "Formas",
+  "dexCombinedShowMissing": "Ver las que faltan",
+  "eventMatchesCard": "Coincide con la carta oficial: {name}",
+  "@eventMatchesCard": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventOpenExplorer": "Abrir el explorador de eventos"
 }
