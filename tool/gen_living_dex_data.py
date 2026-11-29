@@ -2,7 +2,10 @@
 """Genera la tabla de la Living Dex de pkcore desde la salida del oráculo PKHeX.
 
 Uso: python3 tool/gen_living_dex_data.py .scratch/livingdex/livingdex.jsonl \
-        packages/pkcore/lib/src/data/generated/living_dex_data.dart
+        packages/pkcore/lib/src/data/generated/living_dex_data.dart [--merge]
+
+Con --merge el jsonl (p. ej. `livingdex <dir> COLO` o `XD`) sustituye solo las filas de sus
+versiones y conserva el resto de la tabla ya generada.
 
 Entrada: `livingdex.jsonl` del comando `livingdex` de tools/pkhex_oracle (LivingDexTable.cs).
 Salida: tres listas paralelas (una entrada por versión(es)/especie/forma), decodificadas
@@ -19,6 +22,7 @@ con carga perezosa por `LivingDexDb` (lib/src/livingdex/living_dex.dart):
 import base64, json, sys
 
 SRC, OUT = sys.argv[1], sys.argv[2]
+MERGE = '--merge' in sys.argv
 
 
 def rle(b):
@@ -40,8 +44,8 @@ for r in rows:
     vs = '.'.join(str(v) for v in r.get('vs', [r['v']]))
     if 'tpl' in r and r.get('mode') != 'bad':
         k = {'egg': 'e', 'static': 's', 'wild': 'w'}[r['kind']]
-        m = {'free': 'f', 'm1': '1', 'keep': 'k'}[r['mode']]
-        sm = {'free': 'f', 'm1': '1'}.get(r.get('smode'), '-')
+        m = {'free': 'f', 'm1': '1', 'keep': 'k', 'cxd': 'c'}[r['mode']]
+        sm = {'free': 'f', 'm1': '1', 'cxd': 'c'}.get(r.get('smode'), '-')
         fl = ('L' if r.get('locked') else '') + ('S' if r.get('shinyFixed') else '') + ('F' if r.get('fateful') else '')
         st = f"{k},{m},{sm},{fl},{r['encSpecies']},{r['level']}"
         tpl.append(rle(base64.b64decode(r['tpl'])))
@@ -52,6 +56,17 @@ for r in rows:
         st = '!' + why
         tpl.append(''); alt.append('')
     meta.append(f"{vs}|{r['s']}|{r['f']}|{st}")
+
+if MERGE:
+    import re
+    old = open(OUT, encoding='utf-8').read()
+    lists = [re.findall(r"^  '(.*)',$", blk, re.M) for blk in re.split(r'\nconst List<String> ', old)[1:]]
+    new_vs = {r.get('vs', [r['v']])[0] for r in rows}
+    keep = [i for i, m in enumerate(lists[0]) if int(m.split('|')[0].split('.')[0]) not in new_vs]
+    meta = [lists[0][i] for i in keep] + meta
+    tpl = [lists[1][i] for i in keep] + tpl
+    alt = [lists[2][i] for i in keep] + alt
+    rows = [None] * len(meta)
 
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('// GENERADO por tool/gen_living_dex_data.py desde PKHeX.Core (GPL-3.0). No editar a mano.\n')

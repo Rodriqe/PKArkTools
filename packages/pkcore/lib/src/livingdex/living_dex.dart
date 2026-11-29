@@ -5,18 +5,30 @@ import 'dart:typed_data';
 import '../data/generated/living_dex_data.dart';
 import '../data/game_data.dart';
 import '../data/species.dart';
+import '../edit/gc_editor.dart';
 import '../edit/save_editor.dart';
 import '../edit/save_edits.dart';
 import '../events/event_db.dart';
 import '../events/event_factory.dart';
+import '../formats/gc_container.dart';
+import '../legal/gc_shadow.dart';
 import '../legal/origin.dart';
 import '../model/game.dart';
+import '../pkm/gc_pkm.dart';
 import '../pkm/pk_format.dart';
 import '../pkm/pkm.dart';
 import '../strings/string_codec.dart';
 
 /// Cómo se obtuvo el Pokémon de la plantilla en su juego.
-enum LivingDexSource { egg, staticEncounter, wild, event }
+enum LivingDexSource {
+  egg,
+  staticEncounter,
+  wild,
+  event,
+
+  /// Pokémon oscuro de Colosseum/XD ya purificado (cuenta como normal).
+  shadow,
+}
 
 /// Por qué una especie/forma del juego no entra en la Living Dex.
 enum LivingDexExclusion {
@@ -49,6 +61,9 @@ enum LivingDexMode {
 
   /// Gen 3–4 Method 1: PID e IV de cuatro tiradas del LCRNG.
   method1,
+
+  /// Colosseum/XD: PID, IV y habilidad de una semilla del RNG de GameCube (`MethodCXD`).
+  cxd,
 
   /// Correlación que pkcore no reproduce: se conserva el PID/IV de la plantilla.
   keep,
@@ -128,7 +143,7 @@ abstract final class LivingDexDb {
       return LivingDexEntry._(i, vs, s, f, exclusion: why);
     }
     final q = st.split(',');
-    LivingDexMode? mode(String c) => switch (c) { 'f' => LivingDexMode.free, '1' => LivingDexMode.method1, 'k' => LivingDexMode.keep, _ => null };
+    LivingDexMode? mode(String c) => switch (c) { 'f' => LivingDexMode.free, '1' => LivingDexMode.method1, 'k' => LivingDexMode.keep, 'c' => LivingDexMode.cxd, _ => null };
     return LivingDexEntry._(i, vs, s, f,
         source: switch (q[0]) { 'e' => LivingDexSource.egg, 's' => LivingDexSource.staticEncounter, _ => LivingDexSource.wild },
         mode: mode(q[1]),
@@ -140,7 +155,12 @@ abstract final class LivingDexDb {
   }
 
   /// Versiones de origen (ids de PKHeX) de cada juego, la primera por defecto.
+  ///
+  /// Colosseum y XD usan ids propios (66 y 67, `GameVersion.COLO`/`XD` de PKHeX): sus
+  /// Pokémon llevan la versión de origen 15 (CXD).
   static List<int> versionsOf(GameVersion game) => switch (game) {
+        GameVersion.colosseum => const [66],
+        GameVersion.xd => const [67],
         GameVersion.redBlue => const [35, 36],
         GameVersion.yellow => const [38],
         GameVersion.goldSilver => const [39, 40],
@@ -193,7 +213,7 @@ abstract final class LivingDexDb {
 
 /// Un hueco de la Living Dex: la especie/forma y de dónde sale.
 class LivingDexSlot {
-  const LivingDexSlot(this.species, this.form, {this.entry, this.gift});
+  const LivingDexSlot(this.species, this.form, {this.entry, this.gift, this.shadow, this.gbaVersion, this.shinyFallback});
   final int species;
   final int form;
   final LivingDexEntry? entry;
@@ -201,13 +221,25 @@ class LivingDexSlot {
   /// Evento oficial (míticos/legendarios que solo se obtuvieron así).
   final EventGift? gift;
 
-  LivingDexSource get source => gift != null ? LivingDexSource.event : entry!.source!;
+  /// Colosseum/XD: Pokémon oscuro del encuentro, creado ya purificado (siempre normal).
+  final GcShadowEncounter? shadow;
+
+  /// Colosseum/XD: versión de GBA (id de PKHeX) del encuentro de origen; el Pokémon se
+  /// guarda como si lo hubieran intercambiado desde ese juego.
+  final int? gbaVersion;
+
+  /// Colosseum/XD: el mismo hueco con origen GBA, que se usa si se pide variocolor y este no puede serlo.
+  final LivingDexSlot? shinyFallback;
+
+  LivingDexSource get source => gift != null
+      ? LivingDexSource.event
+      : (shadow != null ? LivingDexSource.shadow : entry!.source!);
 
   /// `true` si se puede crear variocolor.
-  bool get canBeShiny => gift != null ? EventFactory.canBeShiny(gift!) : entry!.canBeShiny;
+  bool get canBeShiny => gift != null ? EventFactory.canBeShiny(gift!) : (shadow != null ? false : entry!.canBeShiny);
 
   /// El juego (o el evento) nunca lo da variocolor.
-  bool get shinyLocked => gift != null ? !EventFactory.canBeShiny(gift!) : entry!.shinyLocked;
+  bool get shinyLocked => gift != null ? !EventFactory.canBeShiny(gift!) : (shadow != null || entry!.shinyLocked);
 }
 
 /// Lo que se generará en una partida: huecos en orden, capacidad y lo que queda fuera.
@@ -316,6 +348,7 @@ abstract final class LivingDex {
     final game = editor.game;
     final v = LivingDexDb.versionFor(game, editor.versionId);
     if (v == null) throw ArgumentError('Living Dex no disponible en ${game.nameEs}');
+    if (game.isColosseumOrXd) return _planCxd(editor, game, v);
     final slots = <LivingDexSlot>[];
     final excluded = <LivingDexEntry>[];
     final gifts = EventDb.creatableIn(game);
@@ -334,6 +367,49 @@ abstract final class LivingDex {
       excluded.add(e);
     }
     return LivingDexPlan(game, v, slots, excluded, editor.boxCount * editor.boxSlotCount);
+  }
+
+  /// Orden de preferencia de las versiones de GBA para el origen de lo que Colosseum/XD no da:
+  /// Esmeralda y luego Rubí/Zafiro y Rojo Fuego/Verde Hoja (el menor rozamiento con PKHeX).
+  static const _gbaOrder = [3, 2, 1, 4, 5];
+
+  static GameVersion _gbaGame(int v) => switch (v) {
+        3 => GameVersion.emerald,
+        4 || 5 => GameVersion.fireRedLeafGreen,
+        _ => GameVersion.rubySapphire,
+      };
+
+  /// Colosseum y XD: lo propio del juego (encuentros salvajes, estáticos y oscuros ya
+  /// purificados) y, hasta los 386 de Gen 3, un origen de GBA «intercambiado» a la consola.
+  static LivingDexPlan _planCxd(SaveEditor editor, GameVersion game, int v) {
+    final gba = <(int, int), LivingDexSlot>{};
+    final other = <(int, int), LivingDexEntry>{};
+    for (final gv in _gbaOrder) {
+      for (final e in LivingDexDb.forVersion(gv)) {
+        if (e.species > 386) continue;
+        final k = (e.species, e.form);
+        if (e.creatable) {
+          gba.putIfAbsent(k, () => LivingDexSlot(e.species, e.form, entry: e, gbaVersion: gv));
+        } else if (!gba.containsKey(k)) {
+          final cur = other[k];
+          if (cur == null || (cur.exclusion == LivingDexExclusion.notObtainable && e.exclusion != LivingDexExclusion.notObtainable)) other[k] = e;
+        }
+      }
+    }
+    final slots = <(int, int), LivingDexSlot>{};
+    for (final e in LivingDexDb.forVersion(v)) {
+      if (e.creatable) slots[(e.species, e.form)] = LivingDexSlot(e.species, e.form, entry: e, shinyFallback: gba[(e.species, e.form)]);
+    }
+    for (final sh in GcShadowEncounter.forGame(game)) {
+      slots.putIfAbsent((sh.species, 0), () => LivingDexSlot(sh.species, 0, shadow: sh, shinyFallback: gba[(sh.species, 0)]));
+    }
+    for (final en in gba.entries) {
+      slots.putIfAbsent(en.key, () => en.value);
+    }
+    final order = slots.keys.toList()..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+    final excluded = [for (final en in other.entries) if (!slots.containsKey(en.key)) en.value]
+      ..sort((a, b) => a.species != b.species ? a.species - b.species : a.form - b.form);
+    return LivingDexPlan(game, v, [for (final k in order) slots[k]!], excluded, editor.boxCount * editor.boxSlotCount);
   }
 
   /// Solo míticos o legendarios que el juego no da de otra forma; un evento no huevo
@@ -364,12 +440,14 @@ abstract final class LivingDex {
     final mons = <Pkm>[];
     var shinyCount = 0;
     final normal = <LivingDexSlot>[];
-    for (final slot in plan.slots) {
+    final region = editor is GcEditor ? editor.region : GcRegion.ntscU;
+    for (var slot in plan.slots) {
       if (mons.length >= free) break;
+      if (shiny && !slot.canBeShiny && slot.shinyFallback != null) slot = slot.shinyFallback!;
       final wantShiny = shiny && slot.canBeShiny;
       if (shiny && !slot.canBeShiny) normal.add(slot);
       final pk = create(slot, editor.game, trainer,
-          version: plan.version, language: lang, shiny: wantShiny, today: today, random: rnd);
+          version: plan.version, language: lang, shiny: wantShiny, today: today, random: rnd, region: region);
       mons.add(pk);
       if (pk.isShiny) shinyCount++;
     }
@@ -387,8 +465,21 @@ abstract final class LivingDex {
 
   /// Crea el Pokémon de [slot] para [trainer].
   static Pkm create(LivingDexSlot slot, GameVersion game, TrainerData trainer,
-      {required int version, int language = 2, bool shiny = false, DateTime? today, Random? random}) {
+      {required int version, int language = 2, bool shiny = false, DateTime? today, Random? random, GcRegion region = GcRegion.ntscU}) {
     final rnd = random ?? Random();
+    // En Colosseum/XD el entrenador es siempre varón (PKHeX lo exige en el CK3/XK3).
+    if (game.isColosseumOrXd) trainer = trainer.copyWith(gender: 0);
+    if (slot.shadow != null) {
+      return GcShadow.create(slot.shadow!, trainer, region: region, language: language, purified: true, random: rnd);
+    }
+    if (slot.gbaVersion != null) {
+      final gv = slot.gbaVersion!;
+      return LivingDexFactory.create(slot.entry!, _gbaGame(gv), trainer,
+          version: gv, language: language, shiny: shiny, today: today, random: rnd);
+    }
+    if (game.isColosseumOrXd) {
+      return LivingDexFactory.createGc(slot.entry!, game, trainer, language: language, shiny: shiny, region: region, random: rnd);
+    }
     if (slot.gift != null) {
       return EventFactory.create(slot.gift!, game, trainer,
           language: language, versionId: version, shiny: shiny && EventFactory.canBeShiny(slot.gift!) ? true : null, today: today, random: rnd);
@@ -452,6 +543,48 @@ abstract final class LivingDexFactory {
     if (f == PkFormat.pb7) EventFactory.resetCp(pk);
     pk.refreshChecksum();
     return pk;
+  }
+
+  /// Colosseum/XD: Pokémon propio del juego (plantilla CK3/XK3 de PKHeX) con el entrenador del save.
+  static Pkm createGc(LivingDexEntry e, GameVersion game, TrainerData trainer,
+      {int language = 2, bool shiny = false, GcRegion region = GcRegion.ntscU, Random? random}) {
+    final rnd = random ?? Random();
+    final kind = game == GameVersion.colosseum ? GcKind.ck3 : GcKind.xk3;
+    Pkm decode(Uint8List b) => GcPkm.read(kind, b)!..gc = null;
+    var pk = decode(e.templateBytes!);
+    void reId(Pkm p) {
+      _reId(p, trainer, language, 15);
+    }
+
+    reId(pk);
+    final wantShiny = shiny && e.shinyMode != null;
+    if ((wantShiny ? e.shinyMode! : e.mode!) == LivingDexMode.cxd) {
+      _rerollCxd(pk, wantShiny, rnd);
+    } else if (pk.isShiny) {
+      final alt = e.alternateBytes;
+      if (alt != null) {
+        pk = decode(alt);
+        reId(pk);
+      }
+    }
+    pk.refreshPartyStats();
+    pk.refreshChecksum();
+    pk.gc = GcExtra(kind, GcPkm.write(pk, kind, region: region));
+    return pk;
+  }
+
+  /// PID, IV y habilidad de una semilla del RNG de GameCube (como `MethodCXD.SetRandom`).
+  static void _rerollCxd(Pkm pk, bool shiny, Random rnd) {
+    final abil = GameDataTable.forGame(GameVersion.emerald).entry(pk.species, pk.form)?.abilities ?? const <int>[];
+    final two = abil.length > 1 && abil[1] != 0 && abil[0] != abil[1];
+    for (var k = 0; k < 4000000; k++) {
+      final r = GcShadowRoll.fromSeed((rnd.nextInt(0x10000) << 16) | rnd.nextInt(0x10000));
+      if (r.shinyFor(pk.tid, pk.sid) != shiny) continue;
+      pk.pid = r.pid;
+      pk.setIvs(r.ivs);
+      pk.setAbilitySlot(r.abilityBit == 1 && two ? 1 : 0);
+      return;
+    }
   }
 
   static void _reId(Pkm pk, TrainerData trainer, int language, int version) {

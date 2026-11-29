@@ -1,5 +1,5 @@
 // Legalidad de archivos sueltos (comando `legal <carpeta> [out.jsonl]`): cada
-// .pk3 … .pa9 de la carpeta se carga con PKHeX (`EntityFormat.GetFromBytes`,
+// .pk3 … .pa9 (y .ck3/.xk3 de GameCube) de la carpeta se carga con PKHeX (`EntityFormat.GetFromBytes`,
 // con el contexto que indica la extensión) y se pasa por `LegalityAnalysis`.
 // Una línea JSON por archivo: archivo, especie, válido, encuentro y avisos.
 // Lo usan tool/check_events_pkhex.sh y tool/check_living_dex_pkhex.sh.
@@ -12,7 +12,7 @@ static class LegalDir
     {
         ".pk1" => EntityContext.Gen1,
         ".pk2" => EntityContext.Gen2,
-        ".pk3" => EntityContext.Gen3,
+        ".pk3" or ".ck3" or ".xk3" => EntityContext.Gen3,
         ".pk4" => EntityContext.Gen4,
         ".pk5" => EntityContext.Gen5,
         ".pk6" => EntityContext.Gen6,

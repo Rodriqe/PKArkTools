@@ -108,4 +108,55 @@ void main() {
     expect(n, plan.slots.length);
     expect(ed.get(const SlotRef.box(0, 0))!.species, 1);
   });
+
+  testWidgets('Colosseum: el botón está disponible, avisa de que no caben y guarda las cajas', (tester) async {
+    tester.view.physicalSize = const Size(1400, 2200);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.localesTestValue = const [Locale('es')];
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+
+    final bytes = SyntheticSaves.colosseum(trainer: const SynthTrainer(name: 'WES', tid: 4321, sid: 8765));
+    final out = await tester.runAsync(() => repo.importBytes(bytes, fileName: 'colosseum.gci', origin: ImportOrigin.demo));
+    final slotId = (await tester.runAsync(() => repo.snapshot((out! as ImportAdded).snapshotId)))!.slotId;
+    await tester.pumpWidget(ProviderScope(
+      overrides: [arcaRepositoryProvider.overrideWithValue(repo)],
+      child: const PKArkToolsApp(),
+    ));
+    addTearDown(() async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+    await settle(tester);
+    await tester.tap(find.text('WES'));
+    await settle(tester, until: find.text('Equipo'));
+
+    final button = find.byKey(const Key('livingDexButton'));
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    expect(find.text('Generar Living Dex en la partida actual'), findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text('La Living Dex no está disponible en este juego.'), findsNothing);
+    expect(find.text('¿Living Dex normal o variocolor?'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('livingDexNormal')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Se sobrescribirán las 3 cajas'), findsOneWidget);
+    expect(find.textContaining('No caben todos'), findsOneWidget);
+    await tester.tap(find.text('Generar y guardar'));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
+    for (var i = 0; i < 5 && find.byKey(const Key('livingDexSummary')).evaluate().isEmpty; i++) {
+      await settle(tester, until: find.byKey(const Key('livingDexSummary')));
+    }
+    expect(find.text('Living Dex guardada'), findsOneWidget);
+    expect(find.byKey(const Key('livingDexMissing-doesNotFit')), findsOneWidget);
+    await tester.tap(find.descendant(of: find.byKey(const Key('livingDexSummary')), matching: find.byType(TextButton)));
+    await tester.pumpAndSettle();
+
+    final snaps = await tester.runAsync(() => repo.watchSnapshots(slotId).first);
+    expect(snaps!.length, 2);
+    final ed = SaveEditor.open((await tester.runAsync(() => repo.snapshotBytes(snaps.first)))!);
+    expect(ed.get(const SlotRef.box(0, 0))!.species, 1);
+    expect(ed.get(const SlotRef.box(2, 29)), isNotNull);
+  });
 }

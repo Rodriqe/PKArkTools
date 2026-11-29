@@ -25,8 +25,8 @@ salen de un **evento oficial** (ver [Eventos](eventos.md)).
 Todos llevan **tus datos de entrenador** (nombre, ID, género e idioma del save)
 y el PID/IV con el método correcto de su encuentro. Los datos salen de PKHeX
 (`tool/gen_living_dex_data.sh`) y `tool/check_living_dex_pkhex.sh` comprueba la
-Living Dex completa, normal y variocolor, de 16 juegos: **0 inválidos** para
-PKHeX.
+Living Dex completa, normal y variocolor, de 16 juegos y de Colosseum y XD:
+**0 inválidos** para PKHeX.
 
 ## Variocolor
 
@@ -64,6 +64,31 @@ Las evoluciones por intercambio (Alakazam, Gengar…) se incluyen en todos los
 juegos, también en Diamante Brillante/Perla Reluciente: llevan como último
 entrenador al de un intercambio, como las acepta PKHeX.
 
+## Colosseum y XD (GameCube)
+
+Las cajas de GameCube son pequeñas (**Colosseum: 3 cajas = 90 huecos; XD: 8 cajas
+= 240**), así que se llenan en orden de la Pokédex nacional hasta donde quepan y
+el resumen dice cuántos no cupieron. Hasta los 386 de Gen 3, cada especie sale de
+la primera de estas fuentes que la tenga:
+
+1. **Encuentro propio del juego** (según PKHeX): en XD los Pokémon de los Poké
+   Spot y los regalos/estáticos; en Colosseum, ninguno que no sea de un
+   entrenador fijo. Llevan tu entrenador, y PID/IV como los generaría el juego
+   (RNG de GameCube) con el variocolor cuando el encuentro lo permite.
+2. **Pokémon oscuro ya purificado**: entra como un Pokémon normal (con el
+   marcador de purificado y la Cinta Nacional) con una semilla válida para los
+   bloqueos del entrenador. Los oscuros **nunca son variocolor**.
+3. **Origen GBA**: el resto lleva el origen legal de un encuentro de Esmeralda
+   (o, si no lo hay, Rubí/Zafiro o Rojo Fuego/Verde Hoja), como si lo hubieras
+   intercambiado a la consola, con tu nombre/ID y guardado como CK3/XK3. Con
+   **Variocolor**, un hueco que no puede serlo (oscuros, Poké Spot…) se rellena
+   con su origen GBA si es variocolor allí. Mew, Celebi y Jirachi no tienen
+   encuentro propio ni de GBA aquí (solo por evento).
+
+Unown sale con sus 28 letras (origen Rojo Fuego/Verde Hoja) y Deoxys con la forma
+que da su encuentro. El entrenador de GameCube es siempre varón, así que los
+Pokémon llevan OT masculino aunque el save lo cambies.
+
 ## Resumen al terminar
 
 Tras guardar, la app muestra cuántos Pokémon se generaron (y cuántos
@@ -81,6 +106,9 @@ imposible (quedaron normales) y los que no cupieron.
 - **Míticos de Let's Go** (Mew, Meltan, Melmetal): llegan por Poké Ball Plus o
   GO con una ventana de fecha que PKHeX no acepta para un regalo recibido hoy;
   no se incluyen.
+- **Colosseum/XD**: Espeon, Umbreon y Eevee de XD (PID que depende de tu ID) y
+  los regalos de entrenadores fijos no se crean con origen de GameCube: salen
+  con origen GBA. El variocolor de los Poké Spot no se genera.
 - La **bandeja del Regalo Misterioso** solo se rellena en Gen 6–7 (ver
   [Eventos](eventos.md)).
 

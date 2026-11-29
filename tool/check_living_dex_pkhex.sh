@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Comprueba con PKHeX la Living Dex que genera pkcore: la genera completa
 # (normal con un entrenador, variocolor con otro) en saves sintéticos de cada
-# versión de los juegos principales, la lee de vuelta del save, escribe cada
+# versión de los juegos principales y de Colosseum y XD (archivos .ck3/.xk3), la lee de vuelta del save, escribe cada
 # Pokémon como archivo suelto y cuenta los que `LegalityAnalysis` da por inválidos.
 #
 #   tool/check_living_dex_pkhex.sh            # resumen por juego

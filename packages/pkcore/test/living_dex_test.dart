@@ -40,6 +40,8 @@ List<(String, GameVersion, Uint8List)> syntheticSaves(SynthTrainer t) {
     ('pla', GameVersion.legendsArceus, SyntheticSaves.legendsArceus(trainer: t)),
     ('sv', GameVersion.scarletViolet, SyntheticSaves.scarletViolet(trainer: _v(t, 50))),
     ('za', GameVersion.legendsZA, SyntheticSaves.legendsZA(trainer: t)),
+    ('colo', GameVersion.colosseum, SyntheticSaves.colosseum(trainer: t)),
+    ('xd', GameVersion.xd, SyntheticSaves.xd(trainer: t)),
   ];
 }
 
@@ -48,16 +50,83 @@ void main() {
 
   test('tabla: todas las versiones de los juegos principales', () {
     for (final g in GameVersion.values) {
-      if (g.isStorage || g.isColosseumOrXd) {
+      if (g.isStorage) {
         expect(LivingDexDb.supports(g), isFalse, reason: '$g');
         continue;
       }
       expect(LivingDexDb.supports(g), isTrue, reason: '$g');
       for (final v in LivingDexDb.versionsOf(g)) {
         final rows = LivingDexDb.forVersion(v);
-        expect(rows.where((e) => e.creatable).length, greaterThan(100), reason: '$g $v');
+        // Colosseum/XD: pocos encuentros propios (el resto sale de origen GBA, ver el grupo siguiente).
+        expect(rows.where((e) => e.creatable).length, greaterThan(g == GameVersion.xd ? 0 : (g == GameVersion.colosseum ? -1 : 100)), reason: '$g $v');
       }
     }
+  });
+
+  group('Colosseum y XD', () {
+    LivingDexPlan planOf(Uint8List raw) => LivingDex.plan(SaveEditor.open(raw));
+    final colo = planOf(SyntheticSaves.colosseum(trainer: _trainers[1].$1));
+    final xd = planOf(SyntheticSaves.xd(trainer: _trainers[1].$1));
+
+    test('plan: Gen 3 completa, nativos antes que origen GBA, capacidad de las cajas', () {
+      for (final p in [colo, xd]) {
+        expect(p.slots.map((s) => s.species).toSet().length, greaterThan(300));
+        expect(p.slots.every((s) => s.species <= 386), isTrue);
+        expect(p.slots.where((s) => s.gbaVersion != null), isNotEmpty);
+        expect(p.slots.where((s) => s.shadow != null), isNotEmpty);
+      }
+      expect(colo.capacity, 90);
+      expect(xd.capacity, 240);
+      expect(colo.fits, isFalse);
+      // Unown: las 28 letras (origen Rojo Fuego/Verde Hoja) y Deoxys en forma normal.
+      expect(xd.slots.where((s) => s.species == 201).length, 28);
+      expect(xd.slots.any((s) => s.species == 386 && s.form == 0), isTrue);
+      // XD: Pokémon propios del juego (Poké Spot y estáticos) y oscuros purificados.
+      expect(xd.slots.any((s) => s.entry != null && s.gbaVersion == null && s.species == 152), isTrue);
+      expect(xd.slots.any((s) => s.shadow != null && s.species == 144), isTrue, reason: 'Articuno oscuro');
+      // Los oscuros nunca son variocolor; con variocolor se usa el origen GBA si lo hay.
+      expect(xd.slots.where((s) => s.shadow != null).every((s) => !s.canBeShiny && s.shinyLocked), isTrue);
+    });
+
+    test('generar: oscuros purificados, entrenador del save y origen GBA', () {
+      final ed = SaveEditor.open(SyntheticSaves.xd(trainer: _trainers[1].$1));
+      final plan = LivingDex.plan(ed);
+      final res = LivingDex.apply(ed, plan, language: 2, random: Random(7));
+      expect(res.written, 240);
+      expect(res.left, isNotEmpty);
+      final again = SaveEditor.open(ed.build());
+      final t = again.readTrainer();
+      var shadows = 0, gba = 0, own = 0;
+      for (var b = 0; b < again.boxCount; b++) {
+        for (var s = 0; s < again.boxSlotCount; s++) {
+          final pk = again.get(SlotRef.box(b, s))!;
+          expect(pk.tid, t.tid);
+          expect(pk.sid, t.sid);
+          expect(pk.otName, t.name);
+          if (pk.gc!.shadowId != 0) {
+            shadows++;
+            expect(pk.gc!.isPurified, isTrue, reason: '${pk.species}');
+            expect(pk.isShiny, isFalse);
+          } else if (pk.version == 15) {
+            own++;
+          } else {
+            gba++;
+            expect([1, 2, 3, 4, 5], contains(pk.version));
+          }
+        }
+      }
+      expect(shadows, greaterThan(0));
+      expect(gba, greaterThan(100));
+      expect(own, greaterThan(0));
+    });
+
+    test('resumen: lo que no entra se explica', () {
+      final ed = SaveEditor.open(SyntheticSaves.colosseum(trainer: _trainers[1].$1));
+      final plan = LivingDex.plan(ed);
+      final m = livingDexMissing(plan, LivingDex.apply(ed, plan, shiny: true, random: Random(5)));
+      expect(m[LivingDexMissingReason.doesNotFit], isNotEmpty);
+      expect(m[LivingDexMissingReason.eventOnly] ?? m[LivingDexMissingReason.notObtainable], isNotEmpty);
+    });
   });
 
   test('formas: excluye las de combate e incluye regionales y cosméticas', () {
@@ -152,6 +221,26 @@ void main() {
 
   test('archivos para el oráculo PKHeX', skip: out == null ? 'sin LIVINGDEX_OUT' : null, () {
     io.Directory(out!).createSync(recursive: true);
+    // Colosseum y XD: sus cajas no caben los 386, así que además se escribe el plan entero
+    // (sin límite de cajas) para que PKHeX compruebe todos los huecos.
+    for (var ti = 0; ti < _trainers.length; ti++) {
+      final (st, lang, shiny) = _trainers[ti];
+      for (final (code, game, raw) in syntheticSaves(st)) {
+        if (!game.isColosseumOrXd) continue;
+        final ed = SaveEditor.open(raw);
+        final plan = LivingDex.plan(ed);
+        final tr = ed.readTrainer();
+        final kind = game == GameVersion.colosseum ? GcKind.ck3 : GcKind.xk3;
+        var n = 0;
+        for (var slot in plan.slots) {
+          if (shiny && !slot.canBeShiny && slot.shinyFallback != null) slot = slot.shinyFallback!;
+          final pk = LivingDex.create(slot, game, tr,
+              version: plan.version, language: lang, shiny: shiny && slot.canBeShiny, random: Random(ti * 1000 + n));
+          io.File('$out/ld_${code}full_${ti}_${pk.species.toString().padLeft(4, '0')}_${LivingDexFactory.formOf(pk)}_${n++}.${kind.extension}')
+              .writeAsBytesSync(GcPkm.toFile(pk, kind));
+        }
+      }
+    }
     for (var ti = 0; ti < _trainers.length; ti++) {
       final (st, lang, shiny) = _trainers[ti];
       for (final (code, _, raw) in syntheticSaves(st)) {
@@ -164,6 +253,10 @@ void main() {
             final pk = again.get(SlotRef.box(b, s));
             if (pk == null) continue;
             final name = 'ld_${code}_${ti}_${pk.species.toString().padLeft(4, '0')}_${LivingDexFactory.formOf(pk)}_${b * 100 + s}';
+            if (pk.gc != null) {
+              io.File('$out/$name.${pk.gc!.kind.extension}').writeAsBytesSync(GcPkm.toFile(pk, pk.gc!.kind));
+              continue;
+            }
             io.File('$out/$name.${pk.format.extension}').writeAsBytesSync(pk.toFile());
           }
         }

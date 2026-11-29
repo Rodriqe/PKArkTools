@@ -35,14 +35,20 @@ static class LivingDexTable
         [GameVersion.SN, GameVersion.MN], [GameVersion.US, GameVersion.UM],
         [GameVersion.GP, GameVersion.GE], [GameVersion.SW, GameVersion.SH],
         [GameVersion.BD, GameVersion.SP], [GameVersion.PLA], [GameVersion.SL, GameVersion.VL], [GameVersion.ZA],
+        // Colosseum y XD: encuentros propios (no oscuros ni de entrenador fijo; los oscuros salen de `shadows`).
+        [GameVersion.COLO], [GameVersion.XD],
     ];
+
+    static bool IsCxd(GameVersion v) => v is GameVersion.COLO or GameVersion.XD;
+    /// Versión con la que PKHeX crea los encuentros (Colosseum y XD comparten CXD).
+    static GameVersion Gen(GameVersion v) => IsCxd(v) ? GameVersion.CXD : v;
 
     static SimpleTrainerInfo Trainer(GameVersion v, bool alt = false) => new(v)
     {
         OT = alt ? "ZETA" : "ARKA",
         TID16 = alt ? (ushort)22222 : (ushort)12345,
         SID16 = alt ? (ushort)33333 : (ushort)54321,
-        Gender = alt ? (byte)1 : (byte)0,
+        Gender = alt && v != GameVersion.CXD ? (byte)1 : (byte)0, // Colosseum/XD: el entrenador siempre es varón
         Language = 2,
     };
 
@@ -70,7 +76,7 @@ static class LivingDexTable
     {
         var isFirst = v == game[0];
         var pending = new List<JsonObject>();
-        var pt = GameData.GetPersonal(v);
+        var pt = GameData.GetPersonal(IsCxd(v) ? GameVersion.E : v);
         int ok = 0, none = 0;
         var counts = new Dictionary<string, int>();
         for (ushort s = 1; s <= pt.MaxSpeciesID; s++)
@@ -131,7 +137,7 @@ static class LivingDexTable
     /// Formas que no se guardan en caja (o no se pueden tener a la vez que otra).
     static string? Excluded(ushort s, byte f, GameVersion v)
     {
-        var fmt = (byte)v.Generation;
+        var fmt = (byte)(IsCxd(v) ? 3 : v.Generation);
         if (FormInfo.IsBattleOnlyForm(s, f, fmt)) return "battle";
         if (FormInfo.IsFusedForm(s, f, fmt)) return "fused";
         if (FormInfo.IsTotemForm(s, f, v.Context)) return "totem";
@@ -174,9 +180,10 @@ static class LivingDexTable
     {
         var row = new JsonObject { ["v"] = (int)v, ["s"] = s, ["f"] = f };
         LastPk = null;
-        var blank = Blank(v, s, f);
-        var tr = Trainer(v);
-        var encs = EncounterMovesetGenerator.GenerateEncounters(blank, tr, ReadOnlyMemory<ushort>.Empty, v)
+        var blank = Blank(Gen(v), s, f);
+        var tr = Trainer(Gen(v));
+        var encs = EncounterMovesetGenerator.GenerateEncounters(blank, tr, ReadOnlyMemory<ushort>.Empty, Gen(v))
+            .Where(e => !IsCxd(v) || (e.Version == v && e is not IShadow3 && e is not IFixedTrainer))
             .Where(e => !e.GetType().Name.StartsWith("EncounterTrade") && e is not MysteryGift && e.Version != GameVersion.GO
                 // Entree Forest (Dream World, en línea): fuera. Max Lair: el último recurso.
                 && !e.GetType().Name.Contains("Entree"))
@@ -193,14 +200,14 @@ static class LivingDexTable
             for (var k = 0; k < tries && pk == null; k++) pk = Make(enc, tr, s, f, out err);
             if (pk == null) { firstErr ??= err; continue; }
             // Solo encuentros de esta versión (PKHeX puede dar un huevo de otra del mismo formato).
-            if (pk.Format >= 3 && pk.Version != v) { firstErr ??= "otherversion"; continue; }
+            if (pk.Format >= 3 && pk.Version != Gen(v)) { firstErr ??= "otherversion"; continue; }
             row["kind"] = new[] { "egg", "static", "wild", "static" }[Kind(enc)];
             row["enc"] = enc.LongName;
             row["encSpecies"] = enc.Species;
             row["shinyFixed"] = enc.Shiny is PKHeX.Core.Shiny.Always or PKHeX.Core.Shiny.AlwaysSquare or PKHeX.Core.Shiny.AlwaysStar;
             row["level"] = pk.CurrentLevel;
             // Encuentro que exige un objeto de evento (Isla Lejana, Ticket Libertad…): «encuentro del destino».
-            if (pk.FatefulEncounter) row["fateful"] = true;
+            if (pk.FatefulEncounter && !IsCxd(v)) row["fateful"] = true; // en XD todo encuentro lo es
             row["fmt"] = pk.GetType().Name.ToLowerInvariant();
             row["tpl"] = Bytes(pk);
             LastPk = pk;
@@ -408,7 +415,7 @@ static class LivingDexTable
     /// Modo para el Pokémon normal y, aparte, para el variocolor (null si no se puede).
     static (string Normal, string? Shiny) Probe(PKM tpl)
     {
-        var modes = tpl.Format switch { <= 2 => new[] { "free" }, 3 or 4 => ["free", "m1"], _ => ["free"] };
+        var modes = tpl.Version == GameVersion.CXD ? ["cxd"] : tpl.Format switch { <= 2 => new[] { "free" }, 3 or 4 => ["free", "m1"], _ => ["free"] };
         var normal = modes.FirstOrDefault(m => ProbeMode(tpl, m, false)) ?? (ProbeKeep(tpl) ? "keep" : "bad");
         var shiny = modes.FirstOrDefault(m => ProbeMode(tpl, m, true));
         return (normal, shiny);
@@ -457,6 +464,7 @@ static class LivingDexTable
         {
             "free" => RerollFree(pk, shiny),
             "m1" => RerollM1(pk, shiny),
+            "cxd" => RerollCxd(pk, shiny),
             _ => false,
         };
     }
@@ -525,6 +533,23 @@ static class LivingDexTable
     static bool IsBit15Line(ushort s) => s is >= 29 and <= 34 or 313 or 314;
 
     static bool IsWurmpleLine(ushort s) => s is (ushort)Species.Wurmple or (ushort)Species.Silcoon or (ushort)Species.Beautifly or (ushort)Species.Cascoon or (ushort)Species.Dustox;
+
+    /// Colosseum/XD: PID, IV y habilidad de una semilla del RNG de GameCube (`MethodCXD`).
+    static bool RerollCxd(PKM pk, bool shiny)
+    {
+        for (var k = 0; k < 4_000_000; k++)
+        {
+            var (iv1, iv2, ab, pid) = ShadowTable.Roll((uint)Rng.NextInt64(0, 1L << 32));
+            if (IsShinyPid(pk.ID32, pid, 8) != shiny) continue;
+            pk.PID = pid;
+            pk.IV_HP = (int)(iv1 & 0x1F); pk.IV_ATK = (int)((iv1 >> 5) & 0x1F); pk.IV_DEF = (int)((iv1 >> 10) & 0x1F);
+            pk.IV_SPE = (int)(iv2 & 0x1F); pk.IV_SPA = (int)((iv2 >> 5) & 0x1F); pk.IV_SPD = (int)((iv2 >> 10) & 0x1F);
+            pk.RefreshAbility((int)ab);
+            pk.ResetPartyStats();
+            return true;
+        }
+        return false;
+    }
 
     /// Method 1 (Gen 3–4): PID y IV de cuatro tiradas consecutivas del LCRNG.
     static bool RerollM1(PKM pk, bool shiny)

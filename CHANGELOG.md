@@ -11,6 +11,9 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+### Added
+- **Living Dex in Pokémon Colosseum and XD**: fills the boxes (Colosseum 90 slots, XD 240; the summary says how many did not fit) in National Dex order up to the 386 of Gen 3. Each species uses the game's own encounter when there is one (XD Poké Spots and static gifts, with GameCube PID/IV and shiny where allowed), a purified Shadow Pokémon (normal, never shiny), or a legal GBA origin (Emerald, else Ruby/Sapphire or FireRed/LeafGreen) stored as CK3/XK3 as if traded in, with your trainer. The whole plan (normal and shiny) passes PKHeX with 0 invalid; `tool/check_living_dex_pkhex.sh` now covers both games.
+
 ## [2.2.0] — 2026-11-29
 
 ### Added
