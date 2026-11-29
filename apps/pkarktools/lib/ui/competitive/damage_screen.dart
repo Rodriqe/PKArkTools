@@ -309,7 +309,7 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   children: [
-                    if (sp?.key case (final k, final f))
+                    if (sp?.iconKey case (final k, final f))
                       Padding(
                         padding: const EdgeInsets.only(right: 12),
                         child: SpeciesAvatar(species: k, form: f, game: GameVersion.scarletViolet, size: 56),
@@ -659,7 +659,7 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
         children: [
           Row(
             children: [
-              if (dsp?.key case (final k, final f))
+              if (dsp?.iconKey case (final k, final f))
                 Padding(
                   padding: const EdgeInsets.only(right: 10),
                   child: SpeciesAvatar(species: k, form: f, game: GameVersion.scarletViolet, size: 40),
@@ -825,9 +825,9 @@ class TeamMemberPicker extends ConsumerWidget {
               final sp = m.battleSpecies ?? m.species!;
               return ListTile(
                 key: ValueKey('team-pick-$i'),
-                leading: sp.key == null
+                leading: sp.iconKey == null
                     ? null
-                    : SpeciesAvatar(species: sp.key!.$1, form: sp.key!.$2, game: GameVersion.scarletViolet, size: 40),
+                    : SpeciesAvatar(species: sp.iconKey!.$1, form: sp.iconKey!.$2, game: GameVersion.scarletViolet, size: 40),
                 title: Text(sp.name),
                 subtitle: Text(team),
                 onTap: () => Navigator.pop(context, m.copy()),

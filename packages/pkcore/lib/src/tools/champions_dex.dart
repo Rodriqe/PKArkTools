@@ -55,6 +55,12 @@ class ChampionsSpecies {
       ? ChampionsDex.species(megaOf)?.key
       : Showdown.resolveId(id, GameVersion.scarletViolet) ?? Showdown.resolveId(id, GameVersion.legendsZA);
 
+  /// Especie y forma del icono: la de la Mega (Z-A es el juego con todas) y,
+  /// si no se resuelve, la de la especie base.
+  late final (int, int)? iconKey = !isMega
+      ? key
+      : (Showdown.resolveId(id, GameVersion.legendsZA) ?? Showdown.resolveId(id, GameVersion.scarletViolet) ?? key);
+
   /// Tipos como ids de PKArkTools (Normal = 0 …).
   List<int> get typeIds => [for (final t in types) Showdown.typeId(t) ?? 0];
 }

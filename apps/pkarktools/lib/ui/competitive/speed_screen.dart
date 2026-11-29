@@ -268,7 +268,7 @@ class _SelectedCard extends StatelessWidget {
     return Card(
       key: const ValueKey('speed-selected'),
       child: ListTile(
-        leading: switch (species.key) {
+        leading: switch (species.iconKey) {
           (final s, final f) => SpeciesAvatar(
             species: s,
             form: f,
@@ -331,7 +331,7 @@ class _Group extends StatelessWidget {
             for (final e in items)
               Chip(
                 visualDensity: VisualDensity.compact,
-                avatar: switch (e.species.key) {
+                avatar: switch (e.species.iconKey) {
                   (final s, final f) => SpeciesAvatar(
                     species: s,
                     form: f,
@@ -423,7 +423,7 @@ class _Row extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(width: 26, child: Text('$rank', style: muted)),
-            switch (entry.species.key) {
+            switch (entry.species.iconKey) {
               (final s, final f) => SpeciesAvatar(
                 species: s,
                 form: f,

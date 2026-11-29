@@ -130,7 +130,7 @@ class _DefenseMatrix extends StatelessWidget {
                     message: championsSpeciesLabel(context, m.battleSpecies!),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: switch (m.battleSpecies!.key) {
+                      child: switch (m.battleSpecies!.iconKey) {
                         (final s, final f) => SpeciesAvatar(
                           species: s,
                           form: f,

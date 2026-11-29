@@ -36,7 +36,7 @@ Widget _teamAvatars(ChampionsTeam t, {double size = 34}) => Wrap(
   spacing: 2,
   children: [
     for (final m in t.members)
-      if (m.battleSpecies?.key ?? m.species?.key case (final s, final f))
+      if (m.battleSpecies?.iconKey ?? m.species?.iconKey case (final s, final f))
         SpeciesAvatar(species: s, form: f, game: GameVersion.scarletViolet, size: size),
   ],
 );
@@ -470,7 +470,7 @@ class _TeamEditorScreenState extends ConsumerState<TeamEditorScreen> {
                 key: ValueKey('member-$i-$_version'),
                 child: ExpansionTile(
                   initiallyExpanded: _team.members.length == 1,
-                  leading: switch (m.battleSpecies?.key ?? m.species?.key) {
+                  leading: switch (m.battleSpecies?.iconKey ?? m.species?.iconKey) {
                     (final s, final f) => SpeciesAvatar(species: s, form: f, game: GameVersion.scarletViolet, size: 40),
                     null => const Icon(Icons.help_outline_rounded),
                   },

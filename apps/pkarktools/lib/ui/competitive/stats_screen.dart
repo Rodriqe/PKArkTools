@@ -351,7 +351,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (bs?.key case (final sp, final f))
+              if (bs?.iconKey case (final sp, final f))
                 Padding(
                   padding: const EdgeInsets.only(right: 12),
                   child: SpeciesAvatar(species: sp, form: f, game: GameVersion.scarletViolet, size: 64),

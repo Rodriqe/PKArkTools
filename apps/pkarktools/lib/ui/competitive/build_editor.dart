@@ -157,7 +157,7 @@ class _ChampionsBuildEditorState extends State<ChampionsBuildEditor> {
       children: [
         Row(
           children: [
-            if (s?.key case (final sp, final f))
+            if (b.battleSpecies?.iconKey case (final sp, final f))
               Padding(
                 padding: const EdgeInsets.only(right: 10),
                 child: SpeciesAvatar(species: sp, form: f, game: GameVersion.scarletViolet, size: 44),

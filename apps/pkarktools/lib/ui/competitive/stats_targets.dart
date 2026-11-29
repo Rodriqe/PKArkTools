@@ -658,7 +658,7 @@ class _RivalEditor extends StatelessWidget {
       children: [
         Row(
           children: [
-            if (bs?.key case (final s, final f))
+            if (bs?.iconKey case (final s, final f))
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: SpeciesAvatar(species: s, form: f, game: GameVersion.scarletViolet, size: 40),

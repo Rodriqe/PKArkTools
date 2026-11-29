@@ -12,6 +12,7 @@ import 'package:pkarktools/data/folder/folder_fs.dart';
 import 'package:pkarktools/data/team_store.dart';
 import 'package:pkarktools/l10n/app_localizations.dart';
 import 'package:pkarktools/theme/app_theme.dart';
+import 'package:pkarktools/ui/common/species_avatar.dart';
 import 'package:pkarktools/ui/competitive/stats_screen.dart';
 
 import 'arca_folder_test.dart' show memoryDb;
@@ -165,6 +166,17 @@ void main() {
     await tap(tester, 'stats-mega-garchompmega');
     expect(stat(tester, 1), '190'); // 170 + 20
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('El icono pasa al de la Mega al activarla', (tester) async {
+    await pump(tester);
+    SpeciesAvatar head() => tester.widget<SpeciesAvatar>(find.byType(SpeciesAvatar).first);
+    expect((head().species, head().form), (445, 0));
+    await tap(tester, 'stats-mega-garchompmega');
+    expect(head().species, 445);
+    expect(head().form, isNot(0));
+    await tap(tester, 'stats-mega-none');
+    expect(head().form, 0);
   });
 
   testWidgets('Objetivos: Velocidad con resultado y aplicar el reparto', (tester) async {
