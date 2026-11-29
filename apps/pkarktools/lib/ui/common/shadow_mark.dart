@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pkcore/pkcore.dart';
 
 import '../../theme/app_theme.dart';
+import 'event_mark.dart';
 import 'format.dart';
 
 /// Marca de Pokémon oscuro (Colosseum / XD): solo lectura para la interfaz.
@@ -98,7 +99,7 @@ class ShadowFlame extends StatelessWidget {
 /// Insignia redonda de Pokémon oscuro (huecos de caja y tarjetas del equipo).
 /// Mantener pulsado o pasar el ratón muestra la explicación.
 class ShadowBadge extends StatelessWidget {
-  const ShadowBadge({super.key, this.size = 16});
+  const ShadowBadge({super.key, this.size = 20});
   final double size;
 
   @override
@@ -179,6 +180,56 @@ class ShadowHeartProgress extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(l10n.shadowHeartProgress('$max', '${(done * 100).round()}', '$left'), style: muted),
+      ]),
+    );
+  }
+}
+
+/// Color de borde/halo de un hueco marcado: oscuro gana al evento; null si no hay marca.
+Color? slotMarkColor(BuildContext context, {required bool shadow, required bool event}) =>
+    shadow ? ShadowMark.color(context) : (event ? EventMark.color(context) : null);
+
+/// Resplandor suave de un hueco de Pokémon oscuro / de evento (el borde de 2 dp lo pone el hueco).
+class MarkGlow extends StatelessWidget {
+  const MarkGlow({super.key, required this.color, required this.radius, required this.child});
+  final Color? color;
+  final double radius;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = color;
+    if (c == null) return child;
+    return DecoratedBox(
+      key: const ValueKey('mark-glow'),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        boxShadow: [BoxShadow(color: c.withValues(alpha: 0.55), blurRadius: 10, spreadRadius: 1)],
+      ),
+      child: child,
+    );
+  }
+}
+
+/// Insignias de evento (arriba a la derecha) y oscuro (abajo a la derecha) en
+/// las esquinas de un avatar de [avatar] dp, del mismo tamaño que la de
+/// variocolor (arriba a la izquierda, 36 %) y siempre dentro de sus límites.
+/// Va dentro de un Stack.
+class SlotMarkBadges extends StatelessWidget {
+  const SlotMarkBadges({super.key, required this.avatar, this.shadow = false, this.event});
+  final double avatar;
+  final bool shadow;
+  final String? event;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!shadow && event == null) return const SizedBox.shrink();
+    final b = avatar * 0.36;
+    return SizedBox.square(
+      dimension: avatar,
+      child: Stack(clipBehavior: Clip.none, children: [
+        if (event != null) Positioned(right: 0, top: 0, child: EventBadge(name: event!, size: b)),
+        if (shadow) Positioned(right: 0, bottom: 0, child: ShadowBadge(size: b)),
       ]),
     );
   }

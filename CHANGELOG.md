@@ -11,6 +11,11 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+### Fixed
+
+- Event, Shadow and shiny marks on box slots and team cards are now three same-size round badges in separate corners (event: top-left, shiny: top-right, Shadow: bottom-right, with a black flame centred on purple), always fully visible; event and Shadow slots get a clear 2 dp border and glow. The legality dot moved to the bottom-left.
+
+
 ## [2.2.0] — 2026-11-29
 
 ### Added
