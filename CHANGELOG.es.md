@@ -9,7 +9,7 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
-## [Unreleased]
+## [2.1.2] — 2026-11-29
 
 ### Corregido
 - Editor de equipos de Competitivo: nombres, movimientos, objetos, habilidades y naturalezas ya no se cortan (los campos usan todo el ancho en móvil y se ajustan en varias líneas).

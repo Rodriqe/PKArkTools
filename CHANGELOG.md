@@ -9,7 +9,7 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
-## [Unreleased]
+## [2.1.2] — 2026-11-29
 
 ### Fixed
 - Competitive team editor: names, moves, items, abilities and natures no longer get cut off (fields use the full width on phones and wrap).
