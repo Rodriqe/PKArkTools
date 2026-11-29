@@ -2,6 +2,7 @@ import 'dart:io' as io;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,6 +18,27 @@ import 'package:pkcore/testing.dart';
 /// Borde de huecos de evento / oscuro: el hueco conserva tamaño y contenido
 /// (sin banda interior ni encogimiento); borde sólido de 2 dp en la arista + brillo exterior.
 /// Con `SLOT_SHOT=<dir>` guarda PNG de una fila de huecos (claro y oscuro).
+/// Carga las fuentes reales de la app y MaterialIcons (si no, el texto y los iconos salen como cuadrados).
+Future<void> _loadFonts() async {
+  Future<void> load(String family, Future<ByteData> Function() data) async {
+    final l = FontLoader(family)..addFont(data());
+    await l.load();
+  }
+
+  for (final (fam, file) in [
+    ('Manrope', 'assets/fonts/Manrope.ttf'),
+    ('Bricolage', 'assets/fonts/BricolageGrotesque.ttf'),
+    ('NotoSansSymbols', 'assets/fonts/NotoSansSymbols-Subset.ttf'),
+    ('NotoSansSymbols2', 'assets/fonts/NotoSansSymbols2-Subset.ttf'),
+  ]) {
+    await load(fam, () async => ByteData.sublistView(io.File(file).readAsBytesSync()));
+  }
+  final flutterBin = io.Process.runSync('which', ['flutter']).stdout.toString().trim();
+  final sdk = io.File(flutterBin).resolveSymbolicLinksSync();
+  final icons = io.File('${io.File(sdk).parent.path}/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  await load('MaterialIcons', () async => ByteData.sublistView(icons.readAsBytesSync()));
+}
+
 void main() {
   Pkm mon(bool shiny) => SyntheticSaves.synthPkm(PkFormat.pk3, SynthMon(25, shiny: shiny), const SynthTrainer(), 1, GameVersion.emerald);
 
@@ -81,6 +103,7 @@ void main() {
     testWidgets('PNG / $name', (t) async {
       final dir = io.Platform.environment['SLOT_SHOT'];
       if (dir == null) return;
+      await t.runAsync(_loadFonts);
       await t.pumpWidget(row(theme));
       await t.pump(const Duration(milliseconds: 300));
       final b = t.renderObject<RenderRepaintBoundary>(find.byKey(const Key('shot')));

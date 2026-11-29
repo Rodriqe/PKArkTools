@@ -736,7 +736,7 @@ class BoxSlot extends StatelessWidget {
         color: markColor,
         radius: 14,
         child: Material(
-        color: hover ? context.colors.primary.withValues(alpha: 0.14) : Colors.transparent,
+        color: hover ? context.colors.primary.withValues(alpha: 0.14) : tokens.raised,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
             side: hover
