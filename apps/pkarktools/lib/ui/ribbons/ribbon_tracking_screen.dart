@@ -55,18 +55,38 @@ final trackingProvider = AsyncNotifierProvider<TrackingNotifier, TrackingFile>(T
 /// Ruta del detalle de un Pokémon en seguimiento.
 String ribbonTrackingPath(String key) => '/cintas/seguimiento/${Uri.encodeComponent(key)}';
 
-/// Añade [ref] al seguimiento y avisa. Devuelve si salió bien.
-Future<bool> trackSpecimen(BuildContext context, WidgetRef ref, DexSpecimen p) async {
-  final key = p.key;
-  if (key == null) return false;
+/// Añade el ejemplar de [key] al seguimiento y avisa. Devuelve si salió bien.
+Future<bool> trackKey(BuildContext context, ProviderContainer container, String key, int species, int form, String? nickname) async {
   final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   try {
-    await ref.read(trackingProvider.notifier).add(TrackedPokemon(key: key, species: p.species, form: p.form, nickname: p.nickname));
+    await container.read(trackingProvider.notifier).add(TrackedPokemon(key: key, species: species, form: form, nickname: nickname));
     messenger.showSnackBar(SnackBar(content: Text(l10n.rtAdded)));
     return true;
   } catch (e) {
     messenger.showSnackBar(SnackBar(content: Text('${l10n.rtSaveFailed} $e')));
+    return false;
+  }
+}
+
+Future<bool> trackSpecimen(BuildContext context, WidgetRef ref, DexSpecimen p) async {
+  final key = p.key;
+  if (key == null) return false;
+  return trackKey(context, ProviderScope.containerOf(context, listen: false), key, p.species, p.form, p.nickname);
+}
+
+/// Seguir las cintas de un Pokémon abierto en el editor de un save (misma clave estable).
+Future<bool> trackPokemon(BuildContext context, Pkm pk) =>
+    trackKey(context, ProviderScope.containerOf(context, listen: false), RibbonTracking.keyOf(pk), pk.species, pk.form,
+        pk.isNicknamed ? pk.nickname : null);
+
+/// ¿Se puede ofrecer «Seguir sus cintas» para [pk] aquí? (hay guía y hay Arca con carpeta)
+bool canTrackPokemon(BuildContext context, Pkm pk) {
+  if (pk.isEgg || !RibbonMaster.has(pk.species, pk.form)) return false;
+  try {
+    final c = ProviderScope.containerOf(context, listen: false);
+    return c.read(trackingStoreProvider) != null;
+  } catch (_) {
     return false;
   }
 }

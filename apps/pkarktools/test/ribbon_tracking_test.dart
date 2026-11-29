@@ -15,7 +15,10 @@ import 'package:pkarktools/data/folder/arca_folder.dart';
 import 'package:pkarktools/data/folder/arca_layout.dart';
 import 'package:pkarktools/data/folder/memory_folder_fs.dart';
 import 'package:pkarktools/data/tracking_store.dart';
+import 'package:pkarktools/l10n/app_localizations.dart';
 import 'package:pkarktools/providers.dart';
+import 'package:pkarktools/theme/app_theme.dart';
+import 'package:pkarktools/ui/editor/pokemon_editor.dart';
 import 'package:pkarktools/ui/ribbons/ribbon_tracking_screen.dart' show trackingProvider;
 import 'package:pkcore/pkcore.dart';
 import 'package:pkcore/testing.dart';
@@ -199,6 +202,37 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('rm-tracking-entry')));
       await settle(tester);
       expect(find.byKey(const ValueKey('rt-empty')), findsOneWidget);
+    });
+
+    testWidgets('el editor del Pokémon de un save ofrece «Seguir sus cintas» con la misma clave estable', (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      fs = MemoryFolderFs();
+      repo = device(fs);
+      final pk = SyntheticSaves.synthPkm(PkFormat.pk3, const SynthMon(25), const SynthTrainer(), 1, GameVersion.emerald);
+      await tester.pumpWidget(ProviderScope(
+        key: UniqueKey(),
+        overrides: [arcaRepositoryProvider.overrideWithValue(repo)],
+        child: MaterialApp(
+          theme: AppTheme.dark(),
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PokemonEditorScreen(game: GameVersion.emerald, initial: pk, slotLabel: 'Party, slot 1'),
+        ),
+      ));
+      await tester.pump();
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('editor-track')));
+      for (var i = 0; i < 8; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      final saved = await tester.runAsync(() => TrackingStore(repo.folder).load());
+      expect(saved!.items.single.key, RibbonTracking.keyOf(pk));
+      expect(saved.items.single.species, 25);
     });
   });
 }
