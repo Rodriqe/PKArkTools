@@ -473,10 +473,6 @@ class _PartyTile extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Row(children: [
             Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
-              if (shadow)
-                const Positioned(left: -8, top: -8, right: -8, bottom: -8, child: ShadowAura(size: 68))
-              else if (event != null)
-                const Positioned(left: -8, top: -8, right: -8, bottom: -8, child: EventAura(size: 68)),
               SpeciesAvatar(species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: 52),
               if (warnings > 0) Positioned(left: -5, bottom: -5, child: LegalityDot(count: warnings)),
               SlotMarkBadges(avatar: 52, shadow: shadow, event: event),
@@ -673,7 +669,7 @@ class _BoxBrowserState extends State<BoxBrowser> {
                 pk: pk,
                 actions: widget.actions,
                 locked: locked,
-                builder: (context, hover) => _BoxSlot(
+                builder: (context, hover) => BoxSlot(
                   p: pk,
                   shadow: pk != null && ShadowMark.applies(pk, widget.actions.game),
                   event: pk == null || pk.isEgg ? null : EventMark.nameOf(pk),
@@ -698,8 +694,9 @@ class _BoxBrowserState extends State<BoxBrowser> {
   }
 }
 
-class _BoxSlot extends StatelessWidget {
-  const _BoxSlot({required this.p, required this.hover, required this.locked, required this.warnings, required this.onTap, this.shadow = false, this.event});
+/// Hueco de caja (público para las pruebas de geometría).
+class BoxSlot extends StatelessWidget {
+  const BoxSlot({super.key, required this.p, required this.hover, required this.locked, required this.warnings, required this.onTap, this.shadow = false, this.event});
   final Pkm? p;
 
   /// Carta de evento reconocida (halo dorado e insignia de regalo).
@@ -750,10 +747,6 @@ class _BoxSlot extends StatelessWidget {
           onTap: onTap,
           child: LayoutBuilder(
             builder: (context, c) => Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: [
-              if (shadow)
-                ShadowAura(size: c.maxWidth * 0.96)
-              else if (event != null)
-                EventAura(size: c.maxWidth * 0.96),
               SpeciesAvatar(species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: c.maxWidth * 0.86),
               if (!p.isEgg && c.maxWidth > 56)
                 Positioned(

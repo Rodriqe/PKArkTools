@@ -85,7 +85,7 @@ void main() {
       await t.pump();
       // Vulpix (equipo) y Spheal (caja): insignia y halo; nada más.
       expect(find.byKey(const ValueKey('shadow-mark')), findsNWidgets(2));
-      expect(find.byKey(const ValueKey('shadow-aura')), findsNWidgets(2));
+      expect(find.byKey(const ValueKey('mark-glow')), findsNWidgets(2));
       // La explicación está en el tooltip de la insignia.
       final tips = t.widgetList<Tooltip>(find.ancestor(of: find.byKey(const ValueKey('shadow-mark')), matching: find.byType(Tooltip)));
       expect(tips.map((w) => w.message), everyElement(contains('corazón cerrado')));
