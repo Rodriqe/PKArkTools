@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1416,8 +1417,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           'Your $count current backups will be copied to the chosen folder and verified one by one.',
-      one:
-          'Your current backup will be copied to the chosen folder and verified.',
+      one: 'Your current backup will be copied to the chosen folder and verified.',
     );
     return '$_temp0';
   }
@@ -4945,4 +4945,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rtLinkTrade => 'Trade (both ways)';
+
+  @override
+  String get compCoverageTitle => 'Coverage and weaknesses';
+
+  @override
+  String get compCoverageEmpty =>
+      'Add Pokémon to the team to see its coverage.';
+
+  @override
+  String get compCoverageDefense => 'Defense by type';
+
+  @override
+  String compCoverageDefenseHelp(String reg) {
+    return 'Damage each member takes from each type (regulation $reg), including abilities that change it.';
+  }
+
+  @override
+  String get compCoverageWeak => 'Weak';
+
+  @override
+  String get compCoverageResist => 'Res.';
+
+  @override
+  String get compCoverageAbilityNote =>
+      '* changed by the ability (or item): long-press to see it.';
+
+  @override
+  String get compCoverageOffense => 'Offensive coverage';
+
+  @override
+  String get compCoverageOffenseHelp =>
+      'Types the team\'s attacking moves hit super effectively (against a single type).';
+
+  @override
+  String get compCoverageNoMoves => 'The members have no moves yet.';
+
+  @override
+  String get compCoverageAll => 'The team hits all 18 types super effectively.';
+
+  @override
+  String compCoverageMissing(int n) {
+    return 'No super effective move against $n types:';
+  }
+
+  @override
+  String get compSpeedTitle => 'Speed order';
+
+  @override
+  String get compSpeedDesc =>
+      'Who moves first at level 50: minimum, neutral and maximum, with Choice Scarf, Tailwind, Trick Room and paralysis.';
+
+  @override
+  String get compSpeedHelp =>
+      'Level 50, current regulation. Min: 0 points and a Speed-lowering nature. Neutral: 32 points and a neutral nature. Max: 32 points and a Speed-raising nature.';
+
+  @override
+  String get compSpeedTrickRoom => 'Trick Room';
+
+  @override
+  String get compSpeedScarf => 'Choice Scarf ×1.5';
+
+  @override
+  String get compSpeedTailwind => 'Tailwind ×2';
+
+  @override
+  String get compSpeedParalysis => 'Paralysis ×½';
+
+  @override
+  String get compSpeedTogglesNote =>
+      'Scarf, Tailwind and paralysis apply to the chosen Pokémon; Trick Room reverses the order.';
+
+  @override
+  String get compSpeedPick => 'Compare a Pokémon';
+
+  @override
+  String get compSpeedFromTeam => 'From my teams';
+
+  @override
+  String get compSpeedClear => 'Clear';
+
+  @override
+  String get compSpeedCompareWith => 'Compare against the speed…';
+
+  @override
+  String get compSpeedMin => 'Min';
+
+  @override
+  String get compSpeedNeutral => 'Neutral';
+
+  @override
+  String get compSpeedMax => 'Max';
+
+  @override
+  String get compSpeedSelMax => 'Max: 32 points and +Spe nature';
+
+  @override
+  String get compSpeedSelTeam => 'Actual Speed of the team member';
+
+  @override
+  String compSpeedBefore(int n) {
+    return 'Move before you ($n)';
+  }
+
+  @override
+  String compSpeedTie(int n) {
+    return 'Tie with you ($n)';
+  }
+
+  @override
+  String compSpeedAfter(int n) {
+    return 'You move before them ($n)';
+  }
+
+  @override
+  String compSpeedListTitle(int n) {
+    return 'Fastest to slowest ($n)';
+  }
+
+  @override
+  String compSpeedListTitleTr(int n) {
+    return 'Under Trick Room: slowest to fastest ($n)';
+  }
 }

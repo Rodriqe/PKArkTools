@@ -22,6 +22,7 @@ import 'ui/settings/settings_screen.dart';
 import 'ui/shell.dart';
 import 'ui/competitive/competitive_screen.dart';
 import 'ui/competitive/damage_screen.dart';
+import 'ui/competitive/speed_screen.dart';
 import 'ui/competitive/showdown_screen.dart';
 import 'ui/competitive/stats_screen.dart';
 import 'ui/competitive/teams_screen.dart';
@@ -93,6 +94,7 @@ GoRouter buildRouter({String initialLocation = '/arca', ValueNotifier<ArcaSetup>
                   GoRoute(path: 'formato', builder: (_, _) => const ChampionsScreen()),
                   GoRoute(path: 'estadisticas', builder: (_, _) => const StatsScreen()),
                   GoRoute(path: 'danio', builder: (_, _) => const DamageScreen()),
+                  GoRoute(path: 'velocidad', builder: (_, _) => const SpeedScreen()),
                   GoRoute(path: 'equipos', builder: (_, _) => const TeamsScreen()),
                   GoRoute(path: 'showdown', builder: (_, _) => const ShowdownScreen()),
                 ],

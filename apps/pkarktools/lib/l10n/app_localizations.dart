@@ -8018,6 +8018,210 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Intercambio (ida y vuelta)'**
   String get rtLinkTrade;
+
+  /// No description provided for @compCoverageTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cobertura y debilidades'**
+  String get compCoverageTitle;
+
+  /// No description provided for @compCoverageEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Añade Pokémon al equipo para ver su cobertura.'**
+  String get compCoverageEmpty;
+
+  /// No description provided for @compCoverageDefense.
+  ///
+  /// In es, this message translates to:
+  /// **'Defensa por tipo'**
+  String get compCoverageDefense;
+
+  /// No description provided for @compCoverageDefenseHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Daño que recibe cada miembro de cada tipo (regulación {reg}); con las habilidades que lo cambian.'**
+  String compCoverageDefenseHelp(String reg);
+
+  /// No description provided for @compCoverageWeak.
+  ///
+  /// In es, this message translates to:
+  /// **'Déb.'**
+  String get compCoverageWeak;
+
+  /// No description provided for @compCoverageResist.
+  ///
+  /// In es, this message translates to:
+  /// **'Res.'**
+  String get compCoverageResist;
+
+  /// No description provided for @compCoverageAbilityNote.
+  ///
+  /// In es, this message translates to:
+  /// **'* cambiado por la habilidad (o el objeto): mantén pulsado para verlo.'**
+  String get compCoverageAbilityNote;
+
+  /// No description provided for @compCoverageOffense.
+  ///
+  /// In es, this message translates to:
+  /// **'Cobertura ofensiva'**
+  String get compCoverageOffense;
+
+  /// No description provided for @compCoverageOffenseHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipos que los movimientos de ataque del equipo golpean supereficaz (contra un solo tipo).'**
+  String get compCoverageOffenseHelp;
+
+  /// No description provided for @compCoverageNoMoves.
+  ///
+  /// In es, this message translates to:
+  /// **'Los miembros aún no tienen movimientos.'**
+  String get compCoverageNoMoves;
+
+  /// No description provided for @compCoverageAll.
+  ///
+  /// In es, this message translates to:
+  /// **'El equipo golpea supereficaz a los 18 tipos.'**
+  String get compCoverageAll;
+
+  /// No description provided for @compCoverageMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin movimientos supereficaces contra {n} tipos:'**
+  String compCoverageMissing(int n);
+
+  /// No description provided for @compSpeedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Orden de velocidad'**
+  String get compSpeedTitle;
+
+  /// No description provided for @compSpeedDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Quién se mueve antes a nivel 50: mínima, neutra y máxima, con Pañuelo Elegido, Viento Afín, Espacio Raro y parálisis.'**
+  String get compSpeedDesc;
+
+  /// No description provided for @compSpeedHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel 50, regulación vigente. Mín: 0 puntos y naturaleza que baja la Velocidad. Neutra: 32 puntos y naturaleza neutra. Máx: 32 puntos y naturaleza que la sube.'**
+  String get compSpeedHelp;
+
+  /// No description provided for @compSpeedTrickRoom.
+  ///
+  /// In es, this message translates to:
+  /// **'Espacio Raro'**
+  String get compSpeedTrickRoom;
+
+  /// No description provided for @compSpeedScarf.
+  ///
+  /// In es, this message translates to:
+  /// **'Pañuelo Elegido ×1,5'**
+  String get compSpeedScarf;
+
+  /// No description provided for @compSpeedTailwind.
+  ///
+  /// In es, this message translates to:
+  /// **'Viento Afín ×2'**
+  String get compSpeedTailwind;
+
+  /// No description provided for @compSpeedParalysis.
+  ///
+  /// In es, this message translates to:
+  /// **'Parálisis ×½'**
+  String get compSpeedParalysis;
+
+  /// No description provided for @compSpeedTogglesNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Pañuelo, Viento Afín y parálisis se aplican al Pokémon elegido; Espacio Raro invierte el orden.'**
+  String get compSpeedTogglesNote;
+
+  /// No description provided for @compSpeedPick.
+  ///
+  /// In es, this message translates to:
+  /// **'Compara un Pokémon'**
+  String get compSpeedPick;
+
+  /// No description provided for @compSpeedFromTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'De mis equipos'**
+  String get compSpeedFromTeam;
+
+  /// No description provided for @compSpeedClear.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get compSpeedClear;
+
+  /// No description provided for @compSpeedCompareWith.
+  ///
+  /// In es, this message translates to:
+  /// **'Compararlo con la velocidad…'**
+  String get compSpeedCompareWith;
+
+  /// No description provided for @compSpeedMin.
+  ///
+  /// In es, this message translates to:
+  /// **'Mín'**
+  String get compSpeedMin;
+
+  /// No description provided for @compSpeedNeutral.
+  ///
+  /// In es, this message translates to:
+  /// **'Neutra'**
+  String get compSpeedNeutral;
+
+  /// No description provided for @compSpeedMax.
+  ///
+  /// In es, this message translates to:
+  /// **'Máx'**
+  String get compSpeedMax;
+
+  /// No description provided for @compSpeedSelMax.
+  ///
+  /// In es, this message translates to:
+  /// **'Máx: 32 puntos y naturaleza +Vel'**
+  String get compSpeedSelMax;
+
+  /// No description provided for @compSpeedSelTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Velocidad real del miembro del equipo'**
+  String get compSpeedSelTeam;
+
+  /// No description provided for @compSpeedBefore.
+  ///
+  /// In es, this message translates to:
+  /// **'Se mueven antes que tú ({n})'**
+  String compSpeedBefore(int n);
+
+  /// No description provided for @compSpeedTie.
+  ///
+  /// In es, this message translates to:
+  /// **'Empatan contigo ({n})'**
+  String compSpeedTie(int n);
+
+  /// No description provided for @compSpeedAfter.
+  ///
+  /// In es, this message translates to:
+  /// **'Te mueves antes que ellos ({n})'**
+  String compSpeedAfter(int n);
+
+  /// No description provided for @compSpeedListTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'De más rápido a más lento ({n})'**
+  String compSpeedListTitle(int n);
+
+  /// No description provided for @compSpeedListTitleTr.
+  ///
+  /// In es, this message translates to:
+  /// **'Con Espacio Raro: de más lento a más rápido ({n})'**
+  String compSpeedListTitleTr(int n);
 }
 
 class _AppLocalizationsDelegate

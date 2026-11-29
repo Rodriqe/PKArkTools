@@ -18,6 +18,9 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ### Cambiado
 - Cambia el formato de la caché de escaneos de la Dex (cada ejemplar lleva su clave estable): los saves se reescanean una vez.
+- Competitivo › Mis equipos › equipo: **cobertura y debilidades** (botón ⊞): 18 tipos × miembros con el multiplicador de daño (×4, ×2, ½, ¼, 0) incluidas las habilidades que lo cambian (Levitación, Absorbe Agua…), totales de debilidades/resistencias por tipo y los tipos que los movimientos de ataque del equipo golpean supereficaz.
+- Competitivo › **Orden de velocidad**: los Pokémon de la regulación vigente por Velocidad a nivel 50 (mín., neutra y máx. con 32 puntos y naturaleza +) con la calculadora de estadísticas de Champions; al elegir un Pokémon o un miembro de tu equipo, quién se mueve antes y a quién se adelanta; Pañuelo Elegido, Viento Afín, parálisis y Espacio Raro.
+- Descripciones de habilidades en **español** (textos oficiales de los juegos de PokeAPI, BSD-3-Clause, generadas con `tool/gen_ability_es.py` e incrustadas en pkcore); en inglés si no hay traducción.
 
 ## [2.1.2] — 2026-11-29
 

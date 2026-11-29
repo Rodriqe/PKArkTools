@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../data/game_data.dart';
+import '../data/generated/ability_es.dart';
 import '../data/generated/champions_dex.dart';
 import '../model/game.dart';
 import 'champions.dart';
@@ -118,8 +119,8 @@ class ChampionsAbility {
   final String name;
   final int num;
 
-  /// Descripción corta en inglés (Showdown). No hay traducción al español
-  /// en los datos del proyecto, así que se muestra en inglés.
+  /// Descripción corta en inglés (Showdown); en español, ver
+  /// [ChampionsDex.abilityDesc].
   final String shortDesc;
 }
 
@@ -238,6 +239,19 @@ abstract final class ChampionsDex {
   static String moveName(ChampionsMove m, DataLanguage lang) {
     final n = m.num > 0 ? GameStrings.move(m.num, lang) : '';
     return n.isEmpty ? m.name : n;
+  }
+
+  static final Map<String, String> _abilityEs = (jsonDecode(kAbilityEsJson) as Map).cast<String, String>();
+
+  /// Commit de PokeAPI de donde salen las descripciones en español.
+  static String get abilityEsCommit => kAbilityEsCommit;
+
+  /// Descripción de una habilidad: en español, el texto oficial de los juegos
+  /// (PokeAPI); en inglés, o si no hay traducción, la corta de Showdown.
+  static String abilityDesc(String id, DataLanguage lang) {
+    final en = _abilities[id]?.shortDesc ?? '';
+    if (lang == DataLanguage.es) return _abilityEs[id] ?? en;
+    return en;
   }
 
   static String abilityName(String id, DataLanguage lang) {

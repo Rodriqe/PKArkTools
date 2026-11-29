@@ -45,6 +45,13 @@ class CompetitiveScreen extends ConsumerWidget {
         route: '/competitivo/danio',
       ),
       _Section(
+        key: const ValueKey('comp-speed'),
+        icon: Icons.speed_rounded,
+        title: l10n.compSpeedTitle,
+        body: l10n.compSpeedDesc,
+        route: '/competitivo/velocidad',
+      ),
+      _Section(
         key: const ValueKey('comp-teams'),
         icon: Icons.groups_rounded,
         title: l10n.compTeamsTitle,

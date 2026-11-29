@@ -3386,7 +3386,13 @@
   "compField": "Campo y condiciones",
   "compStages": "Cambios de estadísticas",
   "compSpShort": "Pts {n}",
-  "@compSpShort": {"placeholders": {"n": {"type": "int"}}},
+  "@compSpShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "compSwap": "Intercambiar",
   "compStatus": "Estado",
   "compStatusNone": "Ninguno",
@@ -3664,5 +3670,88 @@
   "rtLinkVc": "Poké Transporter desde Consola Virtual (solo ida)",
   "rtLinkOneWayHome": "Pokémon HOME (solo ida)",
   "rtLinkHome": "Pokémon HOME (ida y vuelta)",
-  "rtLinkTrade": "Intercambio (ida y vuelta)"
+  "rtLinkTrade": "Intercambio (ida y vuelta)",
+  "compCoverageTitle": "Cobertura y debilidades",
+  "compCoverageEmpty": "Añade Pokémon al equipo para ver su cobertura.",
+  "compCoverageDefense": "Defensa por tipo",
+  "compCoverageDefenseHelp": "Daño que recibe cada miembro de cada tipo (regulación {reg}); con las habilidades que lo cambian.",
+  "@compCoverageDefenseHelp": {
+    "placeholders": {
+      "reg": {
+        "type": "String"
+      }
+    }
+  },
+  "compCoverageWeak": "Déb.",
+  "compCoverageResist": "Res.",
+  "compCoverageAbilityNote": "* cambiado por la habilidad (o el objeto): mantén pulsado para verlo.",
+  "compCoverageOffense": "Cobertura ofensiva",
+  "compCoverageOffenseHelp": "Tipos que los movimientos de ataque del equipo golpean supereficaz (contra un solo tipo).",
+  "compCoverageNoMoves": "Los miembros aún no tienen movimientos.",
+  "compCoverageAll": "El equipo golpea supereficaz a los 18 tipos.",
+  "compCoverageMissing": "Sin movimientos supereficaces contra {n} tipos:",
+  "@compCoverageMissing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "compSpeedTitle": "Orden de velocidad",
+  "compSpeedDesc": "Quién se mueve antes a nivel 50: mínima, neutra y máxima, con Pañuelo Elegido, Viento Afín, Espacio Raro y parálisis.",
+  "compSpeedHelp": "Nivel 50, regulación vigente. Mín: 0 puntos y naturaleza que baja la Velocidad. Neutra: 32 puntos y naturaleza neutra. Máx: 32 puntos y naturaleza que la sube.",
+  "compSpeedTrickRoom": "Espacio Raro",
+  "compSpeedScarf": "Pañuelo Elegido ×1,5",
+  "compSpeedTailwind": "Viento Afín ×2",
+  "compSpeedParalysis": "Parálisis ×½",
+  "compSpeedTogglesNote": "Pañuelo, Viento Afín y parálisis se aplican al Pokémon elegido; Espacio Raro invierte el orden.",
+  "compSpeedPick": "Compara un Pokémon",
+  "compSpeedFromTeam": "De mis equipos",
+  "compSpeedClear": "Quitar",
+  "compSpeedCompareWith": "Compararlo con la velocidad…",
+  "compSpeedMin": "Mín",
+  "compSpeedNeutral": "Neutra",
+  "compSpeedMax": "Máx",
+  "compSpeedSelMax": "Máx: 32 puntos y naturaleza +Vel",
+  "compSpeedSelTeam": "Velocidad real del miembro del equipo",
+  "compSpeedBefore": "Se mueven antes que tú ({n})",
+  "@compSpeedBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "compSpeedTie": "Empatan contigo ({n})",
+  "@compSpeedTie": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "compSpeedAfter": "Te mueves antes que ellos ({n})",
+  "@compSpeedAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "compSpeedListTitle": "De más rápido a más lento ({n})",
+  "@compSpeedListTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "compSpeedListTitleTr": "Con Espacio Raro: de más lento a más rápido ({n})",
+  "@compSpeedListTitleTr": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }
