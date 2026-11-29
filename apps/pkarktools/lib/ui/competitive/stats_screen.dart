@@ -133,7 +133,6 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     _build.item = _build.item == 'choicescarf' ? '' : _build.item;
     _build.ability = s.abilities.isEmpty ? '' : s.abilities.first;
     _origin = null;
-    if (!ChampionsSolver.canEvolve(s)) _mods.eviolite = false;
     // Los movimientos de los objetivos de daño dependen de la especie.
     for (final t in _targets) {
       if (t is KoTarget && (t.move == null || !ChampionsDex.canLearn(s, t.moveId))) {
@@ -409,7 +408,6 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                     onSelected: (_) => _touch(() {
                       _build.megaId = m.id;
                       _build.item = m.megaStone;
-                      _mods.eviolite = false;
                     }),
                   ),
               ],
@@ -635,7 +633,6 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
 
   Widget _modifiers(BuildContext context, ChampionsSpecies? s, DataLanguage lang) {
     final l10n = context.l10n;
-    final canEvo = s != null && _build.megaId.isEmpty && ChampionsSolver.canEvolve(s);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -645,24 +642,12 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           spacing: 8,
           runSpacing: 4,
           children: [
-            FilterChip(
-              key: const ValueKey('stats-mod-scarf'),
-              label: Text(l10n.stScarf),
-              selected: _mods.scarf,
-              onSelected: (v) => _touch(() => _mods.scarf = v),
-            ),
-            FilterChip(
-              key: const ValueKey('stats-mod-vest'),
-              label: Text(l10n.stVest),
-              selected: _mods.vest,
-              onSelected: (v) => _touch(() => _mods.vest = v),
-            ),
-            if (canEvo)
+            if (ChampionsDex.item('choicescarf') != null)
               FilterChip(
-                key: const ValueKey('stats-mod-eviolite'),
-                label: Text(l10n.stEviolite),
-                selected: _mods.eviolite,
-                onSelected: (v) => _touch(() => _mods.eviolite = v),
+                key: const ValueKey('stats-mod-scarf'),
+                label: Text(l10n.stScarf),
+                selected: _mods.scarf,
+                onSelected: (v) => _touch(() => _mods.scarf = v),
               ),
           ],
         ),

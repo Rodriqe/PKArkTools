@@ -128,8 +128,5 @@ de estadísticas) no tiene fórmulas propias de daño: llama a `ChampionsDamage`
 * **Debilitar**: bisección sobre los puntos ofensivos con `koChance(n) = 1`.
 * **Varios objetivos**: búsqueda en profundidad sobre las opciones mínimas de
   cada objetivo (máximo por estadística, ≤ 32 y ≤ 66 en total).
-* Chaleco Asalto y Mineral Evolutivo (×1,5 con redondeo de 4096) se aplican a la
-  estadística del defensor antes de llamar al motor de daño (que no modela esos
-  objetos); si además hay un modificador encadenado de clima, el redondeo
-  puede diferir en 1 de Showdown.
-
+* Chaleco Asalto y Mineral Evolutivo no están en Champions: la pantalla no los
+  ofrece (el solucionador admite el modificador, pero no se usa).

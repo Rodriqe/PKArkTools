@@ -52,11 +52,10 @@ se convierten). Las fórmulas y su fuente exacta en Showdown están en
   También está la lista clásica de naturalezas.
 * **Barras**: la parte clara es la estadística base; la de color, la final a
   nivel 50 (verde si la naturaleza la sube, roja si la baja).
-* **Modificadores**: Pañuelo Elegido, Chaleco Asalto, Mineral Evolutivo (solo si
-  la especie puede evolucionar), cambios de estadística −6…+6 y la forma Mega.
-  Al lado de la estadística final aparece la efectiva (→ 273). La Mineral y el
-  Chaleco no están en los datos de Champions de Showdown: se calculan como
-  ×1,5 sobre la estadística y no se exportan en el texto de Showdown.
+* **Modificadores**: Pañuelo Elegido (solo objetos que existen en los datos de
+  Champions y que el motor modela), cambios de estadística −6…+6 y la forma
+  Mega. Chaleco Asalto y Mineral Evolutivo no se ofrecen: no están en Champions.
+  Al lado de la estadística final aparece la efectiva (→ 273).
 
 ### Objetivos
 

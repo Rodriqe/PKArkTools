@@ -151,12 +151,11 @@ void main() {
     expect(find.byKey(const ValueKey('stats-bst')), findsOneWidget);
     expect(text(tester, 'stats-bst'), contains('600'));
     expect(text(tester, 'stats-speed-pct'), contains('%'));
-    // Garchomp no evoluciona: sin Mineral Evolutivo.
+    // Chaleco Asalto y Mineral Evolutivo no existen en Champions: no se ofrecen.
+    expect(find.byKey(const ValueKey('stats-mod-vest')), findsNothing);
     expect(find.byKey(const ValueKey('stats-mod-eviolite')), findsNothing);
     await tap(tester, 'stats-mod-scarf');
     expect(text(tester, 'stats-eff-5'), '→ 183');
-    await tap(tester, 'stats-mod-vest');
-    expect(text(tester, 'stats-eff-4'), '→ 157'); // (85 + 20) × 1,5
     await tap(tester, 'stats-stages');
     await tester.pumpAndSettle();
     await tap(tester, 'stats-stage-plus-1');
