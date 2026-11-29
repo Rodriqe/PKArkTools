@@ -11,13 +11,12 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+## [2.2.0] — 2026-11-29
+
 ### Añadido
 - Ribbon Hunter → **Mi seguimiento**: sigue las cintas de tus propios Pokémon. Cada tarjeta muestra dónde está ahora, una barra de progreso («N de M cintas posibles») y la siguiente cinta con dónde conseguirla. Añade Pokémon de tus saves (selector con búsqueda o el botón «Seguir sus cintas» en los ejemplares de una guía). El detalle tiene la pestaña **Cuadrícula** (tiene / falta / imposible con el motivo) y la pestaña **Ruta** (juegos del más antiguo al más nuevo, «está aquí», juegos ya pasados, cintas por juego y cómo seguir).
 - El mismo Pokémon se reconoce tras las transferencias (constante de cifrado/PID + TID/SID): el seguimiento continúa cuando pasa a otro save del Arca. Si no está en ningún save, se marca «no encontrado» y se conserva.
 - La lista se guarda en el Arca, en `RibbonHunter/Tracking/` (un JSON con `schemaVersion`); el escáner y las comprobaciones de salud ignoran esa carpeta y viaja con el Arca al moverla.
-
-### Cambiado
-- Cambia el formato de la caché de escaneos de la Dex (cada ejemplar lleva su clave estable): los saves se reescanean una vez.
 - Competitivo › Mis equipos › equipo: **cobertura y debilidades** (botón ⊞): 18 tipos × miembros con el multiplicador de daño (×4, ×2, ½, ¼, 0) incluidas las habilidades que lo cambian (Levitación, Absorbe Agua…), totales de debilidades/resistencias por tipo y los tipos que los movimientos de ataque del equipo golpean supereficaz.
 - Competitivo › **Orden de velocidad**: los Pokémon de la regulación vigente por Velocidad a nivel 50 (mín., neutra y máx. con 32 puntos y naturaleza +) con la calculadora de estadísticas de Champions; al elegir un Pokémon o un miembro de tu equipo, quién se mueve antes y a quién se adelanta; Pañuelo Elegido, Viento Afín, parálisis y Espacio Raro.
 - Descripciones de habilidades en **español** (textos oficiales de los juegos de PokeAPI, BSD-3-Clause, generadas con `tool/gen_ability_es.py` e incrustadas en pkcore); en inglés si no hay traducción.
@@ -27,7 +26,7 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ### Cambiado
 - La marca de Pokémon oscuro ahora es una llama negra centrada en la insignia morada (y en el chip del editor); el halo morado, el texto y el medidor de corazón no cambian.
-- La caché de escaneo de la Dex pasa al formato 3 (oscuro y evento por Pokémon); se recalcula en segundo plano desde las copias del Arca, sin tocar los saves.
+- La caché de escaneo de la Dex pasa al formato 4 (clave estable de seguimiento, oscuro y evento por Pokémon); se recalcula una vez en segundo plano desde las copias del Arca, nunca se tocan los archivos de partida.
 
 ## [2.1.2] — 2026-11-29
 

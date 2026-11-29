@@ -52,6 +52,13 @@ Sin cuentas, sin servidores, sin telemetría: pon el Arca en iCloud Drive,
 Google Drive, OneDrive, Dropbox o Syncthing y todos tus dispositivos la
 comparten.
 
+## Novedades de la 2.2
+
+- **Seguimiento de cintas**: Ribbon Hunter → *Mi seguimiento* sigue tus propios Pokémon entre partidas y transferencias, con cuadrícula de cintas, ruta por los juegos y la siguiente cinta que conseguir.
+- **Competitivo**: cobertura y debilidades del equipo, y orden de velocidad (nivel 50, Pañuelo Elegido, Viento Afín, Espacio Raro).
+- **Arca**: búsqueda global en todas las partidas (especie, variocolor, nivel, objeto, cinta, juego, evento, oscuro) y Pokédex combinada «Todas mis partidas».
+- Los **Pokémon de evento** se marcan en verde cuando coincide una distribución real; la marca de oscuro ahora es una llama negra; descripciones de habilidades en español.
+
 ## Novedades de la 2.1: Competitivo (Pokémon Champions)
 
 <p align="center">

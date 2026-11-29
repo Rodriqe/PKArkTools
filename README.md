@@ -49,6 +49,13 @@ file back to your console or emulator.
 No accounts, no servers, no telemetry: put the Ark in iCloud Drive, Google
 Drive, OneDrive, Dropbox or Syncthing and all your devices share it.
 
+## New in 2.2
+
+- **Ribbon tracking**: Ribbon Hunter → *My tracking* follows your own Pokémon across saves and transfers, with a ribbon grid, a route through the games and the next ribbon to get.
+- **Competitive**: team coverage and weaknesses, and a speed order (level 50, Scarf, Tailwind, Trick Room).
+- **Ark**: global search across every save (species, shiny, level, item, ribbon, game, event, Shadow) and an "All my saves" combined Pokédex.
+- **Event Pokémon** are marked in green when a real distribution matches; the Shadow mark is now a black flame; ability descriptions in Spanish.
+
 ## New in 2.1: Competitive (Pokémon Champions)
 
 <p align="center">

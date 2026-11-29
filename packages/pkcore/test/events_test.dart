@@ -215,6 +215,16 @@ void main() {
       expect(plain.event, isNull);
       expect(plain.shadow, isFalse);
     });
+
+    test('formato v4: clave de seguimiento, oscuro y evento conviven en el mismo ejemplar', () {
+      expect(SaveDexScan.formatVersion, 4);
+      const sp = DexSpecimen(species: 151, level: 10, event: 'Mew', shadow: true, key: 'ec:1234', nickname: 'X');
+      final back = DexSpecimen.fromJson(sp.toJson());
+      expect((back.key, back.event, back.shadow, back.nickname), ('ec:1234', 'Mew', true, 'X'));
+      // Solo clave (sin evento): el hueco del evento queda nulo.
+      final k = DexSpecimen.fromJson(const DexSpecimen(species: 25, key: 'k').toJson());
+      expect((k.key, k.event), ('k', null));
+    });
   });
 
   final out = io.Platform.environment['EVENTS_OUT'];
