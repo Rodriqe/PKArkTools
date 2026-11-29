@@ -1,8 +1,47 @@
+import 'dart:typed_data';
+
 import 'package:pkcore/pkcore.dart';
 import 'package:pkcore/src/testing/synthetic.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Gen 2 keys are unique per Pokémon of the same trainer (Chikorita/Cyndaquil/Totodile)', () {
+    final bytes = SyntheticSaves.gen2(party: const [SynthMon(152), SynthMon(155), SynthMon(158), SynthMon(152)]);
+    final sp = SaveDexScan.scan(bytes).specimens;
+    final keys = [for (final s in sp) s.key];
+    expect(keys.whereType<String>().toSet().length, keys.length, reason: '$keys');
+    final cynda = sp.firstWhere((s) => s.species == 155);
+    expect(cynda.key, endsWith('-155'));
+    expect(RibbonTracking.matches(TrackedPokemon(key: cynda.key!, species: 155), sp.firstWhere((s) => s.species == 152).key), isFalse);
+    // The twin Chikorita gets a tie-breaker; the first keeps the plain key.
+    final chiko = sp.where((s) => s.species == 152).toList();
+    expect(chiko[1].key, '${chiko[0].key}~2');
+  });
+
+  test('Gen 1 key includes DVs and family; evolving keeps it', () {
+    final a = Pkm.fromDecrypted(PkFormat.pk1, Uint8List(PkFormat.pk1.partySize))
+      ..species = 4
+      ..tid = 123
+      ..otName = 'RED'
+      ..setIvs([0, 9, 8, 7, 7, 6]);
+    final k = RibbonTracking.keyOf(a);
+    final b = Pkm.fromDecrypted(PkFormat.pk1, Uint8List(PkFormat.pk1.partySize))
+      ..species = 5
+      ..tid = 123
+      ..otName = 'RED'
+      ..setIvs([0, 9, 8, 7, 7, 6]);
+    expect(RibbonTracking.keyOf(b), k);
+    b.setIvs([0, 1, 8, 7, 7, 6]);
+    expect(RibbonTracking.keyOf(b), isNot(k));
+  });
+
+  test('legacy Gen 1/2 keys are detected; schema 1 files still load', () {
+    expect(RibbonTracking.isLegacyGbKey('gb-7b-GOLD'), isTrue);
+    expect(RibbonTracking.isLegacyGbKey('gb-7b-GOLD-9876-152'), isFalse);
+    expect(RibbonTracking.isLegacyGbKey('gb-7b-GOLD-9876-152~2'), isFalse);
+    expect(TrackingFile.decode('{"schemaVersion":1,"tracked":[{"key":"gb-7b-GOLD","species":152}]}').items.single.key, 'gb-7b-GOLD');
+  });
+
   test('stable key survives a simulated transfer (PK4 pid → PK6 EC, same TID/SID)', () {
     const t = SynthTrainer();
     final a = SyntheticSaves.synthPkm(PkFormat.pk4, const SynthMon(25), t, 1, GameVersion.platinum);

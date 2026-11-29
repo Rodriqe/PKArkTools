@@ -59,6 +59,10 @@ class DexSpecimen {
   /// Clave estable del ejemplar entre partidas (ver `RibbonTracking.keyOf`), si se pudo calcular.
   final String? key;
 
+  DexSpecimen withKey(String? k) => DexSpecimen(
+        species: species, form: form, shiny: shiny, egg: egg, gigantamax: gigantamax, level: level, box: box, slot: slot,
+        heldItem: heldItem, nickname: nickname, ribbons: ribbons, shadow: shadow, event: event, key: k);
+
   bool get isEvent => event != null;
 
   bool get inParty => box < 0;
@@ -120,7 +124,7 @@ class SaveDexScan {
   });
 
   /// Versión del formato de caché: si cambia, se recalcula.
-  static const int formatVersion = 4; // 2: cintas; 3: oscuro y evento; 4: + clave estable del ejemplar
+  static const int formatVersion = 5; // 2: cintas; 3: oscuro y evento; 4: + clave estable del ejemplar; 5: clave Gen 1/2 con DVs y familia
 
   final GameVersion game;
   final int? versionId;
@@ -195,6 +199,14 @@ class SaveDexScan {
         }
       }
     } catch (_) {}
+
+    // Gemelos idénticos de Gen 1/2 en la misma partida: claves distintas.
+    if (specimens.any((s) => s.key?.startsWith('gb-') ?? false)) {
+      final keys = RibbonTracking.uniquify([for (final s in specimens) (s.key?.startsWith('gb-') ?? false) ? s.key : null]);
+      for (var i = 0; i < specimens.length; i++) {
+        if (keys[i] != null && keys[i] != specimens[i].key) specimens[i] = specimens[i].withKey(keys[i]);
+      }
+    }
 
     final items = <int>{};
     try {

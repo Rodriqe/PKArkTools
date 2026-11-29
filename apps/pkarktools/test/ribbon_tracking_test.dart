@@ -65,7 +65,7 @@ void main() {
     await store.save(TrackingFile([TrackedPokemon(key: _key, species: 25, nickname: 'Chispa')]));
     expect(fs.files.keys, contains('PKArkTools/RibbonHunter/Tracking/tracking.json'));
     final raw = jsonDecode(utf8.decode(fs.files['PKArkTools/RibbonHunter/Tracking/tracking.json']!.$1)) as Map<String, dynamic>;
-    expect(raw['schemaVersion'], 1);
+    expect(raw['schemaVersion'], 2);
     final back = await store.load();
     expect(back.items.single.key, _key);
     // Un archivo ilegible no se pisa en silencio: load() lanza.
@@ -187,6 +187,26 @@ void main() {
       await settle(tester);
       expect(find.byKey(const ValueKey('rt-card-gone-1-2')), findsOneWidget);
       expect(find.text('Not found in your saves'), findsOneWidget);
+    });
+
+    testWidgets('Gen 2: buscar Cyndaquil y añadirlo sigue a Cyndaquil, no a Chikorita (mismo entrenador)', (tester) async {
+      await open(tester, '/cintas/seguimiento', const Size(1280, 800), const Locale('en', 'US'));
+      final scan = SaveDexScan.scan(SyntheticSaves.gen2(party: const [SynthMon(152), SynthMon(155), SynthMon(158)]));
+      final cyndaKey = scan.specimens.firstWhere((s) => s.species == 155).key!;
+      holder.value = GlobalDex.build([DexSource(id: 1, game: GameVersion.goldSilver, trainer: 'GOLD', scan: scan)]);
+      ProviderScope.containerOf(tester.element(find.byKey(const ValueKey('rt-add')))).invalidate(globalDexProvider);
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('rt-add')));
+      await settle(tester);
+      await tester.enterText(find.byKey(const ValueKey('rt-pick-search')), 'Cyndaquil');
+      await settle(tester);
+      expect(find.byKey(ValueKey('rt-pick-track-$cyndaKey')), findsOneWidget);
+      await tester.tap(find.byKey(ValueKey('rt-pick-track-$cyndaKey')));
+      await settle(tester);
+      final saved = await tester.runAsync(() => TrackingStore(repo.folder).load());
+      expect(saved!.items.single.key, cyndaKey);
+      expect(saved.items.single.species, 155);
+      expect(find.byKey(ValueKey('rt-card-$cyndaKey')), findsOneWidget);
     });
 
     testWidgets('sin carpeta del Arca: lo explica y ofrece elegirla', (tester) async {

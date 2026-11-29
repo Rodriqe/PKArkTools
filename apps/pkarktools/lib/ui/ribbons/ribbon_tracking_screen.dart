@@ -40,6 +40,19 @@ class TrackingNotifier extends AsyncNotifier<TrackingFile> {
     state = AsyncData(next);
   }
 
+  /// Recalcula las claves antiguas de Gen 1/2 (esquema 1) con la Dex y guarda.
+  Future<void> migrate(GlobalDex dex) async {
+    final store = ref.read(trackingStoreProvider);
+    final file = state.value;
+    if (store == null || file == null || !file.items.any((t) => RibbonTracking.isLegacyGbKey(t.key))) return;
+    final next = TrackingFile([...file.items]);
+    if (RibbonTracking.migrate(dex, next) == 0) return;
+    try {
+      await store.save(next);
+      state = AsyncData(next);
+    } catch (_) {}
+  }
+
   Future<void> remove(String key) async {
     final store = ref.read(trackingStoreProvider);
     if (store == null) return;
@@ -170,6 +183,10 @@ class RibbonTrackingScreen extends ConsumerWidget {
     final store = ref.watch(trackingStoreProvider);
     final tracking = ref.watch(trackingProvider);
     final dex = ref.watch(globalDexProvider);
+    final dexValue = dex.value;
+    if (dexValue != null && tracking.value != null) {
+      Future.microtask(() => ref.read(trackingProvider.notifier).migrate(dexValue));
+    }
     final compact = MediaQuery.sizeOf(context).width < 720;
     final pad = compact ? 16.0 : 32.0;
     return Scaffold(
@@ -381,7 +398,8 @@ class _AddPickerState extends ConsumerState<_AddPicker> {
     final tracked = ref.watch(trackingProvider).value?.items ?? const <TrackedPokemon>[];
     final q = _fold(_q.trim());
     final rows = <DexSpecimenRef>[];
-    final seenKeys = <String>{};
+    // Una misma clave en otra partida es el mismo ejemplar (copia); en la misma, son gemelos.
+    final seenKeys = <String, int>{};
     if (dex != null) {
       for (final e in dex.entries) {
         for (final r in e.specimens) {
@@ -397,7 +415,7 @@ class _AddPickerState extends ConsumerState<_AddPicker> {
             ].join(' '));
             if (!hay.contains(q)) continue;
           }
-          if (seenKeys.add(p.key!)) rows.add(r);
+          if ((seenKeys[p.key!] ??= r.source) == r.source) rows.add(r);
         }
       }
     }

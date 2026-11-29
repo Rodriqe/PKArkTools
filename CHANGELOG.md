@@ -12,6 +12,7 @@ developer documentation in `docs/` is in Spanish.
 ## [Unreleased]
 
 ### Fixed
+- Ribbon tracking picked the wrong Pokémon in Gen 1–2 saves (Gen 1–2 have no PID/EC or SID, so every Pokémon of the same trainer shared one key and the first one, e.g. Chikorita, was tracked instead of the Cyndaquil you picked). The key now includes DVs and the evolutionary family, identical twins in one save are told apart, and existing tracked Gen 1–2 entries are migrated automatically (tracking schema 2). Limit: a Gen 1/2 Pokémon moved to Gen 7 through Virtual Console/Bank gets a new PID and is not recognised as the same one.
 - Living Dex in Let's Go: the received date now matches the encounter date (it kept the date the data was generated, which PKHeX flags as an invalid date).
 
 ### Added

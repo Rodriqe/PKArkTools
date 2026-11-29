@@ -12,6 +12,7 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 ## [Unreleased]
 
 ### Corregido
+- El seguimiento de cintas elegía el Pokémon equivocado en partidas de Gen 1–2 (no tienen PID/EC ni SID, así que todos los Pokémon del mismo entrenador compartían clave y se seguía el primero, p. ej. Chikorita, en vez del Cyndaquil elegido). La clave ahora incluye DVs y familia evolutiva, los gemelos idénticos de una partida se distinguen y los Gen 1–2 ya seguidos se migran solos (esquema 2). Límite: un Pokémon de Gen 1/2 pasado a Gen 7 por Consola Virtual/Banco recibe un PID nuevo y no se reconoce como el mismo.
 - Living Dex en Let's Go: la fecha de recepción coincide ya con la de encuentro (conservaba la del día en que se generó la tabla y PKHeX la daba por fecha inválida).
 
 ### Añadido

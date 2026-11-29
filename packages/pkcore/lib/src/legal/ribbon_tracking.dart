@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../dex/evolutions.dart';
 import '../dex/global_dex.dart';
 import '../pkm/pkm.dart';
 import 'ribbon_master.dart';
@@ -47,7 +48,8 @@ class TrackedPokemon {
 /// Archivo único de seguimiento.
 class TrackingFile {
   TrackingFile([List<TrackedPokemon>? items]) : items = items ?? [];
-  static const schemaVersion = 1;
+  /// 2: las claves de Gen 1/2 incluyen DVs y familia evolutiva (la 1 usaba solo OT + TID).
+  static const schemaVersion = 2;
   final List<TrackedPokemon> items;
 
   String encode() => const JsonEncoder.withIndent('  ').convert({
@@ -133,10 +135,54 @@ class TrackingReport {
 abstract final class RibbonTracking {
   /// Clave estable de un ejemplar: constante de cifrado (o PID) + TID + SID. Se
   /// conserva al pasar de partida en partida (Parque Compi, Pokétransfer, Banco, HOME).
-  /// Gen 1/2 no tienen constante: se usa OT + TID.
+  /// Gen 1/2 no tienen constante ni SID: OT + TID + DVs + familia evolutiva (la
+  /// raíz, para que sobreviva a evolucionar). Gemelos idénticos en una misma
+  /// partida se desempatan al escanear ([uniquify]). Límite: la transferencia
+  /// por Virtual Console (Banco) genera un PID/EC nuevo, así que ese ejemplar
+  /// pasa a otra clave y no se reconoce como el mismo.
   static String keyOf(Pkm pk) {
-    if (pk.format.isGameBoy) return 'gb-${pk.tid.toRadixString(16)}-${pk.otName}';
+    if (pk.format.isGameBoy) {
+      final iv = pk.ivs; // [PS, Atq, Def, Esp, Esp, Vel]
+      final dv = '${iv[1].toRadixString(16)}${iv[2].toRadixString(16)}${iv[5].toRadixString(16)}${iv[3].toRadixString(16)}';
+      final root = Evolutions.root(pk.species, 0).$1;
+      return 'gb-${pk.tid.toRadixString(16)}-${pk.otName}-$dv-$root';
+    }
     return '${pk.encryptionConstant.toRadixString(16)}-${pk.tid.toRadixString(16)}-${pk.sid.toRadixString(16)}';
+  }
+
+  /// Claves repetidas dentro de una partida (gemelos de Gen 1/2): la primera
+  /// queda tal cual y las siguientes llevan `~2`, `~3`… Devuelve la lista de claves.
+  static List<String?> uniquify(List<String?> keys) {
+    final seen = <String, int>{};
+    return [
+      for (final k in keys)
+        if (k == null) null else (seen[k] = (seen[k] ?? 0) + 1) == 1 ? k : '$k~${seen[k]}'
+    ];
+  }
+
+  /// ¿Es una clave de Gen 1/2 del esquema 1 (`gb-TID-OT`, sin DVs)?
+  static bool isLegacyGbKey(String key) => key.startsWith('gb-') && !RegExp(r'-[0-9a-f]{4}-\d+(~\d+)?$').hasMatch(key);
+
+  /// Recalcula las claves antiguas de Gen 1/2 con los ejemplares de [dex]: solo si
+  /// hay un único candidato de la misma familia. Devuelve cuántas migró.
+  static int migrate(GlobalDex dex, TrackingFile file) {
+    var n = 0;
+    for (var i = 0; i < file.items.length; i++) {
+      final t = file.items[i];
+      if (!isLegacyGbKey(t.key)) continue;
+      final root = Evolutions.root(t.species, 0).$1;
+      final cands = <String>{};
+      for (final e in dex.entries) {
+        for (final r in e.specimens) {
+          final k = r.specimen.key;
+          if (k != null && k.startsWith('${t.key}-') && k.endsWith('-$root') && !k.contains('~')) cands.add(k);
+        }
+      }
+      if (cands.length != 1) continue;
+      file.items[i] = TrackedPokemon(key: cands.single, species: t.species, form: t.form, nickname: t.nickname, addedAt: t.addedAt, alt: t.alt);
+      n++;
+    }
+    return n;
   }
 
   /// ¿Es [candidate] el mismo ejemplar que [t]?
