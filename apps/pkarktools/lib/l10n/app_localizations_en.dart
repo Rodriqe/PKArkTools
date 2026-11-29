@@ -4547,6 +4547,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compDefender => 'Defender';
 
   @override
+  String get compLoadFromTeams => 'My teams';
+
+  @override
+  String get compLoadFromArkShort => 'My Pokémon';
+
+  @override
+  String get compNoTeamsToLoad => 'You have no saved teams with Pokémon yet.';
+
+  @override
+  String get compField => 'Field and conditions';
+
+  @override
+  String get compStages => 'Stat stages';
+
+  @override
+  String compSpShort(int n) {
+    return 'SP $n';
+  }
+
+  @override
   String get compSwap => 'Swap';
 
   @override

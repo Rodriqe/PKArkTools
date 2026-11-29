@@ -16,6 +16,7 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 - El selector de Pokémon del equipo ya no repite el nombre: muestra los chips de tipo.
 
 ### Añadido
+- Calculadora de daño de Competitivo rediseñada (solo la interfaz, mismo motor): tarjetas de Atacante y Defensor con sprite, tipos y un resumen que abre el editor, carga desde Mis equipos / Mis Pokémon, selector de movimiento grande con categoría/tipo/potencia, sección plegable «Campo y condiciones» (clima, terreno, pantallas, crítico, estado, PS, cambios de estadísticas con botones) y el resultado al final con una barra de PS que muestra el rango de daño, más una barra de resumen abajo en el móvil.
 - Competitivo: las habilidades muestran su descripción (en la lista y en el detalle del miembro; en inglés, Showdown no trae texto en español).
 - Competitivo: los movimientos muestran categoría (Físico / Especial / Estado), tipo y potencia en el selector y en la ficha del miembro.
 

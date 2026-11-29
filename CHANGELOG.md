@@ -16,6 +16,7 @@ developer documentation in `docs/` is in Spanish.
 - The team/Pokémon picker no longer repeats the name: it shows the type chips instead.
 
 ### Added
+- Competitive damage calculator redesigned (UI only, same engine): Attacker and Defender cards with sprite, types and a summary that opens the editor, load from My teams / My Pokémon, a large move picker with category/type/power, a collapsible Field and conditions section (weather, terrain, screens, crit, status, HP, stat stages with steppers), and the result at the end with an HP bar showing the damage range plus a bottom summary bar on phones.
 - Competitive: abilities show their description (in the list and in the member's detail; English, since Showdown has no Spanish text).
 - Competitive: moves show category (Physical / Special / Status), type and power in the picker and on the member card.
 

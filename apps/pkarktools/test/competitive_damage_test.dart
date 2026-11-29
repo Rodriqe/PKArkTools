@@ -39,7 +39,7 @@ void main() {
     ).single,
   )!.build;
 
-  Future<void> pump(WidgetTester tester, Size size, Widget home) async {
+  Future<void> pump(WidgetTester tester, Size size, Widget home, {String lang = 'en'}) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -48,7 +48,7 @@ void main() {
         overrides: [arcaRepositoryProvider.overrideWithValue(repo)],
         child: MaterialApp(
           theme: AppTheme.dark(),
-          locale: const Locale('en'),
+          locale: Locale(lang),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: home,
@@ -79,12 +79,15 @@ void main() {
       expect(find.byKey(const ValueKey('damage-ko')), findsOneWidget);
 
       // Crítico: más daño.
+      await tester.ensureVisible(find.byKey(const ValueKey('damage-field-toggle')));
+      await tester.tap(find.byKey(const ValueKey('damage-field-toggle')));
+      await tester.pump();
       await tester.ensureVisible(find.byKey(const ValueKey('damage-crit')));
       await tester.tap(find.byKey(const ValueKey('damage-crit')));
       await tester.pump();
       await tester.scrollUntilVisible(
         find.byKey(const ValueKey('damage-text')),
-        -300,
+        300,
         scrollable: find.byType(Scrollable).first,
       );
       final crit = tester.widget<SelectableText>(find.byKey(const ValueKey('damage-text'))).data!;
@@ -102,6 +105,76 @@ void main() {
     await tester.pump();
     expect(find.byKey(const ValueKey('damage-percent')), findsOneWidget);
   });
+
+  String pct(WidgetTester t) => t.widget<Text>(find.byKey(const ValueKey('damage-percent'))).data!;
+
+  testWidgets('el resultado se actualiza al cambiar condiciones; la sección Campo se abre y cierra', (tester) async {
+    await pump(tester, const Size(1280, 1600), DamageScreen(attacker: chomp()));
+    expect(find.byKey(const ValueKey('damage-field-body')), findsNothing);
+    final base = pct(tester);
+    await tester.tap(find.byKey(const ValueKey('damage-field-toggle')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('damage-field-body')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('damage-crit')));
+    await tester.pump();
+    expect(pct(tester), isNot(base));
+    expect(find.byKey(const ValueKey('damage-hpbar')), findsOneWidget);
+    // El resumen de lo activo sigue visible al cerrar.
+    await tester.tap(find.byKey(const ValueKey('damage-field-toggle')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('damage-field-body')), findsNothing);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('damage-field-summary'))).data, contains('Critical hit'));
+  });
+
+  testWidgets('cambiar un escalón de estadística cambia el resultado', (tester) async {
+    await pump(tester, const Size(1280, 1600), DamageScreen(attacker: chomp()));
+    final base = pct(tester);
+    await tester.tap(find.byKey(const ValueKey('damage-field-toggle')));
+    await tester.pump();
+    final plus = find.descendant(
+      of: find.byKey(const ValueKey('atk-boost-atk')),
+      matching: find.byIcon(Icons.add_rounded),
+    );
+    await tester.ensureVisible(plus);
+    await tester.tap(plus);
+    await tester.pump();
+    expect(pct(tester), isNot(base));
+  });
+
+  testWidgets('intercambiar cambia atacante y resultado; tarjeta abre el editor', (tester) async {
+    await pump(tester, const Size(1280, 1600), DamageScreen(attacker: chomp()));
+    final before = pct(tester);
+    expect(find.byKey(const ValueKey('atk-species')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('atk-card-toggle')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('atk-species')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('damage-swap')));
+    await tester.pump();
+    expect(pct(tester), isNot(before));
+  });
+
+  testWidgets('la barra inferior (móvil) muestra el resumen del KO', (tester) async {
+    await pump(tester, const Size(360, 700), DamageScreen(attacker: chomp()));
+    expect(find.byKey(const ValueKey('damage-bar-text')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('damage-bar')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('damage-ko')), findsOneWidget);
+  });
+
+  for (final lang in ['es', 'en']) {
+    for (final size in [const Size(320, 640), const Size(1280, 800)]) {
+      testWidgets('sin desbordes a ${size.width.toInt()}x${size.height.toInt()} ($lang)', (tester) async {
+        await pump(tester, size, DamageScreen(attacker: chomp()), lang: lang);
+        expect(tester.takeException(), isNull);
+        for (final k in ['damage-field-toggle', 'atk-card-toggle']) {
+          await tester.ensureVisible(find.byKey(ValueKey(k)));
+          await tester.tap(find.byKey(ValueKey(k)));
+          await tester.pump();
+        }
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
 
   testWidgets('«Usar en la calculadora de daño» desde la de estadísticas', (tester) async {
     tester.view.physicalSize = const Size(1280, 1400);

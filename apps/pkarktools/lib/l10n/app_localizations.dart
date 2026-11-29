@@ -7317,6 +7317,42 @@ abstract class AppLocalizations {
   /// **'Defensor'**
   String get compDefender;
 
+  /// No description provided for @compLoadFromTeams.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis equipos'**
+  String get compLoadFromTeams;
+
+  /// No description provided for @compLoadFromArkShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis Pokémon'**
+  String get compLoadFromArkShort;
+
+  /// No description provided for @compNoTeamsToLoad.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes equipos guardados con Pokémon.'**
+  String get compNoTeamsToLoad;
+
+  /// No description provided for @compField.
+  ///
+  /// In es, this message translates to:
+  /// **'Campo y condiciones'**
+  String get compField;
+
+  /// No description provided for @compStages.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambios de estadísticas'**
+  String get compStages;
+
+  /// No description provided for @compSpShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Pts {n}'**
+  String compSpShort(int n);
+
   /// No description provided for @compSwap.
   ///
   /// In es, this message translates to:

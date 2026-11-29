@@ -77,7 +77,9 @@ class MoveInfoLine extends StatelessWidget {
           children: [
             Icon(_categoryIcon(move.category), size: 14, color: context.tokens.muted),
             const SizedBox(width: 3),
-            Text(moveSummary(move, es), style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
+            Flexible(
+              child: Text(moveSummary(move, es), style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
+            ),
           ],
         ),
       ],
