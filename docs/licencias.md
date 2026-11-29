@@ -41,7 +41,7 @@ para comparar resultados en desarrollo. No forma parte de la app.
 
 | Componente | Licencia | Uso |
 |---|---|---|
-| [PokeAPI](https://github.com/PokeAPI/pokeapi) | BSD-3-Clause | Nombres de especies (es/en/ja), tipos, tablas de experiencia y cadenas evolutivas, generados con `tool/gen_species_data.py` y `tool/gen_encounter_data.py` |
+| [PokeAPI](https://github.com/PokeAPI/pokeapi) | BSD-3-Clause | Nombres de especies (es/en/ja), tipos, tablas de experiencia y cadenas evolutivas, generados con `tool/gen_species_data.py` y `tool/gen_encounter_data.py`; y las descripciones de habilidades en español (textos de los juegos, `ability_flavor_text`), con `tool/gen_ability_es.py` (que anota el commit y la fecha de PokeAPI) |
 | Flutter y paquetes de Dart (riverpod, go_router, drift, file_picker, path_provider, archive, crypto…) | BSD-3-Clause / MIT | Dependencias de la app; sus licencias se muestran en **Ajustes › Acerca de › Licencias** (generado por Flutter) |
 | SQLite (vía `sqlite3`/`drift_flutter`) | Dominio público | Índice local |
 | Fuentes Manrope y Bricolage Grotesque | SIL Open Font License 1.1 | `apps/pkarktools/assets/fonts/OFL-*.txt` |

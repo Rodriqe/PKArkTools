@@ -4817,4 +4817,126 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get compAddMember => 'Añadir Pokémon';
+
+  @override
+  String get compCoverageTitle => 'Cobertura y debilidades';
+
+  @override
+  String get compCoverageEmpty =>
+      'Añade Pokémon al equipo para ver su cobertura.';
+
+  @override
+  String get compCoverageDefense => 'Defensa por tipo';
+
+  @override
+  String compCoverageDefenseHelp(String reg) {
+    return 'Daño que recibe cada miembro de cada tipo (regulación $reg); con las habilidades que lo cambian.';
+  }
+
+  @override
+  String get compCoverageWeak => 'Déb.';
+
+  @override
+  String get compCoverageResist => 'Res.';
+
+  @override
+  String get compCoverageAbilityNote =>
+      '* cambiado por la habilidad (o el objeto): mantén pulsado para verlo.';
+
+  @override
+  String get compCoverageOffense => 'Cobertura ofensiva';
+
+  @override
+  String get compCoverageOffenseHelp =>
+      'Tipos que los movimientos de ataque del equipo golpean supereficaz (contra un solo tipo).';
+
+  @override
+  String get compCoverageNoMoves => 'Los miembros aún no tienen movimientos.';
+
+  @override
+  String get compCoverageAll => 'El equipo golpea supereficaz a los 18 tipos.';
+
+  @override
+  String compCoverageMissing(int n) {
+    return 'Sin movimientos supereficaces contra $n tipos:';
+  }
+
+  @override
+  String get compSpeedTitle => 'Orden de velocidad';
+
+  @override
+  String get compSpeedDesc =>
+      'Quién se mueve antes a nivel 50: mínima, neutra y máxima, con Pañuelo Elegido, Viento Afín, Espacio Raro y parálisis.';
+
+  @override
+  String get compSpeedHelp =>
+      'Nivel 50, regulación vigente. Mín: 0 puntos y naturaleza que baja la Velocidad. Neutra: 32 puntos y naturaleza neutra. Máx: 32 puntos y naturaleza que la sube.';
+
+  @override
+  String get compSpeedTrickRoom => 'Espacio Raro';
+
+  @override
+  String get compSpeedScarf => 'Pañuelo Elegido ×1,5';
+
+  @override
+  String get compSpeedTailwind => 'Viento Afín ×2';
+
+  @override
+  String get compSpeedParalysis => 'Parálisis ×½';
+
+  @override
+  String get compSpeedTogglesNote =>
+      'Pañuelo, Viento Afín y parálisis se aplican al Pokémon elegido; Espacio Raro invierte el orden.';
+
+  @override
+  String get compSpeedPick => 'Compara un Pokémon';
+
+  @override
+  String get compSpeedFromTeam => 'De mis equipos';
+
+  @override
+  String get compSpeedClear => 'Quitar';
+
+  @override
+  String get compSpeedCompareWith => 'Compararlo con la velocidad…';
+
+  @override
+  String get compSpeedMin => 'Mín';
+
+  @override
+  String get compSpeedNeutral => 'Neutra';
+
+  @override
+  String get compSpeedMax => 'Máx';
+
+  @override
+  String get compSpeedSelMax => 'Máx: 32 puntos y naturaleza +Vel';
+
+  @override
+  String get compSpeedSelTeam => 'Velocidad real del miembro del equipo';
+
+  @override
+  String compSpeedBefore(int n) {
+    return 'Se mueven antes que tú ($n)';
+  }
+
+  @override
+  String compSpeedTie(int n) {
+    return 'Empatan contigo ($n)';
+  }
+
+  @override
+  String compSpeedAfter(int n) {
+    return 'Te mueves antes que ellos ($n)';
+  }
+
+  @override
+  String compSpeedListTitle(int n) {
+    return 'De más rápido a más lento ($n)';
+  }
+
+  @override
+  String compSpeedListTitleTr(int n) {
+    return 'Con Espacio Raro: de más lento a más rápido ($n)';
+  }
 }

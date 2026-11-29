@@ -25,6 +25,9 @@ PokemonType _type(String showdownName) {
   return id == null ? PokemonType.none : PokemonType.values[id + 1];
 }
 
+/// Tipo de PKArkTools a partir de un nombre de tipo de Showdown.
+PokemonType championsPokemonType(String showdownName) => _type(showdownName);
+
 /// Chips de tipo a partir de nombres de tipo de Showdown.
 class _TypeChips extends StatelessWidget {
   const _TypeChips(this.types);
@@ -253,9 +256,9 @@ class _ChampionsBuildEditorState extends State<ChampionsBuildEditor> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Text(ChampionsDex.abilityName(a, lang)),
-                                      if ((ChampionsDex.ability(a)?.shortDesc ?? '').isNotEmpty)
+                                      if (ChampionsDex.abilityDesc(a, lang).isNotEmpty)
                                         Text(
-                                          ChampionsDex.ability(a)!.shortDesc,
+                                          ChampionsDex.abilityDesc(a, lang),
                                           key: ValueKey('$p-ability-opt-$a'),
                                           style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
                                         ),
@@ -266,11 +269,11 @@ class _ChampionsBuildEditorState extends State<ChampionsBuildEditor> {
                           ],
                           onChanged: (a) => _set(() => b.ability = a ?? ''),
                         ),
-                        if (ab != null && ab.shortDesc.isNotEmpty)
+                        if (ab != null && ChampionsDex.abilityDesc(ab.id, lang).isNotEmpty)
                           Padding(
                             padding: const EdgeInsets.only(top: 4, left: 2),
                             child: Text(
-                              ab.shortDesc,
+                              ChampionsDex.abilityDesc(ab.id, lang),
                               key: ValueKey('$p-ability-desc'),
                               style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
                             ),

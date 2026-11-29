@@ -267,7 +267,7 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => const _TeamPicker(),
+      builder: (_) => const TeamMemberPicker(),
     );
     if (b == null || !mounted) return;
     setState(() {
@@ -800,8 +800,8 @@ class _HpBar extends StatelessWidget {
   }
 }
 
-class _TeamPicker extends ConsumerWidget {
-  const _TeamPicker();
+class TeamMemberPicker extends ConsumerWidget {
+  const TeamMemberPicker({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

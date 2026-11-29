@@ -16,6 +16,7 @@ import '../tools/tools_common.dart';
 import 'build_editor.dart';
 import 'damage_screen.dart';
 import 'stats_screen.dart' show defaultChampionsBuild;
+import 'team_coverage_screen.dart';
 
 /// Equipos guardados en `Competitive/Teams/` del Arca (null si el Arca aún no
 /// tiene carpeta).
@@ -434,6 +435,14 @@ class _TeamEditorScreenState extends ConsumerState<TeamEditorScreen> {
         appBar: AppBar(
           title: Text(_team.name),
           actions: [
+            IconButton(
+              key: const ValueKey('team-coverage'),
+              tooltip: l10n.compCoverageTitle,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => TeamCoverageScreen(team: _team)),
+              ),
+              icon: const Icon(Icons.grid_view_rounded),
+            ),
             IconButton(
               tooltip: l10n.toolsShowdownText,
               onPressed: () => showTeamShowdown(context, _team),

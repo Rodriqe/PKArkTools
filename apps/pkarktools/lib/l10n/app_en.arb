@@ -1207,7 +1207,13 @@
   "compField": "Field and conditions",
   "compStages": "Stat stages",
   "compSpShort": "SP {n}",
-  "@compSpShort": {"placeholders": {"n": {"type": "int"}}},
+  "@compSpShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "compSwap": "Swap",
   "compStatus": "Status",
   "compStatusNone": "None",
@@ -1272,5 +1278,39 @@
   "compSave": "Save",
   "compRemoveMember": "Remove",
   "compNewMember": "New",
-  "compAddMember": "Add Pokémon"
+  "compAddMember": "Add Pokémon",
+  "compCoverageTitle": "Coverage and weaknesses",
+  "compCoverageEmpty": "Add Pokémon to the team to see its coverage.",
+  "compCoverageDefense": "Defense by type",
+  "compCoverageDefenseHelp": "Damage each member takes from each type (regulation {reg}), including abilities that change it.",
+  "compCoverageWeak": "Weak",
+  "compCoverageResist": "Res.",
+  "compCoverageAbilityNote": "* changed by the ability (or item): long-press to see it.",
+  "compCoverageOffense": "Offensive coverage",
+  "compCoverageOffenseHelp": "Types the team's attacking moves hit super effectively (against a single type).",
+  "compCoverageNoMoves": "The members have no moves yet.",
+  "compCoverageAll": "The team hits all 18 types super effectively.",
+  "compCoverageMissing": "No super effective move against {n} types:",
+  "compSpeedTitle": "Speed order",
+  "compSpeedDesc": "Who moves first at level 50: minimum, neutral and maximum, with Choice Scarf, Tailwind, Trick Room and paralysis.",
+  "compSpeedHelp": "Level 50, current regulation. Min: 0 points and a Speed-lowering nature. Neutral: 32 points and a neutral nature. Max: 32 points and a Speed-raising nature.",
+  "compSpeedTrickRoom": "Trick Room",
+  "compSpeedScarf": "Choice Scarf ×1.5",
+  "compSpeedTailwind": "Tailwind ×2",
+  "compSpeedParalysis": "Paralysis ×½",
+  "compSpeedTogglesNote": "Scarf, Tailwind and paralysis apply to the chosen Pokémon; Trick Room reverses the order.",
+  "compSpeedPick": "Compare a Pokémon",
+  "compSpeedFromTeam": "From my teams",
+  "compSpeedClear": "Clear",
+  "compSpeedCompareWith": "Compare against the speed…",
+  "compSpeedMin": "Min",
+  "compSpeedNeutral": "Neutral",
+  "compSpeedMax": "Max",
+  "compSpeedSelMax": "Max: 32 points and +Spe nature",
+  "compSpeedSelTeam": "Actual Speed of the team member",
+  "compSpeedBefore": "Move before you ({n})",
+  "compSpeedTie": "Tie with you ({n})",
+  "compSpeedAfter": "You move before them ({n})",
+  "compSpeedListTitle": "Fastest to slowest ({n})",
+  "compSpeedListTitleTr": "Under Trick Room: slowest to fastest ({n})"
 }

@@ -8,7 +8,8 @@ inferior del teléfono) reúne todo lo del juego competitivo oficial, que desde
   los Pokémon permitidos y cuáles de tus partidas valen.
 * **Calculadora de estadísticas** con las reglas de Champions.
 * **Calculadora de daño**.
-* **Mis equipos**, guardados en tu Arca.
+* **Orden de velocidad** de la regulación vigente.
+* **Mis equipos**, guardados en tu Arca, con su cobertura y debilidades.
 * **Showdown**: comprobar un equipo pegado y exportar el de una partida.
 
 **Siempre la regulación vigente.** No hay selector de regulaciones: todo usa
@@ -89,6 +90,35 @@ Para pasar un equipo a mano: **Texto de Showdown** (copiar) y **Exportar
 **Importar un .json** (siempre como equipo nuevo, sin pisar ninguno). Los
 miembros se pueden añadir nuevos, **de mis Pokémon** o **pegados de
 Showdown**.
+
+### Cobertura y debilidades
+
+En un equipo, el botón de la cuadrícula (⊞) de la cabecera abre su análisis:
+
+* **Defensa por tipo**: los 18 tipos × los miembros, con el daño que recibe
+  cada uno (×4, ×2, ½, ¼ o 0), con color. Un asterisco `*` marca las casillas
+  que cambia una habilidad que los datos de Champions modelan (por ejemplo
+  Levitación frente a Tierra, o Absorbe Agua frente a Agua); la Mega usa su
+  propia habilidad. A la derecha, cuántos miembros son débiles y cuántos
+  resisten (o son inmunes) a cada tipo.
+* **Cobertura ofensiva**: los tipos que los movimientos de ataque del equipo
+  golpean supereficaz (contra un solo tipo), con qué movimiento y de quién, y
+  los que no cubre ninguno. Los movimientos de estado y de daño fijo no cuentan.
+
+## Orden de velocidad
+
+Lista de los Pokémon de la regulación vigente (y sus Megas permitidas) de más
+rápido a más lento a nivel 50, con tres referencias que salen de la
+calculadora de estadísticas de Champions: **Mín** (0 puntos y naturaleza que
+baja la Velocidad), **Neutra** (32 puntos, naturaleza neutra) y **Máx** (32
+puntos y naturaleza que la sube). Pulsa una fila, busca una especie o elige un
+miembro **de mis equipos** (con su Velocidad real) para ver quién **se mueve
+antes que él** y a quién **se adelanta**, frente a la referencia que elijas.
+
+* **Pañuelo Elegido** (×1,5), **Viento Afín** (×2) y **parálisis** (×½) se
+  aplican al Pokémon elegido (no a la lista). No se modelan habilidades de
+  velocidad ni el clima.
+* **Espacio Raro** invierte el orden de la lista y de la comparación.
 
 ## Showdown
 

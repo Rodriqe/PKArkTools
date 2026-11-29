@@ -45,7 +45,8 @@ void main() {
           expect(tester.takeException(), isNull);
           final desc = tester.widget<Text>(find.byKey(const ValueKey('m-ability-desc')));
           expect(desc.data, isNotEmpty);
-          expect(desc.data, ChampionsDex.ability('roughskin')!.shortDesc);
+          expect(desc.data, ChampionsDex.abilityDesc('roughskin', lang == 'es' ? DataLanguage.es : DataLanguage.en));
+          if (lang == 'es') expect(desc.data, isNot(ChampionsDex.ability('roughskin')!.shortDesc));
           final cat = lang == 'es' ? 'Físico · Pot. 100' : 'Physical · Power 100';
           expect(find.text(cat), findsOneWidget);
           expect(find.text(lang == 'es' ? 'Estado' : 'Status'), findsOneWidget);
