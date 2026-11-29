@@ -5148,4 +5148,286 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventOpenExplorer => 'Open events explorer';
+
+  @override
+  String stBst(String n) {
+    return 'Base stat total: $n';
+  }
+
+  @override
+  String stSpeedPct(String p) {
+    return 'Faster than $p% of the regulation';
+  }
+
+  @override
+  String stCounter(String used, String max, String left) {
+    return '$used / $max · $left left';
+  }
+
+  @override
+  String get stPresetFast => 'Fast attacker';
+
+  @override
+  String get stPresetTank => 'Tank';
+
+  @override
+  String get stPresetBalanced => 'Balanced';
+
+  @override
+  String get stPresetReset => 'Reset';
+
+  @override
+  String get stNatureHint =>
+      'Tap a stat for ↑ (green) and another for ↓ (red). HP can’t change.';
+
+  @override
+  String get stNatureClassic => 'Nature (classic list)';
+
+  @override
+  String get stBarsLegend => 'Light: base · Color: final at Lv. 50';
+
+  @override
+  String get stModifiers => 'Modifiers';
+
+  @override
+  String get stScarf => 'Choice Scarf';
+
+  @override
+  String get stVest => 'Assault Vest';
+
+  @override
+  String get stEviolite => 'Eviolite';
+
+  @override
+  String get stStages => 'Stat stages';
+
+  @override
+  String get stTargets => 'Targets';
+
+  @override
+  String get stTargetsHelp =>
+      'Combine them: the cheapest spread that meets all of them is found.';
+
+  @override
+  String get stAddTarget => 'Add target';
+
+  @override
+  String get stOutspeed => 'Outspeed';
+
+  @override
+  String get stSurvive => 'Survive an attack';
+
+  @override
+  String get stKo => 'KO a rival';
+
+  @override
+  String get stRemove => 'Remove';
+
+  @override
+  String get stRival => 'Rival';
+
+  @override
+  String get stAttacker => 'Attacker';
+
+  @override
+  String get stSpreadLabel => 'Spread';
+
+  @override
+  String get stSpreadMax => 'Max (32 + nature)';
+
+  @override
+  String get stSpreadNeutral => 'Neutral (32)';
+
+  @override
+  String get stSpreadNone => 'No points';
+
+  @override
+  String get stSpreadBuild => 'Team set';
+
+  @override
+  String get stRefLabel => 'Rival speed';
+
+  @override
+  String get stRefMin => 'Minimum';
+
+  @override
+  String get stRefNeutral0 => 'Neutral, 0 points';
+
+  @override
+  String get stRefNeutral32 => 'Neutral, 32 points';
+
+  @override
+  String get stRefMax => 'Maximum (32 + nature)';
+
+  @override
+  String get stRefExact => 'Exact number';
+
+  @override
+  String get stRefBuild => 'The team member’s';
+
+  @override
+  String get stExactSpeed => 'Exact Speed';
+
+  @override
+  String get stMyScarf => 'My Scarf';
+
+  @override
+  String get stMyTailwind => 'My Tailwind';
+
+  @override
+  String get stRivalScarf => 'Their Scarf';
+
+  @override
+  String get stRivalTailwind => 'Their Tailwind';
+
+  @override
+  String get stTrickRoom => 'Trick Room (be slower)';
+
+  @override
+  String get stIntimidate => 'Intimidate';
+
+  @override
+  String get stReq => 'Requirement';
+
+  @override
+  String get stAlways => 'Always (16/16)';
+
+  @override
+  String get stFifteen => '15 of 16';
+
+  @override
+  String get stOhko => 'OHKO';
+
+  @override
+  String get stTwoHit => '2HKO';
+
+  @override
+  String get stPickFromTeams => 'Pick from My teams';
+
+  @override
+  String stOutspeedOk(String n, String mine, String rival) {
+    return '$n Speed points ($mine vs $rival)';
+  }
+
+  @override
+  String stTrickOk(String mine, String rival, String n) {
+    return 'Slower: $mine vs $rival (up to $n Speed points)';
+  }
+
+  @override
+  String stOutspeedNo(String mine, String rival) {
+    return 'Not enough: 32 points reach $mine and the rival has $rival';
+  }
+
+  @override
+  String stTrickNo(String mine, String rival) {
+    return 'Not slower: with 0 points you have $mine vs $rival';
+  }
+
+  @override
+  String stSuggest(String opts) {
+    return 'Try $opts';
+  }
+
+  @override
+  String get stFixNature => 'a + Speed nature';
+
+  @override
+  String stFixPoints(String opts, String n) {
+    return '$opts ($n points)';
+  }
+
+  @override
+  String stSurviveOk(String hp, String def, String stat, String total) {
+    return '$hp HP + $def $stat ($total points)';
+  }
+
+  @override
+  String stSurviveNo(String stat, String min, String max) {
+    return 'Not enough: with 32 HP and 32 $stat it deals $min–$max%';
+  }
+
+  @override
+  String stKoOk(String n, String stat) {
+    return '$n $stat points';
+  }
+
+  @override
+  String stKoNo(String min, String max) {
+    return 'Not enough: with 32 points it deals $min–$max%';
+  }
+
+  @override
+  String get stNoMove => 'Pick a damaging move.';
+
+  @override
+  String stAllMet(String total, String left) {
+    return 'All met with $total points ($left left).';
+  }
+
+  @override
+  String stFail(String max) {
+    return 'No spread meets everything within $max points.';
+  }
+
+  @override
+  String stImpossible(String names) {
+    return 'Can’t be met even with 32 points: $names';
+  }
+
+  @override
+  String stConflict(String max, String names) {
+    return 'Together they need more than $max points. Without one of these they fit: $names';
+  }
+
+  @override
+  String get stApply => 'Apply spread';
+
+  @override
+  String get stSaveTeam => 'Save in My teams';
+
+  @override
+  String get stCompare => 'Compare A/B';
+
+  @override
+  String get stCopyShowdown => 'Copy Showdown format';
+
+  @override
+  String stAddToTeam(String team) {
+    return 'Add to $team';
+  }
+
+  @override
+  String stUpdateIn(String name, String team) {
+    return 'Update $name in $team';
+  }
+
+  @override
+  String stTeamFull(String team) {
+    return '$team (full)';
+  }
+
+  @override
+  String stSavedIn(String team) {
+    return 'Saved in $team';
+  }
+
+  @override
+  String get stNoTeamFolder => 'Pick the Ark folder first to save teams.';
+
+  @override
+  String get stCompareA => 'A (pinned)';
+
+  @override
+  String get stCompareB => 'B (now)';
+
+  @override
+  String get stCompareHint =>
+      'Pin the current spread as A, change points or nature and compare them.';
+
+  @override
+  String get stPin => 'Pin as A';
+
+  @override
+  String get stClose => 'Close';
 }

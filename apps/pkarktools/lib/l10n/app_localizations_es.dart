@@ -5183,4 +5183,287 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventOpenExplorer => 'Abrir el explorador de eventos';
+
+  @override
+  String stBst(String n) {
+    return 'Total de base: $n';
+  }
+
+  @override
+  String stSpeedPct(String p) {
+    return 'Más rápido que el $p % de la regulación';
+  }
+
+  @override
+  String stCounter(String used, String max, String left) {
+    return '$used / $max · quedan $left';
+  }
+
+  @override
+  String get stPresetFast => 'Atacante rápido';
+
+  @override
+  String get stPresetTank => 'Tanque';
+
+  @override
+  String get stPresetBalanced => 'Equilibrado';
+
+  @override
+  String get stPresetReset => 'Reiniciar';
+
+  @override
+  String get stNatureHint =>
+      'Toca una estadística para ↑ (verde) y otra para ↓ (rojo). Los PS no cambian.';
+
+  @override
+  String get stNatureClassic => 'Naturaleza (lista clásica)';
+
+  @override
+  String get stBarsLegend => 'Claro: base · Color: final a nivel 50';
+
+  @override
+  String get stModifiers => 'Modificadores';
+
+  @override
+  String get stScarf => 'Pañuelo Elegido';
+
+  @override
+  String get stVest => 'Chaleco Asalto';
+
+  @override
+  String get stEviolite => 'Mineral Evolutivo';
+
+  @override
+  String get stStages => 'Cambios de estadística';
+
+  @override
+  String get stTargets => 'Objetivos';
+
+  @override
+  String get stTargetsHelp =>
+      'Combínalos: se busca el reparto con menos puntos que los cumple todos.';
+
+  @override
+  String get stAddTarget => 'Añadir objetivo';
+
+  @override
+  String get stOutspeed => 'Superar en velocidad';
+
+  @override
+  String get stSurvive => 'Aguantar un ataque';
+
+  @override
+  String get stKo => 'Debilitar a un rival';
+
+  @override
+  String get stRemove => 'Quitar';
+
+  @override
+  String get stRival => 'Rival';
+
+  @override
+  String get stAttacker => 'Atacante';
+
+  @override
+  String get stSpreadLabel => 'Reparto';
+
+  @override
+  String get stSpreadMax => 'Máximo (32 + naturaleza)';
+
+  @override
+  String get stSpreadNeutral => 'Neutro (32)';
+
+  @override
+  String get stSpreadNone => 'Sin puntos';
+
+  @override
+  String get stSpreadBuild => 'Set del equipo';
+
+  @override
+  String get stRefLabel => 'Velocidad del rival';
+
+  @override
+  String get stRefMin => 'Mínima';
+
+  @override
+  String get stRefNeutral0 => 'Neutra, 0 puntos';
+
+  @override
+  String get stRefNeutral32 => 'Neutra, 32 puntos';
+
+  @override
+  String get stRefMax => 'Máxima (32 + naturaleza)';
+
+  @override
+  String get stRefExact => 'Número exacto';
+
+  @override
+  String get stRefBuild => 'La del miembro del equipo';
+
+  @override
+  String get stExactSpeed => 'Velocidad exacta';
+
+  @override
+  String get stMyScarf => 'Mi Pañuelo';
+
+  @override
+  String get stMyTailwind => 'Mi Viento Afín';
+
+  @override
+  String get stRivalScarf => 'Su Pañuelo';
+
+  @override
+  String get stRivalTailwind => 'Su Viento Afín';
+
+  @override
+  String get stTrickRoom => 'Espacio Raro (ser más lento)';
+
+  @override
+  String get stIntimidate => 'Intimidación';
+
+  @override
+  String get stReq => 'Requisito';
+
+  @override
+  String get stAlways => 'Siempre (16/16)';
+
+  @override
+  String get stFifteen => '15 de 16';
+
+  @override
+  String get stOhko => 'KO de un golpe';
+
+  @override
+  String get stTwoHit => 'KO en 2 golpes';
+
+  @override
+  String get stPickFromTeams => 'Elegir de Mis equipos';
+
+  @override
+  String stOutspeedOk(String n, String mine, String rival) {
+    return '$n puntos de Velocidad ($mine frente a $rival)';
+  }
+
+  @override
+  String stTrickOk(String mine, String rival, String n) {
+    return 'Más lento: $mine frente a $rival (hasta $n puntos de Velocidad)';
+  }
+
+  @override
+  String stOutspeedNo(String mine, String rival) {
+    return 'No alcanza: con 32 puntos llegas a $mine y el rival tiene $rival';
+  }
+
+  @override
+  String stTrickNo(String mine, String rival) {
+    return 'No eres más lento: con 0 puntos tienes $mine frente a $rival';
+  }
+
+  @override
+  String stSuggest(String opts) {
+    return 'Prueba con $opts';
+  }
+
+  @override
+  String get stFixNature => 'naturaleza + Vel';
+
+  @override
+  String stFixPoints(String opts, String n) {
+    return '$opts ($n puntos)';
+  }
+
+  @override
+  String stSurviveOk(String hp, String def, String stat, String total) {
+    return '$hp PS + $def $stat ($total puntos)';
+  }
+
+  @override
+  String stSurviveNo(String stat, String min, String max) {
+    return 'No alcanza: con 32 PS y 32 $stat recibes $min–$max %';
+  }
+
+  @override
+  String stKoOk(String n, String stat) {
+    return '$n puntos de $stat';
+  }
+
+  @override
+  String stKoNo(String min, String max) {
+    return 'No alcanza: con 32 puntos hace $min–$max %';
+  }
+
+  @override
+  String get stNoMove => 'Elige un movimiento que haga daño.';
+
+  @override
+  String stAllMet(String total, String left) {
+    return 'Todo se cumple con $total puntos (quedan $left).';
+  }
+
+  @override
+  String stFail(String max) {
+    return 'Ningún reparto cumple todo con $max puntos.';
+  }
+
+  @override
+  String stImpossible(String names) {
+    return 'No se puede cumplir ni con 32 puntos: $names';
+  }
+
+  @override
+  String stConflict(String max, String names) {
+    return 'Juntos necesitan más de $max puntos. Sin uno de estos sí caben: $names';
+  }
+
+  @override
+  String get stApply => 'Aplicar reparto';
+
+  @override
+  String get stSaveTeam => 'Guardar en Mis equipos';
+
+  @override
+  String get stCompare => 'Comparar A/B';
+
+  @override
+  String get stCopyShowdown => 'Copiar formato Showdown';
+
+  @override
+  String stAddToTeam(String team) {
+    return 'Añadir a $team';
+  }
+
+  @override
+  String stUpdateIn(String name, String team) {
+    return 'Actualizar a $name en $team';
+  }
+
+  @override
+  String stTeamFull(String team) {
+    return '$team (completo)';
+  }
+
+  @override
+  String stSavedIn(String team) {
+    return 'Guardado en $team';
+  }
+
+  @override
+  String get stNoTeamFolder =>
+      'Elige primero la carpeta del Arca para guardar equipos.';
+
+  @override
+  String get stCompareA => 'A (fijado)';
+
+  @override
+  String get stCompareB => 'B (ahora)';
+
+  @override
+  String get stCompareHint =>
+      'Fija el reparto actual como A, cambia puntos o naturaleza y compáralos.';
+
+  @override
+  String get stPin => 'Fijar como A';
+
+  @override
+  String get stClose => 'Cerrar';
 }

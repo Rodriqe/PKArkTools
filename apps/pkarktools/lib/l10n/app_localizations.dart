@@ -8360,6 +8360,480 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Abrir el explorador de eventos'**
   String get eventOpenExplorer;
+
+  /// No description provided for @stBst.
+  ///
+  /// In es, this message translates to:
+  /// **'Total de base: {n}'**
+  String stBst(String n);
+
+  /// No description provided for @stSpeedPct.
+  ///
+  /// In es, this message translates to:
+  /// **'Más rápido que el {p} % de la regulación'**
+  String stSpeedPct(String p);
+
+  /// No description provided for @stCounter.
+  ///
+  /// In es, this message translates to:
+  /// **'{used} / {max} · quedan {left}'**
+  String stCounter(String used, String max, String left);
+
+  /// No description provided for @stPresetFast.
+  ///
+  /// In es, this message translates to:
+  /// **'Atacante rápido'**
+  String get stPresetFast;
+
+  /// No description provided for @stPresetTank.
+  ///
+  /// In es, this message translates to:
+  /// **'Tanque'**
+  String get stPresetTank;
+
+  /// No description provided for @stPresetBalanced.
+  ///
+  /// In es, this message translates to:
+  /// **'Equilibrado'**
+  String get stPresetBalanced;
+
+  /// No description provided for @stPresetReset.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciar'**
+  String get stPresetReset;
+
+  /// No description provided for @stNatureHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una estadística para ↑ (verde) y otra para ↓ (rojo). Los PS no cambian.'**
+  String get stNatureHint;
+
+  /// No description provided for @stNatureClassic.
+  ///
+  /// In es, this message translates to:
+  /// **'Naturaleza (lista clásica)'**
+  String get stNatureClassic;
+
+  /// No description provided for @stBarsLegend.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro: base · Color: final a nivel 50'**
+  String get stBarsLegend;
+
+  /// No description provided for @stModifiers.
+  ///
+  /// In es, this message translates to:
+  /// **'Modificadores'**
+  String get stModifiers;
+
+  /// No description provided for @stScarf.
+  ///
+  /// In es, this message translates to:
+  /// **'Pañuelo Elegido'**
+  String get stScarf;
+
+  /// No description provided for @stVest.
+  ///
+  /// In es, this message translates to:
+  /// **'Chaleco Asalto'**
+  String get stVest;
+
+  /// No description provided for @stEviolite.
+  ///
+  /// In es, this message translates to:
+  /// **'Mineral Evolutivo'**
+  String get stEviolite;
+
+  /// No description provided for @stStages.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambios de estadística'**
+  String get stStages;
+
+  /// No description provided for @stTargets.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivos'**
+  String get stTargets;
+
+  /// No description provided for @stTargetsHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Combínalos: se busca el reparto con menos puntos que los cumple todos.'**
+  String get stTargetsHelp;
+
+  /// No description provided for @stAddTarget.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir objetivo'**
+  String get stAddTarget;
+
+  /// No description provided for @stOutspeed.
+  ///
+  /// In es, this message translates to:
+  /// **'Superar en velocidad'**
+  String get stOutspeed;
+
+  /// No description provided for @stSurvive.
+  ///
+  /// In es, this message translates to:
+  /// **'Aguantar un ataque'**
+  String get stSurvive;
+
+  /// No description provided for @stKo.
+  ///
+  /// In es, this message translates to:
+  /// **'Debilitar a un rival'**
+  String get stKo;
+
+  /// No description provided for @stRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get stRemove;
+
+  /// No description provided for @stRival.
+  ///
+  /// In es, this message translates to:
+  /// **'Rival'**
+  String get stRival;
+
+  /// No description provided for @stAttacker.
+  ///
+  /// In es, this message translates to:
+  /// **'Atacante'**
+  String get stAttacker;
+
+  /// No description provided for @stSpreadLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Reparto'**
+  String get stSpreadLabel;
+
+  /// No description provided for @stSpreadMax.
+  ///
+  /// In es, this message translates to:
+  /// **'Máximo (32 + naturaleza)'**
+  String get stSpreadMax;
+
+  /// No description provided for @stSpreadNeutral.
+  ///
+  /// In es, this message translates to:
+  /// **'Neutro (32)'**
+  String get stSpreadNeutral;
+
+  /// No description provided for @stSpreadNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin puntos'**
+  String get stSpreadNone;
+
+  /// No description provided for @stSpreadBuild.
+  ///
+  /// In es, this message translates to:
+  /// **'Set del equipo'**
+  String get stSpreadBuild;
+
+  /// No description provided for @stRefLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Velocidad del rival'**
+  String get stRefLabel;
+
+  /// No description provided for @stRefMin.
+  ///
+  /// In es, this message translates to:
+  /// **'Mínima'**
+  String get stRefMin;
+
+  /// No description provided for @stRefNeutral0.
+  ///
+  /// In es, this message translates to:
+  /// **'Neutra, 0 puntos'**
+  String get stRefNeutral0;
+
+  /// No description provided for @stRefNeutral32.
+  ///
+  /// In es, this message translates to:
+  /// **'Neutra, 32 puntos'**
+  String get stRefNeutral32;
+
+  /// No description provided for @stRefMax.
+  ///
+  /// In es, this message translates to:
+  /// **'Máxima (32 + naturaleza)'**
+  String get stRefMax;
+
+  /// No description provided for @stRefExact.
+  ///
+  /// In es, this message translates to:
+  /// **'Número exacto'**
+  String get stRefExact;
+
+  /// No description provided for @stRefBuild.
+  ///
+  /// In es, this message translates to:
+  /// **'La del miembro del equipo'**
+  String get stRefBuild;
+
+  /// No description provided for @stExactSpeed.
+  ///
+  /// In es, this message translates to:
+  /// **'Velocidad exacta'**
+  String get stExactSpeed;
+
+  /// No description provided for @stMyScarf.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi Pañuelo'**
+  String get stMyScarf;
+
+  /// No description provided for @stMyTailwind.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi Viento Afín'**
+  String get stMyTailwind;
+
+  /// No description provided for @stRivalScarf.
+  ///
+  /// In es, this message translates to:
+  /// **'Su Pañuelo'**
+  String get stRivalScarf;
+
+  /// No description provided for @stRivalTailwind.
+  ///
+  /// In es, this message translates to:
+  /// **'Su Viento Afín'**
+  String get stRivalTailwind;
+
+  /// No description provided for @stTrickRoom.
+  ///
+  /// In es, this message translates to:
+  /// **'Espacio Raro (ser más lento)'**
+  String get stTrickRoom;
+
+  /// No description provided for @stIntimidate.
+  ///
+  /// In es, this message translates to:
+  /// **'Intimidación'**
+  String get stIntimidate;
+
+  /// No description provided for @stReq.
+  ///
+  /// In es, this message translates to:
+  /// **'Requisito'**
+  String get stReq;
+
+  /// No description provided for @stAlways.
+  ///
+  /// In es, this message translates to:
+  /// **'Siempre (16/16)'**
+  String get stAlways;
+
+  /// No description provided for @stFifteen.
+  ///
+  /// In es, this message translates to:
+  /// **'15 de 16'**
+  String get stFifteen;
+
+  /// No description provided for @stOhko.
+  ///
+  /// In es, this message translates to:
+  /// **'KO de un golpe'**
+  String get stOhko;
+
+  /// No description provided for @stTwoHit.
+  ///
+  /// In es, this message translates to:
+  /// **'KO en 2 golpes'**
+  String get stTwoHit;
+
+  /// No description provided for @stPickFromTeams.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir de Mis equipos'**
+  String get stPickFromTeams;
+
+  /// No description provided for @stOutspeedOk.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} puntos de Velocidad ({mine} frente a {rival})'**
+  String stOutspeedOk(String n, String mine, String rival);
+
+  /// No description provided for @stTrickOk.
+  ///
+  /// In es, this message translates to:
+  /// **'Más lento: {mine} frente a {rival} (hasta {n} puntos de Velocidad)'**
+  String stTrickOk(String mine, String rival, String n);
+
+  /// No description provided for @stOutspeedNo.
+  ///
+  /// In es, this message translates to:
+  /// **'No alcanza: con 32 puntos llegas a {mine} y el rival tiene {rival}'**
+  String stOutspeedNo(String mine, String rival);
+
+  /// No description provided for @stTrickNo.
+  ///
+  /// In es, this message translates to:
+  /// **'No eres más lento: con 0 puntos tienes {mine} frente a {rival}'**
+  String stTrickNo(String mine, String rival);
+
+  /// No description provided for @stSuggest.
+  ///
+  /// In es, this message translates to:
+  /// **'Prueba con {opts}'**
+  String stSuggest(String opts);
+
+  /// No description provided for @stFixNature.
+  ///
+  /// In es, this message translates to:
+  /// **'naturaleza + Vel'**
+  String get stFixNature;
+
+  /// No description provided for @stFixPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'{opts} ({n} puntos)'**
+  String stFixPoints(String opts, String n);
+
+  /// No description provided for @stSurviveOk.
+  ///
+  /// In es, this message translates to:
+  /// **'{hp} PS + {def} {stat} ({total} puntos)'**
+  String stSurviveOk(String hp, String def, String stat, String total);
+
+  /// No description provided for @stSurviveNo.
+  ///
+  /// In es, this message translates to:
+  /// **'No alcanza: con 32 PS y 32 {stat} recibes {min}–{max} %'**
+  String stSurviveNo(String stat, String min, String max);
+
+  /// No description provided for @stKoOk.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} puntos de {stat}'**
+  String stKoOk(String n, String stat);
+
+  /// No description provided for @stKoNo.
+  ///
+  /// In es, this message translates to:
+  /// **'No alcanza: con 32 puntos hace {min}–{max} %'**
+  String stKoNo(String min, String max);
+
+  /// No description provided for @stNoMove.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un movimiento que haga daño.'**
+  String get stNoMove;
+
+  /// No description provided for @stAllMet.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo se cumple con {total} puntos (quedan {left}).'**
+  String stAllMet(String total, String left);
+
+  /// No description provided for @stFail.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún reparto cumple todo con {max} puntos.'**
+  String stFail(String max);
+
+  /// No description provided for @stImpossible.
+  ///
+  /// In es, this message translates to:
+  /// **'No se puede cumplir ni con 32 puntos: {names}'**
+  String stImpossible(String names);
+
+  /// No description provided for @stConflict.
+  ///
+  /// In es, this message translates to:
+  /// **'Juntos necesitan más de {max} puntos. Sin uno de estos sí caben: {names}'**
+  String stConflict(String max, String names);
+
+  /// No description provided for @stApply.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplicar reparto'**
+  String get stApply;
+
+  /// No description provided for @stSaveTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar en Mis equipos'**
+  String get stSaveTeam;
+
+  /// No description provided for @stCompare.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparar A/B'**
+  String get stCompare;
+
+  /// No description provided for @stCopyShowdown.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar formato Showdown'**
+  String get stCopyShowdown;
+
+  /// No description provided for @stAddToTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir a {team}'**
+  String stAddToTeam(String team);
+
+  /// No description provided for @stUpdateIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar a {name} en {team}'**
+  String stUpdateIn(String name, String team);
+
+  /// No description provided for @stTeamFull.
+  ///
+  /// In es, this message translates to:
+  /// **'{team} (completo)'**
+  String stTeamFull(String team);
+
+  /// No description provided for @stSavedIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardado en {team}'**
+  String stSavedIn(String team);
+
+  /// No description provided for @stNoTeamFolder.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige primero la carpeta del Arca para guardar equipos.'**
+  String get stNoTeamFolder;
+
+  /// No description provided for @stCompareA.
+  ///
+  /// In es, this message translates to:
+  /// **'A (fijado)'**
+  String get stCompareA;
+
+  /// No description provided for @stCompareB.
+  ///
+  /// In es, this message translates to:
+  /// **'B (ahora)'**
+  String get stCompareB;
+
+  /// No description provided for @stCompareHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Fija el reparto actual como A, cambia puntos o naturaleza y compáralos.'**
+  String get stCompareHint;
+
+  /// No description provided for @stPin.
+  ///
+  /// In es, this message translates to:
+  /// **'Fijar como A'**
+  String get stPin;
+
+  /// No description provided for @stClose.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get stClose;
 }
 
 class _AppLocalizationsDelegate

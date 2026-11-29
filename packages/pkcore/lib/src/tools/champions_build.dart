@@ -18,8 +18,10 @@ class ChampionsBuild {
     this.ability = '',
     this.item = '',
     List<String>? moves,
+    List<Map<String, Object?>>? targets,
   }) : sp = sp ?? List<int>.filled(6, 0),
-       moves = moves ?? <String>[];
+       moves = moves ?? <String>[],
+       targets = targets ?? <Map<String, Object?>>[];
 
   /// Id de Showdown de la especie o forma (`garchomp`, `rotomwash`).
   String speciesId;
@@ -38,6 +40,10 @@ class ChampionsBuild {
   String ability;
   String item;
   List<String> moves;
+
+  /// Objetivos de la calculadora de estadísticas (JSON de `SolverTarget`),
+  /// guardados con el miembro.
+  List<Map<String, Object?>> targets;
 
   ChampionsSpecies? get species => ChampionsDex.species(speciesId);
   ChampionsSpecies? get mega => megaId.isEmpty ? null : ChampionsDex.species(megaId);
@@ -67,6 +73,9 @@ class ChampionsBuild {
     ability: ability,
     item: item,
     moves: [...moves],
+    targets: [
+      for (final t in targets) {...t},
+    ],
   );
 
   Map<String, Object?> toJson() => {
@@ -78,6 +87,7 @@ class ChampionsBuild {
     if (ability.isNotEmpty) 'ability': ability,
     if (item.isNotEmpty) 'item': item,
     'moves': moves,
+    if (targets.isNotEmpty) 'targets': targets,
   };
 
   static ChampionsBuild fromJson(Map<String, Object?> j) {
@@ -94,6 +104,11 @@ class ChampionsBuild {
         if (j['moves'] case final List<Object?> l)
           for (final m in l.take(4))
             if (m is String) m,
+      ],
+      targets: [
+        if (j['targets'] case final List<Object?> l)
+          for (final t in l)
+            if (t is Map) t.cast<String, Object?>(),
       ],
     );
   }

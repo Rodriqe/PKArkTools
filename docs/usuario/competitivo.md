@@ -39,6 +39,59 @@ Showdown (en Champions, la línea `EVs:` lleva los puntos; si son EVs clásicos
 se convierten). Las fórmulas y su fuente exacta en Showdown están en
 [Mecánicas de Champions](../champions-mecanicas.md).
 
+### Pantalla
+
+* **Cabecera**: sprite, nombre, tipos, total de estadísticas base y en qué
+  porcentaje de la regulación vigente eres más rápido (por Velocidad base).
+* **Puntos**: contador «X / 66 · quedan Y». Cada estadística tiene **−** y **+**
+  (de uno en uno; una pulsación larga mueve de 4 en 4) y un botón con el máximo
+  que cabe (32 o lo que queda); nunca se pasa de 32 ni de 66. **Presets**:
+  Atacante rápido, Tanque, Equilibrado y Reiniciar.
+* **Naturaleza desde la tabla**: toca una estadística para ↑ (verde) y otra para
+  ↓ (rojo); volver a tocar la ↑ deja la naturaleza neutra. Los PS no se eligen.
+  También está la lista clásica de naturalezas.
+* **Barras**: la parte clara es la estadística base; la de color, la final a
+  nivel 50 (verde si la naturaleza la sube, roja si la baja).
+* **Modificadores**: Pañuelo Elegido, Chaleco Asalto, Mineral Evolutivo (solo si
+  la especie puede evolucionar), cambios de estadística −6…+6 y la forma Mega.
+  Al lado de la estadística final aparece la efectiva (→ 273). La Mineral y el
+  Chaleco no están en los datos de Champions de Showdown: se calculan como
+  ×1,5 sobre la estadística y no se exportan en el texto de Showdown.
+
+### Objetivos
+
+Añade uno o varios objetivos; la app busca el reparto de **menos puntos** que
+los cumple todos a la vez (con tu naturaleza y modificadores actuales) y lo
+aplica con **Aplicar reparto**. Se recalcula solo al cambiar algo.
+
+* **Superar en velocidad**: rival = un Pokémon de la regulación o un miembro de
+  Mis equipos; su Velocidad: mínima, neutra 0, neutra 32, máxima (32 +
+  naturaleza), un número exacto o la del miembro. Pañuelo y Viento Afín de
+  cualquiera de los dos; **Espacio Raro** = ser más lento. Resultado: puntos
+  mínimos de Velocidad o «no alcanza» con lo que lo arreglaría (naturaleza,
+  Pañuelo, Viento Afín). Hay que ser **estrictamente** más rápido (un empate no
+  cuenta).
+* **Aguantar un ataque**: atacante (especie y reparto: máximo, neutro, sin
+  puntos o un miembro de Mis equipos), su movimiento, dobles/varios objetivos,
+  clima, Intimidación (Ataque −1), Refuerzo y crítico. Exige aguantar **siempre
+  (16/16)** o 15 de 16 tiradas. El solucionador prueba todas las combinaciones
+  PS × Defensa (o PS × Def. Esp.) con la calculadora de daño y se queda con la
+  que gasta menos puntos: «12 PS + 20 Def (32 puntos)».
+* **Debilitar a un rival**: rival, movimiento tuyo, KO de un golpe o en 2
+  golpes **garantizado** (con cualquier tirada); puntos mínimos de Ataque/At. Esp.
+* Con varios objetivos, si no caben en 66 la app dice cuál es imposible aunque
+  pongas 32 puntos y, si el problema es el conjunto, cuáles lo impiden (quitando
+  cualquiera de ellos sí cabe).
+
+Los objetivos se **guardan con el miembro** en Mis equipos.
+
+### Acciones
+
+**Guardar en Mis equipos** (añade o actualiza el miembro del que vienes),
+**Usar en la calculadora de daño**, **Comparar A/B** (fija el reparto actual
+como A, cambia puntos o naturaleza y mira las dos columnas con la diferencia) y
+**Copiar formato Showdown**.
+
 ## Calculadora de daño
 
 Atacante y defensor (con todo su set: especie, Mega, naturaleza, puntos,

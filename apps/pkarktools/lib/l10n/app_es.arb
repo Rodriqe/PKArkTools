@@ -3818,5 +3818,288 @@
       }
     }
   },
-  "eventOpenExplorer": "Abrir el explorador de eventos"
+  "eventOpenExplorer": "Abrir el explorador de eventos",
+  "stBst": "Total de base: {n}",
+  "@stBst": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "stSpeedPct": "Más rápido que el {p} % de la regulación",
+  "@stSpeedPct": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
+  "stCounter": "{used} / {max} · quedan {left}",
+  "@stCounter": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "stPresetFast": "Atacante rápido",
+  "stPresetTank": "Tanque",
+  "stPresetBalanced": "Equilibrado",
+  "stPresetReset": "Reiniciar",
+  "stNatureHint": "Toca una estadística para ↑ (verde) y otra para ↓ (rojo). Los PS no cambian.",
+  "stNatureClassic": "Naturaleza (lista clásica)",
+  "stBarsLegend": "Claro: base · Color: final a nivel 50",
+  "stModifiers": "Modificadores",
+  "stScarf": "Pañuelo Elegido",
+  "stVest": "Chaleco Asalto",
+  "stEviolite": "Mineral Evolutivo",
+  "stStages": "Cambios de estadística",
+  "stTargets": "Objetivos",
+  "stTargetsHelp": "Combínalos: se busca el reparto con menos puntos que los cumple todos.",
+  "stAddTarget": "Añadir objetivo",
+  "stOutspeed": "Superar en velocidad",
+  "stSurvive": "Aguantar un ataque",
+  "stKo": "Debilitar a un rival",
+  "stRemove": "Quitar",
+  "stRival": "Rival",
+  "stAttacker": "Atacante",
+  "stSpreadLabel": "Reparto",
+  "stSpreadMax": "Máximo (32 + naturaleza)",
+  "stSpreadNeutral": "Neutro (32)",
+  "stSpreadNone": "Sin puntos",
+  "stSpreadBuild": "Set del equipo",
+  "stRefLabel": "Velocidad del rival",
+  "stRefMin": "Mínima",
+  "stRefNeutral0": "Neutra, 0 puntos",
+  "stRefNeutral32": "Neutra, 32 puntos",
+  "stRefMax": "Máxima (32 + naturaleza)",
+  "stRefExact": "Número exacto",
+  "stRefBuild": "La del miembro del equipo",
+  "stExactSpeed": "Velocidad exacta",
+  "stMyScarf": "Mi Pañuelo",
+  "stMyTailwind": "Mi Viento Afín",
+  "stRivalScarf": "Su Pañuelo",
+  "stRivalTailwind": "Su Viento Afín",
+  "stTrickRoom": "Espacio Raro (ser más lento)",
+  "stIntimidate": "Intimidación",
+  "stReq": "Requisito",
+  "stAlways": "Siempre (16/16)",
+  "stFifteen": "15 de 16",
+  "stOhko": "KO de un golpe",
+  "stTwoHit": "KO en 2 golpes",
+  "stPickFromTeams": "Elegir de Mis equipos",
+  "stOutspeedOk": "{n} puntos de Velocidad ({mine} frente a {rival})",
+  "@stOutspeedOk": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "mine": {
+        "type": "String"
+      },
+      "rival": {
+        "type": "String"
+      }
+    }
+  },
+  "stTrickOk": "Más lento: {mine} frente a {rival} (hasta {n} puntos de Velocidad)",
+  "@stTrickOk": {
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "rival": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "stOutspeedNo": "No alcanza: con 32 puntos llegas a {mine} y el rival tiene {rival}",
+  "@stOutspeedNo": {
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "rival": {
+        "type": "String"
+      }
+    }
+  },
+  "stTrickNo": "No eres más lento: con 0 puntos tienes {mine} frente a {rival}",
+  "@stTrickNo": {
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "rival": {
+        "type": "String"
+      }
+    }
+  },
+  "stSuggest": "Prueba con {opts}",
+  "@stSuggest": {
+    "placeholders": {
+      "opts": {
+        "type": "String"
+      }
+    }
+  },
+  "stFixNature": "naturaleza + Vel",
+  "stFixPoints": "{opts} ({n} puntos)",
+  "@stFixPoints": {
+    "placeholders": {
+      "opts": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "stSurviveOk": "{hp} PS + {def} {stat} ({total} puntos)",
+  "@stSurviveOk": {
+    "placeholders": {
+      "hp": {
+        "type": "String"
+      },
+      "def": {
+        "type": "String"
+      },
+      "stat": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "stSurviveNo": "No alcanza: con 32 PS y 32 {stat} recibes {min}–{max} %",
+  "@stSurviveNo": {
+    "placeholders": {
+      "stat": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "stKoOk": "{n} puntos de {stat}",
+  "@stKoOk": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "stat": {
+        "type": "String"
+      }
+    }
+  },
+  "stKoNo": "No alcanza: con 32 puntos hace {min}–{max} %",
+  "@stKoNo": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "stNoMove": "Elige un movimiento que haga daño.",
+  "stAllMet": "Todo se cumple con {total} puntos (quedan {left}).",
+  "@stAllMet": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "stFail": "Ningún reparto cumple todo con {max} puntos.",
+  "@stFail": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "stImpossible": "No se puede cumplir ni con 32 puntos: {names}",
+  "@stImpossible": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stConflict": "Juntos necesitan más de {max} puntos. Sin uno de estos sí caben: {names}",
+  "@stConflict": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stApply": "Aplicar reparto",
+  "stSaveTeam": "Guardar en Mis equipos",
+  "stCompare": "Comparar A/B",
+  "stCopyShowdown": "Copiar formato Showdown",
+  "stAddToTeam": "Añadir a {team}",
+  "@stAddToTeam": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "stUpdateIn": "Actualizar a {name} en {team}",
+  "@stUpdateIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "stTeamFull": "{team} (completo)",
+  "@stTeamFull": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "stSavedIn": "Guardado en {team}",
+  "@stSavedIn": {
+    "placeholders": {
+      "team": {
+        "type": "String"
+      }
+    }
+  },
+  "stNoTeamFolder": "Elige primero la carpeta del Arca para guardar equipos.",
+  "stCompareA": "A (fijado)",
+  "stCompareB": "B (ahora)",
+  "stCompareHint": "Fija el reparto actual como A, cambia puntos o naturaleza y compáralos.",
+  "stPin": "Fijar como A",
+  "stClose": "Cerrar"
 }

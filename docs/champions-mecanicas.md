@@ -112,3 +112,24 @@ especies, Megas, habilidades, objetos y movimientos de la regulación vigente):
 * Varios golpes: los golpes siguientes ya no tienen la baya ni Multiescamas;
   2–5 golpes se reparten 35/35/15/15 % (`sim/battle-actions.ts`, muestra de
   `multihit`). El KO no cuenta la curación ni el daño residual.
+
+## Solucionador de objetivos
+
+`packages/pkcore/lib/src/tools/champions_solver.dart` (usado por la calculadora
+de estadísticas) no tiene fórmulas propias de daño: llama a `ChampionsDamage`.
+
+* **Velocidad**: estadística → cambio de estadística (×(2+n)/2) → Pañuelo y
+  Viento Afín con `ChampionsSpeed.modify`; hay que superar al rival
+  estrictamente.
+* **Aguantar**: para cada valor de Defensa (0–32) busca por bisección los PS
+  mínimos (el daño no depende de los PS) y se queda con las combinaciones no
+  dominadas. «Siempre» = el daño máximo no llega a los PS; «15/16» = como
+  mucho una tirada debilita (`koChance(1) ≤ 1/16`).
+* **Debilitar**: bisección sobre los puntos ofensivos con `koChance(n) = 1`.
+* **Varios objetivos**: búsqueda en profundidad sobre las opciones mínimas de
+  cada objetivo (máximo por estadística, ≤ 32 y ≤ 66 en total).
+* Chaleco Asalto y Mineral Evolutivo (×1,5 con redondeo de 4096) se aplican a la
+  estadística del defensor antes de llamar al motor de daño (que no modela esos
+  objetos); si además hay un modificador encadenado de clima, el redondeo
+  puede diferir en 1 de Showdown.
+
