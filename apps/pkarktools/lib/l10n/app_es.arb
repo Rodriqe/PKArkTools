@@ -3556,5 +3556,8 @@
   "@dexCombinedBody": {"placeholders": {"count": {"type": "int"}}},
   "dexCombinedSpecies": "Especies",
   "dexCombinedForms": "Formas",
-  "dexCombinedShowMissing": "Ver las que faltan"
+  "dexCombinedShowMissing": "Ver las que faltan",
+  "eventMatchesCard": "Coincide con la carta oficial: {name}",
+  "@eventMatchesCard": {"placeholders": {"name": {"type": "String"}}},
+  "eventOpenExplorer": "Abrir el explorador de eventos"
 }

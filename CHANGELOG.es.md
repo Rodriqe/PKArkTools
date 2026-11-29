@@ -14,9 +14,10 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 ### Añadido
 - Arca: búsqueda global sobre la copia más reciente de cada partida: especie/forma, variocolor, rango de nivel, objeto equipado, cinta, juego/generación, evento y oscuro; los resultados muestran sprite, partida y caja/hueco, y al tocar uno se abre el Pokémon en su partida.
 - Dex: tarjeta «Todas mis partidas» con los totales de todas las partidas del Arca (especies, formas, variocolor, las que faltan) junto a los filtros de generación/región y variocolor que ya había.
-- Los Pokémon de evento se marcan solos en todos los juegos (halo dorado e insignia de regalo en cajas y equipo, etiqueta «Evento: nombre de la carta» en la cabecera del editor), solo si coincide una distribución real con encuentro fatídico. Convive con la marca de oscuro y la de variocolor.
+- Los Pokémon de evento se marcan solos en todos los juegos (borde y halo verde esmeralda con insignia de regalo arriba a la derecha en cajas y equipo, etiqueta «Evento: nombre de la carta» en la cabecera del editor y la carta oficial que coincide con enlace al explorador de eventos), solo si coincide una distribución real con encuentro fatídico. Convive con la marca de oscuro y la de variocolor.
 
 ### Cambiado
+- La marca de Pokémon oscuro ahora es una llama negra centrada en la insignia morada (y en el chip del editor); el halo morado, el texto y el medidor de corazón no cambian.
 - La caché de escaneo de la Dex pasa al formato 3 (oscuro y evento por Pokémon); se recalcula en segundo plano desde las copias del Arca, sin tocar los saves.
 
 ## [2.1.2] — 2026-11-29

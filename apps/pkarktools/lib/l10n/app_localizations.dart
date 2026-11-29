@@ -7868,6 +7868,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ver las que faltan'**
   String get dexCombinedShowMissing;
+
+  /// No description provided for @eventMatchesCard.
+  ///
+  /// In es, this message translates to:
+  /// **'Coincide con la carta oficial: {name}'**
+  String eventMatchesCard(String name);
+
+  /// No description provided for @eventOpenExplorer.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir el explorador de eventos'**
+  String get eventOpenExplorer;
 }
 
 class _AppLocalizationsDelegate

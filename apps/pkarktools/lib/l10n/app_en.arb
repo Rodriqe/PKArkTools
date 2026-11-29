@@ -1298,5 +1298,8 @@
   "@dexCombinedBody": {"placeholders": {"count": {"type": "int"}}},
   "dexCombinedSpecies": "Species",
   "dexCombinedForms": "Forms",
-  "dexCombinedShowMissing": "Show missing"
+  "dexCombinedShowMissing": "Show missing",
+  "eventMatchesCard": "Matches the official card: {name}",
+  "@eventMatchesCard": {"placeholders": {"name": {"type": "String"}}},
+  "eventOpenExplorer": "Open events explorer"
 }

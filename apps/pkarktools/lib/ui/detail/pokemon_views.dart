@@ -459,10 +459,12 @@ class _PartyTile extends StatelessWidget {
         side: BorderSide(
           color: hover
               ? context.colors.primary
-              : (shadow
+              : (event != null
+                  ? EventMark.color(context)
+                  : shadow
                   ? ShadowMark.color(context).withValues(alpha: 0.6)
                   : (p.isShiny ? tokens.shiny.withValues(alpha: 0.6) : tokens.hairline)),
-          width: hover ? 2 : 1,
+          width: hover || event != null ? 2 : 1,
         ),
       ),
       child: InkWell(
@@ -736,7 +738,10 @@ class _BoxSlot extends StatelessWidget {
       child: Material(
         color: hover ? context.colors.primary.withValues(alpha: 0.14) : Colors.transparent,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14), side: hover ? BorderSide(color: border, width: 2) : BorderSide.none),
+            borderRadius: BorderRadius.circular(14),
+            side: hover
+                ? BorderSide(color: border, width: 2)
+                : (event != null ? BorderSide(color: EventMark.color(context), width: 2) : BorderSide.none)),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,

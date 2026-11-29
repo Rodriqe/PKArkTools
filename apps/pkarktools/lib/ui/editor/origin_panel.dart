@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:pkcore/pkcore.dart';
 
 import '../../theme/app_theme.dart';
+import '../common/event_mark.dart';
 import '../common/format.dart';
 import '../common/game_icons.dart';
 import '../common/version_chip.dart';
@@ -113,6 +114,7 @@ class _OriginPanelState extends State<OriginPanel> {
         if (pk.fatefulEncounter) Chip(label: Text(l10n.originFateful), visualDensity: VisualDensity.compact),
       ]),
       const SizedBox(height: 12),
+      if (pk.fatefulEncounter) EventCardNote(pk: pk),
       if (egg) ...[
         fact(Icons.egg_outlined, l10n.originEggReceived(_date(context, pk.eggDate), eggName ?? '—')),
         if (!pk.isEgg) fact(Icons.place_outlined, l10n.originHatched(_date(context, pk.metDate), metName)),

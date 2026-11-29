@@ -59,6 +59,42 @@ class ShadowAura extends StatelessWidget {
   }
 }
 
+/// Llama negra centrada del Pokémon oscuro, con un fino contorno claro para
+/// que se vea sobre el morado en los dos temas. Se pinta en un cuadrado de
+/// [size] con el icono centrado (sin el relleno propio del icono).
+class ShadowFlame extends StatelessWidget {
+  const ShadowFlame({super.key, required this.size, this.onPurple = false});
+
+  /// Lado del cuadrado que ocupa (la llama ocupa ~70 %).
+  final double size;
+
+  /// Dibuja su propio círculo morado (para el chip, que no lo tiene).
+  final bool onPurple;
+
+  static const flame = Color(0xFF111111);
+
+  @override
+  Widget build(BuildContext context) {
+    final glyph = size * 0.72;
+    final inner = SizedBox.square(
+      key: const ValueKey('shadow-flame'),
+      dimension: size,
+      child: Stack(alignment: Alignment.center, children: [
+        Icon(Icons.local_fire_department_rounded, size: glyph * 1.14, color: const Color(0xFFE9DDF7)),
+        Icon(Icons.local_fire_department_rounded, size: glyph, color: flame),
+      ]),
+    );
+    if (!onPurple) return Center(child: inner);
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: ShadowMark.color(context), shape: BoxShape.circle),
+      alignment: Alignment.center,
+      child: inner,
+    );
+  }
+}
+
 /// Insignia redonda de Pokémon oscuro (huecos de caja y tarjetas del equipo).
 /// Mantener pulsado o pasar el ratón muestra la explicación.
 class ShadowBadge extends StatelessWidget {
@@ -77,8 +113,7 @@ class ShadowBadge extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: context.tokens.base, width: 2),
           ),
-          child: Icon(Icons.heart_broken_rounded, size: size * 0.6,
-              color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF1E1030) : Colors.white),
+          child: ShadowFlame(size: size - 4),
         ),
       );
 }
@@ -104,7 +139,7 @@ class ShadowStateChip extends StatelessWidget {
           border: Border.all(color: color.withValues(alpha: 0.6)),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(purified ? Icons.favorite_rounded : Icons.heart_broken_rounded, size: 13, color: color),
+          if (purified) Icon(Icons.favorite_rounded, size: 13, color: color) else const ShadowFlame(size: 16, onPurple: true),
           const SizedBox(width: 5),
           Text(purified ? l10n.shadowStatePurified : l10n.shadowMarkChip, style: context.text.labelMedium),
         ]),

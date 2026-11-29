@@ -176,7 +176,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
             ),
             FilterChip(
               key: const ValueKey('gs-shadow'),
-              avatar: Icon(Icons.heart_broken_rounded, size: 16, color: ShadowMark.color(context)),
+              avatar: const ShadowFlame(size: 18, onPurple: true),
               label: Text(l10n.gsShadow),
               selected: _q.shadow,
               onSelected: (v) => _set((x) => x.copyWith(shadow: v)),

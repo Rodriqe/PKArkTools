@@ -113,7 +113,7 @@ hoy».
 ## Marca de evento en las cajas
 
 Los Pokémon que vienen de una distribución real se marcan solos en todos los
-juegos: halo dorado e insignia de regalo en las casillas de caja y del equipo,
+juegos: borde y halo verde esmeralda e insignia de regalo (arriba a la derecha) en las casillas de caja y del equipo,
 y una etiqueta «Evento: nombre de la carta» en la cabecera del editor
 (mantén pulsado o pasa el ratón para leerla). Solo se marcan con encuentro
 fatídico **y** una carta que cuadre (OT, ID, Ball, lugar y nivel); si hay

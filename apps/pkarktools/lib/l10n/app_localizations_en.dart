@@ -4855,4 +4855,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dexCombinedShowMissing => 'Show missing';
+
+  @override
+  String eventMatchesCard(String name) {
+    return 'Matches the official card: $name';
+  }
+
+  @override
+  String get eventOpenExplorer => 'Open events explorer';
 }

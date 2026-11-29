@@ -85,6 +85,8 @@ void main() {
   String location(WidgetTester t) =>
       GoRouter.of(t.element(find.byType(AppShell))).routerDelegate.currentConfiguration.uri.toString();
 
+  shadowFlameTests();
+
   const sizes = {'320×640': Size(320, 640), '1280×800': Size(1280, 800)};
   for (final MapEntry(key: label, value: size) in sizes.entries) {
     for (final lang in ['es', 'en']) {
@@ -142,4 +144,26 @@ void main() {
     await t.pump(const Duration(milliseconds: 600));
     expect(find.text('Event: Pikachu Cap'), findsOneWidget);
   });
+}
+
+// La llama negra del Pokémon oscuro va centrada en el círculo morado, en los dos temas.
+void shadowFlameTests() {
+  for (final dark in [false, true]) {
+    testWidgets('llama del Pokémon oscuro centrada (${dark ? 'oscuro' : 'claro'})', (t) async {
+      await t.pumpWidget(MaterialApp(
+        theme: dark ? AppTheme.dark() : AppTheme.light(),
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: Center(child: Row(mainAxisSize: MainAxisSize.min, children: [ShadowBadge(size: 16), ShadowBadge(size: 14)]))),
+      ));
+      for (final badge in t.widgetList(find.byKey(const ValueKey('shadow-mark'))).indexed) {
+        final circle = t.getCenter(find.byKey(const ValueKey('shadow-mark')).at(badge.$1));
+        final flame = t.getCenter(find.byKey(const ValueKey('shadow-flame')).at(badge.$1));
+        expect((circle - flame).distance, lessThan(0.5));
+      }
+      expect(find.byIcon(Icons.local_fire_department_rounded), findsNWidgets(4));
+      expect(find.byIcon(Icons.heart_broken_rounded), findsNothing);
+    });
+  }
 }
