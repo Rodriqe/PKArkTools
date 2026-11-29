@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:pkcore/pkcore.dart';
 
@@ -6,12 +8,18 @@ import '../common/format.dart';
 
 /// Una opción de un selector con búsqueda.
 class PickOption {
-  const PickOption(this.id, this.label, {this.hint, this.highlight = false});
+  const PickOption(this.id, this.label, {this.hint, this.highlight = false, this.subtitle, this.trailing});
   final int id;
   final String label;
 
   /// Texto secundario (tipo, "aprende por nivel 12"…).
   final String? hint;
+
+  /// Segunda línea bajo el nombre (descripción, categoría y potencia…); puede ocupar varias líneas.
+  final String? subtitle;
+
+  /// Widget a la derecha (chips de tipo…); sustituye a [hint].
+  final Widget? trailing;
 
   /// Opciones destacadas (p. ej. movimientos aprendibles) van primero.
   final bool highlight;
@@ -43,7 +51,11 @@ class SearchPicker extends StatefulWidget {
     this.leading,
     this.dense = false,
     this.labelFor,
+    this.wrap = false,
   });
+
+  /// Deja que el texto del campo ocupe hasta 3 líneas en vez de cortarse.
+  final bool wrap;
 
   /// Nombre para ids que no están entre las opciones (p. ej. un movimiento inexistente en el juego).
   final String Function(int id)? labelFor;
@@ -109,10 +121,7 @@ class _SearchPickerState extends State<SearchPicker> {
         }
         return 0;
       });
-    return [
-      if (widget.allowNone && f.isEmpty) PickOption(0, widget.noneLabel ?? '—'),
-      ...list.take(60),
-    ];
+    return [if (widget.allowNone && f.isEmpty) PickOption(0, widget.noneLabel ?? '—'), ...list.take(60)];
   }
 
   @override
@@ -131,6 +140,9 @@ class _SearchPickerState extends State<SearchPicker> {
         controller: controller,
         focusNode: focus,
         onTap: () => controller.selection = TextSelection(baseOffset: 0, extentOffset: controller.text.length),
+        minLines: 1,
+        maxLines: widget.wrap ? 3 : 1,
+        keyboardType: TextInputType.text,
         decoration: InputDecoration(
           labelText: widget.label,
           isDense: widget.dense,
@@ -149,11 +161,17 @@ class _SearchPickerState extends State<SearchPicker> {
             shadowColor: Colors.black54,
             borderRadius: BorderRadius.circular(14),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 320, maxWidth: 420),
+              constraints: BoxConstraints(
+                maxHeight: 320,
+                maxWidth: math.min(420, MediaQuery.sizeOf(context).width - 32),
+              ),
               child: list.isEmpty
                   ? Padding(
                       padding: const EdgeInsets.all(16),
-                      child: Text(context.l10n.noMatches, style: context.text.bodyMedium!.copyWith(color: tokens.muted)),
+                      child: Text(
+                        context.l10n.noMatches,
+                        style: context.text.bodyMedium!.copyWith(color: tokens.muted),
+                      ),
                     )
                   : ListView.builder(
                       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -167,16 +185,29 @@ class _SearchPickerState extends State<SearchPicker> {
                           child: Container(
                             color: active ? context.colors.primary.withValues(alpha: 0.10) : null,
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                            child: Row(children: [
-                              if (o.highlight)
-                                Padding(
-                                  padding: const EdgeInsets.only(right: 8),
-                                  child: Icon(Icons.check_circle_rounded, size: 14, color: context.colors.primary),
+                            child: Row(
+                              children: [
+                                if (o.highlight)
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 8),
+                                    child: Icon(Icons.check_circle_rounded, size: 14, color: context.colors.primary),
+                                  ),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(o.label, style: context.text.bodyMedium),
+                                      if (o.subtitle != null)
+                                        Text(o.subtitle!, style: context.text.bodySmall!.copyWith(color: tokens.muted)),
+                                    ],
+                                  ),
                                 ),
-                              Expanded(child: Text(o.label, style: context.text.bodyMedium)),
-                              if (o.hint != null)
-                                Text(o.hint!, style: context.text.labelSmall!.copyWith(color: tokens.muted)),
-                            ]),
+                                if (o.trailing != null)
+                                  Padding(padding: const EdgeInsets.only(left: 8), child: o.trailing!)
+                                else if (o.hint != null)
+                                  Text(o.hint!, style: context.text.labelSmall!.copyWith(color: tokens.muted)),
+                              ],
+                            ),
                           ),
                         );
                       },
@@ -222,8 +253,12 @@ List<PickOption> moveOptions(BuildContext context, GameVersion game, Set<int> le
   return [
     for (var m = 1; m <= MoveData.maxMove(ctx); m++)
       if (MoveData.existsIn(m, ctx))
-        PickOption(m, GameStrings.move(m, lang),
-            hint: GameStrings.type(MoveData.type(m, ctx), lang), highlight: learnable.contains(m)),
+        PickOption(
+          m,
+          GameStrings.move(m, lang),
+          hint: GameStrings.type(MoveData.type(m, ctx), lang),
+          highlight: learnable.contains(m),
+        ),
   ];
 }
 
@@ -232,7 +267,9 @@ List<PickOption> itemOptions(BuildContext context, GameVersion game) {
   final gen = game.generation;
   final lang = context.dataLang;
   final held = ItemTables.held(game);
-  final ids = held.isNotEmpty ? (held.toList()..sort()) : [for (var i = 1; i < GameStrings.itemList(gen, lang).length; i++) i];
+  final ids = held.isNotEmpty
+      ? (held.toList()..sort())
+      : [for (var i = 1; i < GameStrings.itemList(gen, lang).length; i++) i];
   return [
     for (final i in ids)
       if (i > 0) PickOption(i, GameStrings.item(i, gen, lang)),
@@ -246,4 +283,14 @@ String ballName(BuildContext context, int ball) => BallTables.name(ball, context
 List<int> ballsFor(GameVersion game, [int current = 0]) => BallTables.pickerOptions(game, current);
 
 /// Idiomas de juego (ids de PKHeX).
-const kLanguages = {1: '日本語', 2: 'English', 3: 'Français', 4: 'Italiano', 5: 'Deutsch', 7: 'Español', 8: '한국어', 9: '简体中文', 10: '繁體中文'};
+const kLanguages = {
+  1: '日本語',
+  2: 'English',
+  3: 'Français',
+  4: 'Italiano',
+  5: 'Deutsch',
+  7: 'Español',
+  8: '한국어',
+  9: '简体中文',
+  10: '繁體中文',
+};

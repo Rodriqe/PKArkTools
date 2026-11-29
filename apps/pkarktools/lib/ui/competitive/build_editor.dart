@@ -6,6 +6,7 @@ import 'package:pkcore/pkcore.dart';
 import '../../theme/app_theme.dart';
 import '../common/format.dart';
 import '../common/species_avatar.dart';
+import '../dex/dex_tile.dart' show TypeChip;
 import '../editor/pickers.dart';
 import '../tools/champions_screen.dart' show championsCandidatesProvider;
 
@@ -14,10 +15,78 @@ List<PickOption> championsSpeciesOptions(BuildContext context) {
   final out = <PickOption>[];
   for (final (i, s) in ChampionsDex.allowedSpecies().indexed) {
     final k = s.key!;
-    out.add(PickOption(i, pokemonName(context, k.$1, k.$2, GameVersion.scarletViolet), hint: s.name));
+    out.add(PickOption(i, pokemonName(context, k.$1, k.$2, GameVersion.scarletViolet), trailing: _TypeChips(s.types)));
   }
   return out;
 }
+
+PokemonType _type(String showdownName) {
+  final id = Showdown.typeId(showdownName);
+  return id == null ? PokemonType.none : PokemonType.values[id + 1];
+}
+
+/// Chips de tipo a partir de nombres de tipo de Showdown.
+class _TypeChips extends StatelessWidget {
+  const _TypeChips(this.types);
+  final List<String> types;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 4,
+    runSpacing: 2,
+    alignment: WrapAlignment.end,
+    children: [for (final t in types) TypeChip(_type(t), dense: true)],
+  );
+}
+
+/// Categoría de un movimiento: «Físico / Especial / Estado».
+String moveCategoryLabel(String category, bool es) => switch (category) {
+  'Physical' => es ? 'Físico' : 'Physical',
+  'Special' => es ? 'Especial' : 'Special',
+  _ => es ? 'Estado' : 'Status',
+};
+
+IconData _categoryIcon(String c) => switch (c) {
+  'Physical' => Icons.flash_on_rounded,
+  'Special' => Icons.auto_awesome_rounded,
+  _ => Icons.shield_outlined,
+};
+
+/// «Físico · Pot. 90» (o «Estado» sin potencia).
+String moveSummary(ChampionsMove m, bool es) {
+  final c = moveCategoryLabel(m.category, es);
+  return m.basePower > 0 ? '$c · ${es ? 'Pot.' : 'Power'} ${m.basePower}' : c;
+}
+
+/// Línea con icono de categoría, tipo y potencia de un movimiento.
+class MoveInfoLine extends StatelessWidget {
+  const MoveInfoLine(this.move, {super.key});
+  final ChampionsMove move;
+
+  @override
+  Widget build(BuildContext context) {
+    final es = context.isSpanish;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 2,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        TypeChip(_type(move.type), dense: true),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(_categoryIcon(move.category), size: 14, color: context.tokens.muted),
+            const SizedBox(width: 3),
+            Text(moveSummary(move, es), style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Ancho de un campo: todo el disponible en pantallas estrechas, [wide] en las anchas.
+double _fieldWidth(double avail, double wide) => avail < wide + 40 ? avail : wide;
 
 /// Editor de un [ChampionsBuild]: especie, Mega, naturaleza, puntos de
 /// estadística (con las estadísticas finales) y, si [full], habilidad,
@@ -94,6 +163,7 @@ class _ChampionsBuildEditorState extends State<ChampionsBuildEditor> {
                 label: context.l10n.compSpecies,
                 options: options,
                 value: index,
+                wrap: true,
                 labelFor: (_) => s?.name ?? '',
                 onSelected: (i) => _setSpecies(_allowed[i]),
               ),
@@ -125,52 +195,106 @@ class _ChampionsBuildEditorState extends State<ChampionsBuildEditor> {
           ),
         ],
         const SizedBox(height: 12),
-        Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          children: [
-            SizedBox(
-              width: 220,
-              child: DropdownButtonFormField<int>(
-                key: ValueKey('$p-nature-${b.nature}'),
-                initialValue: b.nature,
-                isExpanded: true,
-                decoration: InputDecoration(labelText: context.l10n.toolsNature, isDense: true),
-                items: [for (var n = 0; n < 25; n++) DropdownMenuItem(value: n, child: Text(_natureLabel(n, lang)))],
-                onChanged: (n) => _set(() => b.nature = n ?? 0),
-              ),
-            ),
-            if (widget.full && s != null) ...[
-              SizedBox(
-                width: 220,
-                child: DropdownButtonFormField<String>(
-                  key: ValueKey('$p-ability-${s.id}-${b.ability}'),
-                  initialValue: s.abilities.contains(b.ability) ? b.ability : null,
-                  isExpanded: true,
-                  decoration: InputDecoration(labelText: context.l10n.toolsAbility, isDense: true),
-                  items: [
-                    for (final a in s.abilities)
-                      DropdownMenuItem(value: a, child: Text(ChampionsDex.abilityName(a, lang))),
-                  ],
-                  onChanged: (a) => _set(() => b.ability = a ?? ''),
+        LayoutBuilder(
+          builder: (context, c) {
+            final w = c.maxWidth;
+            final ab = s == null ? null : ChampionsDex.ability(s.abilities.contains(b.ability) ? b.ability : '');
+            return Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                SizedBox(
+                  width: _fieldWidth(w, 300),
+                  child: DropdownButtonFormField<int>(
+                    key: ValueKey('$p-nature-${b.nature}'),
+                    initialValue: b.nature,
+                    isExpanded: true,
+                    itemHeight: null,
+                    decoration: InputDecoration(labelText: context.l10n.toolsNature, isDense: true),
+                    selectedItemBuilder: (_) => [
+                      for (var n = 0; n < 25; n++)
+                        Align(alignment: Alignment.centerLeft, child: Text(_natureLabel(n, lang), softWrap: true)),
+                    ],
+                    items: [
+                      for (var n = 0; n < 25; n++) DropdownMenuItem(value: n, child: Text(_natureLabel(n, lang))),
+                    ],
+                    onChanged: (n) => _set(() => b.nature = n ?? 0),
+                  ),
                 ),
-              ),
-              SizedBox(
-                width: 240,
-                child: SearchPicker(
-                  key: ValueKey('$p-item'),
-                  label: context.l10n.toolsItem,
-                  allowNone: true,
-                  options: [
-                    for (final (i, it) in ChampionsDex.allItems.indexed)
-                      PickOption(i + 1, ChampionsDex.itemName(it.id, lang)),
-                  ],
-                  value: ChampionsDex.allItems.indexWhere((x) => x.id == b.item) + 1,
-                  onSelected: (i) => _set(() => b.item = i == 0 ? '' : ChampionsDex.allItems[i - 1].id),
-                ),
-              ),
-            ],
-          ],
+                if (widget.full && s != null) ...[
+                  SizedBox(
+                    width: _fieldWidth(w, 300),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        DropdownButtonFormField<String>(
+                          key: ValueKey('$p-ability-${s.id}-${b.ability}'),
+                          initialValue: s.abilities.contains(b.ability) ? b.ability : null,
+                          isExpanded: true,
+                          itemHeight: null,
+                          decoration: InputDecoration(labelText: context.l10n.toolsAbility, isDense: true),
+                          selectedItemBuilder: (_) => [
+                            for (final a in s.abilities)
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(ChampionsDex.abilityName(a, lang), softWrap: true),
+                              ),
+                          ],
+                          items: [
+                            for (final a in s.abilities)
+                              DropdownMenuItem(
+                                value: a,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 6),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(ChampionsDex.abilityName(a, lang)),
+                                      if ((ChampionsDex.ability(a)?.shortDesc ?? '').isNotEmpty)
+                                        Text(
+                                          ChampionsDex.ability(a)!.shortDesc,
+                                          key: ValueKey('$p-ability-opt-$a'),
+                                          style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                          ],
+                          onChanged: (a) => _set(() => b.ability = a ?? ''),
+                        ),
+                        if (ab != null && ab.shortDesc.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4, left: 2),
+                            child: Text(
+                              ab.shortDesc,
+                              key: ValueKey('$p-ability-desc'),
+                              style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    width: _fieldWidth(w, 280),
+                    child: SearchPicker(
+                      key: ValueKey('$p-item'),
+                      label: context.l10n.toolsItem,
+                      allowNone: true,
+                      wrap: true,
+                      options: [
+                        for (final (i, it) in ChampionsDex.allItems.indexed)
+                          PickOption(i + 1, ChampionsDex.itemName(it.id, lang)),
+                      ],
+                      value: ChampionsDex.allItems.indexWhere((x) => x.id == b.item) + 1,
+                      onSelected: (i) => _set(() => b.item = i == 0 ? '' : ChampionsDex.allItems[i - 1].id),
+                    ),
+                  ),
+                ],
+              ],
+            );
+          },
         ),
         const SizedBox(height: 14),
         _SpTable(
@@ -349,39 +473,68 @@ class _MovesPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = context.dataLang;
     final learn = ChampionsDex.learnset(species);
-    final options = [for (final m in learn) PickOption(m.index + 1, ChampionsDex.moveName(m, lang), hint: m.type)];
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (var i = 0; i < 4; i++)
-          SizedBox(
-            width: 220,
-            child: SearchPicker(
-              key: ValueKey('$prefix-move-$i'),
-              label: '${context.l10n.compMove} ${i + 1}',
-              allowNone: true,
-              dense: true,
-              options: options,
-              value: i < set.moves.length ? (ChampionsDex.move(set.moves[i])?.index ?? -1) + 1 : 0,
-              onSelected: (v) {
-                final id = v == 0 ? '' : ChampionsDex.allMoves[v - 1].id;
-                final list = [...set.moves];
-                if (i < list.length) {
-                  if (id.isEmpty) {
-                    list.removeAt(i);
-                  } else {
-                    list[i] = id;
-                  }
-                } else if (id.isNotEmpty) {
-                  list.add(id);
-                }
-                set.moves = list;
-                onChanged();
-              },
+    final es = context.isSpanish;
+    final options = [
+      for (final m in learn)
+        PickOption(
+          m.index + 1,
+          ChampionsDex.moveName(m, lang),
+          subtitle: moveSummary(m, es),
+          trailing: TypeChip(_type(m.type), dense: true),
+        ),
+    ];
+    return LayoutBuilder(
+      builder: (context, c) => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (var i = 0; i < 4; i++)
+            SizedBox(
+              width: c.maxWidth < 520
+                  ? c.maxWidth
+                  : (c.maxWidth - 8) / 2 < 300
+                  ? (c.maxWidth - 8) / 2
+                  : 300,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SearchPicker(
+                    key: ValueKey('$prefix-move-$i'),
+                    label: '${context.l10n.compMove} ${i + 1}',
+                    allowNone: true,
+                    dense: true,
+                    wrap: true,
+                    options: options,
+                    value: i < set.moves.length ? (ChampionsDex.move(set.moves[i])?.index ?? -1) + 1 : 0,
+                    onSelected: (v) {
+                      final id = v == 0 ? '' : ChampionsDex.allMoves[v - 1].id;
+                      final list = [...set.moves];
+                      if (i < list.length) {
+                        if (id.isEmpty) {
+                          list.removeAt(i);
+                        } else {
+                          list[i] = id;
+                        }
+                      } else if (id.isNotEmpty) {
+                        list.add(id);
+                      }
+                      set.moves = list;
+                      onChanged();
+                    },
+                  ),
+                  if (i < set.moves.length && ChampionsDex.move(set.moves[i]) != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4, left: 2),
+                      child: KeyedSubtree(
+                        key: ValueKey('$prefix-move-info-$i'),
+                        child: MoveInfoLine(ChampionsDex.move(set.moves[i])!),
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

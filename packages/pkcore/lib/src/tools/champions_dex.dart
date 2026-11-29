@@ -113,10 +113,14 @@ class ChampionsItem {
 }
 
 class ChampionsAbility {
-  const ChampionsAbility._(this.id, this.name, this.num);
+  const ChampionsAbility._(this.id, this.name, this.num, this.shortDesc);
   final String id;
   final String name;
   final int num;
+
+  /// Descripción corta en inglés (Showdown). No hay traducción al español
+  /// en los datos del proyecto, así que se muestra en inglés.
+  final String shortDesc;
 }
 
 /// Datos de combate de Pokémon Champions (generados por
@@ -174,7 +178,7 @@ abstract final class ChampionsDex {
 
   static final List<ChampionsAbility> allAbilities = [
     for (final e in (_raw['abilities'] as List).cast<List<Object?>>())
-      ChampionsAbility._(e[0] as String, e[1] as String, e[2] as int),
+      ChampionsAbility._(e[0] as String, e[1] as String, e[2] as int, e.length > 3 ? e[3] as String : ''),
   ];
   static final Map<String, ChampionsAbility> _abilities = {for (final a in allAbilities) a.id: a};
 

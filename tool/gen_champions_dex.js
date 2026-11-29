@@ -18,6 +18,7 @@ const ps = path.resolve(process.argv[2] || '.scratch/sd/ps');
 const out = path.resolve(__dirname, '../packages/pkcore/lib/src/data/generated/champions_dex.dart');
 const { Dex } = require(path.join(ps, 'dist/sim'));
 const dex = Dex.mod('champions');
+const abilityText = require(path.join(ps, 'dist/data/text/abilities')).AbilitiesText;
 const commit = execFileSync('git', ['-C', ps, 'rev-parse', 'HEAD']).toString().trim();
 
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
@@ -88,7 +89,7 @@ const data = {
   }),
   // [id, nombre, num]
   items: items.map(i => [i.id, i.name, i.num]),
-  abilities: abilities.map(a => [a.id, a.name, a.num]),
+  abilities: abilities.map(a => [a.id, a.name, a.num, (abilityText[a.id] || {}).shortDesc || (abilityText[a.id] || {}).desc || '']),
   // id de especie -> índices de movimientos
   learnsets: Object.fromEntries(species.map(s => [s.id, learn.get(s.id).filter(m => moveIndex.has(m)).map(m => moveIndex.get(m))])),
 };

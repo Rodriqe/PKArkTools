@@ -11,6 +11,14 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+### Corregido
+- Editor de equipos de Competitivo: nombres, movimientos, objetos, habilidades y naturalezas ya no se cortan (los campos usan todo el ancho en móvil y se ajustan en varias líneas).
+- El selector de Pokémon del equipo ya no repite el nombre: muestra los chips de tipo.
+
+### Añadido
+- Competitivo: las habilidades muestran su descripción (en la lista y en el detalle del miembro; en inglés, Showdown no trae texto en español).
+- Competitivo: los movimientos muestran categoría (Físico / Especial / Estado), tipo y potencia en el selector y en la ficha del miembro.
+
 ## [2.1.1] — 2026-11-25
 
 ### Corregido

@@ -11,6 +11,14 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+### Fixed
+- Competitive team editor: names, moves, items, abilities and natures no longer get cut off (fields use the full width on phones and wrap).
+- The team/Pokémon picker no longer repeats the name: it shows the type chips instead.
+
+### Added
+- Competitive: abilities show their description (in the list and in the member's detail; English, since Showdown has no Spanish text).
+- Competitive: moves show category (Physical / Special / Status), type and power in the picker and on the member card.
+
 ## [2.1.1] — 2026-11-25
 
 ### Fixed
