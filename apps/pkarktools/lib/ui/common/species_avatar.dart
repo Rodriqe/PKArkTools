@@ -11,9 +11,6 @@ import 'sprite_image.dart';
 /// tipos y, encima, el sprite del Pokémon descargado bajo demanda (no se
 /// distribuye arte con copyright). Sin conexión o mientras carga se ven las
 /// iniciales del nombre.
-/// Cian de la insignia de variocolor (esquina superior izquierda).
-const shinyBadgeColor = Color(0xFF7FE3FF);
-
 class SpeciesAvatar extends StatelessWidget {
   const SpeciesAvatar({
     super.key,
@@ -25,7 +22,13 @@ class SpeciesAvatar extends StatelessWidget {
     this.form = 0,
     this.female = false,
     this.game,
+    this.mark,
   });
+
+  /// Color de la marca de evento / oscuro: borde de 2 dp sobre la arista de la
+  /// tesela de color (mismo rect y radio, sin cambiar tamaño ni contenido) y un
+  /// brillo suave solo hacia fuera. null: sin borde.
+  final Color? mark;
 
   final int form;
 
@@ -100,6 +103,10 @@ class SpeciesAvatar extends StatelessWidget {
         child: Stack(
           clipBehavior: Clip.none,
           children: [
+            if (mark != null && !egg)
+              Positioned.fill(
+                child: CustomPaint(key: const ValueKey('mark-glow'), painter: _MarkGlowPainter(mark!.withValues(alpha: 0.55), radius)),
+              ),
             Positioned.fill(
               child: DecoratedBox(
                 decoration: BoxDecoration(
@@ -108,6 +115,10 @@ class SpeciesAvatar extends StatelessWidget {
                 child: tile,
               ),
             ),
+            if (mark != null && !egg)
+              Positioned.fill(
+                child: CustomPaint(key: const ValueKey('mark-outline'), painter: _MarkOutlinePainter(mark!, radius)),
+              ),
             if (showNumber && size >= 72 && !egg)
               Positioned(
                 left: size * 0.08,
@@ -138,11 +149,11 @@ class SpeciesAvatar extends StatelessWidget {
                   width: size * 0.36,
                   height: size * 0.36,
                   decoration: BoxDecoration(
-                    color: shinyBadgeColor,
+                    color: tokens.shiny,
                     shape: BoxShape.circle,
                     border: Border.all(color: tokens.base, width: 2),
                   ),
-                  child: Icon(Icons.star_rounded, size: size * 0.24, color: const Color(0xFF06303D)),
+                  child: Icon(Icons.auto_awesome, size: size * 0.21, color: const Color(0xFF3A2A00)),
                 ),
               ),
           ],
@@ -220,6 +231,48 @@ class _TilePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TilePainter old) => old.c1 != c1 || old.c2 != c2;
+}
+
+/// Grosor del borde de marca (evento / oscuro) sobre la tesela.
+const markOutlineWidth = 2.0;
+
+/// Borde sólido de [markOutlineWidth] dp pintado DENTRO de la arista de la
+/// tesela: su contorno exterior coincide con el rect y el radio de la tesela.
+class _MarkOutlinePainter extends CustomPainter {
+  _MarkOutlinePainter(this.color, this.radius);
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const h = markOutlineWidth / 2;
+    final rr = RRect.fromRectAndRadius((Offset.zero & size).deflate(h), Radius.circular(radius - h));
+    canvas.drawRRect(rr, Paint()..style = PaintingStyle.stroke..strokeWidth = markOutlineWidth..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_MarkOutlinePainter o) => o.color != color || o.radius != radius;
+}
+
+/// Brillo (blur ~10, opacidad 0,55) alrededor de la tesela, recortado para que
+/// solo se vea fuera: el interior de la tesela no cambia.
+class _MarkGlowPainter extends CustomPainter {
+  _MarkGlowPainter(this.color, this.radius);
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final rr = RRect.fromRectAndRadius(rect, Radius.circular(radius));
+    canvas.save();
+    canvas.clipPath(Path.combine(PathOperation.difference, Path()..addRect(rect.inflate(40)), Path()..addRRect(rr)));
+    canvas.drawRRect(rr, Paint()..color = color..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5));
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_MarkGlowPainter o) => o.color != color || o.radius != radius;
 }
 
 class _EggPainter extends CustomPainter {

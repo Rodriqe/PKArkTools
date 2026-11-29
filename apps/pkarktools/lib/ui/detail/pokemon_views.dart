@@ -452,19 +452,11 @@ class _PartyTile extends StatelessWidget {
     final l10n = context.l10n;
     final name = p.isEgg ? l10n.egg : pokemonName(context, p.species, p.form, p.dataGame);
     final nick = p.isNicknamed && !p.isEgg ? p.nickname : null;
-    return MarkGlow(
-      color: slotMarkColor(context, shadow: shadow, event: event != null),
-      radius: 18,
-      child: Material(
+    return Material(
       color: hover ? context.colors.primary.withValues(alpha: 0.12) : tokens.raised,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(
-          color: hover
-              ? context.colors.primary
-              : (slotMarkColor(context, shadow: shadow, event: event != null) ?? tokens.hairline),
-          width: hover || shadow || event != null ? 2 : 1,
-        ),
+        side: BorderSide(color: hover ? context.colors.primary : tokens.hairline, width: hover ? 2 : 1),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
@@ -473,7 +465,9 @@ class _PartyTile extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Row(children: [
             Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
-              SpeciesAvatar(species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: 52),
+              SpeciesAvatar(
+                  species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: 52,
+                  mark: slotMarkColor(context, shadow: shadow, event: event != null)),
               if (warnings > 0) Positioned(left: -5, bottom: -5, child: LegalityDot(count: warnings)),
               SlotMarkBadges(avatar: 52, shadow: shadow, event: event),
             ]),
@@ -497,7 +491,6 @@ class _PartyTile extends StatelessWidget {
             Icon(Icons.chevron_right_rounded, color: tokens.muted, size: 20),
           ]),
         ),
-      ),
       ),
     );
   }
@@ -732,22 +725,18 @@ class BoxSlot extends StatelessWidget {
       message: '${nick ?? name}\n${p.isEgg ? '' : context.l10n.level(p.level)}${p.isShiny ? '  ${context.l10n.shiny}' : ''}'
           '${shadow ? '\n${context.l10n.shadowMarkTooltip}' : ''}'
           '${event != null ? '\n${context.l10n.eventMarkTooltip(event!)}' : ''}',
-      child: MarkGlow(
-        color: markColor,
-        radius: 14,
-        child: Material(
-        color: hover ? context.colors.primary.withValues(alpha: 0.14) : tokens.raised,
+      child: Material(
+        color: hover ? context.colors.primary.withValues(alpha: 0.14) : Colors.transparent,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: hover
-                ? BorderSide(color: border, width: 2)
-                : (markColor != null ? BorderSide(color: markColor, width: 2) : BorderSide.none)),
+            borderRadius: BorderRadius.circular(14), side: hover ? BorderSide(color: border, width: 2) : BorderSide.none),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
           child: LayoutBuilder(
             builder: (context, c) => Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: [
-              SpeciesAvatar(species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: c.maxWidth * 0.86),
+              SpeciesAvatar(
+                  species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg,
+                  size: c.maxWidth * 0.86, mark: markColor),
               if (!p.isEgg && c.maxWidth > 56)
                 Positioned(
                   bottom: 2,
@@ -763,7 +752,6 @@ class BoxSlot extends StatelessWidget {
             ]),
           ),
         ),
-      ),
       ),
     );
   }

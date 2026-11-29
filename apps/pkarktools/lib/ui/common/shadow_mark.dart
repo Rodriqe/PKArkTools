@@ -189,47 +189,6 @@ class ShadowHeartProgress extends StatelessWidget {
 Color? slotMarkColor(BuildContext context, {required bool shadow, required bool event}) =>
     shadow ? ShadowMark.color(context) : (event ? EventMark.color(context) : null);
 
-/// Resplandor suave (blur 10, opacidad 0,55) de un hueco de Pokémon oscuro / de evento.
-/// Solo se pinta FUERA del borde: el interior del hueco no cambia de tono ni de tamaño
-/// (el borde sólido de 2 dp lo pone el propio hueco, sobre su arista).
-class MarkGlow extends StatelessWidget {
-  const MarkGlow({super.key, required this.color, required this.radius, required this.child});
-  final Color? color;
-  final double radius;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = color;
-    if (c == null) return child;
-    return CustomPaint(
-      key: const ValueKey('mark-glow'),
-      painter: _GlowPainter(c.withValues(alpha: 0.55), radius),
-      child: child,
-    );
-  }
-}
-
-class _GlowPainter extends CustomPainter {
-  _GlowPainter(this.color, this.radius);
-  final Color color;
-  final double radius;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rr = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius));
-    canvas.save();
-    canvas.clipPath(
-      Path.combine(PathOperation.difference, Path()..addRect((Offset.zero & size).inflate(60)), Path()..addRRect(rr)),
-    );
-    canvas.drawRRect(rr, Paint()..color = color..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5));
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_GlowPainter o) => o.color != color || o.radius != radius;
-}
-
 /// Insignias de evento (arriba a la derecha) y oscuro (abajo a la derecha) en
 /// las esquinas de un avatar de [avatar] dp, del mismo tamaño que la de
 /// variocolor (arriba a la izquierda, 36 %) y siempre dentro de sus límites.
