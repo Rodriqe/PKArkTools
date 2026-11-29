@@ -7742,6 +7742,282 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Añadir Pokémon'**
   String get compAddMember;
+
+  /// No description provided for @rtEntryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi seguimiento'**
+  String get rtEntryTitle;
+
+  /// No description provided for @rtEntrySub.
+  ///
+  /// In es, this message translates to:
+  /// **'Sigue las cintas de tus propios Pokémon, aunque cambien de partida.'**
+  String get rtEntrySub;
+
+  /// No description provided for @rtTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi seguimiento de cintas'**
+  String get rtTitle;
+
+  /// No description provided for @rtEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no sigues ningún Pokémon. Añade uno de tus saves y verás qué cinta le toca y dónde conseguirla.'**
+  String get rtEmpty;
+
+  /// No description provided for @rtAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir de mis saves'**
+  String get rtAdd;
+
+  /// No description provided for @rtPickTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un Pokémon de tus saves'**
+  String get rtPickTitle;
+
+  /// No description provided for @rtPickSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre, apodo o entrenador'**
+  String get rtPickSearch;
+
+  /// No description provided for @rtPickNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay Pokémon con guía de cintas que puedas añadir.'**
+  String get rtPickNone;
+
+  /// No description provided for @rtTrack.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir'**
+  String get rtTrack;
+
+  /// No description provided for @rtTrackIts.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir sus cintas'**
+  String get rtTrackIts;
+
+  /// No description provided for @rtTracking.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiendo'**
+  String get rtTracking;
+
+  /// No description provided for @rtStop.
+  ///
+  /// In es, this message translates to:
+  /// **'Dejar de seguir'**
+  String get rtStop;
+
+  /// No description provided for @rtStopped.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya no sigues este Pokémon.'**
+  String get rtStopped;
+
+  /// No description provided for @rtAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora sigues este Pokémon.'**
+  String get rtAdded;
+
+  /// No description provided for @rtSaveFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar el seguimiento:'**
+  String get rtSaveFailed;
+
+  /// No description provided for @rtNoFolder.
+  ///
+  /// In es, this message translates to:
+  /// **'El seguimiento se guarda en la carpeta del Arca y aún no hay ninguna elegida. Elígela en Ajustes.'**
+  String get rtNoFolder;
+
+  /// No description provided for @rtWhere.
+  ///
+  /// In es, this message translates to:
+  /// **'Se guarda en {path}'**
+  String rtWhere(String path);
+
+  /// No description provided for @rtNow.
+  ///
+  /// In es, this message translates to:
+  /// **'{game} · {place}'**
+  String rtNow(String game, String place);
+
+  /// No description provided for @rtProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'{have} de {possible} cintas posibles · {percent} %'**
+  String rtProgress(int have, int possible, int percent);
+
+  /// No description provided for @rtNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente: {ribbon}'**
+  String rtNext(String ribbon);
+
+  /// No description provided for @rtNextAt.
+  ///
+  /// In es, this message translates to:
+  /// **'en {game}'**
+  String rtNextAt(String game);
+
+  /// No description provided for @rtDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya tiene todas las cintas que aún puede ganar.'**
+  String get rtDone;
+
+  /// No description provided for @rtNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontrado en tus saves'**
+  String get rtNotFound;
+
+  /// No description provided for @rtNotFoundHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Sigue en tu lista; reaparecerá cuando vuelva a estar en alguno de tus saves.'**
+  String get rtNotFoundHint;
+
+  /// No description provided for @rtTabGrid.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuadrícula'**
+  String get rtTabGrid;
+
+  /// No description provided for @rtTabRoute.
+  ///
+  /// In es, this message translates to:
+  /// **'Ruta'**
+  String get rtTabRoute;
+
+  /// No description provided for @rtGen.
+  ///
+  /// In es, this message translates to:
+  /// **'Generación {n}'**
+  String rtGen(int n);
+
+  /// No description provided for @rtHas.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiene'**
+  String get rtHas;
+
+  /// No description provided for @rtMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Le falta'**
+  String get rtMissing;
+
+  /// No description provided for @rtImpossible.
+  ///
+  /// In es, this message translates to:
+  /// **'Imposible'**
+  String get rtImpossible;
+
+  /// No description provided for @rtLegend.
+  ///
+  /// In es, this message translates to:
+  /// **'{have} tiene · {missing} faltan · {impossible} imposibles'**
+  String rtLegend(int have, int missing, int impossible);
+
+  /// No description provided for @rtReasonEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo en eventos o repartos.'**
+  String get rtReasonEvent;
+
+  /// No description provided for @rtReasonClosed.
+  ///
+  /// In es, this message translates to:
+  /// **'Dependía de un servicio en línea ya cerrado.'**
+  String get rtReasonClosed;
+
+  /// No description provided for @rtReasonUnreachable.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo en {games}, adonde ya no puede ir.'**
+  String rtReasonUnreachable(String games);
+
+  /// No description provided for @rtHere.
+  ///
+  /// In es, this message translates to:
+  /// **'Está aquí'**
+  String get rtHere;
+
+  /// No description provided for @rtPassed.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya pasó'**
+  String get rtPassed;
+
+  /// No description provided for @rtEarnedHere.
+  ///
+  /// In es, this message translates to:
+  /// **'{have} de {possible} cintas aquí'**
+  String rtEarnedHere(int have, int possible);
+
+  /// No description provided for @rtThen.
+  ///
+  /// In es, this message translates to:
+  /// **'Para seguir: {link}'**
+  String rtThen(String link);
+
+  /// No description provided for @rtLinkPalPark.
+  ///
+  /// In es, this message translates to:
+  /// **'Parque Compi (solo ida)'**
+  String get rtLinkPalPark;
+
+  /// No description provided for @rtLinkPokeTransfer.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokétransfer (solo ida)'**
+  String get rtLinkPokeTransfer;
+
+  /// No description provided for @rtLinkBank.
+  ///
+  /// In es, this message translates to:
+  /// **'Poké Transporter y Banco (solo ida)'**
+  String get rtLinkBank;
+
+  /// No description provided for @rtLinkBankToHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Del Banco a HOME (solo ida)'**
+  String get rtLinkBankToHome;
+
+  /// No description provided for @rtLinkVc.
+  ///
+  /// In es, this message translates to:
+  /// **'Poké Transporter desde Consola Virtual (solo ida)'**
+  String get rtLinkVc;
+
+  /// No description provided for @rtLinkOneWayHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokémon HOME (solo ida)'**
+  String get rtLinkOneWayHome;
+
+  /// No description provided for @rtLinkHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokémon HOME (ida y vuelta)'**
+  String get rtLinkHome;
+
+  /// No description provided for @rtLinkTrade.
+  ///
+  /// In es, this message translates to:
+  /// **'Intercambio (ida y vuelta)'**
+  String get rtLinkTrade;
 }
 
 class _AppLocalizationsDelegate

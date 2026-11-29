@@ -103,6 +103,17 @@ En Android (emulador):
 * **Compartir**: copia la guía como **texto para foros** o guárdala como
   **imagen** (cabecera y ruta).
 
+## Mi seguimiento
+
+**Ribbon Hunter → Mi seguimiento** sigue las cintas de *tus* Pokémon.
+
+- **Añadir**: «Añadir de mis saves» abre un buscador (nombre, apodo o entrenador) con los Pokémon de la última copia de cada save; pulsa **Seguir**. También hay un botón **Seguir sus cintas** en «Tus ejemplares» de cada guía.
+- **Lista**: una tarjeta por Pokémon con su sitio actual (juego · caja o equipo), la barra «N de M cintas posibles» y **Siguiente: cinta**, con el juego donde conseguirla (la primera pendiente en el juego más antiguo al que aún puede ir).
+- **Detalle**: pestaña **Cuadrícula** (cintas por generación: las que tiene en verde, las que le faltan en gris y las imposibles tachadas con el motivo: solo eventos, servicio cerrado o juegos a los que ya no puede volver) y pestaña **Ruta** (juegos del más antiguo al más nuevo, dónde está ahora, los ya pasados, cintas ganadas en cada uno y cómo seguir: Parque Compi, Pokétransfer, Banco, HOME). **Dejar de seguir** lo quita de la lista.
+- **Tras una transferencia**: el Pokémon se reconoce por su constante de cifrado (o PID) y su TID/SID, así que el seguimiento continúa y el progreso se actualiza solo cuando se vuelven a leer tus saves. Si ya no está en ningún save aparece «No encontrado en tus saves»; no se borra.
+- **Dónde se guarda**: `RibbonHunter/Tracking/tracking.json` dentro de la carpeta del Arca (un JSON legible con `schemaVersion`). El Arca no lo trata como partida. Sin carpeta del Arca, la pantalla lo explica y te lleva a Ajustes para elegirla.
+
+
 ## Metodología
 
 ### 1. Tabla de cintas

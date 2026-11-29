@@ -9,6 +9,16 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
+## [Unreleased]
+
+### Added
+- Ribbon Hunter → **My tracking**: follow the ribbons of your own Pokémon. Each card shows where it is now, a progress bar ("N of M possible ribbons") and the next ribbon with where to get it. Add Pokémon from your saves (searchable picker or the "Track its ribbons" button in a guide's specimens). The detail has a **Grid** tab (has / missing / impossible with the reason) and a **Route** tab (games from oldest to newest, "it's here", passed games, ribbons per game and how to move on).
+- The same Pokémon is recognised after transfers (encryption constant/PID + TID/SID), so tracking continues when it moves to another save of the Ark. If it is in no save, it is marked "not found" and kept.
+- The list is stored in the Ark under `RibbonHunter/Tracking/` (one JSON with `schemaVersion`); the scanner and health checks ignore that folder and it travels with the Ark when you move it.
+
+### Changed
+- Dex scan cache format bumped (each specimen now carries its stable key); saves are rescanned once.
+
 ## [2.1.2] — 2026-11-29
 
 ### Fixed

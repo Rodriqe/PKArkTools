@@ -9,6 +9,16 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
+## [Unreleased]
+
+### Añadido
+- Ribbon Hunter → **Mi seguimiento**: sigue las cintas de tus propios Pokémon. Cada tarjeta muestra dónde está ahora, una barra de progreso («N de M cintas posibles») y la siguiente cinta con dónde conseguirla. Añade Pokémon de tus saves (selector con búsqueda o el botón «Seguir sus cintas» en los ejemplares de una guía). El detalle tiene la pestaña **Cuadrícula** (tiene / falta / imposible con el motivo) y la pestaña **Ruta** (juegos del más antiguo al más nuevo, «está aquí», juegos ya pasados, cintas por juego y cómo seguir).
+- El mismo Pokémon se reconoce tras las transferencias (constante de cifrado/PID + TID/SID): el seguimiento continúa cuando pasa a otro save del Arca. Si no está en ningún save, se marca «no encontrado» y se conserva.
+- La lista se guarda en el Arca, en `RibbonHunter/Tracking/` (un JSON con `schemaVersion`); el escáner y las comprobaciones de salud ignoran esa carpeta y viaja con el Arca al moverla.
+
+### Cambiado
+- Cambia el formato de la caché de escaneos de la Dex (cada ejemplar lleva su clave estable): los saves se reescanean una vez.
+
 ## [2.1.2] — 2026-11-29
 
 ### Corregido

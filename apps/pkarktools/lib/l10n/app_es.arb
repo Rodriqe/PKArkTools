@@ -3530,5 +3530,139 @@
   "compSave": "Guardar",
   "compRemoveMember": "Quitar",
   "compNewMember": "Nuevo",
-  "compAddMember": "Añadir Pokémon"
+  "compAddMember": "Añadir Pokémon",
+  "rtEntryTitle": "Mi seguimiento",
+  "rtEntrySub": "Sigue las cintas de tus propios Pokémon, aunque cambien de partida.",
+  "rtTitle": "Mi seguimiento de cintas",
+  "rtEmpty": "Aún no sigues ningún Pokémon. Añade uno de tus saves y verás qué cinta le toca y dónde conseguirla.",
+  "rtAdd": "Añadir de mis saves",
+  "rtPickTitle": "Elige un Pokémon de tus saves",
+  "rtPickSearch": "Buscar por nombre, apodo o entrenador",
+  "rtPickNone": "No hay Pokémon con guía de cintas que puedas añadir.",
+  "rtTrack": "Seguir",
+  "rtTrackIts": "Seguir sus cintas",
+  "rtTracking": "Siguiendo",
+  "rtStop": "Dejar de seguir",
+  "rtStopped": "Ya no sigues este Pokémon.",
+  "rtAdded": "Ahora sigues este Pokémon.",
+  "rtSaveFailed": "No se pudo guardar el seguimiento:",
+  "rtNoFolder": "El seguimiento se guarda en la carpeta del Arca y aún no hay ninguna elegida. Elígela en Ajustes.",
+  "rtWhere": "Se guarda en {path}",
+  "@rtWhere": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "rtNow": "{game} · {place}",
+  "@rtNow": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "rtProgress": "{have} de {possible} cintas posibles · {percent} %",
+  "@rtProgress": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "possible": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "rtNext": "Siguiente: {ribbon}",
+  "@rtNext": {
+    "placeholders": {
+      "ribbon": {
+        "type": "String"
+      }
+    }
+  },
+  "rtNextAt": "en {game}",
+  "@rtNextAt": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "rtDone": "Ya tiene todas las cintas que aún puede ganar.",
+  "rtNotFound": "No encontrado en tus saves",
+  "rtNotFoundHint": "Sigue en tu lista; reaparecerá cuando vuelva a estar en alguno de tus saves.",
+  "rtTabGrid": "Cuadrícula",
+  "rtTabRoute": "Ruta",
+  "rtGen": "Generación {n}",
+  "@rtGen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rtHas": "Tiene",
+  "rtMissing": "Le falta",
+  "rtImpossible": "Imposible",
+  "rtLegend": "{have} tiene · {missing} faltan · {impossible} imposibles",
+  "@rtLegend": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      },
+      "impossible": {
+        "type": "int"
+      }
+    }
+  },
+  "rtReasonEvent": "Solo en eventos o repartos.",
+  "rtReasonClosed": "Dependía de un servicio en línea ya cerrado.",
+  "rtReasonUnreachable": "Solo en {games}, adonde ya no puede ir.",
+  "@rtReasonUnreachable": {
+    "placeholders": {
+      "games": {
+        "type": "String"
+      }
+    }
+  },
+  "rtHere": "Está aquí",
+  "rtPassed": "Ya pasó",
+  "rtEarnedHere": "{have} de {possible} cintas aquí",
+  "@rtEarnedHere": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "possible": {
+        "type": "int"
+      }
+    }
+  },
+  "rtThen": "Para seguir: {link}",
+  "@rtThen": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "rtLinkPalPark": "Parque Compi (solo ida)",
+  "rtLinkPokeTransfer": "Pokétransfer (solo ida)",
+  "rtLinkBank": "Poké Transporter y Banco (solo ida)",
+  "rtLinkBankToHome": "Del Banco a HOME (solo ida)",
+  "rtLinkVc": "Poké Transporter desde Consola Virtual (solo ida)",
+  "rtLinkOneWayHome": "Pokémon HOME (solo ida)",
+  "rtLinkHome": "Pokémon HOME (ida y vuelta)",
+  "rtLinkTrade": "Intercambio (ida y vuelta)"
 }

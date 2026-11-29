@@ -4817,4 +4817,167 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get compAddMember => 'Añadir Pokémon';
+
+  @override
+  String get rtEntryTitle => 'Mi seguimiento';
+
+  @override
+  String get rtEntrySub =>
+      'Sigue las cintas de tus propios Pokémon, aunque cambien de partida.';
+
+  @override
+  String get rtTitle => 'Mi seguimiento de cintas';
+
+  @override
+  String get rtEmpty =>
+      'Aún no sigues ningún Pokémon. Añade uno de tus saves y verás qué cinta le toca y dónde conseguirla.';
+
+  @override
+  String get rtAdd => 'Añadir de mis saves';
+
+  @override
+  String get rtPickTitle => 'Elige un Pokémon de tus saves';
+
+  @override
+  String get rtPickSearch => 'Buscar por nombre, apodo o entrenador';
+
+  @override
+  String get rtPickNone =>
+      'No hay Pokémon con guía de cintas que puedas añadir.';
+
+  @override
+  String get rtTrack => 'Seguir';
+
+  @override
+  String get rtTrackIts => 'Seguir sus cintas';
+
+  @override
+  String get rtTracking => 'Siguiendo';
+
+  @override
+  String get rtStop => 'Dejar de seguir';
+
+  @override
+  String get rtStopped => 'Ya no sigues este Pokémon.';
+
+  @override
+  String get rtAdded => 'Ahora sigues este Pokémon.';
+
+  @override
+  String get rtSaveFailed => 'No se pudo guardar el seguimiento:';
+
+  @override
+  String get rtNoFolder =>
+      'El seguimiento se guarda en la carpeta del Arca y aún no hay ninguna elegida. Elígela en Ajustes.';
+
+  @override
+  String rtWhere(String path) {
+    return 'Se guarda en $path';
+  }
+
+  @override
+  String rtNow(String game, String place) {
+    return '$game · $place';
+  }
+
+  @override
+  String rtProgress(int have, int possible, int percent) {
+    return '$have de $possible cintas posibles · $percent %';
+  }
+
+  @override
+  String rtNext(String ribbon) {
+    return 'Siguiente: $ribbon';
+  }
+
+  @override
+  String rtNextAt(String game) {
+    return 'en $game';
+  }
+
+  @override
+  String get rtDone => 'Ya tiene todas las cintas que aún puede ganar.';
+
+  @override
+  String get rtNotFound => 'No encontrado en tus saves';
+
+  @override
+  String get rtNotFoundHint =>
+      'Sigue en tu lista; reaparecerá cuando vuelva a estar en alguno de tus saves.';
+
+  @override
+  String get rtTabGrid => 'Cuadrícula';
+
+  @override
+  String get rtTabRoute => 'Ruta';
+
+  @override
+  String rtGen(int n) {
+    return 'Generación $n';
+  }
+
+  @override
+  String get rtHas => 'Tiene';
+
+  @override
+  String get rtMissing => 'Le falta';
+
+  @override
+  String get rtImpossible => 'Imposible';
+
+  @override
+  String rtLegend(int have, int missing, int impossible) {
+    return '$have tiene · $missing faltan · $impossible imposibles';
+  }
+
+  @override
+  String get rtReasonEvent => 'Solo en eventos o repartos.';
+
+  @override
+  String get rtReasonClosed => 'Dependía de un servicio en línea ya cerrado.';
+
+  @override
+  String rtReasonUnreachable(String games) {
+    return 'Solo en $games, adonde ya no puede ir.';
+  }
+
+  @override
+  String get rtHere => 'Está aquí';
+
+  @override
+  String get rtPassed => 'Ya pasó';
+
+  @override
+  String rtEarnedHere(int have, int possible) {
+    return '$have de $possible cintas aquí';
+  }
+
+  @override
+  String rtThen(String link) {
+    return 'Para seguir: $link';
+  }
+
+  @override
+  String get rtLinkPalPark => 'Parque Compi (solo ida)';
+
+  @override
+  String get rtLinkPokeTransfer => 'Pokétransfer (solo ida)';
+
+  @override
+  String get rtLinkBank => 'Poké Transporter y Banco (solo ida)';
+
+  @override
+  String get rtLinkBankToHome => 'Del Banco a HOME (solo ida)';
+
+  @override
+  String get rtLinkVc => 'Poké Transporter desde Consola Virtual (solo ida)';
+
+  @override
+  String get rtLinkOneWayHome => 'Pokémon HOME (solo ida)';
+
+  @override
+  String get rtLinkHome => 'Pokémon HOME (ida y vuelta)';
+
+  @override
+  String get rtLinkTrade => 'Intercambio (ida y vuelta)';
 }

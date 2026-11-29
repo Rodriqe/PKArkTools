@@ -17,6 +17,7 @@ import 'ui/dex/dex_screen.dart';
 import 'ui/dex/dex_species_screen.dart';
 import 'ui/onboarding/onboarding_screen.dart';
 import 'ui/ribbons/ribbon_hunter_screen.dart';
+import 'ui/ribbons/ribbon_tracking_screen.dart';
 import 'ui/settings/settings_screen.dart';
 import 'ui/shell.dart';
 import 'ui/competitive/competitive_screen.dart';
@@ -103,6 +104,19 @@ GoRouter buildRouter({String initialLocation = '/arca', ValueNotifier<ArcaSetup>
                 builder: (_, _) => const RibbonHunterScreen(),
                 routes: [
                   GoRoute(path: 'top', redirect: (_, _) => '/cintas/ranking'),
+                  GoRoute(
+                    path: 'seguimiento',
+                    builder: (_, _) => const RibbonTrackingScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':key',
+                        builder: (_, state) => RibbonTrackingDetail(
+                          key: ValueKey(state.uri.toString()),
+                          trackKey: state.pathParameters['key']!,
+                        ),
+                      ),
+                    ],
+                  ),
                   GoRoute(
                     path: 'ranking',
                     builder: (_, _) => const RibbonRankingScreen(),

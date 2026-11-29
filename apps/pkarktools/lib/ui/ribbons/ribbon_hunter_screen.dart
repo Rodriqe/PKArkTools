@@ -15,6 +15,7 @@ import '../common/format.dart';
 import '../common/game_icons.dart';
 import '../dex/dex_text.dart';
 import '../dex/dex_tile.dart';
+import 'ribbon_tracking_screen.dart';
 
 /// Ruta de la guía de una especie/forma.
 String ribbonGuidePath(int species, int form) => '/cintas/guia/$species${form == 0 ? '' : '?forma=$form'}';
@@ -160,6 +161,23 @@ class _RibbonHunterScreenState extends State<RibbonHunterScreen> {
                     ),
                   ),
                 ),
+                if (_query.trim().isEmpty)
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(pad, 14, pad, 0),
+                    sliver: SliverToBoxAdapter(
+                      child: Card(
+                        margin: EdgeInsets.zero,
+                        child: ListTile(
+                          key: const ValueKey('rm-tracking-entry'),
+                          leading: Icon(Icons.flag_rounded, color: context.colors.primary),
+                          title: Text(l10n.rtEntryTitle),
+                          subtitle: Text(l10n.rtEntrySub),
+                          trailing: const Icon(Icons.chevron_right_rounded),
+                          onTap: () => context.go('/cintas/seguimiento'),
+                        ),
+                      ),
+                    ),
+                  ),
                 if (_query.trim().isNotEmpty) ...[
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(pad, 12, pad, 6),
@@ -1452,7 +1470,9 @@ class _YourSpecimens extends ConsumerWidget {
                         childrenPadding: const EdgeInsets.only(bottom: 10),
                         expandedCrossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Align(alignment: Alignment.centerLeft, child: TrackRibbonsButton(specimen: p)),
                           if (missing.isNotEmpty) ...[
+                            const SizedBox(height: 10),
                             Text(l10n.rmMissingTitle(missing.length), style: context.text.labelLarge),
                             const SizedBox(height: 6),
                             Wrap(

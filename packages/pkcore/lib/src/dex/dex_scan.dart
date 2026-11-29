@@ -5,6 +5,7 @@ import '../detect/save_detector.dart';
 import '../edit/save_editor.dart';
 import '../model/game.dart';
 import '../model/save.dart';
+import '../legal/ribbon_tracking.dart';
 import '../legal/ribbons.dart';
 import '../pkm/pkm.dart';
 import 'special_forms.dart';
@@ -23,6 +24,7 @@ class DexSpecimen {
     this.heldItem = 0,
     this.nickname,
     this.ribbons = const [],
+    this.key,
   });
 
   final int species;
@@ -45,6 +47,9 @@ class DexSpecimen {
   /// Cintas y marcas que tiene (claves de PKHeX, p. ej. `RibbonChampionKalos`).
   final List<String> ribbons;
 
+  /// Clave estable del ejemplar entre partidas (ver `RibbonTracking.keyOf`), si se pudo calcular.
+  final String? key;
+
   bool get inParty => box < 0;
 
   List<Object?> toJson() => [
@@ -55,8 +60,9 @@ class DexSpecimen {
         box,
         slot,
         heldItem,
-        if (nickname != null || ribbons.isNotEmpty) nickname,
-        if (ribbons.isNotEmpty) ribbons.map((k) => k.replaceFirst('Ribbon', '')).join(' '),
+        if (nickname != null || ribbons.isNotEmpty || key != null) nickname,
+        if (ribbons.isNotEmpty || key != null) ribbons.map((k) => k.replaceFirst('Ribbon', '')).join(' '),
+        if (key != null) key,
       ];
 
   static DexSpecimen fromJson(List<dynamic> j) {
@@ -73,6 +79,7 @@ class DexSpecimen {
       heldItem: j[6] as int,
       nickname: j.length > 7 ? j[7] as String? : null,
       ribbons: j.length > 8 ? [for (final k in (j[8] as String).split(' ')) if (k.isNotEmpty) 'Ribbon$k'] : const [],
+      key: j.length > 9 ? j[9] as String? : null,
     );
   }
 
@@ -99,7 +106,7 @@ class SaveDexScan {
   });
 
   /// Versión del formato de caché: si cambia, se recalcula.
-  static const int formatVersion = 2; // 2: cintas de cada ejemplar
+  static const int formatVersion = 3; // 2: cintas de cada ejemplar; 3: clave estable del ejemplar
 
   final GameVersion game;
   final int? versionId;
@@ -148,6 +155,7 @@ class SaveDexScan {
           heldItem: pk.heldItem,
           nickname: nick,
           ribbons: _ribbons(pk),
+          key: RibbonTracking.keyOf(pk),
         ));
       } catch (_) {}
     }

@@ -85,7 +85,9 @@ class FileSources {
     final segments = relPath.split(RegExp(r'[/\\]'));
     return ArcaLayout.managedSave.hasMatch(segments.last) ||
         segments.contains(ArcaLayout.quarantineDir) ||
-        (segments.length > 1 && segments.contains(ArcaLayout.competitiveDir) && segments.last.endsWith('.json'));
+        (segments.length > 1 &&
+            (segments.contains(ArcaLayout.competitiveDir) || segments.contains(ArcaLayout.ribbonHunterDir)) &&
+            segments.last.endsWith('.json'));
   }
 
   Future<List<PickedSave>> pickFiles() async {

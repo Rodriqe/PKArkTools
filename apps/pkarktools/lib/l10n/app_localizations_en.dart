@@ -4782,4 +4782,167 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compAddMember => 'Add Pokémon';
+
+  @override
+  String get rtEntryTitle => 'My tracking';
+
+  @override
+  String get rtEntrySub =>
+      'Follow the ribbons of your own Pokémon, even as they move between saves.';
+
+  @override
+  String get rtTitle => 'My ribbon tracking';
+
+  @override
+  String get rtEmpty =>
+      'You\'re not tracking any Pokémon yet. Add one from your saves to see which ribbon is next and where to get it.';
+
+  @override
+  String get rtAdd => 'Add from my saves';
+
+  @override
+  String get rtPickTitle => 'Pick a Pokémon from your saves';
+
+  @override
+  String get rtPickSearch => 'Search by name, nickname or trainer';
+
+  @override
+  String get rtPickNone =>
+      'There are no Pokémon with a ribbon guide left to add.';
+
+  @override
+  String get rtTrack => 'Track';
+
+  @override
+  String get rtTrackIts => 'Track its ribbons';
+
+  @override
+  String get rtTracking => 'Tracking';
+
+  @override
+  String get rtStop => 'Stop tracking';
+
+  @override
+  String get rtStopped => 'You\'re no longer tracking this Pokémon.';
+
+  @override
+  String get rtAdded => 'You\'re now tracking this Pokémon.';
+
+  @override
+  String get rtSaveFailed => 'Couldn\'t save the tracking:';
+
+  @override
+  String get rtNoFolder =>
+      'Tracking is stored in the Ark folder and none is chosen yet. Choose it in Settings.';
+
+  @override
+  String rtWhere(String path) {
+    return 'Stored in $path';
+  }
+
+  @override
+  String rtNow(String game, String place) {
+    return '$game · $place';
+  }
+
+  @override
+  String rtProgress(int have, int possible, int percent) {
+    return '$have of $possible possible ribbons · $percent%';
+  }
+
+  @override
+  String rtNext(String ribbon) {
+    return 'Next: $ribbon';
+  }
+
+  @override
+  String rtNextAt(String game) {
+    return 'in $game';
+  }
+
+  @override
+  String get rtDone => 'It already has every ribbon it can still earn.';
+
+  @override
+  String get rtNotFound => 'Not found in your saves';
+
+  @override
+  String get rtNotFoundHint =>
+      'It stays on your list and will show up again when it\'s back in one of your saves.';
+
+  @override
+  String get rtTabGrid => 'Grid';
+
+  @override
+  String get rtTabRoute => 'Route';
+
+  @override
+  String rtGen(int n) {
+    return 'Generation $n';
+  }
+
+  @override
+  String get rtHas => 'Has';
+
+  @override
+  String get rtMissing => 'Missing';
+
+  @override
+  String get rtImpossible => 'Impossible';
+
+  @override
+  String rtLegend(int have, int missing, int impossible) {
+    return '$have have · $missing missing · $impossible impossible';
+  }
+
+  @override
+  String get rtReasonEvent => 'Event or distribution only.';
+
+  @override
+  String get rtReasonClosed => 'Needed an online service that has shut down.';
+
+  @override
+  String rtReasonUnreachable(String games) {
+    return 'Only in $games, which it can no longer reach.';
+  }
+
+  @override
+  String get rtHere => 'It\'s here';
+
+  @override
+  String get rtPassed => 'Passed';
+
+  @override
+  String rtEarnedHere(int have, int possible) {
+    return '$have of $possible ribbons here';
+  }
+
+  @override
+  String rtThen(String link) {
+    return 'To move on: $link';
+  }
+
+  @override
+  String get rtLinkPalPark => 'Pal Park (one way)';
+
+  @override
+  String get rtLinkPokeTransfer => 'Poké Transfer (one way)';
+
+  @override
+  String get rtLinkBank => 'Poké Transporter and Bank (one way)';
+
+  @override
+  String get rtLinkBankToHome => 'Bank to HOME (one way)';
+
+  @override
+  String get rtLinkVc => 'Poké Transporter from Virtual Console (one way)';
+
+  @override
+  String get rtLinkOneWayHome => 'Pokémon HOME (one way)';
+
+  @override
+  String get rtLinkHome => 'Pokémon HOME (both ways)';
+
+  @override
+  String get rtLinkTrade => 'Trade (both ways)';
 }

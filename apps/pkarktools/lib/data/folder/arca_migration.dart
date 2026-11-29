@@ -146,7 +146,7 @@ abstract final class ArcaMigration {
     }
     // Los equipos de Competitivo viajan con el Arca (uno existente con el
     // mismo nombre en el destino no se pisa).
-    for (final rel in await from.listFiles(ArcaLayout.teamsDir)) {
+    for (final rel in [...await from.listFiles(ArcaLayout.teamsDir), ...await from.listFiles(ArcaLayout.trackingDir)]) {
       try {
         final bytes = await from.read(rel);
         if (!await to.exists(rel)) await to.writeNew(rel, bytes);
