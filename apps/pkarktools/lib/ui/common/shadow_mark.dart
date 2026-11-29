@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:pkcore/pkcore.dart';
 
 import '../../theme/app_theme.dart';
 import 'event_mark.dart';
 import 'format.dart';
+import 'species_avatar.dart';
 
 /// Marca de Pokémon oscuro (Colosseum / XD): solo lectura para la interfaz.
 ///
@@ -189,23 +192,44 @@ class ShadowHeartProgress extends StatelessWidget {
 Color? slotMarkColor(BuildContext context, {required bool shadow, required bool event}) =>
     shadow ? ShadowMark.color(context) : (event ? EventMark.color(context) : null);
 
-/// Insignias de evento (arriba a la derecha) y oscuro (abajo a la derecha) en
-/// las esquinas de un avatar de [avatar] dp, del mismo tamaño que la de
-/// variocolor (arriba a la izquierda, 36 %) y siempre dentro de sus límites.
-/// Va dentro de un Stack.
+/// Insignias de un hueco sobre las esquinas de la tesela de color de [avatar] dp:
+/// variocolor arriba a la izquierda, evento arriba a la derecha y oscuro abajo a
+/// la derecha, todas de [badgeOf] dp y con el CENTRO sobre la esquina redondeada
+/// de la tesela ([cornerOf]: el punto del arco a 45°), con media insignia fuera,
+/// así no tapan el sprite.
+///
+/// Ocupa un cuadrado de [extentOf] dp centrado sobre la tesela; va dentro de un
+/// Stack centrado.
 class SlotMarkBadges extends StatelessWidget {
-  const SlotMarkBadges({super.key, required this.avatar, this.shadow = false, this.event});
+  const SlotMarkBadges({super.key, required this.avatar, this.shiny = false, this.shadow = false, this.event});
   final double avatar;
+  final bool shiny;
   final bool shadow;
   final String? event;
 
+  /// Lado de cada insignia (36 % de la tesela).
+  static double badgeOf(double avatar) => avatar * 0.36;
+
+  /// Distancia (en x y en y) de la esquina del rectángulo de la tesela al punto
+  /// de su esquina redondeada (radio 30 % de [SpeciesAvatar]) a 45°.
+  static double cornerOf(double avatar) => avatar * 0.3 * (1 - 1 / math.sqrt2);
+
+  /// Lo que sobresale cada insignia del rectángulo de la tesela.
+  static double outsetOf(double avatar) => badgeOf(avatar) / 2 - cornerOf(avatar);
+
+  /// Lado del cuadrado que ocupa: tesela + lo que sobresalen las insignias.
+  static double extentOf(double avatar) => avatar + 2 * outsetOf(avatar);
+
+  /// Tesela más grande cuyas insignias caben enteras en una celda de [cell] dp.
+  static double avatarFor(double cell) => cell / extentOf(1);
+
   @override
   Widget build(BuildContext context) {
-    if (!shadow && event == null) return const SizedBox.shrink();
-    final b = avatar * 0.36;
+    final b = badgeOf(avatar);
     return SizedBox.square(
-      dimension: avatar,
+      dimension: extentOf(avatar),
       child: Stack(clipBehavior: Clip.none, children: [
+        if (shiny) Positioned(left: 0, top: 0, child: ShinyBadge(size: b)),
         if (event != null) Positioned(right: 0, top: 0, child: EventBadge(name: event!, size: b)),
         if (shadow) Positioned(right: 0, bottom: 0, child: ShadowBadge(size: b)),
       ]),

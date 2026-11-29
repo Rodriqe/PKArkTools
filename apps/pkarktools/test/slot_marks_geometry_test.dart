@@ -6,8 +6,9 @@ import 'package:pkarktools/theme/app_theme.dart';
 import 'package:pkarktools/ui/common/shadow_mark.dart';
 import 'package:pkarktools/ui/common/species_avatar.dart';
 
-/// Insignias de evento / oscuro / variocolor en un hueco: mismo tamaño, esquinas
-/// distintas, dentro del avatar y sin solaparse (temas claro y oscuro, 64 y 52 dp).
+/// Insignias de evento / oscuro / variocolor en un hueco: mismo tamaño, con el centro
+/// en su esquina de la tesela (variocolor arriba-izq., evento arriba-der., oscuro
+/// abajo-der.), enteras dentro de la zona de insignias y sin solaparse.
 void main() {
   Widget app(ThemeData theme, double avatar, {bool shiny = false, bool shadow = false, String? event}) => ProviderScope(
         child: MaterialApp(
@@ -18,8 +19,8 @@ void main() {
           home: Scaffold(
             body: Center(
               child: Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
-                SpeciesAvatar(species: 25, shiny: shiny, size: avatar),
-                SlotMarkBadges(avatar: avatar, shadow: shadow, event: event),
+                SpeciesAvatar(species: 25, shiny: shiny, size: avatar, shinyBadge: false),
+                SlotMarkBadges(avatar: avatar, shiny: shiny, shadow: shadow, event: event),
               ]),
             ),
           ),
@@ -47,8 +48,11 @@ void main() {
           expect(event != null, e.value.event != null);
           expect(shadow != null, e.value.shadow);
           final all = [?shiny, ?event, ?shadow];
+          final zone = t.getRect(find.byType(SlotMarkBadges));
+          expect(zone.center, av.center);
+          expect(zone.width, closeTo(SlotMarkBadges.extentOf(avatar), 0.01));
           for (final b in all) {
-            expect(av.contains(b.topLeft) && av.contains(b.bottomRight - const Offset(.01, .01)), isTrue, reason: 'badge inside avatar');
+            expect(zone.inflate(0.01).contains(b.topLeft) && zone.inflate(0.01).contains(b.bottomRight), isTrue, reason: 'badge inside zone');
             expect(b.width, closeTo(avatar * 0.36, 0.01));
             expect(b.height, b.width);
           }
@@ -57,18 +61,18 @@ void main() {
               expect(all[i].overlaps(all[j]), isFalse, reason: 'badges overlap');
             }
           }
-          if (event != null) {
-            expect(event.right, av.right);
-            expect(event.top, av.top);
+          // Centro de cada insignia sobre la esquina redondeada de la tesela (punto del arco a 45°).
+          final k = SlotMarkBadges.cornerOf(avatar);
+          if (shiny != null) expect((shiny.center - (av.topLeft + Offset(k, k))).distance, lessThan(0.01));
+          if (event != null) expect((event.center - (av.topRight + Offset(-k, k))).distance, lessThan(0.01));
+          if (shadow != null) expect((shadow.center - (av.bottomRight + Offset(-k, -k))).distance, lessThan(0.01));
+          // Media insignia (o más) queda fuera de la tesela: el centro está sobre su arista redondeada.
+          final rad = avatar * 0.3;
+          for (final (b, c) in [(shiny, av.topLeft + Offset(rad, rad)), (event, av.topRight + Offset(-rad, rad)), (shadow, av.bottomRight + Offset(-rad, -rad))]) {
+            if (b != null) expect(((b.center - c).distance - rad).abs(), lessThan(0.01), reason: 'centre on the rounded corner');
           }
-          if (shadow != null) {
-            expect(shadow.right, av.right);
-            expect(shadow.bottom, av.bottom);
-          }
-          if (shiny != null) {
-            expect(shiny.left, av.left);
-            expect(shiny.top, av.top);
-          }
+          // La tesela no lleva la insignia propia de variocolor (la pone SlotMarkBadges).
+          expect(find.descendant(of: find.byType(SpeciesAvatar), matching: find.byKey(const ValueKey('shiny-badge'))), findsNothing);
         });
       }
     }

@@ -434,6 +434,11 @@ class _PartyGridState extends State<PartyGrid> {
 }
 
 class _PartyTile extends StatelessWidget {
+  static const _avatar = 52.0;
+
+  /// Lo que sobresalen las insignias de la tesela.
+  static final _out = SlotMarkBadges.outsetOf(_avatar);
+
   const _PartyTile({required this.p, required this.hover, required this.warnings, required this.onTap, this.shadow = false, this.event});
   final Pkm p;
 
@@ -461,17 +466,20 @@ class _PartyTile extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: onTap,
+        // La zona del avatar incluye lo que sobresalen las insignias (centradas en las
+        // esquinas de la tesela, que se pueden pulsar enteras); el relleno y el hueco se
+        // reducen en lo mismo, así la tesela y el texto quedan donde estaban.
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: EdgeInsets.fromLTRB(14 - _out, 14 - _out, 14, 14 - _out),
           child: Row(children: [
             Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
               SpeciesAvatar(
-                  species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: 52,
-                  mark: slotMarkColor(context, shadow: shadow, event: event != null)),
-              if (warnings > 0) Positioned(left: -5, bottom: -5, child: LegalityDot(count: warnings)),
-              SlotMarkBadges(avatar: 52, shadow: shadow, event: event),
+                  species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: _avatar,
+                  mark: slotMarkColor(context, shadow: shadow, event: event != null), shinyBadge: false),
+              SlotMarkBadges(avatar: _avatar, shiny: p.isShiny, shadow: shadow, event: event),
+              if (warnings > 0) Positioned(left: _out - 5, bottom: _out - 5, child: LegalityDot(count: warnings)),
             ]),
-            const SizedBox(width: 14),
+            SizedBox(width: 14 - _out),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(nick ?? name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleMedium),
@@ -649,6 +657,8 @@ class _BoxBrowserState extends State<BoxBrowser> {
             },
             child: GridView.builder(
             key: ValueKey(box),
+            // Sin recorte: el resplandor de los huecos marcados de los bordes no se corta.
+            clipBehavior: Clip.none,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: cols, mainAxisSpacing: 8, crossAxisSpacing: 8),
@@ -736,7 +746,7 @@ class BoxSlot extends StatelessWidget {
             builder: (context, c) => Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: [
               SpeciesAvatar(
                   species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg,
-                  size: c.maxWidth * 0.86, mark: markColor),
+                  size: SlotMarkBadges.avatarFor(c.maxWidth), mark: markColor, shinyBadge: false),
               if (!p.isEgg && c.maxWidth > 56)
                 Positioned(
                   bottom: 2,
@@ -746,7 +756,8 @@ class BoxSlot extends StatelessWidget {
                     child: Text('${p.level}', style: context.text.labelSmall!.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
                   ),
                 ),
-              SlotMarkBadges(avatar: c.maxWidth * 0.86, shadow: shadow, event: event),
+              // Insignias con el centro en las esquinas de la tesela; caben enteras en la celda.
+              SlotMarkBadges(avatar: SlotMarkBadges.avatarFor(c.maxWidth), shiny: p.isShiny, shadow: shadow, event: event),
               if (warnings > 0) Positioned(left: 0, bottom: 0, child: LegalityDot(count: warnings, size: 14)),
               if (locked) Positioned(left: 0, child: Icon(Icons.lock_rounded, size: 14, color: tokens.muted)),
             ]),

@@ -108,6 +108,31 @@ void main() {
       for (final i in [2, 4]) {
         expect(t.widget<SpeciesAvatar>(find.descendant(of: slots.at(i), matching: find.byType(SpeciesAvatar))).mark, isNull);
       }
+      // Insignias con el centro en la esquina de la tesela, enteras dentro de la celda del
+      // hueco y sin tapar el número de nivel.
+      for (final i in [0, 1, 2, 3]) {
+        final cell = t.getRect(slots.at(i));
+        final card = t.getRect(find.descendant(of: slots.at(i), matching: find.byType(SpeciesAvatar)));
+        final level = t.getRect(find.descendant(of: slots.at(i), matching: find.text('5')));
+        final k = SlotMarkBadges.cornerOf(card.width);
+        for (final (key, corner) in [
+          ('shiny-badge', card.topLeft + Offset(k, k)),
+          ('event-mark', card.topRight + Offset(-k, k)),
+          ('shadow-mark', card.bottomRight + Offset(-k, -k)),
+        ]) {
+          final f = find.descendant(of: slots.at(i), matching: find.byKey(ValueKey(key)));
+          if (f.evaluate().isEmpty) continue;
+          final b = t.getRect(f);
+          expect((b.center - corner).distance, lessThan(0.01), reason: '$key centred on the card corner ($i)');
+          expect(cell.inflate(0.01).contains(b.topLeft) && cell.inflate(0.01).contains(b.bottomRight), isTrue, reason: '$key inside the cell ($i)');
+          expect(b.overlaps(level), isFalse, reason: '$key over the level ($i)');
+        }
+      }
+      expect(find.descendant(of: slots.at(0), matching: find.byKey(const ValueKey('shiny-badge'))), findsNothing);
+      expect(find.descendant(of: slots.at(1), matching: find.byKey(const ValueKey('shiny-badge'))), findsOneWidget);
+      expect(find.descendant(of: slots.at(2), matching: find.byKey(const ValueKey('shiny-badge'))), findsOneWidget);
+      expect(find.byKey(const ValueKey('event-mark')), findsNWidgets(2));
+      expect(find.byKey(const ValueKey('shadow-mark')), findsOneWidget);
     });
 
     testWidgets('PNG / $name', (t) async {

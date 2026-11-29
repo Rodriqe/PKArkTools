@@ -23,7 +23,12 @@ class SpeciesAvatar extends StatelessWidget {
     this.female = false,
     this.game,
     this.mark,
+    this.shinyBadge = true,
   });
+
+  /// Pinta su propia insignia de variocolor (dentro de la tesela). Los huecos de
+  /// caja y del equipo la desactivan y la ponen [SlotMarkBadges] sobre la esquina.
+  final bool shinyBadge;
 
   /// Color de la marca de evento / oscuro: borde de 2 dp sobre la arista de la
   /// tesela de color (mismo rect y radio, sin cambiar tamaño ni contenido) y un
@@ -48,7 +53,6 @@ class SpeciesAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
     // Tipos de la forma en el juego: Decidueye de Hisui es Planta/Lucha.
     final (t1, t2) = SpeciesForms.types(species, form, game);
     final c1 = TypePalette.of(t1);
@@ -140,22 +144,7 @@ class SpeciesAvatar extends StatelessWidget {
               ),
             // Insignia de variocolor DENTRO de los límites del avatar: si sobresale,
             // cualquier padre que recorte (listas, AppBar, safe area) la corta.
-            if (shiny)
-              Positioned(
-                left: 0,
-                top: 0,
-                child: Container(
-                  key: const ValueKey('shiny-badge'),
-                  width: size * 0.36,
-                  height: size * 0.36,
-                  decoration: BoxDecoration(
-                    color: tokens.shiny,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: tokens.base, width: 2),
-                  ),
-                  child: Icon(Icons.auto_awesome, size: size * 0.21, color: const Color(0xFF3A2A00)),
-                ),
-              ),
+            if (shiny && shinyBadge) Positioned(left: 0, top: 0, child: ShinyBadge(size: size * 0.36)),
           ],
         ),
       ),
@@ -170,6 +159,25 @@ class SpeciesAvatar extends StatelessWidget {
     final w = parts.first;
     return w.characters.first.toUpperCase() + (w.length > 1 ? w.characters.elementAt(1).toLowerCase() : '');
   }
+}
+
+/// Insignia de variocolor: destellos dorados sobre círculo dorado (la de siempre).
+class ShinyBadge extends StatelessWidget {
+  const ShinyBadge({super.key, required this.size});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        key: const ValueKey('shiny-badge'),
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: context.tokens.shiny,
+          shape: BoxShape.circle,
+          border: Border.all(color: context.tokens.base, width: 2),
+        ),
+        child: Icon(Icons.auto_awesome, size: size * 0.21 / 0.36, color: const Color(0xFF3A2A00)),
+      );
 }
 
 /// Fondo de la tesela: tipo 1 con profundidad, tipo 2 en la esquina inferior

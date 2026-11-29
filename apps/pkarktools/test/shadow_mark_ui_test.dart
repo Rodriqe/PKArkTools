@@ -6,6 +6,7 @@ import 'package:pkcore/testing.dart';
 import 'package:pkarktools/l10n/app_localizations.dart';
 import 'package:pkarktools/theme/app_theme.dart';
 import 'package:pkarktools/ui/common/shadow_mark.dart';
+import 'package:pkarktools/ui/common/species_avatar.dart';
 import 'package:pkarktools/ui/detail/pokemon_views.dart';
 import 'package:pkarktools/ui/editor/pokemon_editor.dart';
 
@@ -86,6 +87,18 @@ void main() {
       // Vulpix (equipo) y Spheal (caja): insignia y halo; nada más.
       expect(find.byKey(const ValueKey('shadow-mark')), findsNWidgets(2));
       expect(find.byKey(const ValueKey('mark-glow')), findsNWidgets(2));
+      // La insignia queda con el centro en la esquina inferior derecha de su tesela, en el equipo y en la caja.
+      for (final e in find.byKey(const ValueKey('shadow-mark')).evaluate()) {
+        final badge = t.getRect(find.byWidget(e.widget));
+        final stack = find.ancestor(of: find.byWidget(e.widget), matching: find.byType(Stack)).at(1);
+        final card = t.getRect(find.descendant(of: stack, matching: find.byType(SpeciesAvatar)));
+        final k = SlotMarkBadges.cornerOf(card.width);
+        expect((badge.center - (card.bottomRight + Offset(-k, -k))).distance, lessThan(0.01));
+      }
+      // Equipo: la tesela sigue a 14 dp del borde de la tarjeta (la zona de insignias no la mueve).
+      final party = find.ancestor(of: find.byKey(const ValueKey('shadow-mark')).first, matching: find.byType(Material)).first;
+      final partyCard = t.getRect(find.descendant(of: party, matching: find.byType(SpeciesAvatar)));
+      expect(partyCard.left - t.getRect(party).left, closeTo(14, 0.01));
       // La explicación está en el tooltip de la insignia.
       final tips = t.widgetList<Tooltip>(find.ancestor(of: find.byKey(const ValueKey('shadow-mark')), matching: find.byType(Tooltip)));
       expect(tips.map((w) => w.message), everyElement(contains('corazón cerrado')));
