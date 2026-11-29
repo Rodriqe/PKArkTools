@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1417,7 +1416,8 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           'Your $count current backups will be copied to the chosen folder and verified one by one.',
-      one: 'Your current backup will be copied to the chosen folder and verified.',
+      one:
+          'Your current backup will be copied to the chosen folder and verified.',
     );
     return '$_temp0';
   }

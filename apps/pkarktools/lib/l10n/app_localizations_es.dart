@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1541,7 +1540,8 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           '$count archivos omitidos (temporales, parciales o copias de conflicto de la nube).',
-      one: '1 archivo omitido (temporal, parcial o copia de conflicto de la nube).',
+      one:
+          '1 archivo omitido (temporal, parcial o copia de conflicto de la nube).',
     );
     return '$_temp0';
   }
