@@ -278,7 +278,7 @@ void main() {
                   child: IgnorePointer(
                     child: ValueListenableBuilder<(Offset, double)?>(
                       valueListenable: ripple,
-                      builder: (_, r, __) => CustomPaint(painter: _RipplePainter(r)),
+                      builder: (_, r, _) => CustomPaint(painter: _RipplePainter(r)),
                     ),
                   ),
                 ),
@@ -290,9 +290,9 @@ void main() {
                     child: Center(
                       child: ValueListenableBuilder<String>(
                         valueListenable: capText,
-                        builder: (_, text, __) => ValueListenableBuilder<bool>(
+                        builder: (_, text, _) => ValueListenableBuilder<bool>(
                           valueListenable: capOn,
-                          builder: (_, on, __) => AnimatedOpacity(
+                          builder: (_, on, _) => AnimatedOpacity(
                             duration: const Duration(milliseconds: 300),
                             opacity: on && text.isNotEmpty ? 1 : 0,
                             child: Container(
@@ -549,7 +549,7 @@ Future<void> precacheImageSafe(WidgetTester tester, ImageProvider p) async {
   await tester.runAsync(() async {
     final stream = p.resolve(ImageConfiguration.empty);
     final done = Future<void>.delayed(const Duration(milliseconds: 500));
-    stream.addListener(ImageStreamListener((_, __) {}, onError: (_, __) {}));
+    stream.addListener(ImageStreamListener((_, _) {}, onError: (_, _) {}));
     await done;
   });
 }
