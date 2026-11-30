@@ -14,6 +14,7 @@ import 'package:pkarktools/data/update/app_update.dart' show MemoryUpdateStore;
 import 'package:pkarktools/data/update/champions_meta.dart';
 import 'package:pkarktools/l10n/app_localizations.dart';
 import 'package:pkarktools/theme/app_theme.dart';
+import 'package:pkarktools/ui/common/species_avatar.dart';
 import 'package:pkarktools/ui/competitive/top_screen.dart';
 
 import 'arca_folder_test.dart' show memoryDb;
@@ -213,10 +214,8 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
       await settle(tester);
-      await tester.tap(find.byKey(const ValueKey('top-team-0')));
-      await settle(tester);
-      await tester.ensureVisible(find.byKey(const ValueKey('top-import')));
-      await tester.tap(find.byKey(const ValueKey('top-import')));
+      await tester.ensureVisible(find.byKey(const ValueKey('top-import')).first);
+      await tester.tap(find.byKey(const ValueKey('top-import')).first);
       for (var i = 0; i < 6; i++) {
         await settle(tester);
       }
@@ -226,7 +225,47 @@ void main() {
       expect(c.read(championsMetaProvider).hasError, isFalse);
     });
 
-    for (final size in [const Size(320, 640), const Size(1280, 800)]) {
+    testWidgets('iconos: uno por Pokémon del Top y los 6 de cada equipo, con nombre en el tooltip', (tester) async {
+      final m = ChampionsMeta.parse(sample());
+      await pump(tester, data: sample(), size: const Size(360, 780));
+      expect(find.byType(SpeciesAvatar), findsWidgets);
+      expect(find.byType(SpeciesAvatar, skipOffstage: false).evaluate().length, greaterThanOrEqualTo(m.usage.length.clamp(0, 8)));
+      await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
+      await settle(tester);
+      final first = find.byKey(const ValueKey('top-team-0'));
+      final sprites = find.descendant(of: first, matching: find.byType(MetaSprite));
+      expect(sprites, findsNWidgets(m.teams.first.sets.length));
+      expect(m.teams.first.sets.length, 6);
+      expect(find.descendant(of: first, matching: find.byType(SpeciesAvatar)), findsNWidgets(6));
+      expect(find.byKey(const ValueKey('top-import')), findsWidgets);
+      // El nombre va en el tooltip.
+      final tip = tester.widget<Tooltip>(find.descendant(of: sprites.first, matching: find.byType(Tooltip)).first);
+      expect(tip.message, m.teams.first.sets.first.species);
+      // Los 6 iconos caben en el ancho del móvil.
+      final box = tester.getRect(find.byKey(const ValueKey('top-team-sprites')).first);
+      expect(box.right, lessThanOrEqualTo(360));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('importar un equipo guarda los 6 con lo que trae la fuente y aparece en Mis equipos', (tester) async {
+      final m = ChampionsMeta.parse(sample());
+      await pump(tester, data: sample());
+      await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
+      await settle(tester);
+      await tester.ensureVisible(find.byKey(const ValueKey('top-import')).first);
+      await tester.tap(find.byKey(const ValueKey('top-import')).first);
+      await settle(tester, until: find.byType(SnackBar));
+      final teams = (await tester.runAsync(TeamStore(repo.folder).list))!;
+      final t = teams.teams.single.team;
+      expect(t.members, hasLength(6));
+      final src = m.teams.first.sets;
+      for (var i = 0; i < 6; i++) {
+        expect(t.members[i].sp, src[i].toBuild()!.sp);
+        expect(t.members[i].moves.length, src[i].toBuild()!.moves.length);
+      }
+    });
+
+    for (final size in [const Size(320, 640), const Size(360, 780), const Size(1280, 800)]) {
       for (final lang in ['es', 'en']) {
         testWidgets('sin desbordes ${size.width.toInt()}×${size.height.toInt()} $lang', (tester) async {
           await pump(tester, size: size, lang: lang, data: sample());

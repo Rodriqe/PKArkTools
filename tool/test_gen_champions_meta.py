@@ -35,6 +35,11 @@ def standings(tid):
     return js('standings_live.json') if tid == 'live' else js('standings.json')
 
 
+class CleanNameTest(unittest.TestCase):
+    def test_keeps_emoji_and_strips_controls(self):
+        self.assertEqual(g.clean_name('🍋Sitrus\x00 Series❤️\ufffd  #84'), '🍋Sitrus Series❤️ #84')
+
+
 class SmogonTest(unittest.TestCase):
     def test_format_name(self):
         self.assertEqual(g.smogon_format('VGC 2026 Reg M-C'), 'gen9championsvgc2026regmc')

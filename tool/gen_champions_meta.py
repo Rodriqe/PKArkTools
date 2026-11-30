@@ -205,6 +205,13 @@ def team_key(team: list[dict]) -> str:
     return '|'.join(sorted(f"{s['species']}/{s['item']}" for s in team))
 
 
+def clean_name(text: str) -> str:
+    """Nombre de torneo sin caracteres de control ni U+FFFD (no se pueden pintar);
+    los emoji se conservan: la app lleva Noto Emoji de respaldo."""
+    out = ''.join(c for c in text if c.isprintable() and c != '\ufffd' or c == ' ')
+    return re.sub(r'\s+', ' ', out).strip() or text.strip()
+
+
 def build_events(reg: dict, now: dt.datetime, tournaments: list[dict], fetch_standings) -> tuple[dict, dict]:
     """(teams, events) a partir de la lista de torneos y una función id → standings."""
     code = reg['code']
@@ -224,7 +231,7 @@ def build_events(reg: dict, now: dt.datetime, tournaments: list[dict], fetch_sta
         places = finished_places(fetch_standings(t['id']), TEAM_PLACES)
         if not places:
             continue
-        info = {'id': t['id'], 'name': t['name'], 'date': d.date().isoformat(), 'players': t['players'],
+        info = {'id': t['id'], 'name': clean_name(t['name']), 'date': d.date().isoformat(), 'players': t['players'],
                 'url': f"https://play.limitlesstcg.com/tournament/{t['id']}"}
         if len(events) < EVENTS_SHOWN:
             events.append({**info, 'results': [{'placing': p, 'team': tm} for p, tm in places if p <= EVENT_PLACES]})

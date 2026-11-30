@@ -43,6 +43,7 @@ Future<void> _loadFonts() async {
     ('Bricolage', 'assets/fonts/BricolageGrotesque.ttf'),
     ('NotoSansSymbols', 'assets/fonts/NotoSansSymbols-Subset.ttf'),
     ('NotoSansSymbols2', 'assets/fonts/NotoSansSymbols2-Subset.ttf'),
+    ('NotoEmoji', 'assets/fonts/NotoEmoji-Subset.ttf'),
     if (flutterRoot != null)
       ('MaterialIcons', '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf'),
   ]) {

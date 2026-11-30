@@ -8,6 +8,7 @@ import '../../data/update/champions_update.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../common/format.dart';
+import '../common/species_avatar.dart';
 import 'damage_screen.dart';
 import 'stats_screen.dart';
 import 'teams_screen.dart' show teamStoreProvider, teamsProvider;
@@ -31,9 +32,15 @@ class TopScreen extends ConsumerWidget {
           title: Text(l10n.compTopTitle),
           bottom: TabBar(
             tabs: [
-              Tab(key: const ValueKey('top-tab-pokemon'), text: l10n.topTabPokemon),
+              Tab(
+                key: const ValueKey('top-tab-pokemon'),
+                text: l10n.topTabPokemon,
+              ),
               Tab(key: const ValueKey('top-tab-teams'), text: l10n.topTabTeams),
-              Tab(key: const ValueKey('top-tab-winners'), text: l10n.topTabWinners),
+              Tab(
+                key: const ValueKey('top-tab-winners'),
+                text: l10n.topTabWinners,
+              ),
             ],
           ),
         ),
@@ -44,9 +51,21 @@ class TopScreen extends ConsumerWidget {
               constraints: const BoxConstraints(maxWidth: 820),
               child: TabBarView(
                 children: [
-                  _Page(meta: meta, loading: status.isLoading, section: _Section.usage),
-                  _Page(meta: meta, loading: status.isLoading, section: _Section.teams),
-                  _Page(meta: meta, loading: status.isLoading, section: _Section.events),
+                  _Page(
+                    meta: meta,
+                    loading: status.isLoading,
+                    section: _Section.usage,
+                  ),
+                  _Page(
+                    meta: meta,
+                    loading: status.isLoading,
+                    section: _Section.teams,
+                  ),
+                  _Page(
+                    meta: meta,
+                    loading: status.isLoading,
+                    section: _Section.events,
+                  ),
                 ],
               ),
             ),
@@ -60,7 +79,11 @@ class TopScreen extends ConsumerWidget {
 enum _Section { usage, teams, events }
 
 class _Page extends StatelessWidget {
-  const _Page({required this.meta, required this.loading, required this.section});
+  const _Page({
+    required this.meta,
+    required this.loading,
+    required this.section,
+  });
   final ChampionsMeta? meta;
   final bool loading;
   final _Section section;
@@ -71,7 +94,11 @@ class _Page extends StatelessWidget {
     final reg = ChampionsFormat.regulation.code;
     final m = meta;
     if (m == null) {
-      return _Message(key: const ValueKey('top-nodata'), loading: loading, text: l10n.topNoData(reg));
+      return _Message(
+        key: const ValueKey('top-nodata'),
+        loading: loading,
+        text: l10n.topNoData(reg),
+      );
     }
     final src = switch (section) {
       _Section.usage => m.usageSource,
@@ -84,22 +111,46 @@ class _Page extends StatelessWidget {
       _Section.events => m.events.isEmpty,
     };
     if (empty || src == null) {
-      return _Message(key: const ValueKey('top-nosection'), loading: false, text: l10n.topNoSection(reg));
+      return _Message(
+        key: const ValueKey('top-nosection'),
+        loading: false,
+        text: l10n.topNoSection(reg),
+      );
     }
     final attr = switch (section) {
       _Section.usage => l10n.topAttrUsage('${src['month']}', reg),
-      _Section.teams => l10n.topAttrTeams('${src['from']}', (src['minPlayers'] as num).toInt(), reg, '${src['to']}'),
-      _Section.events => l10n.topAttrEvents((src['minPlayers'] as num).toInt(), reg),
+      _Section.teams => l10n.topAttrTeams(
+        '${src['from']}',
+        (src['minPlayers'] as num).toInt(),
+        reg,
+        '${src['to']}',
+      ),
+      _Section.events => l10n.topAttrEvents(
+        (src['minPlayers'] as num).toInt(),
+        reg,
+      ),
     };
     final children = <Widget>[
-      Text(attr, key: ValueKey('top-attr-${section.name}'), style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
+      Text(
+        attr,
+        key: ValueKey('top-attr-${section.name}'),
+        style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
+      ),
       if (section == _Section.usage)
-        Text(l10n.topSourceNote, style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
+        Text(
+          l10n.topSourceNote,
+          style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
+        ),
       const SizedBox(height: 8),
       switch (section) {
-        _Section.usage => Column(children: [for (final u in m.usage) _UsageTile(u)]),
+        _Section.usage => Column(
+          children: [for (final u in m.usage) _UsageTile(u)],
+        ),
         _Section.teams => Column(
-          children: [for (final (i, t) in m.teams.indexed) _TeamTile(key: ValueKey('top-team-$i'), team: t, showEvent: true)],
+          children: [
+            for (final (i, t) in m.teams.indexed)
+              _TeamTile(key: ValueKey('top-team-$i'), team: t, showEvent: true),
+          ],
         ),
         _Section.events => Column(
           children: [
@@ -114,9 +165,18 @@ class _Page extends StatelessWidget {
                       key: ValueKey('top-event-$i'),
                       style: context.text.titleSmall,
                     ),
-                    Text(l10n.topPlayers(e.players), style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
+                    Text(
+                      l10n.topPlayers(e.players),
+                      style: context.text.bodySmall!.copyWith(
+                        color: context.tokens.muted,
+                      ),
+                    ),
                     for (final (j, r) in e.results.indexed)
-                      _TeamTile(key: ValueKey('top-win-$i-$j'), team: r, showEvent: false),
+                      _TeamTile(
+                        key: ValueKey('top-win-$i-$j'),
+                        team: r,
+                        showEvent: false,
+                      ),
                   ],
                 ),
               ),
@@ -124,7 +184,10 @@ class _Page extends StatelessWidget {
         ),
       },
     ];
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 32), children: children);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+      children: children,
+    );
   }
 }
 
@@ -139,7 +202,13 @@ class _Message extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       child: loading
           ? const CircularProgressIndicator()
-          : Text(text, textAlign: TextAlign.center, style: context.text.bodyLarge!.copyWith(color: context.tokens.muted)),
+          : Text(
+              text,
+              textAlign: TextAlign.center,
+              style: context.text.bodyLarge!.copyWith(
+                color: context.tokens.muted,
+              ),
+            ),
     ),
   );
 }
@@ -155,7 +224,11 @@ String placingLabel(AppLocalizations l10n, int p) => switch (p) {
 
 /// Guarda [team] como equipo nuevo en Mis equipos. Devuelve el equipo guardado
 /// o null si no hay carpeta del Arca.
-Future<StoredTeam?> saveToMyTeams(WidgetRef ref, BuildContext context, ChampionsTeam team) async {
+Future<StoredTeam?> saveToMyTeams(
+  WidgetRef ref,
+  BuildContext context,
+  ChampionsTeam team,
+) async {
   final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   final store = ref.read(teamStoreProvider);
@@ -166,10 +239,14 @@ Future<StoredTeam?> saveToMyTeams(WidgetRef ref, BuildContext context, Champions
   try {
     final saved = await store.save(team);
     ref.invalidate(teamsProvider);
-    messenger.showSnackBar(SnackBar(content: Text(l10n.topSaved(saved.team.name))));
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.topSaved(saved.team.name))),
+    );
     return saved;
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('${l10n.compTeamSaveFailed} $e')));
+    messenger.showSnackBar(
+      SnackBar(content: Text('${l10n.compTeamSaveFailed} $e')),
+    );
     return null;
   }
 }
@@ -199,16 +276,24 @@ class _UsageTile extends ConsumerWidget {
         key: ValueKey('top-usage-${u.rank}'),
         shape: const Border(),
         collapsedShape: const Border(),
+        leading: MetaSprite(u.commonSet, size: 40),
         title: Text('#${u.rank} ${u.name}', overflow: TextOverflow.ellipsis),
         trailing: Text(_pct(u.usage), style: context.text.titleSmall),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         children: [
-          block(l10n.topSecAbilities, [for (final a in u.abilities) '${a.$1} · ${_pct(a.$2)}']),
-          block(l10n.topSecItems, [for (final a in u.items) '${a.$1} · ${_pct(a.$2)}']),
-          block(l10n.topSecMoves, [for (final a in u.moves) '${a.$1} · ${_pct(a.$2)}']),
+          block(l10n.topSecAbilities, [
+            for (final a in u.abilities) '${a.$1} · ${_pct(a.$2)}',
+          ]),
+          block(l10n.topSecItems, [
+            for (final a in u.items) '${a.$1} · ${_pct(a.$2)}',
+          ]),
+          block(l10n.topSecMoves, [
+            for (final a in u.moves) '${a.$1} · ${_pct(a.$2)}',
+          ]),
           block(l10n.topSecSpreads, [
-            for (final s in u.spreads) '${s.nature} ${s.sp.join('/')} · ${_pct(s.pct)}',
+            for (final s in u.spreads)
+              '${s.nature} ${s.sp.join('/')} · ${_pct(s.pct)}',
           ]),
           Text(u.commonSet.toShowdown().replaceAll('\n', ' · '), style: muted),
           const SizedBox(height: 8),
@@ -218,19 +303,27 @@ class _UsageTile extends ConsumerWidget {
             children: [
               OutlinedButton(
                 key: ValueKey('top-damage-${u.rank}'),
-                onPressed: build == null ? null : () => openDamageCalc(context, ref, build),
+                onPressed: build == null
+                    ? null
+                    : () => openDamageCalc(context, ref, build),
                 child: Text(l10n.topUseDamage),
               ),
               OutlinedButton(
                 key: ValueKey('top-stats-${u.rank}'),
-                onPressed: build == null ? null : () => openStatsCalc(context, ref, build),
+                onPressed: build == null
+                    ? null
+                    : () => openStatsCalc(context, ref, build),
                 child: Text(l10n.topOpenStats),
               ),
               FilledButton.tonal(
                 key: ValueKey('top-copy-${u.rank}'),
                 onPressed: build == null
                     ? null
-                    : () => saveToMyTeams(ref, context, ChampionsTeam(name: u.name, members: [build])),
+                    : () => saveToMyTeams(
+                        ref,
+                        context,
+                        ChampionsTeam(name: u.name, members: [build]),
+                      ),
                 child: Text(l10n.topCopyTeam),
               ),
             ],
@@ -250,45 +343,109 @@ class _TeamTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final place = placingLabel(l10n, team.placing);
-    final species = team.sets.map((s) => s.species).join(', ');
     return Card(
       margin: const EdgeInsets.only(top: 8),
-      child: ExpansionTile(
-        shape: const Border(),
-        collapsedShape: const Border(),
-        title: Text(showEvent ? '$place · ${team.event}' : place, maxLines: 2, overflow: TextOverflow.ellipsis),
-        subtitle: Text(
-          showEvent ? '${team.date} · ${l10n.topPlayers(team.players)}\n$species' : species,
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
-        ),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (showEvent) Text(l10n.topTournament(team.date, team.event), style: context.text.labelLarge),
-          const SizedBox(height: 4),
-          for (final s in team.sets)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                '${s.species}${s.item.isEmpty ? '' : ' @ ${s.item}'}\n'
-                '${[if (s.ability.isNotEmpty) s.ability, if (s.nature.isNotEmpty) s.nature].join(' · ')}'
-                '${s.moves.isEmpty ? '' : '\n${s.moves.join(' / ')}'}',
-                style: context.text.bodyMedium,
-              ),
+          ExpansionTile(
+            shape: const Border(),
+            collapsedShape: const Border(),
+            title: Text(
+              showEvent ? '$place · ${team.event}' : place,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-          const SizedBox(height: 4),
-          FilledButton.tonal(
-            key: const ValueKey('top-import'),
-            onPressed: () {
-              final name = '${team.event} · $place';
-              final t = team.toTeam(name.length > 60 ? name.substring(0, 60) : name);
-              saveToMyTeams(ref, context, t);
-            },
-            child: Text(l10n.topImportTeam),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (showEvent)
+                  Text('${team.date} · ${l10n.topPlayers(team.players)}'),
+                const SizedBox(height: 6),
+                Wrap(
+                  key: const ValueKey('top-team-sprites'),
+                  spacing: 4,
+                  runSpacing: 4,
+                  children: [
+                    for (final s in team.sets) MetaSprite(s, size: 40),
+                  ],
+                ),
+              ],
+            ),
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (showEvent)
+                Text(
+                  l10n.topTournament(team.date, team.event),
+                  style: context.text.labelLarge,
+                ),
+              const SizedBox(height: 4),
+              for (final s in team.sets)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text(
+                    '${s.species}${s.item.isEmpty ? '' : ' @ ${s.item}'}\n'
+                    '${[if (s.ability.isNotEmpty) s.ability, if (s.nature.isNotEmpty) s.nature].join(' · ')}'
+                    '${s.moves.isEmpty ? '' : '\n${s.moves.join(' / ')}'}',
+                    style: context.text.bodyMedium,
+                  ),
+                ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: FilledButton.tonal(
+              key: const ValueKey('top-import'),
+              onPressed: () {
+                final name = '${team.event} · $place';
+                final t = team.toTeam(
+                  name.length > 60 ? name.substring(0, 60) : name,
+                );
+                saveToMyTeams(ref, context, t);
+              },
+              child: Text(l10n.topImportTeam),
+            ),
           ),
         ],
       ),
     );
+  }
+}
+
+/// Icono de la especie de un set (con su Mega si la lleva), con el nombre como
+/// tooltip (pulsación larga en el móvil). Sin icono si la especie no existe en Champions.
+class MetaSprite extends StatelessWidget {
+  const MetaSprite(this.set, {super.key, this.size = 40});
+  final MetaSet set;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final key = set.toBuild()?.battleSpecies?.iconKey;
+    final icon = key == null
+        ? Container(
+            width: size,
+            height: size,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: context.tokens.muted.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(size / 4),
+            ),
+            child: Text(
+              set.species.substring(
+                0,
+                set.species.length < 2 ? set.species.length : 2,
+              ),
+              style: context.text.labelMedium,
+            ),
+          )
+        : SpeciesAvatar(
+            species: key.$1,
+            form: key.$2,
+            game: GameVersion.scarletViolet,
+            size: size,
+          );
+    return Tooltip(message: set.species, child: icon);
   }
 }

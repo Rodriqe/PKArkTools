@@ -58,6 +58,7 @@ Future<void> loadAppFonts() async {
     ('Bricolage', 'assets/fonts/BricolageGrotesque.ttf'),
     ('NotoSansSymbols', 'assets/fonts/NotoSansSymbols-Subset.ttf'),
     ('NotoSansSymbols2', 'assets/fonts/NotoSansSymbols2-Subset.ttf'),
+    ('NotoEmoji', 'assets/fonts/NotoEmoji-Subset.ttf'),
   ]) {
     final bytes = File(file).readAsBytesSync();
     await (FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes)))).load();

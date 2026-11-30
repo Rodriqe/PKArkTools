@@ -14,6 +14,7 @@ developer documentation in `docs/` is in Spanish.
 ### Added
 - **Sliders in the stat calculator** (Competitive → Stats): every stat has a 0–32 point slider under its bar that stops at what the remaining points allow (never over 66 in total or 32 per stat). Tap the number to type it (validated). On phones the slider gives a light haptic notch at 0, 16 and 32. The +/− buttons, presets and targets work as before.
 - **Top** section in Competitive (current regulation only): the 20 most used Pokémon (abilities, items, moves and point spreads with nature; Smogon usage stats) with *Use in the damage calc*, *Open in the stat calc* and *Copy to My teams*; 20 Top 8 teams and the winning teams (1st, 2nd, Top 4) of the latest events (Limitless VGC) with *Import into My teams*. Data comes from `data/champions/meta.json`, regenerated daily by a GitHub Action and downloaded by the app at most every 24 h (anonymous GET, cached, "no data yet" fallback). Sources and terms: `docs/datos-top.md`.
+- **Sprites in Top**: every Top Pokémon shows its icon (Mega form when it applies); Teams and Winners cards show the full team as six icons (name on long press) with *Import into My teams* visible on each card. Emoji in tournament names (🍋, ❤️) now render: Noto Emoji (monochrome, SIL OFL) is bundled as a font fallback.
 
 ## [2.2.1] — 2026-11-29
 
