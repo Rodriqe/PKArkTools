@@ -258,34 +258,22 @@ pérdida).
 
 ## Vídeo de demostración
 
-`docs/media/pkarktools-demo.mp4` (inglés, 1920×1080) y su vista previa
-animada `docs/media/pkarktools-demo.webp` (600 px, la que muestra el README)
-se reconstruyen en dos pasos, sin abrir ventanas en el Mac:
+`docs/media/pkarktools-demo.mp4` (inglés, 1920×1080, ~52 s, sin audio) y su
+vista previa animada `docs/media/pkarktools-demo.webp` (600 px, la que muestra
+el README) se generan offscreen, sin emulador ni ventanas en el Mac:
 
-1. **Tomas**: `tool/record_demo_video.sh en` (y `es`) ejecuta
-   `integration_test/demo_video_test.dart` en perfil en el emulador headless
-   (`emulator-5554`, Pixel 8 1080×2400, tema oscuro) y lo graba con
-   `adb shell screenrecord`. La prueba importa partidas sintéticas a un Arca en
-   memoria y usa la Dex sintética de `test/dex_demo.dart`, precarga los iconos,
-   dibuja un círculo en cada toque y marca cada escena con `DEMO_SCENE`
-   (bienvenida, Arca, filtros, partida con versión actual e historial,
-   editor, origen, legalidad, guardar, comparar, Dex y ficha de Charizard con
-   la forma Gigamax); el script guarda la toma y los tiempos de las
-   escenas en `.scratch/video/takes/`.
-2. **Montaje**: `tool/make_demo_video.sh` recorta y acelera cada escena según
-   esas marcas, la encaja en un marco de teléfono sobre el fondo de la marca
-   con un rótulo en Manrope, añade la tarjeta de título y la de cierre con el
-   logo, y une todo con fundidos. Sin música (pista AAC en silencio) y sin
-   metadatos. Además de los archivos del repo, deja las versiones en español
-   para redes (vertical 1080×1920 y cuadrada 1080×1080) en
-   `.scratch/video/fb/`, fuera de git. La vista previa (~13 s) es un montaje
-   aparte, sin tarjetas: Arca, partida, Dex y forma Gigamax; con
-   `PREVIEW_ONLY=1` se rehace solo ella.
+1. `cd apps/pkarktools && flutter test test/intro_video_test.dart --dart-define=INTRO_VIDEO=true`
+   renderiza cada escena (partidas sintéticas, cajas con nombres en inglés,
+   fuentes e iconos reales de `.scratch/sprite-cache`) con un `RepaintBoundary`
+   y escribe `.scratch/video/frames/*.png` a 60 fps, con rótulo en cada escena,
+   fundidos entre escenas y las interacciones (desplazamiento, deslizador de
+   estadísticas, búsqueda) fotograma a fotograma.
+2. `tool/make_intro_video.sh` codifica los fotogramas con ffmpeg (H.264 y
+   WebP). Usa `FFMPEG`, `.ref/ffmpeg/bin/ffmpeg` o el de la ruta.
 
-Necesita un ffmpeg estático con libx264, libfreetype y libwebp en
-`.ref/ffmpeg/bin/` y las instancias estáticas de Manrope (OFL) en
-`.ref/fonts/Manrope-{500,700,800}.ttf`; ambas rutas se pueden cambiar con
-`FFMPEG`, `FFPROBE` y `FONTS`.
+`tool/record_demo_video.sh` y `tool/make_demo_video.sh` (grabación en el
+emulador y montaje con marco de teléfono) se conservan para las versiones
+verticales y cuadradas para redes.
 
 ## Cómo añadir un juego o formato
 

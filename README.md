@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/media/pkarktools-demo.mp4"><img src="docs/media/pkarktools-demo.webp" width="600" alt="Animated preview: the Ark with version colours, filters and a save with its party and boxes"></a><br>
-  <sub>▶ <a href="docs/media/pkarktools-demo.mp4">Watch the full demo (49 s, MP4)</a> · <a href="#demo">what it shows</a></sub>
+  <a href="docs/media/pkarktools-demo.mp4"><img src="docs/media/pkarktools-demo.webp" width="600" alt="Animated preview: the Ark, boxes, Dex, Living Dex, ribbons and the Competitive tools"></a><br>
+  <sub>▶ <a href="docs/media/pkarktools-demo.mp4">Watch the full demo (52 s, MP4)</a> · <a href="#demo">what it shows</a></sub>
 </p>
 
 <p align="center">
@@ -314,15 +314,17 @@ Details, containers and known limits: [docs/formatos.md](docs/formatos.md).
 
 ## Demo
 
-[**Watch the demo video**](docs/media/pkarktools-demo.mp4) (49 s, 1080p, no
-audio), recorded on an Android emulator with synthetic saves: the welcome
-screen, the Ark with a colour for every version, filters, a save with its party
-and boxes, the Pokémon editor (level, shiny, moves), origin and ribbons,
-legality warnings with safe fixes, and saving a new copy to the Ark to compare
-it with the previous one. The animated preview above is the first 12 seconds.
+[**Watch the demo video**](docs/media/pkarktools-demo.mp4) (52 s, 1080p, no
+audio), rendered offscreen with synthetic saves: the Ark with a colour for
+every version and an open save, boxes with shiny, event and Shadow marks, the
+editor with origin chips, global search and the combined Dex, the Living Dex
+(Colosseum/XD included), ribbon tracking with its route, the Competitive tools
+(Top 50, team cards, stat calculator, damage calculator, My teams with
+coverage) and the end card. The animated preview above is the whole video,
+sped up (15 fps).
 
-The video is rebuilt from the recordings with `tool/record_demo_video.sh` and
-`tool/make_demo_video.sh` (see [Development](docs/desarrollo.md#vídeo-de-demostración)).
+The video is generated with `test/intro_video_test.dart` and
+`tool/make_intro_video.sh` (see [Development](docs/desarrollo.md#vídeo-de-demostración)).
 
 ## Screenshots
 

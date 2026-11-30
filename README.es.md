@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/media/pkarktools-demo.mp4"><img src="docs/media/pkarktools-demo.webp" width="600" alt="Vista previa animada: el Arca con los colores de cada versión, los filtros y una partida con su equipo y sus cajas"></a><br>
-  <sub>▶ <a href="docs/media/pkarktools-demo.mp4">Ver la demostración completa (49 s, MP4, interfaz en inglés)</a> · <a href="#demostración">qué muestra</a></sub>
+  <a href="docs/media/pkarktools-demo.mp4"><img src="docs/media/pkarktools-demo.webp" width="600" alt="Vista previa animada: el Arca, las cajas, la Dex, la Dex viviente, las cintas y las herramientas competitivas"></a><br>
+  <sub>▶ <a href="docs/media/pkarktools-demo.mp4">Ver la demostración completa (52 s, MP4, interfaz en inglés)</a> · <a href="#demostración">qué muestra</a></sub>
 </p>
 
 <p align="center">
@@ -327,17 +327,18 @@ Detalles, contenedores y limitaciones: [docs/formatos.md](docs/formatos.md).
 
 ## Demostración
 
-[**Ver el vídeo de demostración**](docs/media/pkarktools-demo.mp4) (49 s,
-1080p, sin audio, interfaz en inglés), grabado en un emulador Android con
-partidas de ejemplo sintéticas: la bienvenida, el Arca con un color por
-versión, los filtros, una partida con su equipo y sus cajas, el editor de
-Pokémon (nivel, variocolor, movimientos), origen y cintas, avisos de legalidad
-con corrección segura, y guardar una copia nueva en el Arca para compararla
-con la anterior. La vista previa animada de arriba son sus primeros 12
-segundos.
+[**Ver el vídeo de demostración**](docs/media/pkarktools-demo.mp4) (52 s,
+1080p, sin audio, interfaz en inglés), generado offscreen con partidas de
+ejemplo sintéticas: el Arca con un color por versión y una partida abierta,
+cajas con marcas de variocolor, evento y Pokémon Oscuro, el editor con las
+etiquetas de origen, la búsqueda global y la Dex combinada, la Dex viviente
+(con Colosseum/XD), el seguimiento de cintas con su ruta, las herramientas
+competitivas (Top 50, tarjetas de equipo, calculadora de estadísticas,
+calculadora de daño y Mis equipos con cobertura) y la tarjeta final. La vista
+previa animada de arriba es el vídeo entero, acelerado.
 
-El vídeo se reconstruye a partir de las grabaciones con
-`tool/record_demo_video.sh` y `tool/make_demo_video.sh` (ver
+El vídeo se genera con `test/intro_video_test.dart` y
+`tool/make_intro_video.sh` (ver
 [Desarrollo](docs/desarrollo.md#vídeo-de-demostración)).
 
 ## Capturas
