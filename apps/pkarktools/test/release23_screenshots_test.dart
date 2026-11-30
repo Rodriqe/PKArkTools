@@ -25,7 +25,6 @@ import 'package:pkcore/pkcore.dart';
 import 'package:pkcore/testing.dart';
 
 import 'arca_folder_test.dart' show memoryDb;
-import 'champions_meta_test.dart' show sample;
 import 'global_search_ui_test.dart' show sampleDex;
 import 'shots_i18n.dart';
 
@@ -107,6 +106,7 @@ void main() {
       () => repo.importBytes(
         SyntheticSaves.swordShield(
           party: const [SynthMon(25, level: 30, shiny: true), SynthMon(6, level: 50, shiny: true), SynthMon(133, level: 12)],
+          boxNames: [for (var i = 1; i <= 32; i++) 'Box $i'],
           boxes: const {
             0: [SynthMon(448, level: 40, shiny: true), SynthMon(94, level: 35), SynthMon(445, level: 48, shiny: true)],
           },
@@ -132,7 +132,7 @@ void main() {
     );
     await tester.runAsync(() => TrackingStore(repo.folder).save(TrackingFile([TrackedPokemon(key: _key, species: 25, nickname: 'Chispa')])));
     final metaStore = MemoryUpdateStore()
-      ..values[ChampionsMetaUpdater.keyJson] = sample()
+      ..values[ChampionsMetaUpdater.keyJson] = File('../../data/champions/meta.json').readAsStringSync()
       ..values[ChampionsMetaUpdater.keyCheckedAt] = DateTime.now().toUtc().toIso8601String();
 
     Future<void> settle([int frames = 25]) async {
@@ -187,9 +187,21 @@ void main() {
     const desktop = Size(1440, 900);
     const phone = Size(360, 780);
     // Competitivo.
-    await open('/competitivo/top', const Size(1440, 1300));
+    Future<void> expandFirst() async {
+      final f = find.byKey(const ValueKey('top-usage-1'));
+      await tester.tap(f);
+      await settle(8);
+    }
+
+    await open('/competitivo/top', const Size(1440, 2200));
+    await expandFirst();
     await write('01_top');
-    await open('/competitivo/top', const Size(360, 1500));
+    await tapKey('top-tab-teams');
+    await write('01b_top_teams');
+    await tapKey('top-tab-winners');
+    await write('01c_top_winners');
+    await open('/competitivo/top', const Size(360, 2300));
+    await expandFirst();
     await write('phone_01_top');
     await open('/competitivo/estadisticas', const Size(1440, 2600));
     await tester.drag(find.byKey(const ValueKey('stats-slider-0')), const Offset(120, 0));
