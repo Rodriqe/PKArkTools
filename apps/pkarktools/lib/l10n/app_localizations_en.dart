@@ -5516,4 +5516,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get battleReadyTip =>
       'Battle-ready: this Pokémon can be used in Sword/Shield battles (eight-pointed star). It is not a regional symbol.';
+
+  @override
+  String get stSpEditTitle => 'Stat points';
+
+  @override
+  String stSpRange(int nMax) {
+    return 'Between 0 and $nMax';
+  }
 }

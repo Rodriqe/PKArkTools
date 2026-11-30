@@ -4142,5 +4142,14 @@
     }
   },
   "battleReadyChip": "Listo para combatir",
-  "battleReadyTip": "Listo para combatir: este Pokémon puede usarse en combates de Espada/Escudo (estrella de ocho puntas). No es un símbolo regional."
+  "battleReadyTip": "Listo para combatir: este Pokémon puede usarse en combates de Espada/Escudo (estrella de ocho puntas). No es un símbolo regional.",
+  "stSpEditTitle": "Puntos de la estadística",
+  "stSpRange": "Entre 0 y {nMax}",
+  "@stSpRange": {
+    "placeholders": {
+      "nMax": {
+        "type": "int"
+      }
+    }
+  }
 }

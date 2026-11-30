@@ -34,7 +34,7 @@ void main() {
     await tmp.delete(recursive: true);
   });
 
-  Future<void> pump(WidgetTester tester, {Size size = const Size(900, 1400), String lang = 'es'}) async {
+  Future<void> pump(WidgetTester tester, {Size size = const Size(900, 1800), String lang = 'es'}) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);

@@ -1543,5 +1543,7 @@
     }
   },
   "battleReadyChip": "Battle-ready",
-  "battleReadyTip": "Battle-ready: this Pokémon can be used in Sword/Shield battles (eight-pointed star). It is not a regional symbol."
+  "battleReadyTip": "Battle-ready: this Pokémon can be used in Sword/Shield battles (eight-pointed star). It is not a regional symbol.",
+  "stSpEditTitle": "Stat points",
+  "stSpRange": "Between 0 and {nMax}"
 }

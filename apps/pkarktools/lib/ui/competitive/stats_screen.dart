@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, TargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -141,6 +142,29 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       }
     }
   });
+
+  /// Marca háptica suave al pasar por 0/16/32 con el deslizador (solo móvil).
+  static bool get _hasHaptics =>
+      !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+
+  void _slideSp(int i, double raw) {
+    final before = _build.sp[i];
+    _setSp(i, raw.round());
+    final after = _build.sp[i];
+    if (after != before && (after == 0 || after == 16 || after == 32) && _hasHaptics) {
+      HapticFeedback.selectionClick();
+    }
+  }
+
+  /// Toque en el número: campo numérico validado (0 hasta lo que permiten los puntos que quedan).
+  Future<void> _editSp(int i) async {
+    final maxFit = (_build.sp[i] + _left).clamp(0, ChampionsStats.maxPerStat);
+    final v = await showDialog<int>(
+      context: context,
+      builder: (_) => _SpDialog(initial: _build.sp[i], max: maxFit),
+    );
+    if (v != null) _setSp(i, v);
+  }
 
   void _setSp(int i, int v) {
     final maxFit = (_build.sp[i] + _left).clamp(0, ChampionsStats.maxPerStat);
@@ -594,6 +618,20 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               ),
             ],
           ),
+          SliderTheme(
+            data: SliderTheme.of(
+              context,
+            ).copyWith(trackHeight: 3, overlayShape: const RoundSliderOverlayShape(overlayRadius: 14)),
+            child: Slider(
+              key: ValueKey('stats-slider-$i'),
+              value: sp.toDouble(),
+              min: 0,
+              max: ChampionsStats.maxPerStat.toDouble(),
+              divisions: ChampionsStats.maxPerStat,
+              label: '$sp',
+              onChanged: (v) => _slideSp(i, v),
+            ),
+          ),
           Row(
             children: [
               Text('$base', style: context.text.labelSmall!.copyWith(color: context.tokens.muted)),
@@ -606,7 +644,15 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               ),
               SizedBox(
                 width: 40,
-                child: Text('$sp', key: ValueKey('stats-sp-$i'), textAlign: TextAlign.center, style: num),
+                child: InkWell(
+                  key: ValueKey('stats-sp-tap-$i'),
+                  borderRadius: BorderRadius.circular(6),
+                  onTap: () => _editSp(i),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text('$sp', key: ValueKey('stats-sp-$i'), textAlign: TextAlign.center, style: num),
+                  ),
+                ),
               ),
               _StepButton(
                 key: ValueKey('stats-plus-$i'),
@@ -830,4 +876,55 @@ class _StepButton extends StatelessWidget {
       constraints: const BoxConstraints.tightFor(width: 40, height: 40),
     ),
   );
+}
+
+/// Diálogo para escribir los puntos de una estadística (0 … [max]).
+class _SpDialog extends StatefulWidget {
+  const _SpDialog({required this.initial, required this.max});
+  final int initial, max;
+
+  @override
+  State<_SpDialog> createState() => _SpDialogState();
+}
+
+class _SpDialogState extends State<_SpDialog> {
+  late final TextEditingController _ctl = TextEditingController(text: '${widget.initial}');
+  String? _error;
+
+  @override
+  void dispose() {
+    _ctl.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final n = int.tryParse(_ctl.text.trim());
+    if (n == null || n < 0 || n > widget.max) {
+      setState(() => _error = context.l10n.stSpRange(widget.max));
+      return;
+    }
+    Navigator.pop(context, n);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final m = MaterialLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.stSpEditTitle),
+      content: TextField(
+        key: const ValueKey('stats-sp-field'),
+        controller: _ctl,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(2)],
+        decoration: InputDecoration(helperText: l10n.stSpRange(widget.max), errorText: _error),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(m.cancelButtonLabel)),
+        FilledButton(key: const ValueKey('stats-sp-ok'), onPressed: _submit, child: Text(m.okButtonLabel)),
+      ],
+    );
+  }
 }

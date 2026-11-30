@@ -8978,6 +8978,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Listo para combatir: este Pokémon puede usarse en combates de Espada/Escudo (estrella de ocho puntas). No es un símbolo regional.'**
   String get battleReadyTip;
+
+  /// No description provided for @stSpEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos de la estadística'**
+  String get stSpEditTitle;
+
+  /// No description provided for @stSpRange.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre 0 y {nMax}'**
+  String stSpRange(int nMax);
 }
 
 class _AppLocalizationsDelegate

@@ -5552,4 +5552,12 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get battleReadyTip =>
       'Listo para combatir: este Pokémon puede usarse en combates de Espada/Escudo (estrella de ocho puntas). No es un símbolo regional.';
+
+  @override
+  String get stSpEditTitle => 'Puntos de la estadística';
+
+  @override
+  String stSpRange(int nMax) {
+    return 'Entre 0 y $nMax';
+  }
 }
