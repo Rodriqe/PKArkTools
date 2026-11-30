@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, Tar
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:pkcore/pkcore.dart';
 
 import '../../data/team_store.dart';
@@ -24,6 +25,23 @@ ChampionsBuild defaultChampionsBuild() {
 }
 
 const _up = Color(0xFF2E9E5B);
+
+/// Set que se manda a la calculadora de estadísticas desde otra pantalla
+/// («Abrir en la calculadora de estadísticas»).
+class StatsSeed extends Notifier<ChampionsBuild?> {
+  @override
+  ChampionsBuild? build() => null;
+
+  void set(ChampionsBuild? b) => state = b;
+}
+
+final statsSeedProvider = NotifierProvider<StatsSeed, ChampionsBuild?>(StatsSeed.new);
+
+/// Lleva [b] a la calculadora de estadísticas de Competitivo.
+void openStatsCalc(BuildContext context, WidgetRef ref, ChampionsBuild b) {
+  ref.read(statsSeedProvider.notifier).set(b.copy());
+  context.go('/competitivo/estadisticas');
+}
 
 /// Calculadora de estadísticas de Competitivo (reglas de Champions): puntos,
 /// naturaleza, barras, modificadores y objetivos que se resuelven solos.
@@ -54,7 +72,15 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
   @override
   void initState() {
     super.initState();
+    final seed = ref.read(statsSeedProvider);
+    if (seed != null) {
+      _build = seed;
+      _mods = ChampionsMods(scarf: seed.item == 'choicescarf');
+      _targets = [for (final j in seed.targets) ?SolverTarget.fromJson(j)];
+      WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(statsSeedProvider.notifier).set(null));
+    }
     _syncNature();
+    _recalc();
   }
 
   int get _used => _build.sp.fold(0, (a, b) => a + b);

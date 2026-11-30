@@ -11,6 +11,7 @@ inferior del teléfono) reúne todo lo del juego competitivo oficial, que desde
 * **Orden de velocidad** de la regulación vigente.
 * **Mis equipos**, guardados en tu Arca, con su cobertura y debilidades.
 * **Showdown**: comprobar un equipo pegado y exportar el de una partida.
+* **Top**: lo más usado, los mejores equipos y los equipos ganadores de los últimos torneos de la regulación vigente.
 
 **Siempre la regulación vigente.** No hay selector de regulaciones: todo usa
 la que vale hoy (los datos se actualizan solos, ver
@@ -38,6 +39,15 @@ oficial de HOME, la app lo indica). **Pegar de Showdown** acepta un set de
 Showdown (en Champions, la línea `EVs:` lleva los puntos; si son EVs clásicos
 se convierten). Las fórmulas y su fuente exacta en Showdown están en
 [Mecánicas de Champions](../champions-mecanicas.md).
+
+### Deslizadores
+
+Cada estadística tiene un **deslizador de 0 a 32** puntos bajo su barra. Se
+detiene solo en lo que permiten los puntos que quedan (nunca pasa de 66 en
+total ni de 32 por estadística). **Toca el número** para escribirlo (se
+valida igual). En el móvil, el deslizador da un toque suave al pasar por 0, 16
+y 32. Los botones **+ / −**, los repartos rápidos y los objetivos siguen
+funcionando como antes.
 
 ### Pantalla
 
@@ -178,3 +188,28 @@ Pega un equipo de Showdown para ver, con la regulación vigente, qué Pokémon
 valen y si el equipo cumple las cláusulas; o exporta el equipo de una partida
 del Arca como texto. Importar Showdown **a una partida** sigue dentro de la
 partida (botón **Importar de Showdown** de su sección Pokémon).
+
+## Top
+
+Tres pestañas, **solo con la regulación vigente** (si cambia, hasta que haya
+datos nuevos verás «Aún no hay datos»):
+
+* **Pokémon**: los 20 más usados con sus habilidades, objetos, movimientos y
+  repartos de puntos más comunes (con naturaleza). Cada uno tiene
+  **Usar en la calculadora de daño**, **Abrir en la calculadora de
+  estadísticas** y **Copiar a Mis equipos** (el set más común).
+* **Equipos**: 20 equipos de Top 8 de los torneos de los últimos 30 días (de
+  50 jugadores o más), ordenados por puesto, con sus 6 sets e **Importar a Mis
+  equipos**.
+* **Ganadores**: los últimos torneos con sus 1.º, 2.º y Top 4, con evento,
+  fecha, puesto y los 6 sets. También se importan a Mis equipos.
+
+Los equipos de torneo traen naturaleza, objeto, habilidad y movimientos, pero
+**no el reparto de puntos** (los jugadores no lo publican): al importar quedan
+a 0 y se ajustan en la calculadora. Los nombres vienen de la fuente, en
+inglés; los que no existen en Champions se omiten al importar.
+
+Los datos se descargan de este repositorio como mucho una vez cada 24 h (un
+GET anónimo, sin identificadores) y se guardan; sin conexión se usa la última
+copia. Cada pestaña dice de dónde salen («Datos: Smogon usage stats, 2026-10»,
+«Torneo: …, fecha»). Fuentes y condiciones: [datos del Top](../datos-top.md).

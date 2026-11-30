@@ -1,0 +1,50 @@
+name: Champions meta
+
+# Cada día a las 03:15 UTC (después de champions-data.yml, que corre a las
+# 02:30): vuelve a generar data/champions/meta.json (el «Top» de Competitivo:
+# uso de Smogon, equipos y ganadores de Limitless VGC, de la regulación
+# vigente de champions.json) y, solo si cambió, lo sube a main.
+# Si todo sale vacío, de otra regulación o no pasa la validación, el job falla
+# sin commit y la app sigue con el último JSON bueno.
+# Fuentes y condiciones: docs/datos-top.md.
+on:
+  schedule:
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: champions-meta
+  cancel-in-progress: false
+
+jobs:
+  meta:
+    name: Regenerate Champions meta
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Regenerate
+        run: python3 tool/gen_champions_meta.py
+      - name: Validate
+        run: |
+          python3 tool/gen_champions_meta.py --validate data/champions/meta.json
+          python3 tool/test_gen_champions_meta.py
+      - name: Commit if changed
+        run: |
+          file=data/champions/meta.json
+          if git diff --quiet -- $file; then
+            echo "No changes."
+            exit 0
+          fi
+          msg=$(python3 -c "import json;d=json.load(open('$file'));u=d['usage'];print('Champions meta: '+d['regulation']['code']+(', usage '+u['source']['month'] if u else ''))")
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $file
+          git commit -m "$msg"
+          git push origin HEAD:main

@@ -1,0 +1,244 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pkarktools/data/arca_repository.dart';
+import 'package:pkarktools/data/arca_session.dart';
+import 'package:pkarktools/data/db/arca_database.dart';
+import 'package:pkarktools/data/folder/arca_folder.dart';
+import 'package:pkarktools/data/folder/folder_fs.dart';
+import 'package:pkarktools/data/team_store.dart';
+import 'package:pkarktools/data/update/app_update.dart' show MemoryUpdateStore;
+import 'package:pkarktools/data/update/champions_meta.dart';
+import 'package:pkarktools/l10n/app_localizations.dart';
+import 'package:pkarktools/theme/app_theme.dart';
+import 'package:pkarktools/ui/competitive/top_screen.dart';
+
+import 'arca_folder_test.dart' show memoryDb;
+import 'arca_screen_test.dart' show settle;
+
+/// `meta_sample.json`: datos reales (recortados) de Smogon 2026-10 y de
+/// Limitless VGC M-C generados con tool/gen_champions_meta.py.
+String sample({String code = 'M-C', int schema = 1}) {
+  final j = jsonDecode(File('test/fixtures/meta_sample.json').readAsStringSync()) as Map<String, Object?>;
+  j['schemaVersion'] = schema;
+  j['regulation'] = {...j['regulation']! as Map<String, Object?>, 'code': code};
+  return jsonEncode(j);
+}
+
+void main() {
+  group('datos', () {
+    test('esquema: Top de uso, equipos y torneos', () {
+      final m = ChampionsMeta.parse(sample());
+      expect(m.regulationCode, 'M-C');
+      expect(m.usage.map((u) => u.name), ['Sneasler', 'Rillaboom', 'Incineroar']);
+      expect(m.usageMonth, '2026-10');
+      expect(m.usage.first.spreads.first.sp, [2, 32, 0, 0, 0, 32]);
+      expect(m.teams.first.placing, 1);
+      expect(m.teams.first.sets, hasLength(6));
+      expect(m.events.first.results.map((r) => r.placing), [1, 2, 3, 4]);
+      expect(m.events.first.results.first.event, m.events.first.name);
+    });
+
+    test('esquema futuro, JSON roto y vacío', () {
+      expect(() => ChampionsMeta.parse(sample(schema: 2)), throwsA(isA<MetaException>().having((e) => e.futureSchema, 'v', 2)));
+      expect(() => ChampionsMeta.parse('{"schemaVersion":1'), throwsA(isA<MetaException>()));
+      expect(() => ChampionsMeta.parse('{}'), throwsA(isA<MetaException>()));
+    });
+
+    test('un set a Showdown y a ChampionsBuild (con puntos y Mega)', () {
+      final m = ChampionsMeta.parse(sample());
+      final sneasler = m.usage.first.commonSet;
+      expect(sneasler.toShowdown(), contains('EVs: 2 HP / 32 Atk / 32 Spe'));
+      final b = sneasler.toBuild()!;
+      expect(b.speciesId, 'sneasler');
+      expect(b.sp, [2, 32, 0, 0, 0, 32]);
+      expect(b.moves.first, 'closecombat');
+      final mega = m.teams.first.sets.first.toBuild()!; // Charizard con Charizardite Y
+      expect(mega.megaId, isNotEmpty);
+    });
+
+    test('importar un equipo: 6 miembros y nombre', () {
+      final t = ChampionsMeta.parse(sample()).teams.first.toTeam('Torneo · 1.º');
+      expect(t.name, 'Torneo · 1.º');
+      expect(t.members, hasLength(6));
+    });
+  });
+
+  group('descarga', () {
+    var now = DateTime.utc(2026, 11, 29, 12);
+    late MemoryUpdateStore store;
+    ChampionsMetaUpdater updater(Future<String> Function() answer) => ChampionsMetaUpdater(
+      store: store,
+      now: () => now,
+      fetch: (u) {
+        expect(u, ChampionsMetaUpdater.url);
+        return answer();
+      },
+    );
+
+    setUp(() {
+      store = MemoryUpdateStore();
+      now = DateTime.utc(2026, 11, 29, 12);
+    });
+
+    test('sin datos: «aún no hay datos»; con descarga: se guardan y se usan', () async {
+      final u = updater(() async => sample());
+      final s0 = await u.load();
+      expect(s0.meta, isNull);
+      expect(u.due(s0), isTrue);
+      final s1 = await u.check(s0);
+      expect(s1.meta, isNotNull);
+      expect(s1.failed, isFalse);
+      expect((await u.load()).meta!.usage, isNotEmpty);
+    });
+
+    test('como mucho cada 24 h', () async {
+      final u = updater(() async => sample());
+      final s = await u.check(await u.load());
+      expect(u.due(s), isFalse);
+      now = now.add(const Duration(hours: 23));
+      expect(u.due(s), isFalse);
+      now = now.add(const Duration(hours: 2));
+      expect(u.due(s), isTrue);
+    });
+
+    test('sin conexión o descarga mala: conserva la copia y marca el fallo', () async {
+      await updater(() async => sample()).check(await updater(() async => '').load());
+      final off = updater(() async => throw const SocketException('offline'));
+      final s = await off.check(await off.load());
+      expect(s.failed, isTrue);
+      expect(s.meta, isNotNull);
+      final bad = updater(() async => '<html>404</html>');
+      expect((await bad.check(await bad.load())).meta, isNotNull);
+    });
+
+    test('datos de otra regulación o futuros: no se usan ni se guardan', () async {
+      for (final text in [sample(code: 'M-D'), sample(schema: 2)]) {
+        store = MemoryUpdateStore();
+        final u = updater(() async => text);
+        final s = await u.check(await u.load());
+        expect(s.meta, isNull);
+        expect(s.failed, isTrue);
+        expect(store.values[ChampionsMetaUpdater.keyJson], isNull);
+      }
+      // Una copia guardada de otra regulación (cambió la vigente) se ignora.
+      store.values[ChampionsMetaUpdater.keyJson] = sample(code: 'M-B');
+      expect((await updater(() async => '').load()).meta, isNull);
+    });
+  });
+
+  group('pantalla Top', () {
+    late ArcaDatabase db;
+    late Directory tmp;
+    late ArcaRepository repo;
+
+    setUp(() async {
+      db = memoryDb();
+      tmp = await Directory.systemTemp.createTemp('comp_top');
+      repo = ArcaRepository(db, ArcaFolder(IoFolderFs(tmp)));
+    });
+
+    tearDown(() async {
+      await db.close();
+      await tmp.delete(recursive: true);
+    });
+
+    Future<ProviderContainer> pump(WidgetTester tester, {Size size = const Size(900, 1400), String lang = 'es', String? data}) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final store = MemoryUpdateStore();
+      if (data != null) store.values[ChampionsMetaUpdater.keyJson] = data;
+      store.values[ChampionsMetaUpdater.keyCheckedAt] = DateTime.now().toUtc().toIso8601String();
+      final container = ProviderContainer(
+        overrides: [
+          arcaRepositoryProvider.overrideWithValue(repo),
+          championsMetaUpdaterProvider.overrideWithValue(ChampionsMetaUpdater(store: store, fetch: (_) async => throw const SocketException('x'))),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: AppTheme.dark(),
+            locale: Locale(lang),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const TopScreen(),
+          ),
+        ),
+      );
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 1));
+      });
+      await settle(tester);
+      return container;
+    }
+
+    testWidgets('sin datos: mensaje «aún no hay datos»', (tester) async {
+      await pump(tester);
+      expect(find.byKey(const ValueKey('top-nodata')), findsOneWidget);
+      expect(find.textContaining('M-C'), findsOneWidget);
+    });
+
+    testWidgets('con datos: atribución, Pokémon, equipos y ganadores', (tester) async {
+      await pump(tester, data: sample());
+      expect(find.text('Datos: Smogon usage stats, 2026-10 (VGC M-C, jugadores de 1630+)'), findsOneWidget);
+      expect(find.text('#1 Sneasler'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
+      await settle(tester);
+      expect(find.textContaining('Limitless VGC'), findsOneWidget);
+      expect(find.byKey(const ValueKey('top-team-0')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('top-tab-winners')));
+      await settle(tester);
+      expect(find.byKey(const ValueKey('top-event-0')), findsOneWidget);
+      expect(find.textContaining('Torneo: '), findsWidgets);
+    });
+
+    testWidgets('copiar un Pokémon y importar un equipo a Mis equipos', (tester) async {
+      final c = await pump(tester, data: sample());
+      await tester.tap(find.byKey(const ValueKey('top-usage-1')));
+      await settle(tester);
+      await tester.ensureVisible(find.byKey(const ValueKey('top-copy-1')));
+      await tester.tap(find.byKey(const ValueKey('top-copy-1')));
+      await settle(tester, until: find.byType(SnackBar));
+      var teams = (await tester.runAsync(TeamStore(repo.folder).list))!;
+      expect(teams.teams.single.team.members.single.speciesId, 'sneasler');
+      expect(teams.teams.single.team.members.single.sp, [2, 32, 0, 0, 0, 32]);
+
+      await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('top-team-0')));
+      await settle(tester);
+      await tester.ensureVisible(find.byKey(const ValueKey('top-import')));
+      await tester.tap(find.byKey(const ValueKey('top-import')));
+      for (var i = 0; i < 6; i++) {
+        await settle(tester);
+      }
+      teams = (await tester.runAsync(TeamStore(repo.folder).list))!;
+      expect(teams.teams, hasLength(2));
+      expect(teams.teams.any((t) => t.team.members.length == 6), isTrue);
+      expect(c.read(championsMetaProvider).hasError, isFalse);
+    });
+
+    for (final size in [const Size(320, 640), const Size(1280, 800)]) {
+      for (final lang in ['es', 'en']) {
+        testWidgets('sin desbordes ${size.width.toInt()}×${size.height.toInt()} $lang', (tester) async {
+          await pump(tester, size: size, lang: lang, data: sample());
+          await tester.tap(find.byKey(const ValueKey('top-usage-1')));
+          await settle(tester);
+          for (final tab in ['teams', 'winners']) {
+            await tester.tap(find.byKey(ValueKey('top-tab-$tab')));
+            await settle(tester);
+          }
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+  });
+}

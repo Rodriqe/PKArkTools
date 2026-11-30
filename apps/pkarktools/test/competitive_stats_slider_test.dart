@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pkarktools/data/arca_repository.dart';
@@ -9,7 +8,6 @@ import 'package:pkarktools/data/arca_session.dart';
 import 'package:pkarktools/data/db/arca_database.dart';
 import 'package:pkarktools/data/folder/arca_folder.dart';
 import 'package:pkarktools/data/folder/folder_fs.dart';
-import 'package:pkarktools/data/team_store.dart';
 import 'package:pkarktools/l10n/app_localizations.dart';
 import 'package:pkarktools/theme/app_theme.dart';
 import 'package:pkarktools/ui/competitive/stats_screen.dart';

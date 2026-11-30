@@ -8990,6 +8990,174 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Entre 0 y {nMax}'**
   String stSpRange(int nMax);
+
+  /// No description provided for @compTopTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Top (meta actual)'**
+  String get compTopTitle;
+
+  /// No description provided for @compTopDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Los 20 Pokémon más usados, los mejores equipos y los equipos ganadores de los últimos torneos de la regulación vigente.'**
+  String get compTopDesc;
+
+  /// No description provided for @topTabPokemon.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokémon'**
+  String get topTabPokemon;
+
+  /// No description provided for @topTabTeams.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipos'**
+  String get topTabTeams;
+
+  /// No description provided for @topTabWinners.
+  ///
+  /// In es, this message translates to:
+  /// **'Ganadores'**
+  String get topTabWinners;
+
+  /// No description provided for @topNoData.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay datos de {reg}. Se descargan solos cuando están publicados (a partir de la regulación nueva pueden tardar unos días).'**
+  String topNoData(String reg);
+
+  /// No description provided for @topNoSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta sección aún no tiene datos para {reg}.'**
+  String topNoSection(String reg);
+
+  /// No description provided for @topAttrUsage.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos: Smogon usage stats, {month} (VGC {reg}, jugadores de 1630+)'**
+  String topAttrUsage(String month, String reg);
+
+  /// No description provided for @topAttrTeams.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos: Limitless VGC, torneos de {reg} del {from} al {to} (mínimo {nPlayers} jugadores). Solo equipos con puesto de Top 8.'**
+  String topAttrTeams(String from, int nPlayers, String reg, String to);
+
+  /// No description provided for @topAttrEvents.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos: Limitless VGC, últimos torneos de {reg} (mínimo {nPlayers} jugadores).'**
+  String topAttrEvents(int nPlayers, String reg);
+
+  /// No description provided for @topTournament.
+  ///
+  /// In es, this message translates to:
+  /// **'Torneo: {name}, {date}'**
+  String topTournament(String date, String name);
+
+  /// No description provided for @topPlayers.
+  ///
+  /// In es, this message translates to:
+  /// **'{nPlayers} jugadores'**
+  String topPlayers(int nPlayers);
+
+  /// No description provided for @topPlace1.
+  ///
+  /// In es, this message translates to:
+  /// **'1.º'**
+  String get topPlace1;
+
+  /// No description provided for @topPlace2.
+  ///
+  /// In es, this message translates to:
+  /// **'2.º'**
+  String get topPlace2;
+
+  /// No description provided for @topPlaceTop4.
+  ///
+  /// In es, this message translates to:
+  /// **'Top 4'**
+  String get topPlaceTop4;
+
+  /// No description provided for @topPlaceTop8.
+  ///
+  /// In es, this message translates to:
+  /// **'Top 8'**
+  String get topPlaceTop8;
+
+  /// No description provided for @topSecAbilities.
+  ///
+  /// In es, this message translates to:
+  /// **'Habilidades'**
+  String get topSecAbilities;
+
+  /// No description provided for @topSecItems.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetos'**
+  String get topSecItems;
+
+  /// No description provided for @topSecMoves.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimientos'**
+  String get topSecMoves;
+
+  /// No description provided for @topSecSpreads.
+  ///
+  /// In es, this message translates to:
+  /// **'Repartos de puntos'**
+  String get topSecSpreads;
+
+  /// No description provided for @topUseDamage.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar en la calculadora de daño'**
+  String get topUseDamage;
+
+  /// No description provided for @topOpenStats.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir en la calculadora de estadísticas'**
+  String get topOpenStats;
+
+  /// No description provided for @topCopyTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar a Mis equipos'**
+  String get topCopyTeam;
+
+  /// No description provided for @topImportTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar a Mis equipos'**
+  String get topImportTeam;
+
+  /// No description provided for @topNoFolder.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige primero una carpeta del Arca para guardar equipos.'**
+  String get topNoFolder;
+
+  /// No description provided for @topSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardado en Mis equipos: {name}'**
+  String topSaved(String name);
+
+  /// No description provided for @topSetNotInChampions.
+  ///
+  /// In es, this message translates to:
+  /// **'{nSkipped} sets no existen en Champions y se omiten.'**
+  String topSetNotInChampions(int nSkipped);
+
+  /// No description provided for @topSourceNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Los nombres vienen de la fuente, en inglés.'**
+  String get topSourceNote;
 }
 
 class _AppLocalizationsDelegate

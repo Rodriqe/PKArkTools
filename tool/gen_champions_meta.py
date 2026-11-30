@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""Genera data/champions/meta.json: el «Top» de Competitivo (uso, equipos y
+equipos ganadores) de la regulación VIGENTE de data/champions/champions.json.
+
+  python3 tool/gen_champions_meta.py                  # descarga y escribe
+  python3 tool/gen_champions_meta.py --validate FILE  # solo valida un meta.json
+
+Fuentes (docs/usuario/competitivo.md y docs/datos-top.md):
+  * Smogon, estadísticas mensuales de uso: https://www.smogon.com/stats/<AAAA-MM>/
+    formato gen9champions<vgc2026regmc>, corte 1630: ranking de uso
+    (<formato>-1630.txt) y detalle (moveset/<formato>-1630.txt: habilidades,
+    objetos, movimientos y repartos «Naturaleza:PS/At/Df/AE/DE/Ve» en puntos).
+  * Limitless VGC, API pública sin clave (https://docs.limitlesstcg.com/developer):
+    torneos de la regulación y sus equipos (naturaleza, objeto, habilidad y
+    movimientos; sin reparto de puntos).
+
+Reglas: solo GET anónimos; ≤ 1 petición cada 7 s a Limitless (su límite es
+50 cada 5 min); si todo está vacío o es de otra regulación, sale con error sin
+escribir nada. Las secciones que fallan quedan a null (la app dice «aún sin
+datos»); solo es un error si no queda ninguna.
+"""
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parent.parent
+CHAMPIONS = ROOT / 'data/champions/champions.json'
+OUT = ROOT / 'data/champions/meta.json'
+SCHEMA = 1
+UA = 'pkarktools-data/1.0'
+
+SMOGON = 'https://www.smogon.com/stats'
+LIMITLESS = 'https://play.limitlesstcg.com/api'
+CUTOFF = 1630
+TOP_N = 20
+WINDOW_DAYS = 30  # equipos: torneos de los últimos 30 días
+MIN_PLAYERS_TEAMS = 48
+MIN_PLAYERS_EVENTS = 32
+MAX_EVENTS_FETCH = 24
+EVENTS_SHOWN = 6
+EVENT_PLACES = 4  # 1.º, 2.º y Top 4
+TEAM_PLACES = 8
+PAUSE = 7.0  # s entre peticiones a Limitless
+
+
+class MetaError(Exception):
+    pass
+
+
+def get(url: str) -> bytes:
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except OSError as e:
+            if attempt == 2:
+                raise MetaError(f'{url}: {e}')
+            time.sleep(5 * (attempt + 1))
+    raise AssertionError
+
+
+# ---- Smogon ------------------------------------------------------------
+
+def smogon_format(regulation_name: str) -> str:
+    """«VGC 2026 Reg M-C» → gen9championsvgc2026regmc."""
+    return 'gen9champions' + re.sub(r'[^a-z0-9]', '', regulation_name.lower())
+
+
+def parse_usage(text: str) -> tuple[int, list[dict]]:
+    """Tabla de uso (<formato>-1630.txt) → (batallas, [{rank, name, usage}])."""
+    m = re.search(r'Total battles:\s*(\d+)', text)
+    battles = int(m.group(1)) if m else 0
+    rows = []
+    for line in text.splitlines():
+        m = re.match(r'\|\s*(\d+)\s*\|\s*(\S.*?)\s*\|\s*([\d.]+)%\s*\|', line)
+        if m:
+            rows.append({'rank': int(m.group(1)), 'name': m.group(2), 'usage': round(float(m.group(3)), 3)})
+    return battles, rows
+
+
+def parse_moveset(text: str) -> dict[str, dict]:
+    """moveset/<formato>-1630.txt → {nombre: {abilities, items, moves, spreads}}."""
+    out: dict[str, dict] = {}
+    cur: dict | None = None
+    section = ''
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if not line.startswith('|'):
+            continue
+        body = line.strip().strip('|').strip()
+        if i + 1 < len(lines) and i > 0 and lines[i - 1].startswith('+--') and lines[i + 1].startswith('+--') \
+                and not body.startswith('Raw count') and body not in ('Abilities', 'Items', 'Spreads', 'Moves',
+                                                                      'Teammates', 'Checks and Counters'):
+            cur = out.setdefault(body, {'abilities': [], 'items': [], 'moves': [], 'spreads': []})
+            section = ''
+            continue
+        if cur is None:
+            continue
+        if body in ('Abilities', 'Items', 'Spreads', 'Moves', 'Teammates', 'Checks and Counters'):
+            section = body
+            continue
+        m = re.match(r'(.+?)\s+(-?[\d.]+)%$', body)
+        if not m or m.group(1) == 'Other':
+            continue
+        name, pct = m.group(1), round(float(m.group(2)), 3)
+        if section == 'Abilities':
+            cur['abilities'].append([name, pct])
+        elif section == 'Items':
+            cur['items'].append([name, pct])
+        elif section == 'Moves':
+            cur['moves'].append([name, pct])
+        elif section == 'Spreads':
+            sm = re.fullmatch(r'(\w+):(\d+)/(\d+)/(\d+)/(\d+)/(\d+)/(\d+)', name)
+            if sm:
+                cur['spreads'].append({'nature': sm.group(1), 'sp': [int(sm.group(k)) for k in range(2, 8)], 'pct': pct})
+    return out
+
+
+def build_usage(reg: dict, now: dt.datetime) -> dict:
+    fmt = smogon_format(reg['name'])
+    months = []
+    y, mo = now.year, now.month
+    for _ in range(3):
+        months.append(f'{y:04d}-{mo:02d}')
+        mo -= 1
+        if mo == 0:
+            y, mo = y - 1, 12
+    last = None
+    for month in months:
+        try:
+            usage_txt = get(f'{SMOGON}/{month}/{fmt}-{CUTOFF}.txt').decode('utf-8', 'replace')
+            moveset_txt = get(f'{SMOGON}/{month}/moveset/{fmt}-{CUTOFF}.txt').decode('utf-8', 'replace')
+        except MetaError as e:
+            last = e
+            continue
+        return usage_from_text(reg, fmt, month, usage_txt, moveset_txt)
+    raise MetaError(f'Smogon: sin estadísticas de {fmt} en {months}: {last}')
+
+
+def usage_from_text(reg: dict, fmt: str, month: str, usage_txt: str, moveset_txt: str) -> dict:
+    battles, rows = parse_usage(usage_txt)
+    detail = parse_moveset(moveset_txt)
+    mons = []
+    for r in rows:
+        d = detail.get(r['name'])
+        if d is None or not d['moves']:
+            continue
+        mons.append({
+            'rank': r['rank'], 'name': r['name'], 'usage': r['usage'],
+            'abilities': d['abilities'][:3], 'items': d['items'][:5],
+            'moves': d['moves'][:8], 'spreads': d['spreads'][:4],
+        })
+        if len(mons) == TOP_N:
+            break
+    if not mons:
+        raise MetaError('Smogon: ningún Pokémon con detalle')
+    return {
+        'source': {
+            'name': 'Smogon usage stats', 'url': f'{SMOGON}/{month}/', 'month': month,
+            'format': fmt, 'rating': CUTOFF, 'battles': battles,
+        },
+        'pokemon': mons,
+    }
+
+
+# ---- Limitless ---------------------------------------------------------
+
+def parse_team(decklist) -> list[dict] | None:
+    if not isinstance(decklist, list) or not decklist:
+        return None
+    team = []
+    for p in decklist[:6]:
+        if not isinstance(p, dict) or not p.get('name'):
+            return None
+        s = {
+            'species': p['name'], 'item': p.get('item') or '', 'ability': p.get('ability') or '',
+            'nature': p.get('nature') or '', 'moves': [m for m in (p.get('attacks') or []) if m][:4],
+        }
+        team.append(s)
+    return team if len(team) >= 1 else None
+
+
+def finished_places(standings: list[dict], max_place: int) -> list[tuple[int, list[dict]]]:
+    """[(puesto, equipo)] con puesto ≤ max_place; vacío si el torneo no ha acabado."""
+    if not standings or any(not isinstance(x.get('placing'), int) for x in standings):
+        return []
+    out = []
+    for x in sorted(standings, key=lambda x: x['placing']):
+        if x['placing'] > max_place:
+            break
+        t = parse_team(x.get('decklist'))
+        if t:
+            out.append((x['placing'], t))
+    return out
+
+
+def team_key(team: list[dict]) -> str:
+    return '|'.join(sorted(f"{s['species']}/{s['item']}" for s in team))
+
+
+def build_events(reg: dict, now: dt.datetime, tournaments: list[dict], fetch_standings) -> tuple[dict, dict]:
+    """(teams, events) a partir de la lista de torneos y una función id → standings."""
+    code = reg['code']
+    since = now - dt.timedelta(days=WINDOW_DAYS)
+    cand = []
+    for t in tournaments:
+        if t.get('game') != 'VGC' or t.get('format') != code:
+            continue
+        d = dt.datetime.fromisoformat(t['date'].replace('Z', '+00:00'))
+        if d < since or d > now - dt.timedelta(hours=12) or t.get('players', 0) < MIN_PLAYERS_EVENTS:
+            continue
+        cand.append((d, t))
+    cand.sort(key=lambda x: x[0], reverse=True)
+    cand = cand[:MAX_EVENTS_FETCH]
+    events, team_rows, seen = [], [], set()
+    for d, t in cand:
+        places = finished_places(fetch_standings(t['id']), TEAM_PLACES)
+        if not places:
+            continue
+        info = {'id': t['id'], 'name': t['name'], 'date': d.date().isoformat(), 'players': t['players'],
+                'url': f"https://play.limitlesstcg.com/tournament/{t['id']}"}
+        if len(events) < EVENTS_SHOWN:
+            events.append({**info, 'results': [{'placing': p, 'team': tm} for p, tm in places if p <= EVENT_PLACES]})
+        if t['players'] >= MIN_PLAYERS_TEAMS:
+            for p, tm in places:
+                k = team_key(tm)
+                if k in seen:
+                    continue
+                seen.add(k)
+                team_rows.append((p, -t['players'], -d.timestamp(), {**{k2: info[k2] for k2 in ('id', 'name', 'date', 'players', 'url')}, 'placing': p, 'team': tm}))
+    team_rows.sort(key=lambda r: r[:3])
+    src = {'name': 'Limitless VGC', 'url': 'https://play.limitlesstcg.com/', 'api': 'https://docs.limitlesstcg.com/developer',
+           'format': code, 'from': since.date().isoformat(), 'to': now.date().isoformat()}
+    teams = {'source': {**src, 'minPlayers': MIN_PLAYERS_TEAMS}, 'list': [r[3] for r in team_rows[:TOP_N]]} if team_rows else None
+    evs = {'source': {**src, 'minPlayers': MIN_PLAYERS_EVENTS}, 'list': events} if events else None
+    return teams, evs
+
+
+def limitless_fetch():
+    last = [0.0]
+
+    def call(path: str):
+        wait = PAUSE - (time.monotonic() - last[0])
+        if wait > 0:
+            time.sleep(wait)
+        last[0] = time.monotonic()
+        return json.loads(get(f'{LIMITLESS}/{path}'))
+
+    return call
+
+
+# ---- documento ---------------------------------------------------------
+
+def assemble(reg: dict, now: dt.datetime, usage, teams, events) -> dict:
+    return {
+        'schemaVersion': SCHEMA,
+        'generatedAt': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'regulation': {'code': reg['code'], 'name': reg['name']},
+        'usage': usage, 'teams': teams, 'events': events,
+    }
+
+
+def validate(doc: dict, regulation_code: str | None = None) -> None:
+    def need(c, msg):
+        if not c:
+            raise MetaError(msg)
+
+    need(doc.get('schemaVersion') == SCHEMA, 'schemaVersion')
+    reg = doc.get('regulation') or {}
+    need(reg.get('code'), 'regulation.code')
+    if regulation_code:
+        need(reg['code'] == regulation_code, f"regulación {reg['code']} ≠ {regulation_code}")
+    need(re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', doc.get('generatedAt', '')), 'generatedAt')
+    parts = [doc.get(k) for k in ('usage', 'teams', 'events')]
+    need(any(parts), 'sin datos: usage, teams y events vacíos')
+    u = doc.get('usage')
+    if u:
+        need(u['source']['url'] and u['source']['month'], 'usage.source')
+        need(u['source']['format'].endswith(re.sub(r'[^a-z0-9]', '', reg['name'].lower())), 'usage de otra regulación')
+        need(len(u['pokemon']) > 0, 'usage.pokemon')
+        for p in u['pokemon']:
+            need(p['name'] and p['moves'], 'usage: Pokémon sin movimientos')
+            for sp in p['spreads']:
+                need(len(sp['sp']) == 6 and sum(sp['sp']) <= 66 and max(sp['sp']) <= 32, f"reparto {sp['sp']}")
+    for key in ('teams', 'events'):
+        sec = doc.get(key)
+        if not sec:
+            continue
+        need(sec['source']['format'] == reg['code'], f'{key}: otra regulación')
+        need(sec['list'], f'{key}.list')
+        rows = sec['list'] if key == 'teams' else [r for e in sec['list'] for r in e['results']]
+        need(rows, f'{key}: sin equipos')
+        for r in rows:
+            need(1 <= len(r['team']) <= 6 and all(s['species'] for s in r['team']), f'{key}: equipo no válido')
+    if doc.get('events'):
+        for e in doc['events']['list']:
+            need(e['name'] and e['date'] and e['url'], 'events: evento incompleto')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--validate', metavar='FILE')
+    args = ap.parse_args()
+    try:
+        if args.validate:
+            doc = json.load(open(args.validate, encoding='utf-8'))
+            validate(doc)
+            print('meta.json válido')
+            return
+        champions = json.load(open(CHAMPIONS, encoding='utf-8'))
+        reg = champions['regulation']
+        now = dt.datetime.now(dt.timezone.utc)
+        usage = teams = events = None
+        try:
+            usage = build_usage(reg, now)
+        except MetaError as e:
+            print(f'aviso: uso: {e}', file=sys.stderr)
+        try:
+            call = limitless_fetch()
+            tournaments = call(f"tournaments?game=VGC&format={reg['code']}&limit=200")
+            teams, events = build_events(reg, now, tournaments, lambda tid: call(f'tournaments/{tid}/standings'))
+        except (MetaError, ValueError, KeyError) as e:
+            print(f'aviso: torneos: {e}', file=sys.stderr)
+        # Una sección que hoy no se pudo bajar conserva la anterior (misma regulación).
+        if OUT.exists():
+            prev = json.load(open(OUT, encoding='utf-8'))
+            if prev.get('regulation', {}).get('code') == reg['code']:
+                usage, teams, events = usage or prev.get('usage'), teams or prev.get('teams'), events or prev.get('events')
+        doc = assemble(reg, now, usage, teams, events)
+        validate(doc, reg['code'])
+    except MetaError as e:
+        raise SystemExit(f'gen_champions_meta: {e}')
+    # Sin cambios reales (salvo la hora de generación): no se reescribe.
+    new = json.dumps(doc, ensure_ascii=False, indent=1) + '\n'
+    if OUT.exists():
+        old = json.load(open(OUT, encoding='utf-8'))
+        a = {k: v for k, v in old.items() if k != 'generatedAt'}
+        b = {k: v for k, v in doc.items() if k != 'generatedAt'}
+        if a == b:
+            print('Sin cambios.')
+            return
+    OUT.write_text(new, encoding='utf-8')
+    print(f'Escrito {OUT.relative_to(ROOT)}')
+
+
+if __name__ == '__main__':
+    main()

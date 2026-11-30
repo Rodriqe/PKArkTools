@@ -5560,4 +5560,108 @@ class AppLocalizationsEs extends AppLocalizations {
   String stSpRange(int nMax) {
     return 'Entre 0 y $nMax';
   }
+
+  @override
+  String get compTopTitle => 'Top (meta actual)';
+
+  @override
+  String get compTopDesc =>
+      'Los 20 Pokémon más usados, los mejores equipos y los equipos ganadores de los últimos torneos de la regulación vigente.';
+
+  @override
+  String get topTabPokemon => 'Pokémon';
+
+  @override
+  String get topTabTeams => 'Equipos';
+
+  @override
+  String get topTabWinners => 'Ganadores';
+
+  @override
+  String topNoData(String reg) {
+    return 'Aún no hay datos de $reg. Se descargan solos cuando están publicados (a partir de la regulación nueva pueden tardar unos días).';
+  }
+
+  @override
+  String topNoSection(String reg) {
+    return 'Esta sección aún no tiene datos para $reg.';
+  }
+
+  @override
+  String topAttrUsage(String month, String reg) {
+    return 'Datos: Smogon usage stats, $month (VGC $reg, jugadores de 1630+)';
+  }
+
+  @override
+  String topAttrTeams(String from, int nPlayers, String reg, String to) {
+    return 'Datos: Limitless VGC, torneos de $reg del $from al $to (mínimo $nPlayers jugadores). Solo equipos con puesto de Top 8.';
+  }
+
+  @override
+  String topAttrEvents(int nPlayers, String reg) {
+    return 'Datos: Limitless VGC, últimos torneos de $reg (mínimo $nPlayers jugadores).';
+  }
+
+  @override
+  String topTournament(String date, String name) {
+    return 'Torneo: $name, $date';
+  }
+
+  @override
+  String topPlayers(int nPlayers) {
+    return '$nPlayers jugadores';
+  }
+
+  @override
+  String get topPlace1 => '1.º';
+
+  @override
+  String get topPlace2 => '2.º';
+
+  @override
+  String get topPlaceTop4 => 'Top 4';
+
+  @override
+  String get topPlaceTop8 => 'Top 8';
+
+  @override
+  String get topSecAbilities => 'Habilidades';
+
+  @override
+  String get topSecItems => 'Objetos';
+
+  @override
+  String get topSecMoves => 'Movimientos';
+
+  @override
+  String get topSecSpreads => 'Repartos de puntos';
+
+  @override
+  String get topUseDamage => 'Usar en la calculadora de daño';
+
+  @override
+  String get topOpenStats => 'Abrir en la calculadora de estadísticas';
+
+  @override
+  String get topCopyTeam => 'Copiar a Mis equipos';
+
+  @override
+  String get topImportTeam => 'Importar a Mis equipos';
+
+  @override
+  String get topNoFolder =>
+      'Elige primero una carpeta del Arca para guardar equipos.';
+
+  @override
+  String topSaved(String name) {
+    return 'Guardado en Mis equipos: $name';
+  }
+
+  @override
+  String topSetNotInChampions(int nSkipped) {
+    return '$nSkipped sets no existen en Champions y se omiten.';
+  }
+
+  @override
+  String get topSourceNote => 'Los nombres vienen de la fuente, en inglés.';
 }

@@ -1,0 +1,155 @@
++----------------------------------------+
+| Sneasler                               |
++----------------------------------------+
+| Raw count: 1077841                     |
+| Avg. weight: 0.09666891270690169       |
+| Viability Ceiling: 86                  |
++----------------------------------------+
+| Abilities                              |
+| Unburden 82.369%                       |
+| Poison Touch 17.345%                   |
+| Pressure 0.287%                        |
++----------------------------------------+
+| Items                                  |
+| White Herb 38.527%                     |
+| Psychic Seed 21.158%                   |
+| Focus Sash 18.901%                     |
+| Grassy Seed 9.677%                     |
+| Electric Seed 7.551%                   |
+| Other 4.186%                           |
++----------------------------------------+
+| Spreads                                |
+| Adamant:2/32/0/0/0/32 25.368%          |
+| Jolly:2/32/0/0/0/32 17.330%            |
+| Adamant:0/32/2/0/0/32 4.855%           |
+| Adamant:16/20/0/0/0/30 3.407%          |
+| Jolly:0/32/2/0/0/32 3.038%             |
+| Adamant:23/20/0/0/5/18 1.877%          |
+| Other 44.125%                          |
++----------------------------------------+
+| Moves                                  |
+| Close Combat 99.694%                   |
+| Dire Claw 81.119%                      |
+| Protect 72.258%                        |
+| Fake Out 47.233%                       |
+| Rock Slide 26.070%                     |
+| Poison Jab 12.416%                     |
+| Rock Tomb 11.409%                      |
+| Throat Chop 10.012%                    |
+| Swords Dance 9.550%                    |
+| Coaching 7.771%                        |
+| Quick Guard 5.409%                     |
+| Other 17.059%                          |
++----------------------------------------+
+| Teammates                              |
+| Kingambit 37.530%                      |
+| Rillaboom 27.021%                      |
+| Basculegion 23.711%                    |
+| Incineroar 19.793%                     |
+| Floette-Mega 17.930%                   |
+| Indeedee-F 17.874%                     |
+| Salamence-Mega 17.630%                 |
+| Archaludon 15.456%                     |
+| Pelipper 15.358%                       |
+| Charizard-Mega-Y 14.587%               |
++----------------------------------------+
++----------------------------------------+
+| Rillaboom                              |
++----------------------------------------+
+| Raw count: 1173979                     |
+| Avg. weight: 0.08790786834429003       |
+| Viability Ceiling: 86                  |
++----------------------------------------+
+| Abilities                              |
+| Grassy Surge 99.869%                   |
+| Overgrow 0.131%                        |
++----------------------------------------+
+| Items                                  |
+| Miracle Seed 74.517%                   |
+| Life Orb 9.529%                        |
+| Eject Button 5.182%                    |
+| Sitrus Berry 3.909%                    |
+| Occa Berry 2.929%                      |
+| Other 3.935%                           |
++----------------------------------------+
+| Spreads                                |
+| Adamant:32/32/0/0/0/2 5.648%           |
+| Adamant:32/32/0/0/2/0 3.499%           |
+| Adamant:2/32/0/0/0/32 3.424%           |
+| Adamant:26/30/1/0/4/5 2.184%           |
+| Adamant:32/15/0/0/19/0 1.959%          |
+| Sassy:32/0/2/0/32/0 1.465%             |
+| Other 81.822%                          |
++----------------------------------------+
+| Moves                                  |
+| Fake Out 99.092%                       |
+| Grassy Glide 99.045%                   |
+| Wood Hammer 87.455%                    |
+| High Horsepower 48.465%                |
+| U-turn 46.247%                         |
+| Other 19.696%                          |
++----------------------------------------+
+| Teammates                              |
+| Incineroar 47.052%                     |
+| Raichu-Mega-Y 27.367%                  |
+| Sneasler 27.256%                       |
+| Gholdengo 23.880%                      |
+| Kingambit 22.894%                      |
+| Volcarona 20.911%                      |
+| Basculegion 20.246%                    |
+| Floette-Mega 19.859%                   |
+| Salamence-Mega 17.380%                 |
+| Garchomp-Mega-Z 16.565%                |
++----------------------------------------+
++----------------------------------------+
+| Incineroar                             |
++----------------------------------------+
+| Raw count: 975634                      |
+| Avg. weight: 0.0945449047876583        |
+| Viability Ceiling: 86                  |
++----------------------------------------+
+| Abilities                              |
+| Intimidate 99.792%                     |
+| Blaze 0.208%                           |
++----------------------------------------+
+| Items                                  |
+| Sitrus Berry 62.831%                   |
+| Chople Berry 16.935%                   |
+| Passho Berry 5.845%                    |
+| Rocky Helmet 3.196%                    |
+| White Herb 3.107%                      |
+| Leftovers 2.268%                       |
+| Life Orb 2.059%                        |
+| Other 3.759%                           |
++----------------------------------------+
+| Spreads                                |
+| Sassy:31/0/15/0/20/0 3.706%            |
+| Careful:32/0/14/0/20/0 3.090%          |
+| Impish:32/0/16/0/17/1 2.717%           |
+| Impish:30/0/20/0/14/2 2.357%           |
+| Sassy:32/0/14/0/20/0 1.709%            |
+| Adamant:32/14/10/0/10/0 1.686%         |
+| Other 84.735%                          |
++----------------------------------------+
+| Moves                                  |
+| Fake Out 98.778%                       |
+| Parting Shot 95.522%                   |
+| Flare Blitz 93.110%                    |
+| Darkest Lariat 38.426%                 |
+| Throat Chop 35.894%                    |
+| Protect 13.605%                        |
+| Snarl 8.728%                           |
+| Other 15.936%                          |
++----------------------------------------+
+| Teammates                              |
+| Rillaboom 52.663%                      |
+| Sneasler 22.346%                       |
+| Floette-Mega 21.349%                   |
+| Garchomp 19.634%                       |
+| Raichu-Mega-Y 19.033%                  |
+| Garchomp-Mega-Z 17.698%                |
+| Charizard-Mega-Y 17.077%               |
+| Sylveon 16.738%                        |
+| Farigiraf 16.369%                      |
+| Gholdengo 16.355%                      |
++----------------------------------------+

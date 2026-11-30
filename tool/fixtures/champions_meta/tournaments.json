@@ -1,0 +1,38 @@
+[
+ {
+  "game": "VGC",
+  "name": "Alpensee Tour (Reg M-C) #85",
+  "date": "2026-11-25T18:00:00.000Z",
+  "format": "M-C",
+  "id": "6ad8f15d115c12b73a5a907e",
+  "players": 128,
+  "organizerId": 2323
+ },
+ {
+  "game": "VGC",
+  "name": "\u26e9\ufe0fChadweezy95 $60 VGC Champions Tourny Ep 37!\u26e9\ufe0f",
+  "date": "2026-11-14T17:00:00.000Z",
+  "format": "M-C",
+  "id": "6af743b9ee43ef7891473645",
+  "players": 121,
+  "organizerId": 2687
+ },
+ {
+  "game": "VGC",
+  "name": "Alpensee Tour (Reg M-C) #83",
+  "date": "2026-11-11T18:00:00.000Z",
+  "format": "M-C",
+  "id": "6ad8f0ae8a8383117e3f0c23",
+  "players": 109,
+  "organizerId": 2323
+ },
+ {
+  "game": "VGC",
+  "name": "Small weekly",
+  "date": "2026-11-25T18:00:00.000Z",
+  "format": "M-C",
+  "id": "smallsmall",
+  "players": 8,
+  "organizerId": 1
+ }
+]

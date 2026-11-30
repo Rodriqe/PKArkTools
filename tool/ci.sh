@@ -16,6 +16,7 @@ echo "== app: flutter analyze ==";   (cd apps/pkarktools && flutter analyze --fa
 echo "== app: flutter test ==";      (cd apps/pkarktools && flutter test)
 echo "== docs: enlaces ==";          python3 tool/check_links.py
 echo "== generador Champions ==";    python3 tool/test_gen_champions_data.py
+echo "== generador Top Champions =="; python3 tool/test_gen_champions_meta.py
 # Opcional: compilación Android, solo si el entorno está instalado en el
 # workspace (tool/android_setup.sh). Se omite con CI_ANDROID=0.
 if [ -d .ref/android/sdk ] && [ "${CI_ANDROID:-1}" != 0 ]; then

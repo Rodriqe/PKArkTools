@@ -177,7 +177,7 @@ void main() {
   }
 
   testWidgets('«Usar en la calculadora de daño» desde la de estadísticas', (tester) async {
-    tester.view.physicalSize = const Size(1280, 1400);
+    tester.view.physicalSize = const Size(1280, 2000);
     tester.view.devicePixelRatio = 1;
     tester.platformDispatcher.localesTestValue = const [Locale('es')];
     addTearDown(tester.view.reset);

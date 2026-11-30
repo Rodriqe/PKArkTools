@@ -27,6 +27,7 @@ import 'ui/competitive/speed_screen.dart';
 import 'ui/competitive/showdown_screen.dart';
 import 'ui/competitive/stats_screen.dart';
 import 'ui/competitive/teams_screen.dart';
+import 'ui/competitive/top_screen.dart';
 import 'ui/tools/champions_screen.dart';
 
 /// Ruta a la que hay que ir según el estado de la carpeta (null = ninguna).
@@ -99,6 +100,7 @@ GoRouter buildRouter({String initialLocation = '/arca', ValueNotifier<ArcaSetup>
                   GoRoute(path: 'velocidad', builder: (_, _) => const SpeedScreen()),
                   GoRoute(path: 'equipos', builder: (_, _) => const TeamsScreen()),
                   GoRoute(path: 'showdown', builder: (_, _) => const ShowdownScreen()),
+                  GoRoute(path: 'top', builder: (_, _) => const TopScreen()),
                 ],
               ),
             ]),

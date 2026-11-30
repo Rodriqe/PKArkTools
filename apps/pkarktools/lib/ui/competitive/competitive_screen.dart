@@ -65,6 +65,13 @@ class CompetitiveScreen extends ConsumerWidget {
         body: l10n.compShowdownDesc,
         route: '/competitivo/showdown',
       ),
+      _Section(
+        key: const ValueKey('comp-top'),
+        icon: Icons.leaderboard_rounded,
+        title: l10n.compTopTitle,
+        body: l10n.compTopDesc,
+        route: '/competitivo/top',
+      ),
     ];
     return Scaffold(
       body: SafeArea(

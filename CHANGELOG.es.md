@@ -9,6 +9,12 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
+## [Unreleased]
+
+### Añadido
+- **Deslizadores en la calculadora de estadísticas** (Competitivo → Estadísticas): cada estadística tiene un deslizador de 0 a 32 puntos bajo su barra que se detiene en lo que permiten los puntos que quedan (nunca más de 66 en total ni de 32 por estadística). Toca el número para escribirlo (se valida). En el móvil el deslizador da un toque háptico suave al pasar por 0, 16 y 32. Los botones +/−, los repartos y los objetivos siguen igual.
+- Sección **Top** en Competitivo (solo la regulación vigente): los 20 Pokémon más usados (habilidades, objetos, movimientos y repartos de puntos con naturaleza; estadísticas de uso de Smogon) con *Usar en la calculadora de daño*, *Abrir en la calculadora de estadísticas* y *Copiar a Mis equipos*; 20 equipos de Top 8 y los equipos ganadores (1.º, 2.º y Top 4) de los últimos torneos (Limitless VGC) con *Importar a Mis equipos*. Los datos salen de `data/champions/meta.json`, que regenera cada día una GitHub Action y la app descarga como mucho cada 24 h (GET anónimo, con caché y «aún no hay datos»). Fuentes y condiciones: `docs/datos-top.md`.
+
 ## [2.2.1] — 2026-11-29
 
 ### Corregido
