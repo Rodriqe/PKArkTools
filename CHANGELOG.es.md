@@ -9,7 +9,7 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
-## [Unreleased]
+## [2.3.0] — 2026-11-29
 
 ### Añadido
 - **Deslizadores en la calculadora de estadísticas** (Competitivo → Estadísticas): cada estadística tiene un deslizador de 0 a 32 puntos bajo su barra que se detiene en lo que permiten los puntos que quedan (nunca más de 66 en total ni de 32 por estadística). Toca el número para escribirlo (se valida). En el móvil el deslizador da un toque háptico suave al pasar por 0, 16 y 32. Los botones +/−, los repartos y los objetivos siguen igual.

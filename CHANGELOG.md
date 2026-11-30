@@ -9,7 +9,7 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
-## [Unreleased]
+## [2.3.0] — 2026-11-29
 
 ### Added
 - **Sliders in the stat calculator** (Competitive → Stats): every stat has a 0–32 point slider under its bar that stops at what the remaining points allow (never over 66 in total or 32 per stat). Tap the number to type it (validated). On phones the slider gives a light haptic notch at 0, 16 and 32. The +/− buttons, presets and targets work as before.

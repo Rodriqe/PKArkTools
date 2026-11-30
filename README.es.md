@@ -52,6 +52,22 @@ Sin cuentas, sin servidores, sin telemetría: pon el Arca en iCloud Drive,
 Google Drive, OneDrive, Dropbox o Syncthing y todos tus dispositivos la
 comparten.
 
+## Novedades de la 2.3
+
+- **Competitivo › Top**: los 20 Pokémon más usados y 20 equipos del Top 8 de la regulación vigente (estadísticas de Smogon, Limitless VGC), actualizados a diario; envía cualquiera a la calculadora de daño, la de estadísticas o *Mis equipos*.
+- **Calculadora de estadísticas**: deslizadores 0–32 por estadística (muescas hápticas en el móvil), número de puntos editable y objetivos de reparto (superar, sobrevivir, KO).
+- **Chips de símbolo de origen** en el editor, **Living Dex en Colosseum y XD** e insignias de evento / oscuro / variocolor más claras en las cajas.
+
+| Top | Deslizadores y objetivos | Cobertura del equipo |
+|---|---|---|
+| <img src="docs/screenshots/v2.3/01_top.png" alt="Top"> | <img src="docs/screenshots/v2.3/02_stats_sliders_targets.png" alt="Stat calculator"> | <img src="docs/screenshots/v2.3/04_team_coverage.png" alt="Coverage"> |
+| **Orden de velocidad** | **Seguimiento de cintas** | **Búsqueda global** |
+| <img src="docs/screenshots/v2.3/05_speed_order.png" alt="Speed order"> | <img src="docs/screenshots/v2.3/06_ribbon_tracking.png" alt="Ribbon tracking"> | <img src="docs/screenshots/v2.3/08_global_search.png" alt="Global search"> |
+| **Ruta** | **Dex combinada** | **Chips de origen** |
+| <img src="docs/screenshots/v2.3/07_ribbon_route.png" alt="Route"> | <img src="docs/screenshots/v2.3/09_dex_all_saves.png" alt="Combined Dex"> | <img src="docs/screenshots/v2.3/12_editor_origin_chips.png" alt="Origin chips"> |
+| **Marcas en cajas** | **Living Dex en Colosseum** | **En el móvil** |
+| <img src="docs/screenshots/v2.3/10_box_marks_shiny.png" alt="Box marks"> | <img src="docs/screenshots/v2.3/13_living_dex_colosseum.png" alt="Living Dex Colosseum"> | <img src="docs/screenshots/v2.3/phone_02_stats_sliders.png" alt="Phone stats"> <img src="docs/screenshots/v2.3/phone_01_top.png" alt="Phone top"> |
+
 ## Novedades de la 2.2
 
 - **Seguimiento de cintas**: Ribbon Hunter → *Mi seguimiento* sigue tus propios Pokémon entre partidas y transferencias, con cuadrícula de cintas, ruta por los juegos y la siguiente cinta que conseguir.

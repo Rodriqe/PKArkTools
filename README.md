@@ -49,6 +49,22 @@ file back to your console or emulator.
 No accounts, no servers, no telemetry: put the Ark in iCloud Drive, Google
 Drive, OneDrive, Dropbox or Syncthing and all your devices share it.
 
+## New in 2.3
+
+- **Competitive › Top**: the 20 most used Pokémon and 20 Top 8 teams of the current regulation (Smogon usage stats, Limitless VGC), refreshed daily; send any of them to the damage calc, the stat calc or *My teams*.
+- **Stat calculator**: 0–32 sliders per stat (haptic notches on phones), editable point numbers, and spread targets (outspeed, survive, KO).
+- **Origin symbol chips** in the editor, **Living Dex in Colosseum and XD**, and clearer event / Shadow / shiny badges on box slots.
+
+| Top | Stat sliders and targets | Team coverage |
+|---|---|---|
+| <img src="docs/screenshots/v2.3/01_top.png" alt="Top"> | <img src="docs/screenshots/v2.3/02_stats_sliders_targets.png" alt="Stat calculator"> | <img src="docs/screenshots/v2.3/04_team_coverage.png" alt="Coverage"> |
+| **Speed order** | **Ribbon tracking** | **Global search** |
+| <img src="docs/screenshots/v2.3/05_speed_order.png" alt="Speed order"> | <img src="docs/screenshots/v2.3/06_ribbon_tracking.png" alt="Ribbon tracking"> | <img src="docs/screenshots/v2.3/08_global_search.png" alt="Global search"> |
+| **Route** | **Combined Dex** | **Editor origin chips** |
+| <img src="docs/screenshots/v2.3/07_ribbon_route.png" alt="Route"> | <img src="docs/screenshots/v2.3/09_dex_all_saves.png" alt="Combined Dex"> | <img src="docs/screenshots/v2.3/12_editor_origin_chips.png" alt="Origin chips"> |
+| **Box marks** | **Living Dex in Colosseum** | **On a phone** |
+| <img src="docs/screenshots/v2.3/10_box_marks_shiny.png" alt="Box marks"> | <img src="docs/screenshots/v2.3/13_living_dex_colosseum.png" alt="Living Dex Colosseum"> | <img src="docs/screenshots/v2.3/phone_02_stats_sliders.png" alt="Phone stats"> <img src="docs/screenshots/v2.3/phone_01_top.png" alt="Phone top"> |
+
 ## New in 2.2
 
 - **Ribbon tracking**: Ribbon Hunter → *My tracking* follows your own Pokémon across saves and transfers, with a ribbon grid, a route through the games and the next ribbon to get.
