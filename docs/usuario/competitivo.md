@@ -194,7 +194,7 @@ partida (botón **Importar de Showdown** de su sección Pokémon).
 Tres pestañas, **solo con la regulación vigente** (si cambia, hasta que haya
 datos nuevos verás «Aún no hay datos»):
 
-* **Pokémon**: los 20 más usados con sus habilidades, objetos, movimientos y
+* **Pokémon**: los 50 más usados con sus habilidades, objetos, movimientos y
   repartos de puntos más comunes (con naturaleza). Cada uno tiene
   **Usar en la calculadora de daño**, **Abrir en la calculadora de
   estadísticas** y **Copiar a Mis equipos** (el set más común).

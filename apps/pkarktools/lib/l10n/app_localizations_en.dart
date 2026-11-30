@@ -5530,7 +5530,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compTopDesc =>
-      'The 20 most used Pokémon, the best teams and the winning teams of the latest events of the current regulation.';
+      'The 50 most used Pokémon, the best teams and the winning teams of the latest events of the current regulation.';
 
   @override
   String get topTabPokemon => 'Pokémon';

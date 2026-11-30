@@ -23,7 +23,9 @@ import 'arca_screen_test.dart' show settle;
 /// `meta_sample.json`: datos reales (recortados) de Smogon 2026-10 y de
 /// Limitless VGC M-C generados con tool/gen_champions_meta.py.
 String sample({String code = 'M-C', int schema = 1}) {
-  final j = jsonDecode(File('test/fixtures/meta_sample.json').readAsStringSync()) as Map<String, Object?>;
+  final j =
+      jsonDecode(File('test/fixtures/meta_sample.json').readAsStringSync())
+          as Map<String, Object?>;
   j['schemaVersion'] = schema;
   j['regulation'] = {...j['regulation']! as Map<String, Object?>, 'code': code};
   return jsonEncode(j);
@@ -34,7 +36,11 @@ void main() {
     test('esquema: Top de uso, equipos y torneos', () {
       final m = ChampionsMeta.parse(sample());
       expect(m.regulationCode, 'M-C');
-      expect(m.usage.map((u) => u.name), ['Sneasler', 'Rillaboom', 'Incineroar']);
+      expect(m.usage.map((u) => u.name), [
+        'Sneasler',
+        'Rillaboom',
+        'Incineroar',
+      ]);
       expect(m.usageMonth, '2026-10');
       expect(m.usage.first.spreads.first.sp, [2, 32, 0, 0, 0, 32]);
       expect(m.teams.first.placing, 1);
@@ -44,8 +50,14 @@ void main() {
     });
 
     test('esquema futuro, JSON roto y vacío', () {
-      expect(() => ChampionsMeta.parse(sample(schema: 2)), throwsA(isA<MetaException>().having((e) => e.futureSchema, 'v', 2)));
-      expect(() => ChampionsMeta.parse('{"schemaVersion":1'), throwsA(isA<MetaException>()));
+      expect(
+        () => ChampionsMeta.parse(sample(schema: 2)),
+        throwsA(isA<MetaException>().having((e) => e.futureSchema, 'v', 2)),
+      );
+      expect(
+        () => ChampionsMeta.parse('{"schemaVersion":1'),
+        throwsA(isA<MetaException>()),
+      );
       expect(() => ChampionsMeta.parse('{}'), throwsA(isA<MetaException>()));
     });
 
@@ -57,12 +69,15 @@ void main() {
       expect(b.speciesId, 'sneasler');
       expect(b.sp, [2, 32, 0, 0, 0, 32]);
       expect(b.moves.first, 'closecombat');
-      final mega = m.teams.first.sets.first.toBuild()!; // Charizard con Charizardite Y
+      final mega = m.teams.first.sets.first
+          .toBuild()!; // Charizard con Charizardite Y
       expect(mega.megaId, isNotEmpty);
     });
 
     test('importar un equipo: 6 miembros y nombre', () {
-      final t = ChampionsMeta.parse(sample()).teams.first.toTeam('Torneo · 1.º');
+      final t = ChampionsMeta.parse(
+        sample(),
+      ).teams.first.toTeam('Torneo · 1.º');
       expect(t.name, 'Torneo · 1.º');
       expect(t.members, hasLength(6));
     });
@@ -71,30 +86,34 @@ void main() {
   group('descarga', () {
     var now = DateTime.utc(2026, 11, 29, 12);
     late MemoryUpdateStore store;
-    ChampionsMetaUpdater updater(Future<String> Function() answer) => ChampionsMetaUpdater(
-      store: store,
-      now: () => now,
-      fetch: (u) {
-        expect(u, ChampionsMetaUpdater.url);
-        return answer();
-      },
-    );
+    ChampionsMetaUpdater updater(Future<String> Function() answer) =>
+        ChampionsMetaUpdater(
+          store: store,
+          now: () => now,
+          fetch: (u) {
+            expect(u, ChampionsMetaUpdater.url);
+            return answer();
+          },
+        );
 
     setUp(() {
       store = MemoryUpdateStore();
       now = DateTime.utc(2026, 11, 29, 12);
     });
 
-    test('sin datos: «aún no hay datos»; con descarga: se guardan y se usan', () async {
-      final u = updater(() async => sample());
-      final s0 = await u.load();
-      expect(s0.meta, isNull);
-      expect(u.due(s0), isTrue);
-      final s1 = await u.check(s0);
-      expect(s1.meta, isNotNull);
-      expect(s1.failed, isFalse);
-      expect((await u.load()).meta!.usage, isNotEmpty);
-    });
+    test(
+      'sin datos: «aún no hay datos»; con descarga: se guardan y se usan',
+      () async {
+        final u = updater(() async => sample());
+        final s0 = await u.load();
+        expect(s0.meta, isNull);
+        expect(u.due(s0), isTrue);
+        final s1 = await u.check(s0);
+        expect(s1.meta, isNotNull);
+        expect(s1.failed, isFalse);
+        expect((await u.load()).meta!.usage, isNotEmpty);
+      },
+    );
 
     test('como mucho cada 24 h', () async {
       final u = updater(() async => sample());
@@ -106,29 +125,37 @@ void main() {
       expect(u.due(s), isTrue);
     });
 
-    test('sin conexión o descarga mala: conserva la copia y marca el fallo', () async {
-      await updater(() async => sample()).check(await updater(() async => '').load());
-      final off = updater(() async => throw const SocketException('offline'));
-      final s = await off.check(await off.load());
-      expect(s.failed, isTrue);
-      expect(s.meta, isNotNull);
-      final bad = updater(() async => '<html>404</html>');
-      expect((await bad.check(await bad.load())).meta, isNotNull);
-    });
-
-    test('datos de otra regulación o futuros: no se usan ni se guardan', () async {
-      for (final text in [sample(code: 'M-D'), sample(schema: 2)]) {
-        store = MemoryUpdateStore();
-        final u = updater(() async => text);
-        final s = await u.check(await u.load());
-        expect(s.meta, isNull);
+    test(
+      'sin conexión o descarga mala: conserva la copia y marca el fallo',
+      () async {
+        await updater(
+          () async => sample(),
+        ).check(await updater(() async => '').load());
+        final off = updater(() async => throw const SocketException('offline'));
+        final s = await off.check(await off.load());
         expect(s.failed, isTrue);
-        expect(store.values[ChampionsMetaUpdater.keyJson], isNull);
-      }
-      // Una copia guardada de otra regulación (cambió la vigente) se ignora.
-      store.values[ChampionsMetaUpdater.keyJson] = sample(code: 'M-B');
-      expect((await updater(() async => '').load()).meta, isNull);
-    });
+        expect(s.meta, isNotNull);
+        final bad = updater(() async => '<html>404</html>');
+        expect((await bad.check(await bad.load())).meta, isNotNull);
+      },
+    );
+
+    test(
+      'datos de otra regulación o futuros: no se usan ni se guardan',
+      () async {
+        for (final text in [sample(code: 'M-D'), sample(schema: 2)]) {
+          store = MemoryUpdateStore();
+          final u = updater(() async => text);
+          final s = await u.check(await u.load());
+          expect(s.meta, isNull);
+          expect(s.failed, isTrue);
+          expect(store.values[ChampionsMetaUpdater.keyJson], isNull);
+        }
+        // Una copia guardada de otra regulación (cambió la vigente) se ignora.
+        store.values[ChampionsMetaUpdater.keyJson] = sample(code: 'M-B');
+        expect((await updater(() async => '').load()).meta, isNull);
+      },
+    );
   });
 
   group('pantalla Top', () {
@@ -147,17 +174,29 @@ void main() {
       await tmp.delete(recursive: true);
     });
 
-    Future<ProviderContainer> pump(WidgetTester tester, {Size size = const Size(900, 1400), String lang = 'es', String? data}) async {
+    Future<ProviderContainer> pump(
+      WidgetTester tester, {
+      Size size = const Size(900, 1400),
+      String lang = 'es',
+      String? data,
+    }) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final store = MemoryUpdateStore();
       if (data != null) store.values[ChampionsMetaUpdater.keyJson] = data;
-      store.values[ChampionsMetaUpdater.keyCheckedAt] = DateTime.now().toUtc().toIso8601String();
+      store.values[ChampionsMetaUpdater.keyCheckedAt] = DateTime.now()
+          .toUtc()
+          .toIso8601String();
       final container = ProviderContainer(
         overrides: [
           arcaRepositoryProvider.overrideWithValue(repo),
-          championsMetaUpdaterProvider.overrideWithValue(ChampionsMetaUpdater(store: store, fetch: (_) async => throw const SocketException('x'))),
+          championsMetaUpdaterProvider.overrideWithValue(
+            ChampionsMetaUpdater(
+              store: store,
+              fetch: (_) async => throw const SocketException('x'),
+            ),
+          ),
         ],
       );
       addTearDown(container.dispose);
@@ -187,9 +226,16 @@ void main() {
       expect(find.textContaining('M-C'), findsOneWidget);
     });
 
-    testWidgets('con datos: atribución, Pokémon, equipos y ganadores', (tester) async {
+    testWidgets('con datos: atribución, Pokémon, equipos y ganadores', (
+      tester,
+    ) async {
       await pump(tester, data: sample());
-      expect(find.text('Datos: Smogon usage stats, 2026-10 (VGC M-C, jugadores de 1630+)'), findsOneWidget);
+      expect(
+        find.text(
+          'Datos: Smogon usage stats, 2026-10 (VGC M-C, jugadores de 1630+)',
+        ),
+        findsOneWidget,
+      );
       expect(find.text('#1 Sneasler'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
       await settle(tester);
@@ -201,7 +247,9 @@ void main() {
       expect(find.textContaining('Torneo: '), findsWidgets);
     });
 
-    testWidgets('copiar un Pokémon y importar un equipo a Mis equipos', (tester) async {
+    testWidgets('copiar un Pokémon y importar un equipo a Mis equipos', (
+      tester,
+    ) async {
       final c = await pump(tester, data: sample());
       await tester.tap(find.byKey(const ValueKey('top-usage-1')));
       await settle(tester);
@@ -214,7 +262,9 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
       await settle(tester);
-      await tester.ensureVisible(find.byKey(const ValueKey('top-import')).first);
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('top-import')).first,
+      );
       await tester.tap(find.byKey(const ValueKey('top-import')).first);
       for (var i = 0; i < 6; i++) {
         await settle(tester);
@@ -225,58 +275,122 @@ void main() {
       expect(c.read(championsMetaProvider).hasError, isFalse);
     });
 
-    testWidgets('iconos: uno por Pokémon del Top y los 6 de cada equipo, con nombre en el tooltip', (tester) async {
-      final m = ChampionsMeta.parse(sample());
-      await pump(tester, data: sample(), size: const Size(360, 780));
-      expect(find.byType(SpeciesAvatar), findsWidgets);
-      expect(find.byType(SpeciesAvatar, skipOffstage: false).evaluate().length, greaterThanOrEqualTo(m.usage.length.clamp(0, 8)));
-      await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
-      await settle(tester);
-      final first = find.byKey(const ValueKey('top-team-0'));
-      final sprites = find.descendant(of: first, matching: find.byType(MetaSprite));
-      expect(sprites, findsNWidgets(m.teams.first.sets.length));
-      expect(m.teams.first.sets.length, 6);
-      expect(find.descendant(of: first, matching: find.byType(SpeciesAvatar)), findsNWidgets(6));
-      expect(find.byKey(const ValueKey('top-import')), findsWidgets);
-      // El nombre va en el tooltip.
-      final tip = tester.widget<Tooltip>(find.descendant(of: sprites.first, matching: find.byType(Tooltip)).first);
-      expect(tip.message, m.teams.first.sets.first.species);
-      // Los 6 iconos caben en el ancho del móvil.
-      final box = tester.getRect(find.byKey(const ValueKey('top-team-sprites')).first);
-      expect(box.right, lessThanOrEqualTo(360));
-      expect(tester.takeException(), isNull);
-    });
+    testWidgets(
+      'iconos: uno por Pokémon del Top y los 6 de cada equipo, con nombre en el tooltip',
+      (tester) async {
+        final m = ChampionsMeta.parse(sample());
+        await pump(tester, data: sample(), size: const Size(360, 780));
+        expect(find.byType(SpeciesAvatar), findsWidgets);
+        expect(
+          find.byType(SpeciesAvatar, skipOffstage: false).evaluate().length,
+          greaterThanOrEqualTo(m.usage.length.clamp(0, 8)),
+        );
+        await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
+        await settle(tester);
+        final first = find.byKey(const ValueKey('top-team-0'));
+        final sprites = find.descendant(
+          of: first,
+          matching: find.byType(MetaSprite),
+        );
+        expect(sprites, findsNWidgets(m.teams.first.sets.length));
+        expect(m.teams.first.sets.length, 6);
+        expect(
+          find.descendant(of: first, matching: find.byType(SpeciesAvatar)),
+          findsNWidgets(6),
+        );
+        expect(find.byKey(const ValueKey('top-import')), findsWidgets);
+        // El nombre va en el tooltip.
+        final tip = tester.widget<Tooltip>(
+          find
+              .descendant(of: sprites.first, matching: find.byType(Tooltip))
+              .first,
+        );
+        expect(tip.message, m.teams.first.sets.first.species);
+        // Los 6 iconos caben en el ancho del móvil.
+        final box = tester.getRect(
+          find.byKey(const ValueKey('top-team-sprites')).first,
+        );
+        expect(box.right, lessThanOrEqualTo(360));
+        expect(tester.takeException(), isNull);
+      },
+    );
 
-    testWidgets('importar un equipo guarda los 6 con lo que trae la fuente y aparece en Mis equipos', (tester) async {
-      final m = ChampionsMeta.parse(sample());
-      await pump(tester, data: sample());
-      await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
-      await settle(tester);
-      await tester.ensureVisible(find.byKey(const ValueKey('top-import')).first);
-      await tester.tap(find.byKey(const ValueKey('top-import')).first);
-      await settle(tester, until: find.byType(SnackBar));
-      final teams = (await tester.runAsync(TeamStore(repo.folder).list))!;
-      final t = teams.teams.single.team;
-      expect(t.members, hasLength(6));
-      final src = m.teams.first.sets;
-      for (var i = 0; i < 6; i++) {
-        expect(t.members[i].sp, src[i].toBuild()!.sp);
-        expect(t.members[i].moves.length, src[i].toBuild()!.moves.length);
-      }
-    });
+    testWidgets(
+      'importar un equipo guarda los 6 con lo que trae la fuente y aparece en Mis equipos',
+      (tester) async {
+        final m = ChampionsMeta.parse(sample());
+        await pump(tester, data: sample());
+        await tester.tap(find.byKey(const ValueKey('top-tab-teams')));
+        await settle(tester);
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('top-import')).first,
+        );
+        await tester.tap(find.byKey(const ValueKey('top-import')).first);
+        await settle(tester, until: find.byType(SnackBar));
+        final teams = (await tester.runAsync(TeamStore(repo.folder).list))!;
+        final t = teams.teams.single.team;
+        expect(t.members, hasLength(6));
+        final src = m.teams.first.sets;
+        for (var i = 0; i < 6; i++) {
+          expect(t.members[i].sp, src[i].toBuild()!.sp);
+          expect(t.members[i].moves.length, src[i].toBuild()!.moves.length);
+        }
+      },
+    );
 
-    for (final size in [const Size(320, 640), const Size(360, 780), const Size(1280, 800)]) {
+    testWidgets(
+      'el Top de Pokémon llega a 50 y se recorre entero a 320×640 sin desbordes',
+      (tester) async {
+        final raw = File('../../data/champions/meta.json').readAsStringSync();
+        final m = ChampionsMeta.parse(raw);
+        expect(m.usage, hasLength(50));
+        expect(
+          m.usage.map((u) => u.rank).toList(),
+          [for (final u in m.usage) u.rank]..sort(),
+        );
+        await pump(tester, size: const Size(320, 640), data: raw);
+        final last = find.byKey(const ValueKey('top-usage-50'));
+        expect(
+          last,
+          findsNothing,
+          reason:
+              'la lista es perezosa: el 50 no se construye hasta llegar a él',
+        );
+        await tester.scrollUntilVisible(
+          last,
+          400,
+          scrollable: find
+              .descendant(
+                of: find.byType(ListView).first,
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        expect(last, findsOneWidget);
+        expect(find.textContaining('#50 '), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    for (final size in [
+      const Size(320, 640),
+      const Size(360, 780),
+      const Size(1280, 800),
+    ]) {
       for (final lang in ['es', 'en']) {
-        testWidgets('sin desbordes ${size.width.toInt()}×${size.height.toInt()} $lang', (tester) async {
-          await pump(tester, size: size, lang: lang, data: sample());
-          await tester.tap(find.byKey(const ValueKey('top-usage-1')));
-          await settle(tester);
-          for (final tab in ['teams', 'winners']) {
-            await tester.tap(find.byKey(ValueKey('top-tab-$tab')));
+        testWidgets(
+          'sin desbordes ${size.width.toInt()}×${size.height.toInt()} $lang',
+          (tester) async {
+            await pump(tester, size: size, lang: lang, data: sample());
+            await tester.tap(find.byKey(const ValueKey('top-usage-1')));
             await settle(tester);
-          }
-          expect(tester.takeException(), isNull);
-        });
+            for (final tab in ['teams', 'winners']) {
+              await tester.tap(find.byKey(ValueKey('top-tab-$tab')));
+              await settle(tester);
+            }
+            expect(tester.takeException(), isNull);
+          },
+        );
       }
     }
   });

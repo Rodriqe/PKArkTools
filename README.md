@@ -51,7 +51,7 @@ Drive, OneDrive, Dropbox or Syncthing and all your devices share it.
 
 ## New in 2.3
 
-- **Competitive › Top**: the 20 most used Pokémon and 20 Top 8 teams of the current regulation (Smogon usage stats, Limitless VGC), refreshed daily; send any of them to the damage calc, the stat calc or *My teams*.
+- **Competitive › Top**: the 50 most used Pokémon and 20 Top 8 teams of the current regulation (Smogon usage stats, Limitless VGC), refreshed daily; send any of them to the damage calc, the stat calc or *My teams*.
 - **Stat calculator**: 0–32 sliders per stat (haptic notches on phones), editable point numbers, and spread targets (outspeed, survive, KO).
 - **Origin symbol chips** in the editor, **Living Dex in Colosseum and XD**, and clearer event / Shadow / shiny badges on box slots.
 

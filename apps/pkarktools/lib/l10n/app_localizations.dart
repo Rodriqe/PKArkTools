@@ -9000,7 +9000,7 @@ abstract class AppLocalizations {
   /// No description provided for @compTopDesc.
   ///
   /// In es, this message translates to:
-  /// **'Los 20 Pokémon más usados, los mejores equipos y los equipos ganadores de los últimos torneos de la regulación vigente.'**
+  /// **'Los 50 Pokémon más usados, los mejores equipos y los equipos ganadores de los últimos torneos de la regulación vigente.'**
   String get compTopDesc;
 
   /// No description provided for @topTabPokemon.

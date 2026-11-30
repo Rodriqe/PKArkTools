@@ -38,7 +38,8 @@ UA = 'pkarktools-data/1.0'
 SMOGON = 'https://www.smogon.com/stats'
 LIMITLESS = 'https://play.limitlesstcg.com/api'
 CUTOFF = 1630
-TOP_N = 20
+TOP_N = 20  # equipos
+USAGE_N = 50  # Pokémon del Top de uso
 WINDOW_DAYS = 30  # equipos: torneos de los últimos 30 días
 MIN_PLAYERS_TEAMS = 48
 MIN_PLAYERS_EVENTS = 32
@@ -157,7 +158,7 @@ def usage_from_text(reg: dict, fmt: str, month: str, usage_txt: str, moveset_txt
             'abilities': d['abilities'][:3], 'items': d['items'][:5],
             'moves': d['moves'][:8], 'spreads': d['spreads'][:4],
         })
-        if len(mons) == TOP_N:
+        if len(mons) == USAGE_N:
             break
     if not mons:
         raise MetaError('Smogon: ningún Pokémon con detalle')

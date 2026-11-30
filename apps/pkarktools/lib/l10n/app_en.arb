@@ -1547,7 +1547,7 @@
   "stSpEditTitle": "Stat points",
   "stSpRange": "Between 0 and {nMax}",
   "compTopTitle": "Top (current meta)",
-  "compTopDesc": "The 20 most used Pokémon, the best teams and the winning teams of the latest events of the current regulation.",
+  "compTopDesc": "The 50 most used Pokémon, the best teams and the winning teams of the latest events of the current regulation.",
   "topTabPokemon": "Pokémon",
   "topTabTeams": "Teams",
   "topTabWinners": "Winners",

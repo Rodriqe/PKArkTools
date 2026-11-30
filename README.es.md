@@ -54,7 +54,7 @@ comparten.
 
 ## Novedades de la 2.3
 
-- **Competitivo › Top**: los 20 Pokémon más usados y 20 equipos del Top 8 de la regulación vigente (estadísticas de Smogon, Limitless VGC), actualizados a diario; envía cualquiera a la calculadora de daño, la de estadísticas o *Mis equipos*.
+- **Competitivo › Top**: los 50 Pokémon más usados y 20 equipos del Top 8 de la regulación vigente (estadísticas de Smogon, Limitless VGC), actualizados a diario; envía cualquiera a la calculadora de daño, la de estadísticas o *Mis equipos*.
 - **Calculadora de estadísticas**: deslizadores 0–32 por estadística (muescas hápticas en el móvil), número de puntos editable y objetivos de reparto (superar, sobrevivir, KO).
 - **Chips de símbolo de origen** en el editor, **Living Dex en Colosseum y XD** e insignias de evento / oscuro / variocolor más claras en las cajas.
 

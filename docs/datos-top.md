@@ -7,7 +7,7 @@
 
 Esquema (`schemaVersion` 1): `regulation` (código y nombre, el de
 `champions.json`), `generatedAt`, y tres secciones que pueden ser `null`:
-`usage` (fuente con URL y mes, 20 Pokémon con habilidades, objetos, movimientos
+`usage` (fuente con URL y mes, 50 Pokémon con habilidades, objetos, movimientos
 y repartos «naturaleza + 6 puntos»), `teams` (20 equipos de Top 8) y `events`
 (últimos torneos con 1.º, 2.º y Top 4). Cada sección lleva su `source` (nombre,
 URL, fechas, formato).

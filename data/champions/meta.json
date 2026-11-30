@@ -2222,6 +2222,3172 @@
       "pct": 4.416
      }
     ]
+   },
+   {
+    "rank": 21,
+    "name": "Staraptor-Mega",
+    "usage": 8.635,
+    "abilities": [
+     [
+      "Contrary",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Staraptite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Close Combat",
+      99.993
+     ],
+     [
+      "Protect",
+      98.662
+     ],
+     [
+      "Brave Bird",
+      93.261
+     ],
+     [
+      "Roost",
+      50.229
+     ],
+     [
+      "Tailwind",
+      49.069
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Jolly",
+      "sp": [
+       29,
+       1,
+       0,
+       0,
+       4,
+       32
+      ],
+      "pct": 10.149
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       32,
+       2,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 6.187
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 5.648
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       15,
+       23,
+       0,
+       0,
+       0,
+       28
+      ],
+      "pct": 4.967
+     }
+    ]
+   },
+   {
+    "rank": 22,
+    "name": "Gardevoir-Mega",
+    "usage": 7.944,
+    "abilities": [
+     [
+      "Pixilate",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Gardevoirite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Hyper Voice",
+      99.358
+     ],
+     [
+      "Protect",
+      94.482
+     ],
+     [
+      "Expanding Force",
+      81.468
+     ],
+     [
+      "Calm Mind",
+      21.404
+     ],
+     [
+      "Trick Room",
+      18.173
+     ],
+     [
+      "Psychic",
+      15.912
+     ],
+     [
+      "Thunderbolt",
+      15.549
+     ],
+     [
+      "Mystical Fire",
+      12.523
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 11.492
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       0,
+       0,
+       2,
+       32,
+       0,
+       32
+      ],
+      "pct": 9.873
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 8.264
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       32,
+       0,
+       17,
+       15,
+       0,
+       2
+      ],
+      "pct": 4.078
+     }
+    ]
+   },
+   {
+    "rank": 23,
+    "name": "Sinistcha",
+    "usage": 7.603,
+    "abilities": [
+     [
+      "Hospitality",
+      99.2
+     ],
+     [
+      "Heatproof",
+      0.8
+     ]
+    ],
+    "items": [
+     [
+      "Colbur Berry",
+      21.385
+     ],
+     [
+      "Sitrus Berry",
+      18.537
+     ],
+     [
+      "Kasib Berry",
+      15.966
+     ],
+     [
+      "Occa Berry",
+      13.48
+     ],
+     [
+      "Rocky Helmet",
+      10.121
+     ]
+    ],
+    "moves": [
+     [
+      "Matcha Gotcha",
+      97.786
+     ],
+     [
+      "Rage Powder",
+      97.652
+     ],
+     [
+      "Trick Room",
+      69.1
+     ],
+     [
+      "Protect",
+      66.743
+     ],
+     [
+      "Life Dew",
+      28.401
+     ],
+     [
+      "Shadow Ball",
+      21.351
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Bold",
+      "sp": [
+       32,
+       0,
+       14,
+       0,
+       19,
+       1
+      ],
+      "pct": 11.591
+     },
+     {
+      "nature": "Bold",
+      "sp": [
+       32,
+       0,
+       14,
+       0,
+       20,
+       0
+      ],
+      "pct": 8.109
+     },
+     {
+      "nature": "Bold",
+      "sp": [
+       32,
+       0,
+       4,
+       0,
+       30,
+       0
+      ],
+      "pct": 4.584
+     },
+     {
+      "nature": "Bold",
+      "sp": [
+       29,
+       0,
+       14,
+       0,
+       23,
+       0
+      ],
+      "pct": 4.068
+     }
+    ]
+   },
+   {
+    "rank": 24,
+    "name": "Politoed",
+    "usage": 7.31,
+    "abilities": [
+     [
+      "Drizzle",
+      99.833
+     ],
+     [
+      "Water Absorb",
+      0.162
+     ],
+     [
+      "Damp",
+      0.005
+     ]
+    ],
+    "items": [
+     [
+      "Sitrus Berry",
+      40.723
+     ],
+     [
+      "Choice Scarf",
+      21.349
+     ],
+     [
+      "Mystic Water",
+      20.261
+     ],
+     [
+      "Life Orb",
+      11.961
+     ],
+     [
+      "Leftovers",
+      1.341
+     ]
+    ],
+    "moves": [
+     [
+      "Weather Ball",
+      80.412
+     ],
+     [
+      "Protect",
+      74.904
+     ],
+     [
+      "Muddy Water",
+      70.398
+     ],
+     [
+      "Ice Beam",
+      65.287
+     ],
+     [
+      "Perish Song",
+      28.404
+     ],
+     [
+      "Encore",
+      21.211
+     ],
+     [
+      "Icy Wind",
+      17.273
+     ],
+     [
+      "Rain Dance",
+      15.976
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 20.511
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       7,
+       0,
+       0,
+       32,
+       0,
+       27
+      ],
+      "pct": 5.577
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       32,
+       0,
+       0,
+       30,
+       0,
+       4
+      ],
+      "pct": 5.025
+     },
+     {
+      "nature": "Calm",
+      "sp": [
+       31,
+       0,
+       23,
+       0,
+       12,
+       0
+      ],
+      "pct": 3.783
+     }
+    ]
+   },
+   {
+    "rank": 25,
+    "name": "Venusaur",
+    "usage": 7.212,
+    "abilities": [
+     [
+      "Chlorophyll",
+      99.708
+     ],
+     [
+      "Overgrow",
+      0.292
+     ]
+    ],
+    "items": [
+     [
+      "Focus Sash",
+      59.074
+     ],
+     [
+      "Life Orb",
+      31.798
+     ],
+     [
+      "Wide Lens",
+      7.268
+     ]
+    ],
+    "moves": [
+     [
+      "Sludge Bomb",
+      97.418
+     ],
+     [
+      "Protect",
+      95.471
+     ],
+     [
+      "Leaf Storm",
+      82.743
+     ],
+     [
+      "Sleep Powder",
+      70.278
+     ],
+     [
+      "Earth Power",
+      42.795
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 65.676
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       1,
+       0,
+       0,
+       32,
+       1,
+       32
+      ],
+      "pct": 13.744
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 4.01
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       0,
+       0,
+       2,
+       32,
+       0,
+       32
+      ],
+      "pct": 2.832
+     }
+    ]
+   },
+   {
+    "rank": 26,
+    "name": "Kommo-o",
+    "usage": 7.137,
+    "abilities": [
+     [
+      "Soundproof",
+      81.6
+     ],
+     [
+      "Bulletproof",
+      15.99
+     ],
+     [
+      "Overcoat",
+      2.41
+     ]
+    ],
+    "items": [
+     [
+      "Leftovers",
+      54.773
+     ],
+     [
+      "Life Orb",
+      37.259
+     ],
+     [
+      "Sitrus Berry",
+      2.048
+     ],
+     [
+      "Dragon Fang",
+      1.872
+     ]
+    ],
+    "moves": [
+     [
+      "Clanging Scales",
+      98.037
+     ],
+     [
+      "Protect",
+      97.088
+     ],
+     [
+      "Aura Sphere",
+      89.597
+     ],
+     [
+      "Clangorous Soul",
+      63.007
+     ],
+     [
+      "Flamethrower",
+      35.613
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 17.828
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       27,
+       0,
+       0,
+       32,
+       0,
+       7
+      ],
+      "pct": 10.847
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       1,
+       0,
+       0,
+       32,
+       1,
+       32
+      ],
+      "pct": 5.365
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       11,
+       0,
+       1,
+       20,
+       2,
+       32
+      ],
+      "pct": 4.504
+     }
+    ]
+   },
+   {
+    "rank": 27,
+    "name": "Milotic",
+    "usage": 7.111,
+    "abilities": [
+     [
+      "Competitive",
+      99.395
+     ],
+     [
+      "Marvel Scale",
+      0.591
+     ],
+     [
+      "Cute Charm",
+      0.014
+     ]
+    ],
+    "items": [
+     [
+      "Leftovers",
+      49.196
+     ],
+     [
+      "Sitrus Berry",
+      33.079
+     ],
+     [
+      "Psychic Seed",
+      8.493
+     ],
+     [
+      "Grassy Seed",
+      3.471
+     ],
+     [
+      "Rindo Berry",
+      1.382
+     ]
+    ],
+    "moves": [
+     [
+      "Protect",
+      68.719
+     ],
+     [
+      "Scald",
+      55.503
+     ],
+     [
+      "Ice Beam",
+      50.279
+     ],
+     [
+      "Icy Wind",
+      45.698
+     ],
+     [
+      "Muddy Water",
+      44.681
+     ],
+     [
+      "Coil",
+      41.949
+     ],
+     [
+      "Hypnosis",
+      39.082
+     ],
+     [
+      "Recover",
+      23.292
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Calm",
+      "sp": [
+       32,
+       0,
+       29,
+       0,
+       5,
+       0
+      ],
+      "pct": 5.096
+     },
+     {
+      "nature": "Calm",
+      "sp": [
+       32,
+       0,
+       17,
+       8,
+       5,
+       4
+      ],
+      "pct": 3.369
+     },
+     {
+      "nature": "Calm",
+      "sp": [
+       32,
+       0,
+       27,
+       0,
+       5,
+       2
+      ],
+      "pct": 2.189
+     },
+     {
+      "nature": "Calm",
+      "sp": [
+       31,
+       0,
+       15,
+       0,
+       12,
+       8
+      ],
+      "pct": 1.769
+     }
+    ]
+   },
+   {
+    "rank": 28,
+    "name": "Grimmsnarl",
+    "usage": 6.923,
+    "abilities": [
+     [
+      "Prankster",
+      99.233
+     ],
+     [
+      "Pickpocket",
+      0.57
+     ],
+     [
+      "Frisk",
+      0.197
+     ]
+    ],
+    "items": [
+     [
+      "Light Clay",
+      91.635
+     ],
+     [
+      "Roseli Berry",
+      4.735
+     ]
+    ],
+    "moves": [
+     [
+      "Parting Shot",
+      96.538
+     ],
+     [
+      "Light Screen",
+      93.184
+     ],
+     [
+      "Reflect",
+      90.226
+     ],
+     [
+      "Spirit Break",
+      87.269
+     ],
+     [
+      "Fake Out",
+      13.147
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Sassy",
+      "sp": [
+       29,
+       0,
+       22,
+       0,
+       15,
+       0
+      ],
+      "pct": 11.029
+     },
+     {
+      "nature": "Careful",
+      "sp": [
+       32,
+       0,
+       19,
+       0,
+       15,
+       0
+      ],
+      "pct": 8.963
+     },
+     {
+      "nature": "Careful",
+      "sp": [
+       32,
+       0,
+       2,
+       0,
+       32,
+       0
+      ],
+      "pct": 3.812
+     },
+     {
+      "nature": "Sassy",
+      "sp": [
+       31,
+       0,
+       20,
+       0,
+       15,
+       0
+      ],
+      "pct": 3.514
+     }
+    ]
+   },
+   {
+    "rank": 29,
+    "name": "Gengar-Mega",
+    "usage": 6.551,
+    "abilities": [
+     [
+      "Shadow Tag",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Gengarite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Shadow Ball",
+      98.753
+     ],
+     [
+      "Protect",
+      97.944
+     ],
+     [
+      "Sludge Bomb",
+      86.107
+     ],
+     [
+      "Perish Song",
+      65.357
+     ],
+     [
+      "Substitute",
+      14.359
+     ],
+     [
+      "Disable",
+      9.987
+     ],
+     [
+      "Icy Wind",
+      9.356
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 11.719
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       32,
+       0,
+       0,
+       0,
+       26,
+       8
+      ],
+      "pct": 3.551
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       32,
+       0,
+       4,
+       10,
+       8,
+       12
+      ],
+      "pct": 3.075
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       32,
+       0,
+       0,
+       0,
+       14,
+       20
+      ],
+      "pct": 2.4
+     }
+    ]
+   },
+   {
+    "rank": 30,
+    "name": "Froslass-Mega",
+    "usage": 5.909,
+    "abilities": [
+     [
+      "Snow Warning",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Froslassite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Blizzard",
+      99.875
+     ],
+     [
+      "Shadow Ball",
+      95.18
+     ],
+     [
+      "Protect",
+      94.383
+     ],
+     [
+      "Aurora Veil",
+      87.871
+     ],
+     [
+      "Taunt",
+      4.435
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 21.515
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       32,
+       0,
+       0,
+       2,
+       0,
+       32
+      ],
+      "pct": 4.429
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 3.025
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       32,
+       0,
+       4,
+       1,
+       5,
+       24
+      ],
+      "pct": 3.023
+     }
+    ]
+   },
+   {
+    "rank": 31,
+    "name": "Primarina",
+    "usage": 5.789,
+    "abilities": [
+     [
+      "Liquid Voice",
+      98.724
+     ],
+     [
+      "Torrent",
+      1.276
+     ]
+    ],
+    "items": [
+     [
+      "Leftovers",
+      50.329
+     ],
+     [
+      "Life Orb",
+      17.933
+     ],
+     [
+      "Sitrus Berry",
+      15.774
+     ],
+     [
+      "Grassy Seed",
+      6.826
+     ],
+     [
+      "Mystic Water",
+      5.355
+     ]
+    ],
+    "moves": [
+     [
+      "Protect",
+      99.24
+     ],
+     [
+      "Hyper Voice",
+      98.463
+     ],
+     [
+      "Moonblast",
+      96.934
+     ],
+     [
+      "Calm Mind",
+      58.788
+     ],
+     [
+      "Perish Song",
+      12.957
+     ],
+     [
+      "Dazzling Gleam",
+      8.188
+     ],
+     [
+      "Aqua Jet",
+      7.738
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Modest",
+      "sp": [
+       22,
+       0,
+       24,
+       4,
+       0,
+       16
+      ],
+      "pct": 5.833
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       32,
+       0,
+       2,
+       32,
+       0,
+       0
+      ],
+      "pct": 5.099
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       32,
+       0,
+       0,
+       32,
+       2,
+       0
+      ],
+      "pct": 2.817
+     },
+     {
+      "nature": "Quiet",
+      "sp": [
+       32,
+       0,
+       2,
+       32,
+       0,
+       0
+      ],
+      "pct": 2.287
+     }
+    ]
+   },
+   {
+    "rank": 32,
+    "name": "Indeedee",
+    "usage": 5.771,
+    "abilities": [
+     [
+      "Psychic Surge",
+      99.664
+     ],
+     [
+      "Inner Focus",
+      0.325
+     ],
+     [
+      "Synchronize",
+      0.011
+     ]
+    ],
+    "items": [
+     [
+      "Focus Sash",
+      48.839
+     ],
+     [
+      "Choice Scarf",
+      43.122
+     ],
+     [
+      "Twisted Spoon",
+      2.111
+     ],
+     [
+      "Colbur Berry",
+      1.998
+     ]
+    ],
+    "moves": [
+     [
+      "Expanding Force",
+      99.846
+     ],
+     [
+      "Trick Room",
+      55.48
+     ],
+     [
+      "Imprison",
+      48.055
+     ],
+     [
+      "Mystical Fire",
+      40.671
+     ],
+     [
+      "Protect",
+      39.818
+     ],
+     [
+      "Trick",
+      37.172
+     ],
+     [
+      "Hyper Voice",
+      29.325
+     ],
+     [
+      "Energy Ball",
+      9.585
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 45.125
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 18.772
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       0,
+       0,
+       2,
+       32,
+       0,
+       32
+      ],
+      "pct": 9.35
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       12,
+       0,
+       0,
+       32,
+       0,
+       22
+      ],
+      "pct": 2.813
+     }
+    ]
+   },
+   {
+    "rank": 33,
+    "name": "Arcanine-Hisui",
+    "usage": 5.758,
+    "abilities": [
+     [
+      "Rock Head",
+      94.356
+     ],
+     [
+      "Intimidate",
+      5.61
+     ],
+     [
+      "Flash Fire",
+      0.034
+     ]
+    ],
+    "items": [
+     [
+      "Focus Sash",
+      91.468
+     ],
+     [
+      "Choice Scarf",
+      3.508
+     ],
+     [
+      "White Herb",
+      2.5
+     ]
+    ],
+    "moves": [
+     [
+      "Flare Blitz",
+      99.643
+     ],
+     [
+      "Protect",
+      95.68
+     ],
+     [
+      "Head Smash",
+      89.349
+     ],
+     [
+      "Extreme Speed",
+      81.651
+     ],
+     [
+      "Rock Slide",
+      24.08
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Jolly",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 40.423
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       1,
+       32,
+       0,
+       0,
+       1,
+       32
+      ],
+      "pct": 28.579
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       1,
+       32,
+       1,
+       0,
+       0,
+       32
+      ],
+      "pct": 5.909
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       0,
+       32,
+       1,
+       0,
+       1,
+       32
+      ],
+      "pct": 5.754
+     }
+    ]
+   },
+   {
+    "rank": 34,
+    "name": "Basculegion-F",
+    "usage": 5.651,
+    "abilities": [
+     [
+      "Swift Swim",
+      89.564
+     ],
+     [
+      "Adaptability",
+      10.435
+     ],
+     [
+      "Mold Breaker",
+      0.001
+     ]
+    ],
+    "items": [
+     [
+      "Focus Sash",
+      78.959
+     ],
+     [
+      "Life Orb",
+      11.291
+     ],
+     [
+      "Choice Scarf",
+      8.075
+     ]
+    ],
+    "moves": [
+     [
+      "Muddy Water",
+      99.077
+     ],
+     [
+      "Shadow Ball",
+      97.958
+     ],
+     [
+      "Ice Beam",
+      95.44
+     ],
+     [
+      "Protect",
+      90.901
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 35.31
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       0,
+       0,
+       1,
+       32,
+       1,
+       32
+      ],
+      "pct": 30.464
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       0,
+       0,
+       2,
+       32,
+       0,
+       32
+      ],
+      "pct": 11.818
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 3.646
+     }
+    ]
+   },
+   {
+    "rank": 35,
+    "name": "Raichu-Mega-X",
+    "usage": 5.507,
+    "abilities": [
+     [
+      "Electric Surge",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Raichunite X",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Fake Out",
+      98.46
+     ],
+     [
+      "Volt Tackle",
+      79.635
+     ],
+     [
+      "Volt Switch",
+      75.457
+     ],
+     [
+      "Feint",
+      48.911
+     ],
+     [
+      "Protect",
+      25.806
+     ],
+     [
+      "Rising Voltage",
+      18.378
+     ],
+     [
+      "Light Screen",
+      15.227
+     ],
+     [
+      "Reflect",
+      11.255
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Jolly",
+      "sp": [
+       30,
+       0,
+       4,
+       0,
+       0,
+       32
+      ],
+      "pct": 13.069
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       24,
+       1,
+       10,
+       0,
+       3,
+       28
+      ],
+      "pct": 10.185
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 9.785
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       32,
+       2,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 4.687
+     }
+    ]
+   },
+   {
+    "rank": 36,
+    "name": "Dragonite-Mega",
+    "usage": 5.438,
+    "abilities": [
+     [
+      "Multiscale",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Dragoninite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Dragon Pulse",
+      93.422
+     ],
+     [
+      "Protect",
+      85.662
+     ],
+     [
+      "Heat Wave",
+      78.142
+     ],
+     [
+      "Tailwind",
+      72.116
+     ],
+     [
+      "Extreme Speed",
+      18.059
+     ],
+     [
+      "Thunderbolt",
+      11.67
+     ],
+     [
+      "Hurricane",
+      8.64
+     ],
+     [
+      "Flamethrower",
+      8.338
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 31.941
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       9,
+       0,
+       0,
+       25,
+       0,
+       32
+      ],
+      "pct": 7.872
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 6.977
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       25,
+       0,
+       0,
+       32,
+       0,
+       9
+      ],
+      "pct": 4.519
+     }
+    ]
+   },
+   {
+    "rank": 37,
+    "name": "Tyranitar-Mega",
+    "usage": 5.32,
+    "abilities": [
+     [
+      "Sand Stream",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Tyranitarite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Rock Slide",
+      99.348
+     ],
+     [
+      "Protect",
+      98.742
+     ],
+     [
+      "Knock Off",
+      97.758
+     ],
+     [
+      "Low Kick",
+      58.552
+     ],
+     [
+      "Dragon Dance",
+      27.934
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Jolly",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 12.717
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       17,
+       17,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 12.208
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       18,
+       16,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 7.363
+     },
+     {
+      "nature": "Adamant",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 4.312
+     }
+    ]
+   },
+   {
+    "rank": 38,
+    "name": "Armarouge",
+    "usage": 5.144,
+    "abilities": [
+     [
+      "Flash Fire",
+      65.035
+     ],
+     [
+      "Weak Armor",
+      34.965
+     ]
+    ],
+    "items": [
+     [
+      "Focus Sash",
+      55.318
+     ],
+     [
+      "Life Orb",
+      24.745
+     ],
+     [
+      "Colbur Berry",
+      4.241
+     ],
+     [
+      "Sitrus Berry",
+      4.068
+     ],
+     [
+      "Twisted Spoon",
+      3.365
+     ]
+    ],
+    "moves": [
+     [
+      "Expanding Force",
+      93.744
+     ],
+     [
+      "Armor Cannon",
+      88.309
+     ],
+     [
+      "Wide Guard",
+      66.564
+     ],
+     [
+      "Protect",
+      65.707
+     ],
+     [
+      "Trick Room",
+      29.908
+     ],
+     [
+      "Heat Wave",
+      16.877
+     ],
+     [
+      "Aura Sphere",
+      12.049
+     ],
+     [
+      "Psyshock",
+      6.572
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 18.705
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       0,
+       0,
+       0,
+       32,
+       2,
+       32
+      ],
+      "pct": 17.572
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       1,
+       0,
+       0,
+       32,
+       1,
+       32
+      ],
+      "pct": 5.546
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 4.55
+     }
+    ]
+   },
+   {
+    "rank": 39,
+    "name": "Delphox-Mega",
+    "usage": 5.133,
+    "abilities": [
+     [
+      "Levitate",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Delphoxite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Protect",
+      99.527
+     ],
+     [
+      "Heat Wave",
+      98.449
+     ],
+     [
+      "Nasty Plot",
+      70.809
+     ],
+     [
+      "Psychic",
+      68.04
+     ],
+     [
+      "Psyshock",
+      18.737
+     ],
+     [
+      "Encore",
+      13.879
+     ],
+     [
+      "Expanding Force",
+      12.826
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Timid",
+      "sp": [
+       9,
+       0,
+       14,
+       11,
+       0,
+       32
+      ],
+      "pct": 16.448
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 11.806
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       1,
+       0,
+       0,
+       32,
+       1,
+       32
+      ],
+      "pct": 7.605
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       4,
+       0,
+       0,
+       30,
+       0,
+       32
+      ],
+      "pct": 5.094
+     }
+    ]
+   },
+   {
+    "rank": 40,
+    "name": "Excadrill",
+    "usage": 4.86,
+    "abilities": [
+     [
+      "Sand Rush",
+      98.213
+     ],
+     [
+      "Mold Breaker",
+      1.346
+     ],
+     [
+      "Sand Force",
+      0.441
+     ]
+    ],
+    "items": [
+     [
+      "Focus Sash",
+      91.714
+     ],
+     [
+      "Life Orb",
+      4.728
+     ]
+    ],
+    "moves": [
+     [
+      "Iron Head",
+      98.985
+     ],
+     [
+      "Protect",
+      98.489
+     ],
+     [
+      "High Horsepower",
+      95.135
+     ],
+     [
+      "Rock Slide",
+      78.417
+     ],
+     [
+      "Earthquake",
+      19.954
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Adamant",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 46.602
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 23.22
+     },
+     {
+      "nature": "Adamant",
+      "sp": [
+       0,
+       32,
+       2,
+       0,
+       0,
+       32
+      ],
+      "pct": 9.835
+     },
+     {
+      "nature": "Adamant",
+      "sp": [
+       0,
+       32,
+       1,
+       0,
+       1,
+       32
+      ],
+      "pct": 4.817
+     }
+    ]
+   },
+   {
+    "rank": 41,
+    "name": "Annihilape",
+    "usage": 4.499,
+    "abilities": [
+     [
+      "Defiant",
+      99.11
+     ],
+     [
+      "Vital Spirit",
+      0.803
+     ],
+     [
+      "Inner Focus",
+      0.087
+     ]
+    ],
+    "items": [
+     [
+      "Choice Scarf",
+      47.232
+     ],
+     [
+      "Sitrus Berry",
+      15.857
+     ],
+     [
+      "Life Orb",
+      10.531
+     ],
+     [
+      "Leftovers",
+      10.471
+     ],
+     [
+      "Focus Sash",
+      7.577
+     ]
+    ],
+    "moves": [
+     [
+      "Close Combat",
+      67.2
+     ],
+     [
+      "Protect",
+      42.586
+     ],
+     [
+      "Rage Fist",
+      41.578
+     ],
+     [
+      "Ice Punch",
+      37.851
+     ],
+     [
+      "Phantom Force",
+      32.871
+     ],
+     [
+      "Drain Punch",
+      31.162
+     ],
+     [
+      "Bulk Up",
+      28.802
+     ],
+     [
+      "Shadow Claw",
+      28.068
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Jolly",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 19.414
+     },
+     {
+      "nature": "Adamant",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 13.566
+     },
+     {
+      "nature": "Careful",
+      "sp": [
+       32,
+       0,
+       2,
+       0,
+       32,
+       0
+      ],
+      "pct": 13.372
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       0,
+       32,
+       2,
+       0,
+       0,
+       32
+      ],
+      "pct": 4.108
+     }
+    ]
+   },
+   {
+    "rank": 42,
+    "name": "Torkoal",
+    "usage": 4.434,
+    "abilities": [
+     [
+      "Drought",
+      99.875
+     ],
+     [
+      "White Smoke",
+      0.111
+     ],
+     [
+      "Shell Armor",
+      0.014
+     ]
+    ],
+    "items": [
+     [
+      "Charcoal",
+      82.466
+     ],
+     [
+      "Sitrus Berry",
+      7.886
+     ],
+     [
+      "Leftovers",
+      3.575
+     ],
+     [
+      "Life Orb",
+      2.837
+     ]
+    ],
+    "moves": [
+     [
+      "Eruption",
+      92.832
+     ],
+     [
+      "Protect",
+      90.241
+     ],
+     [
+      "Weather Ball",
+      74.873
+     ],
+     [
+      "Earth Power",
+      49.166
+     ],
+     [
+      "Heat Wave",
+      29.28
+     ],
+     [
+      "Helping Hand",
+      23.952
+     ],
+     [
+      "Yawn",
+      14.231
+     ],
+     [
+      "Solar Beam",
+      11.028
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Quiet",
+      "sp": [
+       32,
+       0,
+       0,
+       32,
+       2,
+       0
+      ],
+      "pct": 50.111
+     },
+     {
+      "nature": "Quiet",
+      "sp": [
+       32,
+       0,
+       2,
+       32,
+       0,
+       0
+      ],
+      "pct": 7.945
+     },
+     {
+      "nature": "Quiet",
+      "sp": [
+       32,
+       0,
+       1,
+       32,
+       1,
+       0
+      ],
+      "pct": 6.766
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       32,
+       0,
+       0,
+       32,
+       2,
+       0
+      ],
+      "pct": 6.08
+     }
+    ]
+   },
+   {
+    "rank": 43,
+    "name": "Metagross-Mega",
+    "usage": 4.433,
+    "abilities": [
+     [
+      "Tough Claws",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Metagrossite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Psychic Fangs",
+      92.917
+     ],
+     [
+      "Protect",
+      80.804
+     ],
+     [
+      "Steel Roller",
+      45.614
+     ],
+     [
+      "Stomping Tantrum",
+      41.783
+     ],
+     [
+      "Iron Head",
+      34.685
+     ],
+     [
+      "Body Press",
+      34.238
+     ],
+     [
+      "Bullet Punch",
+      20.782
+     ],
+     [
+      "Ice Punch",
+      9.336
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Jolly",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 17.503
+     },
+     {
+      "nature": "Adamant",
+      "sp": [
+       31,
+       25,
+       1,
+       0,
+       1,
+       8
+      ],
+      "pct": 4.296
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       28,
+       8,
+       1,
+       0,
+       1,
+       28
+      ],
+      "pct": 4.115
+     },
+     {
+      "nature": "Adamant",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 3.544
+     }
+    ]
+   },
+   {
+    "rank": 44,
+    "name": "Swampert-Mega",
+    "usage": 4.085,
+    "abilities": [
+     [
+      "Swift Swim",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Swampertite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Protect",
+      98.043
+     ],
+     [
+      "Wave Crash",
+      96.111
+     ],
+     [
+      "Ice Punch",
+      84.481
+     ],
+     [
+      "Earthquake",
+      69.855
+     ],
+     [
+      "High Horsepower",
+      29.999
+     ],
+     [
+      "Rock Slide",
+      4.093
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Adamant",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 37.376
+     },
+     {
+      "nature": "Adamant",
+      "sp": [
+       18,
+       30,
+       0,
+       0,
+       0,
+       18
+      ],
+      "pct": 5.663
+     },
+     {
+      "nature": "Adamant",
+      "sp": [
+       12,
+       32,
+       0,
+       0,
+       0,
+       22
+      ],
+      "pct": 4.116
+     },
+     {
+      "nature": "Adamant",
+      "sp": [
+       11,
+       32,
+       0,
+       0,
+       0,
+       23
+      ],
+      "pct": 2.236
+     }
+    ]
+   },
+   {
+    "rank": 45,
+    "name": "Glimmora",
+    "usage": 3.4,
+    "abilities": [
+     [
+      "Toxic Debris",
+      99.384
+     ],
+     [
+      "Corrosion",
+      0.616
+     ]
+    ],
+    "items": [
+     [
+      "Focus Sash",
+      55.237
+     ],
+     [
+      "Life Orb",
+      39.452
+     ],
+     [
+      "Choice Scarf",
+      1.33
+     ]
+    ],
+    "moves": [
+     [
+      "Power Gem",
+      98.477
+     ],
+     [
+      "Earth Power",
+      98.389
+     ],
+     [
+      "Spiky Shield",
+      95.644
+     ],
+     [
+      "Sludge Bomb",
+      94.909
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 23.381
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       1,
+       0,
+       0,
+       32,
+       1,
+       32
+      ],
+      "pct": 18.21
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       1,
+       0,
+       0,
+       32,
+       1,
+       32
+      ],
+      "pct": 15.435
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 13.488
+     }
+    ]
+   },
+   {
+    "rank": 46,
+    "name": "Dragapult",
+    "usage": 2.913,
+    "abilities": [
+     [
+      "Clear Body",
+      65.822
+     ],
+     [
+      "Infiltrator",
+      28.757
+     ],
+     [
+      "Cursed Body",
+      5.421
+     ]
+    ],
+    "items": [
+     [
+      "Life Orb",
+      44.529
+     ],
+     [
+      "Focus Sash",
+      34.613
+     ],
+     [
+      "Wide Lens",
+      9.523
+     ],
+     [
+      "Light Clay",
+      3.996
+     ],
+     [
+      "White Herb",
+      1.563
+     ]
+    ],
+    "moves": [
+     [
+      "Protect",
+      70.443
+     ],
+     [
+      "Will-O-Wisp",
+      67.158
+     ],
+     [
+      "Draco Meteor",
+      53.032
+     ],
+     [
+      "Shadow Ball",
+      47.03
+     ],
+     [
+      "Dragon Darts",
+      34.172
+     ],
+     [
+      "Curse",
+      28.997
+     ],
+     [
+      "Psychic Fangs",
+      18.191
+     ],
+     [
+      "Light Screen",
+      17.836
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Adamant",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 24.632
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 19.928
+     },
+     {
+      "nature": "Jolly",
+      "sp": [
+       2,
+       32,
+       0,
+       0,
+       0,
+       32
+      ],
+      "pct": 13.612
+     },
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 10.776
+     }
+    ]
+   },
+   {
+    "rank": 47,
+    "name": "Ninetales-Alola",
+    "usage": 2.666,
+    "abilities": [
+     [
+      "Snow Warning",
+      99.546
+     ],
+     [
+      "Snow Cloak",
+      0.454
+     ]
+    ],
+    "items": [
+     [
+      "Never-Melt Ice",
+      30.435
+     ],
+     [
+      "Choice Scarf",
+      25.073
+     ],
+     [
+      "Light Clay",
+      21.207
+     ],
+     [
+      "Focus Sash",
+      20.54
+     ]
+    ],
+    "moves": [
+     [
+      "Blizzard",
+      93.715
+     ],
+     [
+      "Freeze-Dry",
+      74.547
+     ],
+     [
+      "Protect",
+      55.54
+     ],
+     [
+      "Aurora Veil",
+      47.881
+     ],
+     [
+      "Encore",
+      40.811
+     ],
+     [
+      "Moonblast",
+      28.223
+     ],
+     [
+      "Icy Wind",
+      26.075
+     ],
+     [
+      "Rain Dance",
+      9.604
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Timid",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 26.25
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       1,
+       0,
+       0,
+       32,
+       1,
+       32
+      ],
+      "pct": 11.239
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       1,
+       0,
+       1,
+       32,
+       0,
+       32
+      ],
+      "pct": 9.045
+     },
+     {
+      "nature": "Timid",
+      "sp": [
+       9,
+       0,
+       11,
+       19,
+       0,
+       27
+      ],
+      "pct": 9.004
+     }
+    ]
+   },
+   {
+    "rank": 48,
+    "name": "Blastoise-Mega",
+    "usage": 2.47,
+    "abilities": [
+     [
+      "Mega Launcher",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Blastoisinite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Water Spout",
+      96.929
+     ],
+     [
+      "Protect",
+      70.593
+     ],
+     [
+      "Shell Smash",
+      64.466
+     ],
+     [
+      "Dark Pulse",
+      49.766
+     ],
+     [
+      "Terrain Pulse",
+      38.141
+     ],
+     [
+      "Aura Sphere",
+      31.672
+     ],
+     [
+      "Fake Out",
+      23.305
+     ],
+     [
+      "Ice Beam",
+      14.397
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Modest",
+      "sp": [
+       2,
+       0,
+       0,
+       32,
+       0,
+       32
+      ],
+      "pct": 37.63
+     },
+     {
+      "nature": "Quiet",
+      "sp": [
+       32,
+       0,
+       0,
+       32,
+       2,
+       0
+      ],
+      "pct": 6.193
+     },
+     {
+      "nature": "Quiet",
+      "sp": [
+       31,
+       0,
+       3,
+       32,
+       0,
+       0
+      ],
+      "pct": 5.921
+     },
+     {
+      "nature": "Quiet",
+      "sp": [
+       32,
+       0,
+       1,
+       32,
+       1,
+       0
+      ],
+      "pct": 3.494
+     }
+    ]
+   },
+   {
+    "rank": 49,
+    "name": "Camerupt-Mega",
+    "usage": 2.461,
+    "abilities": [
+     [
+      "Sheer Force",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Cameruptite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Earth Power",
+      99.894
+     ],
+     [
+      "Heat Wave",
+      93.945
+     ],
+     [
+      "Protect",
+      93.805
+     ],
+     [
+      "Ancient Power",
+      86.793
+     ],
+     [
+      "Eruption",
+      15.636
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Quiet",
+      "sp": [
+       32,
+       0,
+       2,
+       32,
+       0,
+       0
+      ],
+      "pct": 44.998
+     },
+     {
+      "nature": "Quiet",
+      "sp": [
+       32,
+       0,
+       0,
+       32,
+       2,
+       0
+      ],
+      "pct": 22.692
+     },
+     {
+      "nature": "Quiet",
+      "sp": [
+       31,
+       0,
+       2,
+       32,
+       1,
+       0
+      ],
+      "pct": 4.686
+     },
+     {
+      "nature": "Quiet",
+      "sp": [
+       32,
+       0,
+       1,
+       32,
+       1,
+       0
+      ],
+      "pct": 3.97
+     }
+    ]
+   },
+   {
+    "rank": 50,
+    "name": "Toxapex",
+    "usage": 2.131,
+    "abilities": [
+     [
+      "Regenerator",
+      99.523
+     ],
+     [
+      "Merciless",
+      0.4
+     ],
+     [
+      "Limber",
+      0.076
+     ]
+    ],
+    "items": [
+     [
+      "Leftovers",
+      97.08
+     ]
+    ],
+    "moves": [
+     [
+      "Infestation",
+      98.704
+     ],
+     [
+      "Toxic",
+      98.659
+     ],
+     [
+      "Baneful Bunker",
+      98.232
+     ],
+     [
+      "Wide Guard",
+      95.579
+     ]
+    ],
+    "spreads": [
+     {
+      "nature": "Relaxed",
+      "sp": [
+       32,
+       0,
+       18,
+       0,
+       16,
+       0
+      ],
+      "pct": 53.066
+     },
+     {
+      "nature": "Bold",
+      "sp": [
+       32,
+       0,
+       18,
+       0,
+       16,
+       0
+      ],
+      "pct": 9.183
+     },
+     {
+      "nature": "Bold",
+      "sp": [
+       32,
+       0,
+       8,
+       0,
+       26,
+       0
+      ],
+      "pct": 5.032
+     },
+     {
+      "nature": "Calm",
+      "sp": [
+       32,
+       0,
+       2,
+       0,
+       32,
+       0
+      ],
+      "pct": 3.286
+     }
+    ]
    }
   ]
  },

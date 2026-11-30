@@ -13,7 +13,7 @@ import 'damage_screen.dart';
 import 'stats_screen.dart';
 import 'teams_screen.dart' show teamStoreProvider, teamsProvider;
 
-/// «Top» de Competitivo: los 20 Pokémon más usados, los mejores equipos y los
+/// «Top» de Competitivo: los 50 Pokémon más usados, los mejores equipos y los
 /// equipos ganadores de los últimos torneos, solo de la regulación vigente.
 /// Los datos los genera `tool/gen_champions_meta.py` (docs/datos-top.md).
 class TopScreen extends ConsumerWidget {
@@ -143,9 +143,7 @@ class _Page extends StatelessWidget {
         ),
       const SizedBox(height: 8),
       switch (section) {
-        _Section.usage => Column(
-          children: [for (final u in m.usage) _UsageTile(u)],
-        ),
+        _Section.usage => const SizedBox.shrink(),
         _Section.teams => Column(
           children: [
             for (final (i, t) in m.teams.indexed)
@@ -184,6 +182,17 @@ class _Page extends StatelessWidget {
         ),
       },
     ];
+    if (section == _Section.usage) {
+      // Hasta 50 Pokémon: lista perezosa (las filas se construyen al llegar a ellas).
+      final header = children.sublist(0, children.length - 1);
+      return ListView.builder(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+        itemCount: header.length + m.usage.length,
+        itemBuilder: (_, i) => i < header.length
+            ? header[i]
+            : _UsageTile(m.usage[i - header.length]),
+      );
+    }
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: children,

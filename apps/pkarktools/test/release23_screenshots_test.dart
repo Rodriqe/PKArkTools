@@ -194,14 +194,15 @@ void main() {
       await settle(8);
     }
 
-    await open('/competitivo/top', const Size(1440, 2200));
+    await open('/competitivo/top', const Size(1440, 4000));
     await expandFirst();
     await write('01_top');
+    await open('/competitivo/top', const Size(1440, 2200));
     await tapKey('top-tab-teams');
     await write('01b_top_teams');
     await tapKey('top-tab-winners');
     await write('01c_top_winners');
-    await open('/competitivo/top', const Size(360, 2300));
+    await open('/competitivo/top', const Size(360, 4200));
     await expandFirst();
     await write('phone_01_top');
     await open('/competitivo/estadisticas', const Size(1440, 2600));
