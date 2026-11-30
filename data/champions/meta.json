@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-11-30T00:58:22Z",
+ "generatedAt": "2026-11-30T13:29:06Z",
  "regulation": {
   "code": "M-C",
   "name": "VGC 2026 Reg M-C"
@@ -5731,88 +5731,6 @@
     ]
    },
    {
-    "id": "6aee3e5fe99f3235a75e2736",
-    "name": "VGCJer Indigo Open 2",
-    "date": "2026-11-21",
-    "players": 53,
-    "url": "https://play.limitlesstcg.com/tournament/6aee3e5fe99f3235a75e2736",
-    "placing": 1,
-    "team": [
-     {
-      "species": "Delphox",
-      "item": "Delphoxite",
-      "ability": "Blaze",
-      "nature": "Timid",
-      "moves": [
-       "Heat Wave",
-       "Psychic",
-       "Nasty Plot",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Eternal Flower Floette",
-      "item": "Floettite",
-      "ability": "Flower Veil",
-      "nature": "Modest",
-      "moves": [
-       "Calm Mind",
-       "Draining Kiss",
-       "Dazzling Gleam",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Sinistcha",
-      "item": "Kasib Berry",
-      "ability": "Hospitality",
-      "nature": "Bold",
-      "moves": [
-       "Matcha Gotcha",
-       "Rage Powder",
-       "Life Dew",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Incineroar",
-      "item": "Passho Berry",
-      "ability": "Intimidate",
-      "nature": "Impish",
-      "moves": [
-       "Fake Out",
-       "Flare Blitz",
-       "Darkest Lariat",
-       "Parting Shot"
-      ]
-     },
-     {
-      "species": "Pawmot",
-      "item": "Focus Sash",
-      "ability": "Iron Fist",
-      "nature": "Jolly",
-      "moves": [
-       "Fake Out",
-       "Double Shock",
-       "Close Combat",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Indeedee ♀",
-      "item": "Colbur Berry",
-      "ability": "Synchronize",
-      "nature": "Bold",
-      "moves": [
-       "Fake Out",
-       "Follow Me",
-       "Helping Hand",
-       "Psychic"
-      ]
-     }
-    ]
-   },
-   {
     "id": "6b007216ada8eea1c94cebc1",
     "name": "Tenki's Cart Weekly #128 - Reg M-C",
     "date": "2026-11-26",
@@ -6305,88 +6223,6 @@
     ]
    },
    {
-    "id": "6aee3e5fe99f3235a75e2736",
-    "name": "VGCJer Indigo Open 2",
-    "date": "2026-11-21",
-    "players": 53,
-    "url": "https://play.limitlesstcg.com/tournament/6aee3e5fe99f3235a75e2736",
-    "placing": 2,
-    "team": [
-     {
-      "species": "Swampert",
-      "item": "Swampertite",
-      "ability": "Torrent",
-      "nature": "Adamant",
-      "moves": [
-       "Wave Crash",
-       "High Horsepower",
-       "Ice Punch",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Pelipper",
-      "item": "Focus Sash",
-      "ability": "Drizzle",
-      "nature": "Modest",
-      "moves": [
-       "Weather Ball",
-       "Hurricane",
-       "Wide Guard",
-       "Tailwind"
-      ]
-     },
-     {
-      "species": "Archaludon",
-      "item": "Leftovers",
-      "ability": "Stamina",
-      "nature": "Bold",
-      "moves": [
-       "Flash Cannon",
-       "Dragon Pulse",
-       "Electro Shot",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Annihilape",
-      "item": "Choice Scarf",
-      "ability": "Defiant",
-      "nature": "Jolly",
-      "moves": [
-       "Close Combat",
-       "Phantom Force",
-       "Ice Punch",
-       "Rock Slide"
-      ]
-     },
-     {
-      "species": "Indeedee ♀",
-      "item": "Rocky Helmet",
-      "ability": "Psychic Surge",
-      "nature": "Relaxed",
-      "moves": [
-       "Follow Me",
-       "Helping Hand",
-       "Psychic",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Gardevoir",
-      "item": "Gardevoirite",
-      "ability": "Trace",
-      "nature": "Modest",
-      "moves": [
-       "Hyper Voice",
-       "Expanding Force",
-       "Mystical Fire",
-       "Protect"
-      ]
-     }
-    ]
-   },
-   {
     "id": "6ad74367115c12b73a5a83b3",
     "name": "London Corviknights VGC Weekly Tour 23!",
     "date": "2026-11-26",
@@ -6797,170 +6633,6 @@
     ]
    },
    {
-    "id": "6aee3e5fe99f3235a75e2736",
-    "name": "VGCJer Indigo Open 2",
-    "date": "2026-11-21",
-    "players": 53,
-    "url": "https://play.limitlesstcg.com/tournament/6aee3e5fe99f3235a75e2736",
-    "placing": 3,
-    "team": [
-     {
-      "species": "Blaziken",
-      "item": "Blazikenite",
-      "ability": "Speed Boost",
-      "nature": "Adamant",
-      "moves": [
-       "Close Combat",
-       "Flare Blitz",
-       "Rock Slide",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Rillaboom",
-      "item": "Miracle Seed",
-      "ability": "Grassy Surge",
-      "nature": "Adamant",
-      "moves": [
-       "Fake Out",
-       "Grassy Glide",
-       "Wood Hammer",
-       "High Horsepower"
-      ]
-     },
-     {
-      "species": "Raichu",
-      "item": "Raichunite Y",
-      "ability": "Lightning Rod",
-      "nature": "Timid",
-      "moves": [
-       "Fake Out",
-       "Zap Cannon",
-       "Focus Blast",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Kingambit",
-      "item": "Life Orb",
-      "ability": "Defiant",
-      "nature": "Adamant",
-      "moves": [
-       "Sucker Punch",
-       "Kowtow Cleave",
-       "Swords Dance",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Primarina",
-      "item": "Leftovers",
-      "ability": "Liquid Voice",
-      "nature": "Modest",
-      "moves": [
-       "Hyper Voice",
-       "Moonblast",
-       "Calm Mind",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Sneasler",
-      "item": "Grassy Seed",
-      "ability": "Unburden",
-      "nature": "Adamant",
-      "moves": [
-       "Close Combat",
-       "Dire Claw",
-       "Rock Slide",
-       "Protect"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "6aee3e5fe99f3235a75e2736",
-    "name": "VGCJer Indigo Open 2",
-    "date": "2026-11-21",
-    "players": 53,
-    "url": "https://play.limitlesstcg.com/tournament/6aee3e5fe99f3235a75e2736",
-    "placing": 3,
-    "team": [
-     {
-      "species": "Golisopod",
-      "item": "Golisopite",
-      "ability": "Emergency Exit",
-      "nature": "Adamant",
-      "moves": [
-       "Leech Life",
-       "Iron Head",
-       "Sucker Punch",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Raichu",
-      "item": "Raichunite X",
-      "ability": "Lightning Rod",
-      "nature": "Jolly",
-      "moves": [
-       "Volt Tackle",
-       "Volt Switch",
-       "Fake Out",
-       "Feint"
-      ]
-     },
-     {
-      "species": "Archaludon",
-      "item": "Leftovers",
-      "ability": "Stamina",
-      "nature": "Calm",
-      "moves": [
-       "Electro Shot",
-       "Dragon Pulse",
-       "Flash Cannon",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Pelipper",
-      "item": "Damp Rock",
-      "ability": "Drizzle",
-      "nature": "Bold",
-      "moves": [
-       "Weather Ball",
-       "Hurricane",
-       "Wide Guard",
-       "Helping Hand"
-      ]
-     },
-     {
-      "species": "Basculegion ♀",
-      "item": "Focus Sash",
-      "ability": "Swift Swim",
-      "nature": "Modest",
-      "moves": [
-       "Muddy Water",
-       "Shadow Ball",
-       "Ice Beam",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Sneasler",
-      "item": "Electric Seed",
-      "ability": "Unburden",
-      "nature": "Adamant",
-      "moves": [
-       "Dire Claw",
-       "Close Combat",
-       "Rock Slide",
-       "Protect"
-      ]
-     }
-    ]
-   },
-   {
     "id": "6b007216ada8eea1c94cebc1",
     "name": "Tenki's Cart Weekly #128 - Reg M-C",
     "date": "2026-11-26",
@@ -7041,6 +6713,334 @@
       ]
      }
     ]
+   },
+   {
+    "id": "6ad74367115c12b73a5a83b3",
+    "name": "London Corviknights VGC Weekly Tour 23!",
+    "date": "2026-11-26",
+    "players": 49,
+    "url": "https://play.limitlesstcg.com/tournament/6ad74367115c12b73a5a83b3",
+    "placing": 3,
+    "team": [
+     {
+      "species": "Incineroar",
+      "item": "Charcoal",
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "moves": [
+       "Flare Blitz",
+       "Throat Chop",
+       "Fake Out",
+       "Parting Shot"
+      ]
+     },
+     {
+      "species": "Camerupt",
+      "item": "Cameruptite",
+      "ability": "Solid Rock",
+      "nature": "Quiet",
+      "moves": [
+       "Heat Wave",
+       "Earth Power",
+       "Ancient Power",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Raichu",
+      "item": "Raichunite Y",
+      "ability": "Lightning Rod",
+      "nature": "Timid",
+      "moves": [
+       "Zap Cannon",
+       "Focus Blast",
+       "Fake Out",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Sylveon",
+      "item": "Fairy Feather",
+      "ability": "Pixilate",
+      "nature": "Modest",
+      "moves": [
+       "Hyper Voice",
+       "Moonblast",
+       "Calm Mind",
+       "Detect"
+      ]
+     },
+     {
+      "species": "Farigiraf",
+      "item": "Sitrus Berry",
+      "ability": "Armor Tail",
+      "nature": "Bold",
+      "moves": [
+       "Psychic Noise",
+       "Helping Hand",
+       "Trick Room",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Rillaboom",
+      "item": "Life Orb",
+      "ability": "Grassy Surge",
+      "nature": "Adamant",
+      "moves": [
+       "Wood Hammer",
+       "Grassy Glide",
+       "Fake Out",
+       "U-turn"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6ad8f15d115c12b73a5a907e",
+    "name": "Alpensee Tour (Reg M-C) #85",
+    "date": "2026-11-25",
+    "players": 128,
+    "url": "https://play.limitlesstcg.com/tournament/6ad8f15d115c12b73a5a907e",
+    "placing": 4,
+    "team": [
+     {
+      "species": "Sylveon",
+      "item": "Life Orb",
+      "ability": "Pixilate",
+      "nature": "Modest",
+      "moves": [
+       "Hyper Voice",
+       "Hyper Beam",
+       "Mystical Fire",
+       "Detect"
+      ]
+     },
+     {
+      "species": "Garchomp",
+      "item": "Choice Scarf",
+      "ability": "Rough Skin",
+      "nature": "Adamant",
+      "moves": [
+       "Earthquake",
+       "Dragon Claw",
+       "Stomping Tantrum",
+       "Rock Slide"
+      ]
+     },
+     {
+      "species": "Espathra",
+      "item": "Psychic Seed",
+      "ability": "Speed Boost",
+      "nature": "Bold",
+      "moves": [
+       "Lumina Crash",
+       "Hypnosis",
+       "Feather Dance",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Charizard",
+      "item": "Charizardite Y",
+      "ability": "Blaze",
+      "nature": "Timid",
+      "moves": [
+       "Heat Wave",
+       "Weather Ball",
+       "Solar Beam",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Staraptor",
+      "item": "Staraptite",
+      "ability": "Intimidate",
+      "nature": "Jolly",
+      "moves": [
+       "Brave Bird",
+       "Close Combat",
+       "Tailwind",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Indeedee",
+      "item": "Focus Sash",
+      "ability": "Psychic Surge",
+      "nature": "Timid",
+      "moves": [
+       "Expanding Force",
+       "Shadow Ball",
+       "Gravity",
+       "Protect"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6af5b1c900d53a11f5b91f07",
+    "name": "🍋Sitrus-Series🍋|Champions-MC|#84",
+    "date": "2026-11-25",
+    "players": 89,
+    "url": "https://play.limitlesstcg.com/tournament/6af5b1c900d53a11f5b91f07",
+    "placing": 4,
+    "team": [
+     {
+      "species": "Froslass",
+      "item": "Froslassite",
+      "ability": "Cursed Body",
+      "nature": "Modest",
+      "moves": [
+       "Blizzard",
+       "Shadow Ball",
+       "Aurora Veil",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Timid",
+      "moves": [
+       "Hyper Voice",
+       "Draco Meteor",
+       "Tailwind",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Sneasler",
+      "item": "White Herb",
+      "ability": "Unburden",
+      "nature": "Adamant",
+      "moves": [
+       "Close Combat",
+       "Dire Claw",
+       "Fake Out",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Volcarona",
+      "item": "Focus Sash",
+      "ability": "Flame Body",
+      "nature": "Timid",
+      "moves": [
+       "Overheat",
+       "Protect",
+       "Rage Powder",
+       "Struggle Bug"
+      ]
+     },
+     {
+      "species": "Basculegion",
+      "item": "Mystic Water",
+      "ability": "Adaptability",
+      "nature": "Adamant",
+      "moves": [
+       "Wave Crash",
+       "Aqua Jet",
+       "Last Respects",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Kingambit",
+      "item": "Life Orb",
+      "ability": "Defiant",
+      "nature": "Adamant",
+      "moves": [
+       "Kowtow Cleave",
+       "Sucker Punch",
+       "Swords Dance",
+       "Protect"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6affb0bd9c256f7bbd24067e",
+    "name": "Off Meta Fight Club #12",
+    "date": "2026-11-26",
+    "players": 58,
+    "url": "https://play.limitlesstcg.com/tournament/6affb0bd9c256f7bbd24067e",
+    "placing": 4,
+    "team": [
+     {
+      "species": "Gengar",
+      "item": "Gengarite",
+      "ability": "Cursed Body",
+      "nature": "Timid",
+      "moves": [
+       "Shadow Ball",
+       "Protect",
+       "Disable",
+       "Perish Song"
+      ]
+     },
+     {
+      "species": "Incineroar",
+      "item": "Lum Berry",
+      "ability": "Intimidate",
+      "nature": "Sassy",
+      "moves": [
+       "Throat Chop",
+       "Protect",
+       "Fake Out",
+       "Parting Shot"
+      ]
+     },
+     {
+      "species": "Rillaboom",
+      "item": "Occa Berry",
+      "ability": "Grassy Surge",
+      "nature": "Sassy",
+      "moves": [
+       "Fake Out",
+       "U-turn",
+       "Protect",
+       "Taunt"
+      ]
+     },
+     {
+      "species": "Primarina",
+      "item": "Leftovers",
+      "ability": "Torrent",
+      "nature": "Sassy",
+      "moves": [
+       "Flip Turn",
+       "Perish Song",
+       "Protect",
+       "Moonblast"
+      ]
+     },
+     {
+      "species": "Annihilape",
+      "item": "Kasib Berry",
+      "ability": "Defiant",
+      "nature": "Careful",
+      "moves": [
+       "Drain Punch",
+       "Rage Fist",
+       "Protect",
+       "Encore"
+      ]
+     },
+     {
+      "species": "Sableye",
+      "item": "Sitrus Berry",
+      "ability": "Prankster",
+      "nature": "Careful",
+      "moves": [
+       "Detect",
+       "Encore",
+       "Disable",
+       "Fake Out"
+      ]
+     }
+    ]
    }
   ]
  },
@@ -7055,6 +7055,320 @@
    "minPlayers": 32
   },
   "list": [
+   {
+    "id": "6b0c814de0b5cca158bc04b0",
+    "name": "League Challenge - Zatu Card Shop",
+    "date": "2026-11-29",
+    "players": 32,
+    "url": "https://play.limitlesstcg.com/tournament/6b0c814de0b5cca158bc04b0",
+    "results": [
+     {
+      "placing": 1,
+      "team": [
+       {
+        "species": "Eelektross",
+        "item": "Eelektrossite",
+        "ability": "Levitate",
+        "nature": "Quiet",
+        "moves": [
+         "Thunderbolt",
+         "Protect",
+         "Giga Drain",
+         "Flamethrower"
+        ]
+       },
+       {
+        "species": "Grapploct",
+        "item": "Psychic Seed",
+        "ability": "Technician",
+        "nature": "Adamant",
+        "moves": [
+         "Ice Punch",
+         "Detect",
+         "Circle Throw",
+         "Payback"
+        ]
+       },
+       {
+        "species": "Farigiraf",
+        "item": "Rocky Helmet",
+        "ability": "Armor Tail",
+        "nature": "Sassy",
+        "moves": [
+         "Trick Room",
+         "Helping Hand",
+         "Expanding Force",
+         "Thunderbolt"
+        ]
+       },
+       {
+        "species": "Sylveon",
+        "item": "Life Orb",
+        "ability": "Pixilate",
+        "nature": "Modest",
+        "moves": [
+         "Hyper Voice",
+         "Detect",
+         "Calm Mind",
+         "Quick Attack"
+        ]
+       },
+       {
+        "species": "Incineroar",
+        "item": "Sitrus Berry",
+        "ability": "Intimidate",
+        "nature": "Relaxed",
+        "moves": [
+         "Parting Shot",
+         "Darkest Lariat",
+         "Fake Out",
+         "Flare Blitz"
+        ]
+       },
+       {
+        "species": "Sinistcha",
+        "item": "Colbur Berry",
+        "ability": "Hospitality",
+        "nature": "Bold",
+        "moves": [
+         "Trick Room",
+         "Life Dew",
+         "Matcha Gotcha",
+         "Rage Powder"
+        ]
+       }
+      ]
+     },
+     {
+      "placing": 2,
+      "team": [
+       {
+        "species": "Runerigus",
+        "item": "Sitrus Berry",
+        "ability": "Wandering Spirit",
+        "nature": "Impish",
+        "moves": [
+         "Earthquake",
+         "Poltergeist",
+         "Will-O-Wisp",
+         "Trick Room"
+        ]
+       },
+       {
+        "species": "Charizard",
+        "item": "Charizardite Y",
+        "ability": "Blaze",
+        "nature": "Modest",
+        "moves": [
+         "Heat Wave",
+         "Weather Ball",
+         "Solar Beam",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Venusaur",
+        "item": "Venusaurite",
+        "ability": "Chlorophyll",
+        "nature": "Modest",
+        "moves": [
+         "Giga Drain",
+         "Sludge Bomb",
+         "Earth Power",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Archaludon",
+        "item": "Leftovers",
+        "ability": "Stamina",
+        "nature": "Calm",
+        "moves": [
+         "Dragon Pulse",
+         "Snarl",
+         "Electro Shot",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Politoed",
+        "item": "Mystic Water",
+        "ability": "Drizzle",
+        "nature": "Modest",
+        "moves": [
+         "Weather Ball",
+         "Muddy Water",
+         "Ice Beam",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Grimmsnarl",
+        "item": "Light Clay",
+        "ability": "Prankster",
+        "nature": "Sassy",
+        "moves": [
+         "Spirit Break",
+         "Reflect",
+         "Light Screen",
+         "Parting Shot"
+        ]
+       }
+      ]
+     },
+     {
+      "placing": 3,
+      "team": [
+       {
+        "species": "Inteleon",
+        "item": "Focus Sash",
+        "ability": "Sniper",
+        "nature": "Hasty",
+        "moves": [
+         "Snipe Shot",
+         "Mud Shot",
+         "Ice Beam",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Scolipede",
+        "item": "Scolipite",
+        "ability": "Speed Boost",
+        "nature": "Adamant",
+        "moves": [
+         "Poison Jab",
+         "Steel Roller",
+         "Protect",
+         "Leech Life"
+        ]
+       },
+       {
+        "species": "Alolan Persian",
+        "item": "King",
+        "ability": "Technician",
+        "nature": "Timid",
+        "moves": [
+         "Fake Out",
+         "Parting Shot",
+         "Snarl",
+         "Icy Wind"
+        ]
+       },
+       {
+        "species": "Indeedee",
+        "item": "Bright Powder",
+        "ability": "Psychic Surge",
+        "nature": "Modest",
+        "moves": [
+         "Expanding Force",
+         "Dazzling Gleam",
+         "Shadow Ball",
+         "Mystical Fire"
+        ]
+       },
+       {
+        "species": "Raichu",
+        "item": "Raichunite X",
+        "ability": "Lightning Rod",
+        "nature": "Jolly",
+        "moves": [
+         "Thunder Punch",
+         "Body Slam",
+         "Drain Punch",
+         "Fake Out"
+        ]
+       },
+       {
+        "species": "Ditto",
+        "item": "Choice Scarf",
+        "ability": "Imposter",
+        "nature": "Timid",
+        "moves": [
+         "Transform"
+        ]
+       }
+      ]
+     },
+     {
+      "placing": 4,
+      "team": [
+       {
+        "species": "Alolan Ninetales",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "nature": "Timid",
+        "moves": [
+         "Encore",
+         "Aurora Veil",
+         "Icy Wind",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Baxcalibur",
+        "item": "Baxcalibrite",
+        "ability": "Thermal Exchange",
+        "nature": "Jolly",
+        "moves": [
+         "Glaive Rush",
+         "High Horsepower",
+         "Dragon Dance",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Basculegion ♀",
+        "item": "Choice Scarf",
+        "ability": "Adaptability",
+        "nature": "Hasty",
+        "moves": [
+         "Blizzard",
+         "Last Respects",
+         "Hydro Pump",
+         "Flip Turn"
+        ]
+       },
+       {
+        "species": "Wyrdeer",
+        "item": "Leftovers",
+        "ability": "Intimidate",
+        "nature": "Sassy",
+        "moves": [
+         "Psyshield Bash",
+         "Wild Charge",
+         "Trick Room",
+         "Helping Hand"
+        ]
+       },
+       {
+        "species": "Camerupt",
+        "item": "Cameruptite",
+        "ability": "Solid Rock",
+        "nature": "Quiet",
+        "moves": [
+         "Flamethrower",
+         "Heat Wave",
+         "Earth Power",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Scrafty",
+        "item": "Life Orb",
+        "ability": "Intimidate",
+        "nature": "Brave",
+        "moves": [
+         "Close Combat",
+         "Knock Off",
+         "Fake Out",
+         "Poison Jab"
+        ]
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "6ad74367115c12b73a5a83b3",
     "name": "London Corviknights VGC Weekly Tour 23!",
@@ -8633,323 +8947,6 @@
          "Expanding Force",
          "Shadow Ball",
          "Gravity",
-         "Protect"
-        ]
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "6afba7bfb2fccaf0272d46ea",
-    "name": "Amyverse VGC Champions Arena #20 ❤️ Cash Prize!",
-    "date": "2026-11-23",
-    "players": 70,
-    "url": "https://play.limitlesstcg.com/tournament/6afba7bfb2fccaf0272d46ea",
-    "results": [
-     {
-      "placing": 1,
-      "team": [
-       {
-        "species": "Blaziken",
-        "item": "Blazikenite",
-        "ability": "Speed Boost",
-        "nature": "Adamant",
-        "moves": [
-         "Flare Blitz",
-         "Close Combat",
-         "Rock Slide",
-         "Detect"
-        ]
-       },
-       {
-        "species": "Salamence",
-        "item": "Salamencite",
-        "ability": "Intimidate",
-        "nature": "Timid",
-        "moves": [
-         "Hyper Voice",
-         "Draco Meteor",
-         "Tailwind",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Kingambit",
-        "item": "Life Orb",
-        "ability": "Defiant",
-        "nature": "Adamant",
-        "moves": [
-         "Swords Dance",
-         "Sucker Punch",
-         "Kowtow Cleave",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Rillaboom",
-        "item": "Miracle Seed",
-        "ability": "Grassy Surge",
-        "nature": "Adamant",
-        "moves": [
-         "Fake Out",
-         "Grassy Glide",
-         "Wood Hammer",
-         "Taunt"
-        ]
-       },
-       {
-        "species": "Glimmora",
-        "item": "Focus Sash",
-        "ability": "Toxic Debris",
-        "nature": "Modest",
-        "moves": [
-         "Sludge Bomb",
-         "Power Gem",
-         "Earth Power",
-         "Spiky Shield"
-        ]
-       },
-       {
-        "species": "Basculegion",
-        "item": "Mystic Water",
-        "ability": "Adaptability",
-        "nature": "Adamant",
-        "moves": [
-         "Wave Crash",
-         "Last Respects",
-         "Protect",
-         "Aqua Jet"
-        ]
-       }
-      ]
-     },
-     {
-      "placing": 2,
-      "team": [
-       {
-        "species": "Sneasler",
-        "item": "White Herb",
-        "ability": "Unburden",
-        "nature": "Adamant",
-        "moves": [
-         "Close Combat",
-         "Dire Claw",
-         "Protect",
-         "Rock Slide"
-        ]
-       },
-       {
-        "species": "Garchomp",
-        "item": "Garchompite Z",
-        "ability": "Rough Skin",
-        "nature": "Modest",
-        "moves": [
-         "Protect",
-         "Power Gem",
-         "Earth Power",
-         "Draco Meteor"
-        ]
-       },
-       {
-        "species": "Politoed",
-        "item": "Life Orb",
-        "ability": "Drizzle",
-        "nature": "Modest",
-        "moves": [
-         "Protect",
-         "Weather Ball",
-         "Ice Beam",
-         "Muddy Water"
-        ]
-       },
-       {
-        "species": "Golisopod",
-        "item": "Golisopite",
-        "ability": "Emergency Exit",
-        "nature": "Adamant",
-        "moves": [
-         "Leech Life",
-         "Iron Head",
-         "Protect",
-         "Drill Run"
-        ]
-       },
-       {
-        "species": "Farigiraf",
-        "item": "Sitrus Berry",
-        "ability": "Armor Tail",
-        "nature": "Bold",
-        "moves": [
-         "Trick Room",
-         "Helping Hand",
-         "Psychic",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Archaludon",
-        "item": "Leftovers",
-        "ability": "Stamina",
-        "nature": "Timid",
-        "moves": [
-         "Electro Shot",
-         "Protect",
-         "Dragon Pulse",
-         "Snarl"
-        ]
-       }
-      ]
-     },
-     {
-      "placing": 3,
-      "team": [
-       {
-        "species": "Politoed",
-        "item": "Sitrus Berry",
-        "ability": "Drizzle",
-        "nature": "Calm",
-        "moves": [
-         "Weather Ball",
-         "Hypnosis",
-         "Perish Song",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Rillaboom",
-        "item": "Occa Berry",
-        "ability": "Grassy Surge",
-        "nature": "Sassy",
-        "moves": [
-         "Protect",
-         "Grassy Glide",
-         "Fake Out",
-         "U-turn"
-        ]
-       },
-       {
-        "species": "Gengar",
-        "item": "Gengarite",
-        "ability": "Cursed Body",
-        "nature": "Modest",
-        "moves": [
-         "Shadow Ball",
-         "Perish Song",
-         "Substitute",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Archaludon",
-        "item": "Leftovers",
-        "ability": "Stamina",
-        "nature": "Bold",
-        "moves": [
-         "Protect",
-         "Electro Shot",
-         "Snarl",
-         "Draco Meteor"
-        ]
-       },
-       {
-        "species": "Vivillon",
-        "item": "Focus Sash",
-        "ability": "Compound Eyes",
-        "nature": "Timid",
-        "moves": [
-         "Sleep Powder",
-         "Rage Powder",
-         "Hurricane",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Incineroar",
-        "item": "Chople Berry",
-        "ability": "Intimidate",
-        "nature": "Sassy",
-        "moves": [
-         "Flare Blitz",
-         "Parting Shot",
-         "Fake Out",
-         "Protect"
-        ]
-       }
-      ]
-     },
-     {
-      "placing": 4,
-      "team": [
-       {
-        "species": "Sneasler",
-        "item": "White Herb",
-        "ability": "Unburden",
-        "nature": "Adamant",
-        "moves": [
-         "Close Combat",
-         "Gunk Shot",
-         "Fake Out",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Froslass",
-        "item": "Froslassite",
-        "ability": "Cursed Body",
-        "nature": "Modest",
-        "moves": [
-         "Blizzard",
-         "Shadow Ball",
-         "Aurora Veil",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Volcarona",
-        "item": "Focus Sash",
-        "ability": "Flame Body",
-        "nature": "Timid",
-        "moves": [
-         "Overheat",
-         "Struggle Bug",
-         "Rage Powder",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Basculegion",
-        "item": "Mystic Water",
-        "ability": "Adaptability",
-        "nature": "Adamant",
-        "moves": [
-         "Wave Crash",
-         "Last Respects",
-         "Aqua Jet",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Kingambit",
-        "item": "Life Orb",
-        "ability": "Defiant",
-        "nature": "Adamant",
-        "moves": [
-         "Kowtow Cleave",
-         "Sucker Punch",
-         "Swords Dance",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Salamence",
-        "item": "Salamencite",
-        "ability": "Intimidate",
-        "nature": "Timid",
-        "moves": [
-         "Hyper Voice",
-         "Draco Meteor",
-         "Tailwind",
          "Protect"
         ]
        }
