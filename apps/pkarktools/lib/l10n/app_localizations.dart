@@ -1856,6 +1856,24 @@ abstract class AppLocalizations {
   /// **'{n} carpetas no se pudieron leer y se omitieron.'**
   String bulkUnreadable(int n);
 
+  /// No description provided for @bulkDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalles del escaneo'**
+  String get bulkDetails;
+
+  /// No description provided for @bulkDetailsCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar detalles'**
+  String get bulkDetailsCopy;
+
+  /// No description provided for @bulkDetailsCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalles copiados'**
+  String get bulkDetailsCopied;
+
   /// No description provided for @bulkImportNew.
   ///
   /// In es, this message translates to:

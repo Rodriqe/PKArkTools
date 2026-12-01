@@ -1,8 +1,11 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:pkarktools/data/file_sources.dart';
+import 'package:pkarktools/data/folder/folder_fs.dart';
+import 'package:pkarktools/data/folder/native_tree.dart';
 import 'package:pkcore/testing.dart';
 
 void main() {
@@ -60,9 +63,63 @@ void main() {
     expect(scan.unreadableFolders, 1);
   }, skip: Platform.isWindows ? 'chmod' : false);
 
+  test('scan details list folders visited and the result', () async {
+    put('A/B/C/Emerald.sav', emerald);
+    final scan = await const FileSources().scanDirectory(tmp);
+    expect(scan.details, contains('dir=A/B/C entries=1'));
+    expect(scan.details, contains('found A/B/C/Emerald.sav'));
+    expect(scan.details, contains('done: found=1'));
+  });
+
+  test('a native-style reader (listing + coordinated read) drives the scan', () async {
+    final reader = _FakeReader({'x/y/z/E.sav': emerald, 'x/y/.P.sav.icloud': List.filled(150, 0)}, unreadable: 2);
+    final scan = await const FileSources()
+        .scanDirectory(Directory('/virtual'), reader: reader, requestDownloads: (_, _) async {}, downloadWait: Duration.zero);
+    expect(scan.found.single.relativePath, p.join('x', 'y', 'z', 'E.sav'));
+    expect(scan.cloudPending, 1);
+    expect(scan.unreadableFolders, 2);
+  });
+
+  test('a file whose read fails is reported and the scan goes on', () async {
+    final reader = _FakeReader({'a.sav': emerald, 'b.sav': gen4}, failRead: 'a.sav');
+    final scan = await const FileSources().scanDirectory(Directory('/virtual'), reader: reader);
+    expect(scan.found.map((c) => c.relativePath), ['b.sav']);
+    expect(scan.details, contains('ERROR read a.sav'));
+  });
+
+  test('IoFolderFs.list survives an unreadable subfolder', () async {
+    put('PKArkTools/ok/a.sav', emerald);
+    put('PKArkTools/bad/b.sav', gen4);
+    Process.runSync('chmod', ['000', p.join(tmp.path, 'PKArkTools', 'bad')]);
+    final list = await IoFolderFs(tmp, tree: const DartTreeReader()).list('PKArkTools');
+    expect(list.map((e) => e.path), ['PKArkTools/ok/a.sav']);
+    final plain = await IoFolderFs(tmp).list('PKArkTools');
+    expect(plain.map((e) => e.path), ['PKArkTools/ok/a.sav']);
+  });
+
   test('icloudRealName', () {
     expect(FileSources.icloudRealName('.a.sav.icloud'), 'a.sav');
     expect(FileSources.icloudRealName('a.icloud'), isNull);
     expect(FileSources.icloudRealName('.icloud'), isNull);
   });
+}
+
+class _FakeReader extends TreeReader {
+  _FakeReader(this.files, {this.unreadable = 0, this.failRead});
+  final Map<String, List<int>> files;
+  final int unreadable;
+  final String? failRead;
+
+  @override
+  Future<TreeListing> list(String root, {int maxDepth = 14}) async => TreeListing(
+      entries: [for (final e in files.entries) TreeEntry(e.key, isDir: false, size: e.value.length)],
+      unreadable: unreadable,
+      log: ['fake listing']);
+
+  @override
+  Future<Uint8List> read(String path) async {
+    final rel = p.relative(path, from: '/virtual');
+    if (rel == failRead) throw const FileSystemException('denied');
+    return Uint8List.fromList(files[rel.split(p.separator).join('/')]!);
+  }
 }

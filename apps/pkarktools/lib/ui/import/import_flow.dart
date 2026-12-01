@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pkcore/testing.dart';
@@ -389,6 +390,27 @@ class _BulkImportDialogState extends State<BulkImportDialog> {
                 padding: const EdgeInsets.only(left: 32, bottom: 8),
                 child: Text(l10n.bulkUnreadable(scan.unreadableFolders),
                     style: context.text.bodySmall!.copyWith(color: tokens.muted)),
+              ),
+            if (scan.details.isNotEmpty)
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: Text(l10n.bulkDetails, style: context.text.labelLarge),
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.copy_rounded, size: 16),
+                      label: Text(l10n.bulkDetailsCopy),
+                      onPressed: () async {
+                        await Clipboard.setData(ClipboardData(text: scan.details));
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.bulkDetailsCopied)));
+                        }
+                      },
+                    ),
+                  ),
+                  SelectableText(scan.details, style: context.text.bodySmall!.copyWith(fontFamily: 'monospace', color: tokens.muted)),
+                ],
               ),
             if (_new.isEmpty)
               Padding(

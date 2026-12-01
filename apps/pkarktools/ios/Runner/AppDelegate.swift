@@ -37,6 +37,8 @@ class ArcaFolderPlugin: NSObject, FlutterPlugin, UIDocumentPickerDelegate {
     case "pick": pick(result)
     case "resolve": resolve(args["bookmark"] as? String ?? "", result)
     case "download": download(args, result)
+    case "list": list(args, result)
+    case "read": read(args, result)
     default: result(FlutterMethodNotImplemented)
     }
   }
@@ -74,9 +76,10 @@ class ArcaFolderPlugin: NSObject, FlutterPlugin, UIDocumentPickerDelegate {
     }
     let ok = url.startAccessingSecurityScopedResource()
     if ok { accessed.append(url) }
+    NSLog("PKARK-SCAN picked url=%@ scopedAccessStarted=%@", url.absoluteString, ok ? "yes" : "no")
     do {
       let data = try url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil)
-      result(["path": url.path, "bookmark": data.base64EncodedString()])
+      result(["path": url.path, "bookmark": data.base64EncodedString(), "scoped": ok])
     } catch {
       result(FlutterError(code: "bookmark", message: error.localizedDescription, details: nil))
     }
@@ -122,5 +125,104 @@ class ArcaFolderPlugin: NSObject, FlutterPlugin, UIDocumentPickerDelegate {
       try? FileManager.default.startDownloadingUbiquitousItem(at: target)
     }
     result(nil)
+  }
+
+  /// URL del permiso ya concedido que contiene [path]; si no hay, la ruta tal cual.
+  private func scopedURL(for path: String) -> URL {
+    let target = URL(fileURLWithPath: path).standardizedFileURL.path
+    for base in accessed {
+      let b = base.standardizedFileURL.path
+      if target == b { return base }
+      if target.hasPrefix(b + "/") {
+        return base.appendingPathComponent(String(target.dropFirst(b.count + 1)))
+      }
+    }
+    return URL(fileURLWithPath: path)
+  }
+
+  /// Lista el árbol bajo `root` con lecturas coordinadas (NSFileCoordinator),
+  /// que es lo que obliga a un File Provider (iCloud Drive, Dropbox, Drive…) a
+  /// materializar el contenido de cada carpeta. Una carpeta ilegible se anota y
+  /// el recorrido sigue. Devuelve entradas `{path, dir, size, modified}`.
+  private func list(_ args: [String: Any], _ result: @escaping FlutterResult) {
+    let rootPath = args["root"] as? String ?? ""
+    let maxDepth = args["maxDepth"] as? Int ?? 14
+    let maxEntries = args["maxEntries"] as? Int ?? 50000
+    DispatchQueue.global(qos: .userInitiated).async {
+      var log: [String] = []
+      var entries: [[String: Any]] = []
+      var unreadable = 0
+      let root = self.scopedURL(for: rootPath)
+      let scoped = self.accessed.contains { $0.standardizedFileURL.path == root.standardizedFileURL.path }
+      log.append("native list root=\(root.path) scopedAccessHeld=\(scoped)")
+      let keys: [URLResourceKey] = [.isDirectoryKey, .fileSizeKey, .contentModificationDateKey]
+      var queue: [(URL, String, Int)] = [(root, "", 0)]
+      let coordinator = NSFileCoordinator(filePresenter: nil)
+      while let (dir, rel, depth) = queue.popLast() {
+        if entries.count >= maxEntries { log.append("native list stopped: \(maxEntries) entries"); break }
+        var coordError: NSError?
+        var children: [URL]?
+        var readError: Error?
+        coordinator.coordinate(readingItemAt: dir, options: [], error: &coordError) { readURL in
+          do {
+            children = try FileManager.default.contentsOfDirectory(at: readURL, includingPropertiesForKeys: keys, options: [])
+          } catch {
+            readError = error
+          }
+        }
+        if let e = coordError ?? (readError as NSError?) {
+          unreadable += 1
+          let msg = "native list ERROR dir=\(rel.isEmpty ? "." : rel) \(e.domain) \(e.code) \(e.localizedDescription)"
+          log.append(msg)
+          NSLog("PKARK-SCAN %@", msg)
+          continue
+        }
+        let list = children ?? []
+        let msg = "native list dir=\(rel.isEmpty ? "." : rel) entries=\(list.count)"
+        log.append(msg)
+        NSLog("PKARK-SCAN %@", msg)
+        for child in list {
+          let name = child.lastPathComponent
+          let childRel = rel.isEmpty ? name : rel + "/" + name
+          let v = try? child.resourceValues(forKeys: Set(keys))
+          let isDir = v?.isDirectory ?? false
+          if isDir {
+            if depth < maxDepth { queue.append((child, childRel, depth + 1)) }
+          }
+          entries.append([
+            "path": childRel,
+            "dir": isDir,
+            "size": v?.fileSize ?? 0,
+            "modified": Int((v?.contentModificationDate?.timeIntervalSince1970 ?? 0) * 1000),
+          ])
+        }
+      }
+      DispatchQueue.main.async {
+        result(["entries": entries, "log": log, "unreadable": unreadable, "scoped": scoped])
+      }
+    }
+  }
+
+  /// Lee un archivo con lectura coordinada (descarga bajo demanda en un File Provider).
+  private func read(_ args: [String: Any], _ result: @escaping FlutterResult) {
+    let path = args["path"] as? String ?? ""
+    DispatchQueue.global(qos: .userInitiated).async {
+      let url = self.scopedURL(for: path)
+      var coordError: NSError?
+      var data: Data?
+      var readError: Error?
+      NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: url, options: [], error: &coordError) { readURL in
+        do { data = try Data(contentsOf: readURL) } catch { readError = error }
+      }
+      DispatchQueue.main.async {
+        if let d = data {
+          result(FlutterStandardTypedData(bytes: d))
+        } else {
+          let e = (coordError ?? readError as NSError?)
+          NSLog("PKARK-SCAN read ERROR %@ %@", path, e?.localizedDescription ?? "?")
+          result(FlutterError(code: "read", message: e?.localizedDescription ?? "No se pudo leer", details: nil))
+        }
+      }
+    }
   }
 }

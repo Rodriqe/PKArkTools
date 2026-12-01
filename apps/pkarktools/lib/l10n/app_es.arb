@@ -719,6 +719,9 @@
       }
     }
   },
+  "bulkDetails": "Detalles del escaneo",
+  "bulkDetailsCopy": "Copiar detalles",
+  "bulkDetailsCopied": "Detalles copiados",
   "bulkImportNew": "Importar {n} nuevos",
   "@bulkImportNew": {
     "placeholders": {

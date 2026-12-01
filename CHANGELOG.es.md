@@ -13,6 +13,7 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ### Corregido
 - **iPad/iPhone: «Importar carpeta» no encontraba saves dentro de subcarpetas.** La carpeta se elegía con un selector genérico que no conserva el acceso con alcance de seguridad de iOS, y una subcarpeta ilegible abortaba todo el escaneo. Ahora se usa el selector nativo de Archivos (el acceso se mantiene mientras la app está abierta), cada subcarpeta se lee por separado (una ilegible se omite y se avisa: «N carpetas no se pudieron leer») y los archivos que solo están en iCloud Drive (marcadores `.nombre.sav.icloud`) se piden para descarga, se esperan hasta 20 s y se importan; los que sigan pendientes se avisan («N archivos están en iCloud y aún no se han descargado»).
+- **iPad/iPhone: las carpetas se listan y leen ahora de forma nativa (coordinada, compatible con File Provider)** tanto en «Importar carpeta» como en la carpeta del Arca; una subcarpeta ilegible ya no aborta el listado, y tras escanear se muestra una sección copiable «Detalles del escaneo» (también en la consola del dispositivo con el prefijo `PKARK-SCAN`) con cada carpeta visitada y cada error.
 
 ## [2.3.1] — 2026-12-01
 

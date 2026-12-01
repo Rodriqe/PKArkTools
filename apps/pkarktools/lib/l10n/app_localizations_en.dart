@@ -1103,6 +1103,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bulkDetails => 'Scan details';
+
+  @override
+  String get bulkDetailsCopy => 'Copy details';
+
+  @override
+  String get bulkDetailsCopied => 'Details copied';
+
+  @override
   String bulkImportNew(int n) {
     return 'Import $n new';
   }

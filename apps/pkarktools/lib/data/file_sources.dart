@@ -10,6 +10,7 @@ import 'package:pkcore/pkcore.dart' hide Platform;
 
 import 'arca_repository.dart';
 import 'folder/folder_access.dart';
+import 'folder/native_tree.dart';
 import 'folder/arca_layout.dart';
 
 /// Un archivo elegido por el usuario, listo para importar.
@@ -40,7 +41,8 @@ class FolderScan {
       required this.ignored,
       this.unrecognized = const [],
       this.cloudPending = 0,
-      this.unreadableFolders = 0});
+      this.unreadableFolders = 0,
+      this.details = ''});
   final String rootLabel;
   final List<FolderCandidate> found;
   final int scanned;
@@ -54,6 +56,9 @@ class FolderScan {
 
   /// Subcarpetas que no se pudieron leer (el resto del escaneo sigue).
   final int unreadableFolders;
+
+  /// Diagnóstico del escaneo (carpetas visitadas, errores) para copiar y enviar.
+  final String details;
 }
 
 /// Acceso a archivos: selector nativo, escaneo de carpetas (dart:io o SAF en
@@ -127,7 +132,8 @@ class FileSources {
       // «Operation not permitted».
       final r = await const MethodChannel('dev.pkarktools/folder').invokeMapMethod<String, Object?>('pick');
       if (r == null) return null;
-      return scanDirectory(Directory(r['path']! as String), onProgress: onProgress);
+      final picked = 'picked ${r['path']} scopedAccessStarted=${r['scoped']}';
+      return scanDirectory(Directory(r['path']! as String), onProgress: onProgress, preface: [picked]);
     }
     final dir = await FilePicker.pickDirectory(dialogTitle: 'Carpeta de saves');
     if (dir == null || dir.scheme != 'file') return null;
@@ -142,76 +148,95 @@ class FileSources {
 
   /// Escanea una carpeta del sistema de archivos (escritorio/iOS).
   ///
-  /// Recorre las subcarpetas una a una: si una no se puede leer se cuenta en
-  /// [FolderScan.unreadableFolders] y el resto sigue. Los marcadores de iCloud
-  /// se piden a [requestDownloads] y se espera hasta [downloadWait] a que
-  /// aparezcan; los que no llegan se cuentan en [FolderScan.cloudPending].
+  /// El listado y la lectura los hace [reader] (nativo y coordinado en iOS).
+  /// Una subcarpeta ilegible se cuenta en [FolderScan.unreadableFolders] y el
+  /// resto sigue. Los marcadores de iCloud se piden a [requestDownloads] y se
+  /// espera hasta [downloadWait] a que aparezcan; los que no llegan se cuentan
+  /// en [FolderScan.cloudPending]. [FolderScan.details] guarda el diagnóstico
+  /// (también en la consola con el prefijo `PKARK-SCAN`).
   Future<FolderScan> scanDirectory(Directory root,
       {void Function(int scanned)? onProgress,
+      TreeReader? reader,
+      List<String> preface = const [],
       Future<void> Function(String root, List<String> placeholders)? requestDownloads,
       Duration downloadWait = const Duration(seconds: 20)}) async {
+    final tree = reader ?? TreeReader.platform;
     final found = <FolderCandidate>[];
     final unrecognized = <String>[];
     final placeholders = <String>[]; // ruta relativa del marcador
-    var scanned = 0, ignored = 0, unreadable = 0;
+    final details = <String>[];
+    void note(String line) {
+      details.add(line);
+      scanLog(line);
+    }
 
-    Future<void> process(File entity, String rel) async {
-      final len = await entity.length();
-      if (!SaveDetector.isPlausibleSize(len)) {
+    preface.forEach(note);
+    var scanned = 0, ignored = 0, errors = 0;
+    note('root=${root.path} reader=${tree.runtimeType}');
+
+    Future<void> process(String rel, int size) async {
+      if (!SaveDetector.isPlausibleSize(size)) {
         ignored++;
         return;
       }
       scanned++;
       onProgress?.call(scanned);
-      final bytes = await entity.readAsBytes();
+      final abs = p.join(root.path, rel);
+      final Uint8List bytes;
+      try {
+        bytes = await tree.read(abs);
+      } catch (e) {
+        errors++;
+        ignored++;
+        note('ERROR read $rel: $e');
+        return;
+      }
       final c = await _detect(PickedSave(
-        name: p.basename(entity.path),
+        name: p.basename(rel),
         bytes: bytes,
         origin: ImportOrigin.folder,
-        sourcePath: entity.path,
+        sourcePath: abs,
       ), rel);
       if (c != null) {
         found.add(c);
+        note('found $rel -> ${c.game}');
       } else {
         unrecognized.add(rel);
+        note('not recognized $rel (${bytes.length} bytes)');
       }
     }
 
-    final pending = <Directory>[root];
-    while (pending.isNotEmpty && scanned < 3000) {
-      final dir = pending.removeLast();
-      final List<FileSystemEntity> entries;
-      try {
-        entries = await dir.list(followLinks: false).toList();
-      } on FileSystemException {
-        unreadable++;
+    TreeListing listing;
+    try {
+      listing = await tree.list(root.path);
+    } catch (e) {
+      note('ERROR listing $e');
+      listing = TreeListing(unreadable: 1);
+    }
+    for (final l in listing.log) {
+      note(l);
+    }
+    final files = listing.entries.where((e) => !e.isDir).toList()..sort((a, b) => a.path.compareTo(b.path));
+    note('listed ${files.length} files in ${listing.entries.length - files.length} folders, ${listing.unreadable} unreadable');
+    final sep = p.separator;
+    for (final e in files) {
+      if (scanned >= 3000) break;
+      final rel = e.path.split('/').join(sep);
+      final name = p.basename(rel);
+      if (rel.split(sep).length > 12) {
+        ignored++;
         continue;
       }
-      for (final entity in entries) {
-        if (scanned >= 3000) break;
-        final rel = p.relative(entity.path, from: root.path);
-        if (rel.split(p.separator).length > 12) {
-          ignored++;
-          continue;
-        }
-        try {
-          if (entity is Directory) {
-            pending.add(entity);
-          } else if (entity is File) {
-            if (icloudRealName(p.basename(entity.path)) != null) {
-              placeholders.add(rel);
-              continue;
-            }
-            if (isBlocked(entity.path) || isArcaCopy(rel)) {
-              ignored++;
-              continue;
-            }
-            await process(entity, rel);
-          }
-        } on FileSystemException {
-          ignored++;
-        }
+      if (icloudRealName(name) != null) {
+        placeholders.add(rel);
+        note('iCloud placeholder $rel');
+        continue;
       }
+      if (isBlocked(name) || isArcaCopy(rel)) {
+        ignored++;
+        continue;
+      }
+      await process(rel, e.size);
     }
 
     var cloudPending = 0;
@@ -219,7 +244,9 @@ class FileSources {
       final request = requestDownloads ?? PlatformFolderAccess.requestDownloads;
       try {
         await request(root.path, placeholders);
-      } catch (_) {}
+      } catch (e) {
+        note('ERROR download request $e');
+      }
       final waiting = [...placeholders];
       final deadline = DateTime.now().add(downloadWait);
       while (waiting.isNotEmpty) {
@@ -228,21 +255,23 @@ class FileSources {
           final file = File(p.join(root.path, real));
           if (!file.existsSync()) continue;
           waiting.remove(ph);
+          note('downloaded $real');
           if (isBlocked(real) || isArcaCopy(real)) {
             ignored++;
             continue;
           }
-          try {
-            await process(file, real);
-          } on FileSystemException {
-            ignored++;
-          }
+          await process(real, await file.length());
         }
         if (waiting.isEmpty || !DateTime.now().isBefore(deadline)) break;
         await Future<void>.delayed(const Duration(milliseconds: 500));
       }
       cloudPending = waiting.length;
+      for (final w in waiting) {
+        note('still in iCloud $w');
+      }
     }
+    note('done: found=${found.length} scanned=$scanned ignored=$ignored unrecognized=${unrecognized.length} '
+        'cloudPending=$cloudPending unreadable=${listing.unreadable} errors=$errors');
     return FolderScan(
         rootLabel: root.path,
         found: found,
@@ -250,7 +279,8 @@ class FileSources {
         ignored: ignored,
         unrecognized: unrecognized,
         cloudPending: cloudPending,
-        unreadableFolders: unreadable);
+        unreadableFolders: listing.unreadable,
+        details: details.join('\n'));
   }
 
   Future<FolderScan?> _scanSaf(void Function(int scanned)? onProgress) async {

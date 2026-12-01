@@ -2,8 +2,12 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show PlatformException;
+
 import 'package:path/path.dart' as p;
 
+import 'native_tree.dart';
 import 'unicode_names.dart';
 import 'volume_info.dart';
 
@@ -118,13 +122,22 @@ extension FolderFsNetwork on FolderFs {
 /// del Mac. Además nunca se crea la propia carpeta raíz.
 class IoFolderFs implements FolderFs {
   IoFolderFs(this.root,
-      {String? label, MountTable? mounts, bool expectNetwork = false, this.statConcurrency = 8, bool? nfdLookups})
+      {String? label,
+      MountTable? mounts,
+      bool expectNetwork = false,
+      this.statConcurrency = 8,
+      bool? nfdLookups,
+      TreeReader? tree})
       : _label = label,
+        _tree = tree ?? (!kIsWeb && Platform.isIOS ? const NativeTreeReader() : null),
         _mounts = mounts ?? MountTable.system,
         _expectNetwork = expectNetwork,
         _nfdLookupsOverride = nfdLookups;
 
   final bool? _nfdLookupsOverride;
+
+  /// Listado/lectura nativos coordinados (iOS, File Providers); `null` = `dart:io`.
+  final TreeReader? _tree;
 
   final Directory root;
   final String? _label;
@@ -241,6 +254,20 @@ class IoFolderFs implements FolderFs {
     await dir.create(recursive: true);
   }
 
+  /// Devuelve [real] en NFC y recuerda la ruta real si difiere.
+  String _learnNfc(String real) {
+    final nfc = toNfc(real);
+    if (nfc != real) {
+      _real[nfc] = real;
+      final a = real.split('/'), b = nfc.split('/');
+      for (var i = 1; i < a.length; i++) {
+        final ra = a.take(i).join('/'), rb = b.take(i).join('/');
+        if (ra != rb) _real[rb] = ra;
+      }
+    }
+    return nfc;
+  }
+
   @override
   Future<List<FsEntry>> list(String dir) async {
     _guard();
@@ -250,6 +277,30 @@ class IoFolderFs implements FolderFs {
       return const [];
     }
     final out = <FsEntry>[];
+    final tree = _tree;
+    if (tree != null) {
+      final TreeListing listing;
+      try {
+        listing = await tree.list(base.path);
+      } on PlatformException catch (e) {
+        if (!await root.exists()) throw FolderAccessLostException('La carpeta ${root.path} ya no existe: ${e.message}');
+        rethrow;
+      }
+      scanLog('arca list ${base.path}: ${listing.entries.length} entries, ${listing.unreadable} unreadable folders');
+      for (final l in listing.log) {
+        scanLog('arca $l');
+      }
+      final baseRel = p.relative(base.path, from: root.path);
+      for (final e in listing.entries) {
+        if (e.isDir) continue;
+        final segs = e.path.split('/');
+        if (SystemJunk.isFile(segs.last) || segs.take(segs.length - 1).any(SystemJunk.isDir)) continue;
+        final real = (baseRel == '.' ? e.path : '${baseRel.split(p.separator).join('/')}/${e.path}');
+        out.add(FsEntry(_learnNfc(real), e.size, e.modified));
+      }
+      out.sort((a, b) => a.path.compareTo(b.path));
+      return out;
+    }
     final files = <File>[];
     try {
       // Recorrido propio (no `recursive: true`) para no bajar a las papeleras
@@ -257,13 +308,19 @@ class IoFolderFs implements FolderFs {
       final pending = <Directory>[base];
       while (pending.isNotEmpty) {
         final d = pending.removeLast();
-        await for (final e in d.list(followLinks: false)) {
-          final name = p.basename(e.path);
-          if (e is Directory) {
-            if (!SystemJunk.isDir(name)) pending.add(e);
-          } else if (e is File && !SystemJunk.isFile(name)) {
-            files.add(e);
+        try {
+          await for (final e in d.list(followLinks: false)) {
+            final name = p.basename(e.path);
+            if (e is Directory) {
+              if (!SystemJunk.isDir(name)) pending.add(e);
+            } else if (e is File && !SystemJunk.isFile(name)) {
+              files.add(e);
+            }
           }
+        } on FileSystemException {
+          // Una subcarpeta ilegible no detiene el listado del resto; si es
+          // la raíz del listado, el error sube.
+          if (d.path == base.path) rethrow;
         }
       }
     } on FileSystemException catch (e) {
@@ -279,16 +336,7 @@ class IoFolderFs implements FolderFs {
           final st = await f.stat();
           if (st.type == FileSystemEntityType.notFound) continue;
           final real = p.relative(f.path, from: root.path).split(p.separator).join('/');
-          final nfc = toNfc(real);
-          if (nfc != real) {
-            _real[nfc] = real;
-            final a = real.split('/'), b = nfc.split('/');
-            for (var i = 1; i < a.length; i++) {
-              final ra = a.take(i).join('/'), rb = b.take(i).join('/');
-              if (ra != rb) _real[rb] = ra;
-            }
-          }
-          out.add(FsEntry(nfc, st.size, st.modified));
+          out.add(FsEntry(_learnNfc(real), st.size, st.modified));
         } on FileSystemException {
           // Archivo que desaparece mientras se lista (sincronización en curso).
         }
@@ -303,7 +351,9 @@ class IoFolderFs implements FolderFs {
   @override
   Future<Uint8List> read(String path) async {
     _guard();
-    return File(await _locate(path)).readAsBytes();
+    final file = await _locate(path);
+    final tree = _tree;
+    return tree != null ? tree.read(file) : File(file).readAsBytes();
   }
 
   @override
