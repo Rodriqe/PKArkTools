@@ -9024,7 +9024,7 @@ abstract class AppLocalizations {
   /// No description provided for @topNoData.
   ///
   /// In es, this message translates to:
-  /// **'Aún no hay datos de {reg}. Se descargan solos cuando están publicados (a partir de la regulación nueva pueden tardar unos días).'**
+  /// **'{reg} acaba de empezar: el uso aparece cuando se jueguen torneos. Los datos se descargan solos cuando están publicados.'**
   String topNoData(String reg);
 
   /// No description provided for @topNoSection.
@@ -9152,6 +9152,29 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{nSkipped} sets no existen en Champions y se omiten.'**
   String topSetNotInChampions(int nSkipped);
+
+  /// No description provided for @topAttrUsageTournaments.
+  ///
+  /// In es, this message translates to:
+  /// **'Uso en torneos de {reg} (Limitless VGC), {nTournaments} torneos · {nTeams} equipos · actualizado {date}'**
+  String topAttrUsageTournaments(
+    String reg,
+    int nTournaments,
+    int nTeams,
+    String date,
+  );
+
+  /// No description provided for @topUsageEarlyNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Al principio de una regulación las cifras cambian rápido.'**
+  String get topUsageEarlyNote;
+
+  /// No description provided for @topSecNatures.
+  ///
+  /// In es, this message translates to:
+  /// **'Naturalezas'**
+  String get topSecNatures;
 
   /// No description provided for @topSourceNote.
   ///

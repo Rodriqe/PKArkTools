@@ -198,6 +198,11 @@ datos nuevos verás «Aún no hay datos»):
   repartos de puntos más comunes (con naturaleza). Cada uno tiene
   **Usar en la calculadora de daño**, **Abrir en la calculadora de
   estadísticas** y **Copiar a Mis equipos** (el set más común).
+  Si Smogon aún no ha publicado la regulación (el primer mes), los
+  porcentajes se calculan con los torneos de Limitless («Uso en torneos de
+  M-D (Limitless VGC), N torneos · M equipos · actualizado …»), con
+  naturalezas en vez de repartos de puntos; al principio cambian rápido. Si
+  aún no hay torneos suficientes verás «M-D acaba de empezar».
 * **Equipos**: 20 equipos de Top 8 de los torneos de los últimos 30 días (de
   50 jugadores o más), ordenados por puesto, con sus 6 sets e **Importar a Mis
   equipos**.

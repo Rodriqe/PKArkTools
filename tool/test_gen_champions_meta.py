@@ -19,7 +19,7 @@ import gen_champions_meta as g  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / 'tool/fixtures/champions_meta'
-REG = {'code': 'M-C', 'name': 'VGC 2026 Reg M-C'}
+REG = {'code': 'M-C', 'name': 'VGC 2026 Reg M-C', 'startsAt': '2026-09-09T02:00:00Z'}
 NOW = dt.datetime(2026, 11, 29, 12, tzinfo=dt.timezone.utc)
 
 
@@ -142,6 +142,132 @@ class DocumentTest(unittest.TestCase):
         if p.exists():
             d = json.loads(p.read_text(encoding='utf-8'))
             g.validate(d)  # sin exigir la regulación: puede ir un día por detrás de champions.json
+
+
+REG_D = {'code': 'M-D', 'name': 'VGC 2026 Reg M-D', 'startsAt': '2026-12-02T02:00:00Z'}
+NOW_D = dt.datetime(2026, 12, 20, 12, tzinfo=dt.timezone.utc)
+
+
+def mon(name, item='', ability='', moves=('Protect',), nature='Jolly', tera=None):
+    return {'name': name, 'item': item, 'ability': ability, 'attacks': list(moves), 'nature': nature, 'tera': tera}
+
+
+def player(placing, *mons):
+    return {'placing': placing, 'decklist': list(mons)}
+
+
+def tour(tid, date, players=32, fmt='M-D'):
+    return {'game': 'VGC', 'name': tid, 'date': date, 'format': fmt, 'id': tid, 'players': players}
+
+
+def synthetic():
+    """3 torneos de M-D con 20 equipos cada uno (60). Incaternoon en los 60,
+    una vez por equipo aunque aparezca repetido; Garchomp en 20."""
+    t = [tour(f'd{i}', f'2026-12-{10 + i}T10:00:00.000Z') for i in range(3)]
+    st = {}
+    for i in range(3):
+        rows = []
+        for k in range(20):
+            inc = mon('Incineroar', 'Sitrus Berry' if k % 4 else 'Safety Goggles', 'Intimidate',
+                      ('Fake Out', 'Flare Blitz') if k < 10 else ('Fake Out', 'Parting Shot'), tera='Grass' if k < 6 else None)
+            team = [inc, mon('Rillaboom', 'Assault Vest', 'Grassy Surge', ('Grassy Glide',))]
+            if k == 0:
+                team.append(inc)  # repetido: cuenta una sola vez
+            if i == 0:
+                team.append(mon('Garchomp', 'Life Orb', 'Rough Skin', ('Earthquake',)))
+            rows.append(player(k + 1, *team))
+        st[f'd{i}'] = rows
+    return t, st
+
+
+class TournamentUsageTest(unittest.TestCase):
+    def build(self, t=None, st=None, reg=REG_D, now=NOW_D):
+        t0, st0 = synthetic()
+        t, st = t if t is not None else t0, st if st is not None else st0
+        return g.usage_from_tournaments(reg, now, t, lambda tid: st[tid])
+
+    def test_counts_once_per_team_and_percentages(self):
+        u = self.build()
+        by = {p['name']: p for p in u['pokemon']}
+        self.assertEqual(u['source']['kind'], 'tournaments')
+        self.assertEqual((u['source']['tournaments'], u['source']['teams']), (3, 60))
+        self.assertEqual((u['source']['from'], u['source']['to']), ('2026-12-10', '2026-12-12'))
+        self.assertEqual(by['Incineroar']['usage'], 100.0)
+        self.assertEqual(by['Rillaboom']['usage'], 100.0)
+        self.assertAlmostEqual(by['Garchomp']['usage'], 100 * 20 / 60, places=2)
+        self.assertEqual([p['rank'] for p in u['pokemon']], [1, 2, 3])
+
+    def test_top_items_moves_abilities(self):
+        inc = self.build()['pokemon'][0]
+        self.assertEqual(inc['name'], 'Incineroar')
+        self.assertEqual(inc['items'][0], ['Sitrus Berry', 75.0])
+        self.assertEqual(inc['items'][1], ['Safety Goggles', 25.0])
+        self.assertEqual(inc['moves'][0], ['Fake Out', 100.0])
+        self.assertEqual(inc['moves'][1:], [['Flare Blitz', 50.0], ['Parting Shot', 50.0]])
+        self.assertEqual(inc['abilities'], [['Intimidate', 100.0]])
+        self.assertEqual(inc['natures'], [['Jolly', 100.0]])
+        self.assertEqual(inc['tera'], [['Grass', 30.0]])
+
+    def test_below_threshold_is_empty(self):
+        t, st = synthetic()
+        with self.assertRaises(g.MetaError):
+            self.build(t[:2], st)  # 2 torneos
+        for rows in st.values():
+            del rows[8:]
+        with self.assertRaises(g.MetaError):
+            self.build(t, st)  # 3 torneos, 24 equipos
+
+    def test_other_regulation_or_before_start_ignored(self):
+        t, st = synthetic()
+        t[0]['format'] = 'M-C'
+        t[1]['date'] = '2026-12-01T10:00:00.000Z'  # antes del inicio de M-D
+        with self.assertRaises(g.MetaError):
+            self.build(t, st)
+
+    def test_unfinished_tournament_ignored(self):
+        t, st = synthetic()
+        st['d0'][0]['placing'] = None
+        with self.assertRaises(g.MetaError):
+            self.build(t, st)
+
+
+class BuildMetaTest(unittest.TestCase):
+    def call_for(self, t, st):
+        return lambda path: t if path.startswith('tournaments?') else st[path.split('/')[1]]
+
+    def smogon_ok(self, reg, now):
+        return g.usage_from_text(REG, 'gen9championsvgc2026regmc', '2026-10', text('usage-1630.txt'), text('moveset-1630.txt'))
+
+    def smogon_none(self, reg, now):
+        raise g.MetaError('sin estadísticas')
+
+    def test_falls_back_to_tournaments_schema_2(self):
+        t, st = synthetic()
+        d = g.build_meta(REG_D, NOW_D, None, self.smogon_none, self.call_for(t, st))
+        self.assertEqual(d['schemaVersion'], 2)
+        self.assertEqual(d['usage']['source']['kind'], 'tournaments')
+        self.assertEqual(d['regulation']['code'], 'M-D')
+
+    def test_smogon_preferred(self):
+        t, st = synthetic()
+        d = g.build_meta(REG, NOW, None, self.smogon_ok, self.call_for(t, st))
+        self.assertEqual(d['usage']['source']['kind'], 'smogon')
+        self.assertEqual(d['schemaVersion'], 1)
+
+    def test_new_regulation_without_data_writes_empty_not_stale(self):
+        prev = {'schemaVersion': 1, 'regulation': {'code': 'M-C'}, 'usage': {'x': 1}, 'teams': {'x': 1}, 'events': {'x': 1}}
+        d = g.build_meta(REG_D, NOW_D, prev, self.smogon_none, self.call_for([], {}))
+        self.assertEqual((d['usage'], d['teams'], d['events']), (None, None, None))
+        self.assertEqual(d['regulation']['code'], 'M-D')
+
+    def test_same_regulation_without_data_keeps_previous(self):
+        prev = g.build_meta(REG, NOW, None, self.smogon_ok, self.call_for([], {}))
+        d = g.build_meta(REG, NOW, prev, self.smogon_none, self.call_for([], {}))
+        self.assertEqual(d['usage'], prev['usage'])
+
+    def test_empty_same_regulation_fails(self):
+        with self.assertRaises(g.MetaError):
+            g.build_meta(REG, NOW, {'regulation': {'code': 'M-C'}}, self.smogon_none, self.call_for([], {}))
 
 
 if __name__ == '__main__':

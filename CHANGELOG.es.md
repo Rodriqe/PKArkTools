@@ -9,6 +9,14 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
+## [2.3.1] — 2026-12-01
+
+### Añadido
+- **Uso del Top desde torneos mientras Smogon no publica**: con una regulación recién estrenada (p. ej. M-D desde el 2026-12-02) Smogon publica un mes solo cuando acaba, así que la pestaña Pokémon se calcula ahora con los torneos de Limitless VGC de la regulación (porcentaje de equipos que llevan cada Pokémon, contado una vez por equipo, con sus habilidades, objetos, movimientos y naturalezas más comunes; 50 primeros; mínimo 3 torneos terminados y 50 equipos, si no queda vacío). La pestaña indica de dónde salen las cifras («Uso en torneos de M-D (Limitless VGC), N torneos · M equipos · actualizado <fecha>») y que al principio de una regulación cambian rápido. En cuanto Smogon publica el formato se vuelven a usar sus estadísticas, solas.
+
+### Corregido
+- El Top nunca enseña datos de otra regulación: el generador diario escribe un documento vacío cuando cambia la regulación y aún no hay datos (en vez de conservar el viejo) y la app ignora cualquier uso, equipo o evento cuya regulación no coincida con la vigente, y muestra «M-D acaba de empezar; el uso aparece cuando se jueguen torneos». El esquema de `meta.json` es 2 cuando el uso sale de torneos (1 en el resto); las apps anteriores siguen funcionando con los ficheros de esquema 1.
+
 ## [2.3.0] — 2026-11-29
 
 ### Añadido

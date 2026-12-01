@@ -118,7 +118,15 @@ class _Page extends StatelessWidget {
       );
     }
     final attr = switch (section) {
-      _Section.usage => l10n.topAttrUsage('${src['month']}', reg),
+      _Section.usage =>
+        m.usageFromTournaments
+            ? l10n.topAttrUsageTournaments(
+                reg,
+                (src['tournaments'] as num).toInt(),
+                (src['teams'] as num).toInt(),
+                m.generatedAt.toUtc().toIso8601String().substring(0, 10),
+              )
+            : l10n.topAttrUsage('${src['month']}', reg),
       _Section.teams => l10n.topAttrTeams(
         '${src['from']}',
         (src['minPlayers'] as num).toInt(),
@@ -136,6 +144,12 @@ class _Page extends StatelessWidget {
         key: ValueKey('top-attr-${section.name}'),
         style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
       ),
+      if (section == _Section.usage && m.usageFromTournaments)
+        Text(
+          l10n.topUsageEarlyNote,
+          key: const ValueKey('top-early-note'),
+          style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
+        ),
       if (section == _Section.usage)
         Text(
           l10n.topSourceNote,
@@ -300,10 +314,15 @@ class _UsageTile extends ConsumerWidget {
           block(l10n.topSecMoves, [
             for (final a in u.moves) '${a.$1} · ${_pct(a.$2)}',
           ]),
-          block(l10n.topSecSpreads, [
-            for (final s in u.spreads)
-              '${s.nature} ${s.sp.join('/')} · ${_pct(s.pct)}',
-          ]),
+          if (u.spreads.isNotEmpty)
+            block(l10n.topSecSpreads, [
+              for (final s in u.spreads)
+                '${s.nature} ${s.sp.join('/')} · ${_pct(s.pct)}',
+            ])
+          else if (u.natures.isNotEmpty)
+            block(l10n.topSecNatures, [
+              for (final n in u.natures) '${n.$1} · ${_pct(n.$2)}',
+            ]),
           Text(u.commonSet.toShowdown().replaceAll('\n', ' · '), style: muted),
           const SizedBox(height: 8),
           Wrap(

@@ -31,6 +31,32 @@ String sample({String code = 'M-C', int schema = 1}) {
   return jsonEncode(j);
 }
 
+/// El mismo documento pero con el uso calculado desde torneos (esquema 2):
+/// sin repartos, con naturalezas.
+String tournamentSample({String format = 'M-C'}) {
+  final j = jsonDecode(sample(schema: 2)) as Map<String, Object?>;
+  final usage = j['usage']! as Map<String, Object?>;
+  usage['source'] = {
+    'kind': 'tournaments',
+    'name': 'Limitless VGC',
+    'url': 'https://play.limitlesstcg.com/',
+    'format': format,
+    'from': '2026-12-03',
+    'to': '2026-12-20',
+    'tournaments': 7,
+    'teams': 412,
+  };
+  for (final p in usage['pokemon']! as List) {
+    (p as Map<String, Object?>)
+      ..['spreads'] = []
+      ..['natures'] = [
+        ['Jolly', 61.5],
+        ['Adamant', 20.25],
+      ];
+  }
+  return jsonEncode(j);
+}
+
 void main() {
   group('datos', () {
     test('esquema: Top de uso, equipos y torneos', () {
@@ -49,10 +75,27 @@ void main() {
       expect(m.events.first.results.first.event, m.events.first.name);
     });
 
+    test('uso desde torneos: fuente, naturalezas y compatibilidad', () {
+      final m = ChampionsMeta.parse(tournamentSample());
+      expect(m.usageFromTournaments, isTrue);
+      expect(m.usageSource!['tournaments'], 7);
+      expect(m.usage.first.spreads, isEmpty);
+      expect(m.usage.first.natures.first, ('Jolly', 61.5));
+      expect(m.usage.first.commonSet.nature, 'Jolly');
+      // Sin `kind` (esquema 1) es Smogon.
+      expect(ChampionsMeta.parse(sample()).usageFromTournaments, isFalse);
+    });
+
+    test('una sección de otra regulación se ignora', () {
+      final m = ChampionsMeta.parse(tournamentSample(format: 'M-D'));
+      expect(m.usage, isEmpty);
+      expect(m.teams, isNotEmpty);
+    });
+
     test('esquema futuro, JSON roto y vacío', () {
       expect(
-        () => ChampionsMeta.parse(sample(schema: 2)),
-        throwsA(isA<MetaException>().having((e) => e.futureSchema, 'v', 2)),
+        () => ChampionsMeta.parse(sample(schema: 3)),
+        throwsA(isA<MetaException>().having((e) => e.futureSchema, 'v', 3)),
       );
       expect(
         () => ChampionsMeta.parse('{"schemaVersion":1'),
@@ -143,7 +186,7 @@ void main() {
     test(
       'datos de otra regulación o futuros: no se usan ni se guardan',
       () async {
-        for (final text in [sample(code: 'M-D'), sample(schema: 2)]) {
+        for (final text in [sample(code: 'M-D'), sample(schema: 3)]) {
           store = MemoryUpdateStore();
           final u = updater(() async => text);
           final s = await u.check(await u.load());
@@ -219,6 +262,21 @@ void main() {
       await settle(tester);
       return container;
     }
+
+    testWidgets(
+      'regulación distinta: estado vacío con el aviso de regulación nueva',
+      (tester) async {
+        await pump(tester, data: sample(code: 'M-B'));
+        expect(find.byKey(const ValueKey('top-nodata')), findsOneWidget);
+        expect(find.textContaining('M-C acaba de empezar'), findsOneWidget);
+        await pump(
+          tester,
+          lang: 'en',
+          data: sample(code: 'M-B'),
+        );
+        expect(find.textContaining('M-C just started'), findsOneWidget);
+      },
+    );
 
     testWidgets('sin datos: mensaje «aún no hay datos»', (tester) async {
       await pump(tester);
@@ -371,6 +429,60 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+
+    testWidgets('uso desde torneos: atribución y nota, es y en', (
+      tester,
+    ) async {
+      await pump(tester, data: tournamentSample());
+      var attr = tester.widget<Text>(
+        find.byKey(const ValueKey('top-attr-usage')),
+      );
+      expect(attr.data, contains('Uso en torneos de M-C (Limitless VGC)'));
+      expect(attr.data, contains('7 torneos · 412 equipos'));
+      expect(find.byKey(const ValueKey('top-early-note')), findsOneWidget);
+      await pump(tester, lang: 'en', data: tournamentSample());
+      attr = tester.widget<Text>(find.byKey(const ValueKey('top-attr-usage')));
+      expect(
+        attr.data,
+        contains(
+          'Usage in M-C tournaments (Limitless VGC), 7 tournaments · 412 teams · updated',
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('top-usage-1')));
+      await settle(tester);
+      expect(find.text('Natures'), findsOneWidget);
+      expect(find.textContaining('Jolly · 61.5%'), findsOneWidget);
+    });
+
+    testWidgets('uso de Smogon: sin nota de inicio de regulación', (
+      tester,
+    ) async {
+      await pump(tester, data: sample());
+      expect(find.byKey(const ValueKey('top-early-note')), findsNothing);
+      expect(
+        find.textContaining('Smogon usage stats, 2026-10'),
+        findsOneWidget,
+      );
+    });
+
+    for (final size in [const Size(320, 640), const Size(1280, 800)]) {
+      for (final lang in ['es', 'en']) {
+        testWidgets(
+          'torneos: sin desbordes ${size.width.toInt()}×${size.height.toInt()} $lang',
+          (tester) async {
+            await pump(
+              tester,
+              size: size,
+              lang: lang,
+              data: tournamentSample(),
+            );
+            await tester.tap(find.byKey(const ValueKey('top-usage-1')));
+            await settle(tester);
+            expect(tester.takeException(), isNull);
+          },
+        );
+      }
+    }
 
     for (final size in [
       const Size(320, 640),

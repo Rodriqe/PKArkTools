@@ -9,6 +9,14 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
+## [2.3.1] — 2026-12-01
+
+### Added
+- **Top usage from tournaments when Smogon has no stats yet**: under a brand-new regulation (e.g. M-D from 2026-12-02) Smogon only publishes a month after it ends, so the Pokémon tab is now computed from the regulation's Limitless VGC tournaments (share of teams that include each Pokémon, counted once per team, with its most common abilities, items, moves and natures; top 50; at least 3 finished tournaments and 50 teams, otherwise empty). The tab says where the numbers come from ("Usage in M-D tournaments (Limitless VGC), N tournaments · M teams · updated <date>") and that early-regulation numbers change quickly. As soon as Smogon publishes the format, its stats are used again automatically.
+
+### Fixed
+- Top never shows data from another regulation: the daily generator writes an empty document when the regulation changes and there is no data yet (instead of keeping the old one), and the app ignores any usage, teams or events whose regulation does not match the current one, showing "M-D just started; usage appears once tournaments are played". `meta.json` schema is now 2 when usage comes from tournaments (1 otherwise); older apps keep working with schema 1 files.
+
 ## [2.3.0] — 2026-11-29
 
 ### Added

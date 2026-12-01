@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -5543,7 +5544,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String topNoData(String reg) {
-    return 'No data for $reg yet. They download by themselves once published (after a new regulation it can take a few days).';
+    return '$reg just started: usage appears once tournaments are played. Data downloads by itself once published.';
   }
 
   @override
@@ -5624,6 +5625,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String topSetNotInChampions(int nSkipped) {
     return '$nSkipped sets are not in Champions and were skipped.';
   }
+
+  @override
+  String topAttrUsageTournaments(
+    String reg,
+    int nTournaments,
+    int nTeams,
+    String date,
+  ) {
+    return 'Usage in $reg tournaments (Limitless VGC), $nTournaments tournaments · $nTeams teams · updated $date';
+  }
+
+  @override
+  String get topUsageEarlyNote =>
+      'Early in a regulation the numbers change quickly.';
+
+  @override
+  String get topSecNatures => 'Natures';
 
   @override
   String get topSourceNote => 'Names come from the source, in English.';

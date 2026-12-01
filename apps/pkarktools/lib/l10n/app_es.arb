@@ -4157,7 +4157,7 @@
   "topTabPokemon": "Pokémon",
   "topTabTeams": "Equipos",
   "topTabWinners": "Ganadores",
-  "topNoData": "Aún no hay datos de {reg}. Se descargan solos cuando están publicados (a partir de la regulación nueva pueden tardar unos días).",
+  "topNoData": "{reg} acaba de empezar: el uso aparece cuando se jueguen torneos. Los datos se descargan solos cuando están publicados.",
   "@topNoData": {
     "placeholders": {
       "reg": {
@@ -4260,5 +4260,16 @@
       }
     }
   },
+  "topAttrUsageTournaments": "Uso en torneos de {reg} (Limitless VGC), {nTournaments} torneos · {nTeams} equipos · actualizado {date}",
+  "@topAttrUsageTournaments": {
+    "placeholders": {
+      "reg": {"type": "String"},
+      "nTournaments": {"type": "int"},
+      "nTeams": {"type": "int"},
+      "date": {"type": "String"}
+    }
+  },
+  "topUsageEarlyNote": "Al principio de una regulación las cifras cambian rápido.",
+  "topSecNatures": "Naturalezas",
   "topSourceNote": "Los nombres vienen de la fuente, en inglés."
 }

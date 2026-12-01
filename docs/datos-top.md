@@ -28,14 +28,26 @@ equipos «ganadores» son los de esos torneos, no los de los eventos oficiales.
 
 * Smogon: formato `gen9champions` + nombre de la regulación sin símbolos
   (`VGC 2026 Reg M-C` → `gen9championsvgc2026regmc`); el mes más reciente de
-  los tres últimos que lo tenga. Con la regulación nueva no habrá datos de
-  uso hasta que Smogon publique el primer mes completo: la sección queda
-  vacía («Esta sección aún no tiene datos») en vez de enseñar los de otra.
+  los tres últimos que lo tenga. Smogon publica un mes solo cuando acaba, así
+  que con una regulación nueva no hay estadísticas durante ~un mes.
+* **Uso desde torneos** (`usage.source.kind = "tournaments"`, esquema 2): si
+  Smogon no tiene el formato vigente, el uso se calcula con Limitless: torneos
+  de la regulación (`format` = código y fecha ≥ inicio de `champions.json`),
+  terminados y de ≥ 16 jugadores (hasta 40, los más recientes). Uso = % de
+  equipos que llevan el Pokémon (una vez por equipo); objetos, movimientos,
+  habilidades y naturalezas = % entre los equipos que lo llevan (sin reparto de
+  puntos). Mínimo 3 torneos y 50 equipos; por debajo, el uso queda vacío. La
+  fuente guarda `from`/`to`, `tournaments` y `teams`. En cuanto Smogon publica
+  el formato se usa Smogon (`kind = "smogon"`; sin `kind` = Smogon).
+* **Nunca datos de otra regulación**: si cambia la regulación y no hay datos
+  se escribe un documento vacío (no se conserva el anterior), y la app ignora
+  cualquier sección cuya regulación no sea la vigente («M-D acaba de empezar:
+  el uso aparece cuando se jueguen torneos»).
 * Limitless: solo torneos con `format` igual al código de la regulación, de
   los últimos 30 días, ya terminados (todos con puesto) y de ≥ 32 jugadores
   (≥ 48 para «Equipos»).
-* Falla sin escribir nada si todo está vacío, si algo es de otra regulación o
-  si no pasa la validación (`--validate`). Una sección que hoy no se pudo
+* Con la misma regulación, falla sin escribir nada si todo está vacío, si algo
+  es de otra regulación o si no pasa la validación (`--validate`). Una sección que hoy no se pudo
   bajar conserva la anterior si es de la misma regulación.
 * Pruebas con copias reales recortadas: `tool/fixtures/champions_meta/` y
   `tool/test_gen_champions_meta.py`.

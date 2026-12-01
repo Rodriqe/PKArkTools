@@ -110,6 +110,7 @@ class MetaUsage {
     required this.items,
     required this.moves,
     required this.spreads,
+    this.natures = const [],
   });
 
   factory MetaUsage.fromJson(Map<String, Object?> j) {
@@ -120,6 +121,7 @@ class MetaUsage {
       rank: (j['rank']! as num).toInt(),
       name: j['name']! as String,
       usage: (j['usage']! as num).toDouble(),
+      natures: pairs(j['natures']),
       abilities: pairs(j['abilities']),
       items: pairs(j['items']),
       moves: pairs(j['moves']),
@@ -138,6 +140,9 @@ class MetaUsage {
   final String name;
   final double usage;
   final List<(String, double)> abilities, items, moves;
+
+  /// Naturalezas más comunes (uso calculado desde torneos, sin repartos).
+  final List<(String, double)> natures;
   final List<({String nature, List<int> sp, double pct})> spreads;
 
   /// El set más común: primera habilidad, objeto, 4 movimientos y reparto.
@@ -147,7 +152,7 @@ class MetaUsage {
       species: name,
       item: items.isEmpty ? '' : items.first.$1,
       ability: abilities.isEmpty ? '' : abilities.first.$1,
-      nature: sp?.nature ?? '',
+      nature: sp?.nature ?? (natures.isEmpty ? '' : natures.first.$1),
       moves: [for (final m in moves.take(4)) m.$1],
       sp: sp?.sp,
     );
@@ -175,7 +180,8 @@ class ChampionsMeta {
     required this.eventsSource,
   });
 
-  static const schemaVersion = 1;
+  /// 1 = uso de Smogon; 2 = además admite uso calculado desde torneos.
+  static const schemaVersion = 2;
 
   final String regulationCode;
   final DateTime generatedAt;
@@ -191,6 +197,9 @@ class ChampionsMeta {
   /// «Smogon usage stats, 2026-10».
   String? get usageMonth => usageSource?['month'] as String?;
 
+  /// El uso sale de torneos (Limitless) y no de Smogon; sin `kind` es Smogon.
+  bool get usageFromTournaments => usageSource?['kind'] == 'tournaments';
+
   static ChampionsMeta parse(String text) {
     try {
       final j = (jsonDecode(text) as Map).cast<String, Object?>();
@@ -199,9 +208,17 @@ class ChampionsMeta {
       if (v > schemaVersion) throw MetaException('newer schema', futureSchema: v);
       final reg = ((j['regulation']! as Map)['code']! as String);
       Map<String, Object?>? src(Object? sec) => sec == null ? null : ((sec as Map)['source'] as Map).cast<String, Object?>();
-      final u = j['usage'] as Map?;
-      final t = j['teams'] as Map?;
-      final e = j['events'] as Map?;
+      // Una sección cuya fuente es de otro formato/regulación se ignora.
+      final short = reg.toLowerCase().replaceAll('-', '');
+      Map? own(Object? sec) {
+        if (sec == null) return null;
+        final f = ((sec as Map)['source'] as Map)['format'] as String?;
+        return f == reg || (f != null && f.toLowerCase().endsWith(short)) ? sec : null;
+      }
+
+      final u = own(j['usage']);
+      final t = own(j['teams']);
+      final e = own(j['events']);
       return ChampionsMeta._(
         regulationCode: reg,
         generatedAt: DateTime.parse(j['generatedAt']! as String),
