@@ -703,6 +703,22 @@
       }
     }
   },
+  "bulkCloudPending": "{n} archivos están en iCloud y aún no se han descargado. Ábrelos en la app Archivos (o pulsa Descargar ahora) e importa de nuevo.",
+  "@bulkCloudPending": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkUnreadable": "{n} carpetas no se pudieron leer y se omitieron.",
+  "@bulkUnreadable": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "bulkImportNew": "Importar {n} nuevos",
   "@bulkImportNew": {
     "placeholders": {

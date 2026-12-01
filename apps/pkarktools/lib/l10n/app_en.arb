@@ -291,6 +291,8 @@
   "bulkRepeated": "Repeated in the selection ({n})",
   "bulkUnrecognized": "Not recognized ({n})",
   "bulkIgnored": "{n} files skipped by size or type (ROMs, keys, images…).",
+  "bulkCloudPending": "{n} files are in iCloud and not downloaded yet. Open them in the Files app (or tap Download Now) and import again.",
+  "bulkUnreadable": "{n} folders could not be read and were skipped.",
   "bulkImportNew": "Import {n} new",
   "bulkNothingNew": "There is nothing new to import.",
   "bulkSubfolders": "{n} files checked in the folder and its subfolders.",

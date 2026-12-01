@@ -9,6 +9,11 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
+## [2.3.2] — 2026-12-01
+
+### Corregido
+- **iPad/iPhone: «Importar carpeta» no encontraba saves dentro de subcarpetas.** La carpeta se elegía con un selector genérico que no conserva el acceso con alcance de seguridad de iOS, y una subcarpeta ilegible abortaba todo el escaneo. Ahora se usa el selector nativo de Archivos (el acceso se mantiene mientras la app está abierta), cada subcarpeta se lee por separado (una ilegible se omite y se avisa: «N carpetas no se pudieron leer») y los archivos que solo están en iCloud Drive (marcadores `.nombre.sav.icloud`) se piden para descarga, se esperan hasta 20 s y se importan; los que sigan pendientes se avisan («N archivos están en iCloud y aún no se han descargado»).
+
 ## [2.3.1] — 2026-12-01
 
 ### Añadido

@@ -378,6 +378,18 @@ class _BulkImportDialogState extends State<BulkImportDialog> {
                 padding: const EdgeInsets.only(left: 32, bottom: 8),
                 child: Text(l10n.bulkIgnored(scan.ignored), style: context.text.bodySmall!.copyWith(color: tokens.muted)),
               ),
+            if (scan.cloudPending > 0)
+              Padding(
+                padding: const EdgeInsets.only(left: 32, bottom: 8),
+                child: Text(l10n.bulkCloudPending(scan.cloudPending),
+                    style: context.text.bodySmall!.copyWith(color: context.colors.error)),
+              ),
+            if (scan.unreadableFolders > 0)
+              Padding(
+                padding: const EdgeInsets.only(left: 32, bottom: 8),
+                child: Text(l10n.bulkUnreadable(scan.unreadableFolders),
+                    style: context.text.bodySmall!.copyWith(color: tokens.muted)),
+              ),
             if (_new.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 8),

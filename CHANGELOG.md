@@ -9,6 +9,11 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
+## [2.3.2] — 2026-12-01
+
+### Fixed
+- **iPad/iPhone: «Import folder» did not find saves inside subfolders.** The folder was chosen with a generic picker that does not keep iOS's security-scoped access, and one unreadable subfolder aborted the whole scan. Now the native Files picker is used (access is kept while the app runs), each subfolder is read on its own (an unreadable one is skipped and reported: "N folders could not be read"), and files that are only in iCloud Drive (`.name.sav.icloud` placeholders) are requested for download, awaited up to 20 s and imported; any that are still pending are reported ("N files are in iCloud and not downloaded yet").
+
 ## [2.3.1] — 2026-12-01
 
 ### Added

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1093,6 +1092,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String bulkIgnored(int n) {
     return '$n archivos ignorados por tamaño o tipo (ROMs, claves, imágenes…).';
+  }
+
+  @override
+  String bulkCloudPending(int n) {
+    return '$n archivos están en iCloud y aún no se han descargado. Ábrelos en la app Archivos (o pulsa Descargar ahora) e importa de nuevo.';
+  }
+
+  @override
+  String bulkUnreadable(int n) {
+    return '$n carpetas no se pudieron leer y se omitieron.';
   }
 
   @override

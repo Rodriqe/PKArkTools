@@ -1844,6 +1844,18 @@ abstract class AppLocalizations {
   /// **'{n} archivos ignorados por tamaño o tipo (ROMs, claves, imágenes…).'**
   String bulkIgnored(int n);
 
+  /// No description provided for @bulkCloudPending.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} archivos están en iCloud y aún no se han descargado. Ábrelos en la app Archivos (o pulsa Descargar ahora) e importa de nuevo.'**
+  String bulkCloudPending(int n);
+
+  /// No description provided for @bulkUnreadable.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} carpetas no se pudieron leer y se omitieron.'**
+  String bulkUnreadable(int n);
+
   /// No description provided for @bulkImportNew.
   ///
   /// In es, this message translates to:
