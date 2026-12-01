@@ -296,6 +296,7 @@
   "bulkDetails": "Scan details",
   "bulkDetailsCopy": "Copy details",
   "bulkDetailsCopied": "Details copied",
+  "networkShareIos": "iOS does not let apps read folders on network servers (SMB). Move the folder to iCloud Drive or On My iPad, or import the save files directly.",
   "bulkImportNew": "Import {n} new",
   "bulkNothingNew": "There is nothing new to import.",
   "bulkSubfolders": "{n} files checked in the folder and its subfolders.",

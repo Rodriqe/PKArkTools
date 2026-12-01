@@ -6,8 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/arca_session.dart';
 import '../../data/folder/arca_migration.dart';
 import '../../data/folder/folder_access.dart';
+import '../../data/folder/native_tree.dart';
 import '../../theme/app_theme.dart';
 import '../common/format.dart';
+import '../common/network_share_notice.dart';
 
 /// Progreso observable de una operación larga sobre la carpeta.
 class FolderProgress extends ValueNotifier<(int, int)?> {
@@ -73,6 +75,10 @@ Future<void> changeArcaFolder(BuildContext context, WidgetRef ref) async {
       content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         _PathPill(opened!.location.label.isEmpty ? opened.fs.label : opened.location.label),
         const SizedBox(height: 14),
+        if (isIosNetworkShare(opened.fs.nativePath ?? opened.location.label)) ...[
+          const NetworkShareNotice(),
+          const SizedBox(height: 14),
+        ],
         Text(l10n.folderChangeBody),
       ]),
       actions: [

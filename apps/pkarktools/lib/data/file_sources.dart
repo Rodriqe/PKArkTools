@@ -42,7 +42,8 @@ class FolderScan {
       this.unrecognized = const [],
       this.cloudPending = 0,
       this.unreadableFolders = 0,
-      this.details = ''});
+      this.details = '',
+      this.networkShare = false});
   final String rootLabel;
   final List<FolderCandidate> found;
   final int scanned;
@@ -59,6 +60,9 @@ class FolderScan {
 
   /// Diagnóstico del escaneo (carpetas visitadas, errores) para copiar y enviar.
   final String details;
+
+  /// Carpeta de un servidor SMB de iOS que no se pudo leer (vacía).
+  final bool networkShare;
 }
 
 /// Acceso a archivos: selector nativo, escaneo de carpetas (dart:io o SAF en
@@ -280,7 +284,8 @@ class FileSources {
         unrecognized: unrecognized,
         cloudPending: cloudPending,
         unreadableFolders: listing.unreadable,
-        details: details.join('\n'));
+        details: details.join('\n'),
+        networkShare: files.isEmpty && isIosNetworkShare(root.path));
   }
 
   Future<FolderScan?> _scanSaf(void Function(int scanned)? onProgress) async {

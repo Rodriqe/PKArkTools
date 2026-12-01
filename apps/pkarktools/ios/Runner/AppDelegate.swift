@@ -178,6 +178,7 @@ class ArcaFolderPlugin: NSObject, FlutterPlugin, UIDocumentPickerDelegate {
       }),
     ]
     var lastError = false
+    var attemptLog: [String] = []
     for coordinated in [true, false] {
       for (name, fn) in attempts {
         var result: [URL]?
@@ -194,16 +195,17 @@ class ArcaFolderPlugin: NSObject, FlutterPlugin, UIDocumentPickerDelegate {
         let tag = "\(label) \(coordinated ? "coord" : "plain") \(name)"
         if let f = failure {
           lastError = true
-          let m = "native list \(tag) ERROR \(errText(f))"
-          log.append(m)
-          NSLog("PKARK-SCAN %@", m)
+          attemptLog.append("native list \(tag) ERROR \(errText(f))")
         } else {
-          let m = "native list \(tag) count=\(result?.count ?? 0)"
-          log.append(m)
-          NSLog("PKARK-SCAN %@", m)
+          attemptLog.append("native list \(tag) count=\(result?.count ?? 0)")
           if let r = result, !r.isEmpty { return r }
         }
       }
+    }
+    // Sin entradas: se deja el detalle de cada método.
+    for m in attemptLog {
+      log.append(m)
+      NSLog("PKARK-SCAN %@", m)
     }
     return lastError ? nil : []
   }

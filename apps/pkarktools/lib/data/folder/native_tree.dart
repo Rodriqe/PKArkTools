@@ -38,6 +38,13 @@ abstract class TreeReader {
   Future<Uint8List> read(String path);
 }
 
+/// Carpeta de un servidor de red (SMB) montado por la app Archivos de iOS:
+/// iOS no deja a las apps leer su contenido (FB8902970).
+bool isIosNetworkShare(String path) {
+  final l = path.toLowerCase();
+  return l.contains('/livefiles/com.apple.filesystems.smbclientd/') || l.contains('com.apple.filesystems.smbclientd');
+}
+
 /// `PKARK-SCAN` en la consola del dispositivo (Xcode / Consola.app).
 void scanLog(String line) => debugPrint('PKARK-SCAN $line');
 

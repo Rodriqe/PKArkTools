@@ -1856,6 +1856,12 @@ abstract class AppLocalizations {
   /// **'{n} carpetas no se pudieron leer y se omitieron.'**
   String bulkUnreadable(int n);
 
+  /// No description provided for @networkShareIos.
+  ///
+  /// In es, this message translates to:
+  /// **'iOS no permite a las apps leer carpetas de servidores de red (SMB). Mueve la carpeta a iCloud Drive o a En mi iPad, o importa directamente los archivos de save.'**
+  String get networkShareIos;
+
   /// No description provided for @bulkDetails.
   ///
   /// In es, this message translates to:

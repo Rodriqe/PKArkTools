@@ -15,6 +15,7 @@ import '../../data/file_sources.dart';
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../common/format.dart';
+import '../common/network_share_notice.dart';
 
 /// Abre el selector "Añadir al Arca" (hoja inferior en móvil, diálogo en escritorio).
 Future<void> showImportChooser(BuildContext context, WidgetRef ref) async {
@@ -412,7 +413,9 @@ class _BulkImportDialogState extends State<BulkImportDialog> {
                   SelectableText(scan.details, style: context.text.bodySmall!.copyWith(fontFamily: 'monospace', color: tokens.muted)),
                 ],
               ),
-            if (_new.isEmpty)
+            if (scan.networkShare)
+              const Padding(padding: EdgeInsets.only(top: 8, bottom: 8), child: NetworkShareNotice())
+            else if (_new.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(scan.found.isEmpty ? l10n.folderNoneHint : l10n.bulkNothingNew,

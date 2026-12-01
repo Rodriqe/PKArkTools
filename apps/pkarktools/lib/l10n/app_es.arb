@@ -719,6 +719,7 @@
       }
     }
   },
+  "networkShareIos": "iOS no permite a las apps leer carpetas de servidores de red (SMB). Mueve la carpeta a iCloud Drive o a En mi iPad, o importa directamente los archivos de save.",
   "bulkDetails": "Detalles del escaneo",
   "bulkDetailsCopy": "Copiar detalles",
   "bulkDetailsCopied": "Detalles copiados",

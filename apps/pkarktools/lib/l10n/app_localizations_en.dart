@@ -1103,6 +1103,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get networkShareIos =>
+      'iOS does not let apps read folders on network servers (SMB). Move the folder to iCloud Drive or On My iPad, or import the save files directly.';
+
+  @override
   String get bulkDetails => 'Scan details';
 
   @override
