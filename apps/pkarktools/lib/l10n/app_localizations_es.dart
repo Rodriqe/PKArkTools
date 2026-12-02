@@ -5729,4 +5729,101 @@ class AppLocalizationsEs extends AppLocalizations {
   String compSpLeft(int n) {
     return 'Quedan $n';
   }
+
+  @override
+  String get setsTitle => 'Sets sugeridos';
+
+  @override
+  String get setsLoad => 'Cargar set sugerido';
+
+  @override
+  String get setsApply => 'Aplicar';
+
+  @override
+  String setsUsedTournaments(String pct, String reg) {
+    return 'En el $pct% de los equipos de torneo $reg · Limitless VGC';
+  }
+
+  @override
+  String setsUsedSmogon(String pct, String reg, String month) {
+    return '$pct% de uso en $reg · Smogon $month';
+  }
+
+  @override
+  String setsShareTeams(int teams, String pct) {
+    return '$teams equipos · $pct% de los que lo llevan';
+  }
+
+  @override
+  String setsShareSpread(String pct) {
+    return '$pct% de los usos tiene este reparto';
+  }
+
+  @override
+  String get setsComposite =>
+      'Lo más común de cada campo (ninguna combinación completa se repite)';
+
+  @override
+  String setsNoData(String reg) {
+    return 'Aún no hay sets sugeridos para la regulación $reg: aparecerán en cuanto haya torneos o estadísticas de uso suficientes.';
+  }
+
+  @override
+  String setsNoneForMon(String reg) {
+    return 'Sin sets sugeridos para este Pokémon en $reg: muy pocos equipos lo llevan.';
+  }
+
+  @override
+  String get setsApplied => 'Set aplicado.';
+
+  @override
+  String setsAppliedPartial(int n) {
+    return 'Set aplicado, pero $n elementos no valen para este Pokémon en Champions y se omitieron.';
+  }
+
+  @override
+  String get setsPointsKept =>
+      'Este set no trae reparto de puntos: se conservan los actuales.';
+
+  @override
+  String get setsNotAllowed =>
+      'Este Pokémon no está permitido en la regulación vigente.';
+
+  @override
+  String get setsPoints => 'Puntos';
+
+  @override
+  String get setsUndo => 'Deshacer';
+
+  @override
+  String setsUsagePct(String pct) {
+    return '$pct%';
+  }
+
+  @override
+  String get setsMostCommon => 'Lo más común';
+
+  @override
+  String get setsRoleScarf => 'Atacante Pañuelo Elección';
+
+  @override
+  String get setsRoleTrickRoom => 'Activa Espacio Raro';
+
+  @override
+  String get setsRoleFakeOut => 'Apoyo Sorpresa';
+
+  @override
+  String get setsRoleSetup => 'Barrido con mejoras';
+
+  @override
+  String get setsRoleGlass => 'Cañón de cristal';
+
+  @override
+  String get setsRoleBulky => 'Apoyo resistente';
+
+  @override
+  String get setsRoleTank => 'Tanque / pivote';
+
+  @override
+  String get setsRoleBalanced => 'Atacante equilibrado';
 }

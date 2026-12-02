@@ -39,6 +39,17 @@ equipos «ganadores» son los de esos torneos, no los de los eventos oficiales.
   puntos). Mínimo 3 torneos y 50 equipos; por debajo, el uso queda vacío. La
   fuente guarda `from`/`to`, `tournaments` y `teams`. En cuanto Smogon publica
   el formato se usa Smogon (`kind = "smogon"`; sin `kind` = Smogon).
+* **Sets sugeridos** (sección `sets`, para «Sets sugeridos» de Mis equipos y de
+  la calculadora de estadísticas): 1–3 sets por Pokémon, solo con estadísticas
+  de uso (nunca el texto de análisis de Smogon, que es de su autoría). Con
+  Smogon: los 3 repartos más comunes (naturaleza y puntos) sobre el objeto, la
+  habilidad y los 4 movimientos más usados, para los Pokémon con ≥ 1 % de uso.
+  Con torneos (Limitless, mismos torneos que el uso): combinaciones completas
+  (objeto + habilidad + naturaleza + 4 movimientos, sin importar el orden)
+  repetidas en ≥ 2 equipos, las 3 más comunes; si ninguna se repite, un único
+  set «compuesto» (`composite`) con lo más común de cada campo. Mínimo 10
+  equipos por Pokémon (`minTeams`). Las listas de torneo no traen puntos, así
+  que esos sets no llevan `sp`. Se prefiere Smogon cuando tiene el formato.
 * **Nunca datos de otra regulación**: si cambia la regulación y no hay datos
   se escribe un documento vacío (no se conserva el anterior), y la app ignora
   cualquier sección cuya regulación no sea la vigente («M-D acaba de empezar:

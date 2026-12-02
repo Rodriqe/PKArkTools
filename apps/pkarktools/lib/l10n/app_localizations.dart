@@ -9253,6 +9253,162 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Quedan {n}'**
   String compSpLeft(int n);
+
+  /// No description provided for @setsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sets sugeridos'**
+  String get setsTitle;
+
+  /// No description provided for @setsLoad.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar set sugerido'**
+  String get setsLoad;
+
+  /// No description provided for @setsApply.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplicar'**
+  String get setsApply;
+
+  /// No description provided for @setsUsedTournaments.
+  ///
+  /// In es, this message translates to:
+  /// **'En el {pct}% de los equipos de torneo {reg} · Limitless VGC'**
+  String setsUsedTournaments(String pct, String reg);
+
+  /// No description provided for @setsUsedSmogon.
+  ///
+  /// In es, this message translates to:
+  /// **'{pct}% de uso en {reg} · Smogon {month}'**
+  String setsUsedSmogon(String pct, String reg, String month);
+
+  /// No description provided for @setsShareTeams.
+  ///
+  /// In es, this message translates to:
+  /// **'{teams} equipos · {pct}% de los que lo llevan'**
+  String setsShareTeams(int teams, String pct);
+
+  /// No description provided for @setsShareSpread.
+  ///
+  /// In es, this message translates to:
+  /// **'{pct}% de los usos tiene este reparto'**
+  String setsShareSpread(String pct);
+
+  /// No description provided for @setsComposite.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo más común de cada campo (ninguna combinación completa se repite)'**
+  String get setsComposite;
+
+  /// No description provided for @setsNoData.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay sets sugeridos para la regulación {reg}: aparecerán en cuanto haya torneos o estadísticas de uso suficientes.'**
+  String setsNoData(String reg);
+
+  /// No description provided for @setsNoneForMon.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin sets sugeridos para este Pokémon en {reg}: muy pocos equipos lo llevan.'**
+  String setsNoneForMon(String reg);
+
+  /// No description provided for @setsApplied.
+  ///
+  /// In es, this message translates to:
+  /// **'Set aplicado.'**
+  String get setsApplied;
+
+  /// No description provided for @setsAppliedPartial.
+  ///
+  /// In es, this message translates to:
+  /// **'Set aplicado, pero {n} elementos no valen para este Pokémon en Champions y se omitieron.'**
+  String setsAppliedPartial(int n);
+
+  /// No description provided for @setsPointsKept.
+  ///
+  /// In es, this message translates to:
+  /// **'Este set no trae reparto de puntos: se conservan los actuales.'**
+  String get setsPointsKept;
+
+  /// No description provided for @setsNotAllowed.
+  ///
+  /// In es, this message translates to:
+  /// **'Este Pokémon no está permitido en la regulación vigente.'**
+  String get setsNotAllowed;
+
+  /// No description provided for @setsPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos'**
+  String get setsPoints;
+
+  /// No description provided for @setsUndo.
+  ///
+  /// In es, this message translates to:
+  /// **'Deshacer'**
+  String get setsUndo;
+
+  /// No description provided for @setsUsagePct.
+  ///
+  /// In es, this message translates to:
+  /// **'{pct}%'**
+  String setsUsagePct(String pct);
+
+  /// No description provided for @setsMostCommon.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo más común'**
+  String get setsMostCommon;
+
+  /// No description provided for @setsRoleScarf.
+  ///
+  /// In es, this message translates to:
+  /// **'Atacante Pañuelo Elección'**
+  String get setsRoleScarf;
+
+  /// No description provided for @setsRoleTrickRoom.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa Espacio Raro'**
+  String get setsRoleTrickRoom;
+
+  /// No description provided for @setsRoleFakeOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Apoyo Sorpresa'**
+  String get setsRoleFakeOut;
+
+  /// No description provided for @setsRoleSetup.
+  ///
+  /// In es, this message translates to:
+  /// **'Barrido con mejoras'**
+  String get setsRoleSetup;
+
+  /// No description provided for @setsRoleGlass.
+  ///
+  /// In es, this message translates to:
+  /// **'Cañón de cristal'**
+  String get setsRoleGlass;
+
+  /// No description provided for @setsRoleBulky.
+  ///
+  /// In es, this message translates to:
+  /// **'Apoyo resistente'**
+  String get setsRoleBulky;
+
+  /// No description provided for @setsRoleTank.
+  ///
+  /// In es, this message translates to:
+  /// **'Tanque / pivote'**
+  String get setsRoleTank;
+
+  /// No description provided for @setsRoleBalanced.
+  ///
+  /// In es, this message translates to:
+  /// **'Atacante equilibrado'**
+  String get setsRoleBalanced;
 }
 
 class _AppLocalizationsDelegate

@@ -15,6 +15,7 @@ import '../editor/pickers.dart';
 import 'build_editor.dart';
 import 'damage_screen.dart';
 import 'stats_targets.dart';
+import 'suggested_sets.dart';
 import 'teams_screen.dart' show teamStoreProvider, teamsProvider;
 
 /// Un set de ejemplo para empezar: el primero permitido (Garchomp si está).
@@ -382,6 +383,15 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 onPressed: _fromArk,
                 icon: const Icon(Icons.inventory_2_outlined),
                 label: Text(l10n.compLoadFromArkShort),
+              ),
+              OutlinedButton.icon(
+                key: const ValueKey('stats-suggested-set'),
+                onPressed: () => showSuggestedSetsSheet(context, _build, () => _touch(() {
+                  _mods = ChampionsMods(scarf: _build.item == 'choicescarf');
+                  _syncNature();
+                })),
+                icon: const Icon(Icons.auto_awesome_rounded),
+                label: Text(l10n.setsLoad),
               ),
               OutlinedButton.icon(
                 key: const ValueKey('stats-from-teams'),

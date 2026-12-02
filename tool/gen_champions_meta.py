@@ -14,6 +14,13 @@ Fuentes (docs/usuario/competitivo.md y docs/datos-top.md):
     torneos de la regulación y sus equipos (naturaleza, objeto, habilidad y
     movimientos; sin reparto de puntos).
 
+Sets sugeridos («Sets sugeridos» de Mis equipos y de la calculadora): para
+cada Pokémon con datos suficientes, 1–3 sets calculados con las MISMAS fuentes
+de uso (nunca texto de análisis de Smogon, que es de su autoría): con Smogon, los
+repartos más comunes con el objeto, la habilidad y los movimientos más usados;
+con torneos, las combinaciones completas (objeto + habilidad + naturaleza +
+4 movimientos) que más se repiten en las listas de equipos.
+
 Reglas: solo GET anónimos; ≤ 1 petición cada 7 s a Limitless (su límite es
 50 cada 5 min); si todo está vacío o es de otra regulación, sale con error sin
 escribir nada. Las secciones que fallan quedan a null (la app dice «aún sin
@@ -53,6 +60,10 @@ MIN_PLAYERS_USAGE = 16  # uso desde torneos: jugadores mínimos por torneo
 MAX_USAGE_FETCH = 40
 MIN_USAGE_TOURNAMENTS = 3  # por debajo de estos mínimos el uso queda vacío
 MIN_USAGE_TEAMS = 50
+MIN_SET_TEAMS = 10  # sets sugeridos: equipos mínimos que llevan al Pokémon
+MIN_SET_COUNT = 2  # y veces mínimas que se repite una combinación completa
+MAX_SETS = 3
+MIN_SMOGON_USAGE = 1.0  # % de uso mínimo en Smogon para sugerir sets
 
 
 class MetaError(Exception):
@@ -146,7 +157,12 @@ def build_usage(reg: dict, now: dt.datetime) -> dict:
         except MetaError as e:
             last = e
             continue
-        return usage_from_text(reg, fmt, month, usage_txt, moveset_txt)
+        usage = usage_from_text(reg, fmt, month, usage_txt, moveset_txt)
+        try:
+            usage['_sets'] = sets_from_smogon(reg, fmt, month, usage_txt, moveset_txt)
+        except MetaError as e:
+            print(f'aviso: sets Smogon: {e}', file=sys.stderr)
+        return usage
     raise MetaError(f'Smogon: sin estadísticas de {fmt} en {months}: {last}')
 
 
@@ -190,10 +206,9 @@ def _top(counter: dict, n: int, total: int) -> list[list]:
     return [[k, round(100.0 * v / total, 3)] for k, v in rows]
 
 
-def usage_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict], fetch_standings) -> dict:
-    """Uso = % de equipos que llevan cada Pokémon (una vez por equipo), con sus
-    objetos, movimientos, habilidades, naturalezas y teras más comunes. Solo
-    torneos acabados de la regulación vigente (formato y fecha ≥ inicio)."""
+def _usage_candidates(reg: dict, now: dt.datetime, tournaments: list[dict]) -> list[tuple[dt.datetime, dict]]:
+    """Torneos VGC de la regulación vigente, acabados (≥ 12 h) y con jugadores
+    suficientes, desde el inicio de la regulación; los más recientes primero."""
     code, start = reg['code'], reg_start(reg)
     cand = []
     for t in tournaments:
@@ -204,22 +219,43 @@ def usage_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict],
             continue
         cand.append((d, t))
     cand.sort(key=lambda x: x[0], reverse=True)
-    species: dict[str, dict] = {}
-    n_teams, used = 0, []
-    for d, t in cand[:MAX_USAGE_FETCH]:
+    return cand[:MAX_USAGE_FETCH]
+
+
+def _walk_teams(cand, fetch_standings):
+    """Recorre los equipos de los torneos acabados: [(fecha, [Pokémon únicos del equipo])]."""
+    for d, t in cand:
         st = fetch_standings(t['id'])
         if not st or any(not isinstance(x.get('placing'), int) for x in st):
             continue  # sin acabar
-        got = 0
+        teams = []
         for x in st:
             dl = x.get('decklist')
             if not isinstance(dl, list) or not dl:
                 continue
-            seen = set()
+            seen, mons = set(), []
             for p in dl[:6]:
                 if not isinstance(p, dict) or not p.get('name') or p['name'] in seen:
                     continue
                 seen.add(p['name'])
+                mons.append(p)
+            if mons:
+                teams.append(mons)
+        if teams:
+            yield d, teams
+
+
+def usage_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict], fetch_standings) -> dict:
+    """Uso = % de equipos que llevan cada Pokémon (una vez por equipo), con sus
+    objetos, movimientos, habilidades, naturalezas y teras más comunes. Solo
+    torneos acabados de la regulación vigente (formato y fecha ≥ inicio)."""
+    code = reg['code']
+    cand = _usage_candidates(reg, now, tournaments)
+    species: dict[str, dict] = {}
+    n_teams, used = 0, []
+    for d, teams in _walk_teams(cand, fetch_standings):
+        for mons in teams:
+            for p in mons:
                 s = species.setdefault(p['name'], {'n': 0, 'ab': {}, 'it': {}, 'mv': {}, 'na': {}, 'te': {}})
                 s['n'] += 1
                 for key, val in (('ab', p.get('ability')), ('it', p.get('item')), ('na', p.get('nature')), ('te', p.get('tera'))):
@@ -227,11 +263,8 @@ def usage_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict],
                         s[key][val] = s[key].get(val, 0) + 1
                 for m in {m for m in (p.get('attacks') or []) if m}:
                     s['mv'][m] = s['mv'].get(m, 0) + 1
-            if seen:
-                got += 1
-        if got:
-            n_teams += got
-            used.append(d)
+        n_teams += len(teams)
+        used.append(d)
     if len(used) < MIN_USAGE_TOURNAMENTS or n_teams < MIN_USAGE_TEAMS:
         raise MetaError(f'torneos: {len(used)} torneos y {n_teams} equipos de {code}, por debajo del mínimo')
     ranked = sorted(species.items(), key=lambda kv: (-kv[1]['n'], kv[0]))
@@ -256,6 +289,95 @@ def usage_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict],
             'tournaments': len(used), 'teams': n_teams,
         },
         'pokemon': mons,
+    }
+
+
+# ---- Sets sugeridos -------------------------------------------------------
+
+def sets_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict], fetch_standings) -> dict:
+    """Por Pokémon (con ≥ MIN_SET_TEAMS equipos): hasta MAX_SETS combinaciones
+    completas (objeto + habilidad + naturaleza + 4 movimientos) repetidas al
+    menos MIN_SET_COUNT veces, de más a menos comunes. Si ninguna se repite, un
+    único set «compuesto» con lo más común de cada campo (`composite`)."""
+    code = reg['code']
+    species: dict[str, dict] = {}
+    n_teams, used = 0, []
+    for d, teams in _walk_teams(_usage_candidates(reg, now, tournaments), fetch_standings):
+        for mons in teams:
+            for p in mons:
+                moves = [m for m in (p.get('attacks') or []) if m][:4]
+                if not moves:
+                    continue
+                s = species.setdefault(p['name'], {'n': 0, 'combo': {}, 'ab': {}, 'it': {}, 'na': {}, 'mv': {}})
+                s['n'] += 1
+                item, ab, na = p.get('item') or '', p.get('ability') or '', p.get('nature') or ''
+                key = (item, ab, na, tuple(sorted(moves)))
+                c = s['combo'].setdefault(key, {'count': 0, 'moves': moves})
+                c['count'] += 1
+                for k, v in (('it', item), ('ab', ab), ('na', na)):
+                    if v:
+                        s[k][v] = s[k].get(v, 0) + 1
+                for m in set(moves):
+                    s['mv'][m] = s['mv'].get(m, 0) + 1
+        n_teams += len(teams)
+        used.append(d)
+    if len(used) < MIN_USAGE_TOURNAMENTS or n_teams < MIN_USAGE_TEAMS:
+        raise MetaError(f'sets: {len(used)} torneos y {n_teams} equipos de {code}, por debajo del mínimo')
+    out = []
+    for name, s in sorted(species.items(), key=lambda kv: (-kv[1]['n'], kv[0])):
+        n = s['n']
+        if n < MIN_SET_TEAMS:
+            continue
+        groups = sorted(
+            ((k, c) for k, c in s['combo'].items() if c['count'] >= MIN_SET_COUNT),
+            key=lambda kc: (-kc[1]['count'], kc[0]),
+        )[:MAX_SETS]
+        if groups:
+            sets = [{'item': k[0], 'ability': k[1], 'nature': k[2], 'moves': c['moves'],
+                     'teams': c['count'], 'pct': round(100.0 * c['count'] / n, 1)} for k, c in groups]
+        else:
+            top = lambda d: next(iter(_top(d, 1, n)), [''])[0]  # noqa: E731
+            sets = [{'item': top(s['it']), 'ability': top(s['ab']), 'nature': top(s['na']),
+                     'moves': [m for m, _ in _top(s['mv'], 4, n)], 'composite': True}]
+        out.append({'species': name, 'teams': n, 'usage': round(100.0 * n / n_teams, 3), 'sets': sets})
+    if not out:
+        raise MetaError('sets: ningún Pokémon con equipos suficientes')
+    return {
+        'source': {
+            'kind': 'tournaments', 'name': 'Limitless VGC', 'url': 'https://play.limitlesstcg.com/',
+            'api': 'https://docs.limitlesstcg.com/developer', 'format': code,
+            'from': min(used).date().isoformat(), 'to': max(used).date().isoformat(),
+            'tournaments': len(used), 'teams': n_teams, 'minTeams': MIN_SET_TEAMS,
+        },
+        'list': out,
+    }
+
+
+def sets_from_smogon(reg: dict, fmt: str, month: str, usage_txt: str, moveset_txt: str) -> dict:
+    """Por Pokémon con ≥ MIN_SMOGON_USAGE % de uso: hasta MAX_SETS repartos de
+    puntos más comunes (con su naturaleza) sobre el objeto, la habilidad y los 4
+    movimientos más usados. Solo estadísticas: nada del texto de análisis."""
+    battles, rows = parse_usage(usage_txt)
+    detail = parse_moveset(moveset_txt)
+    out = []
+    for r in rows:
+        d = detail.get(r['name'])
+        if r['usage'] < MIN_SMOGON_USAGE or d is None or not d['moves'] or not d['spreads']:
+            continue
+        base = {'item': d['items'][0][0] if d['items'] else '', 'ability': d['abilities'][0][0] if d['abilities'] else '',
+                'moves': [m for m, _ in d['moves'][:4]]}
+        out.append({
+            'species': r['name'], 'usage': r['usage'],
+            'sets': [{**base, 'nature': sp['nature'], 'sp': sp['sp'], 'pct': sp['pct']} for sp in d['spreads'][:MAX_SETS]],
+        })
+    if not out:
+        raise MetaError('sets: ningún Pokémon de Smogon con repartos')
+    return {
+        'source': {
+            'kind': 'smogon', 'name': 'Smogon usage stats', 'url': f'{SMOGON}/{month}/', 'month': month,
+            'format': fmt, 'rating': CUTOFF, 'battles': battles, 'minUsage': MIN_SMOGON_USAGE,
+        },
+        'list': out,
     }
 
 
@@ -354,12 +476,12 @@ def limitless_fetch():
 
 # ---- documento ---------------------------------------------------------
 
-def assemble(reg: dict, now: dt.datetime, usage, teams, events) -> dict:
+def assemble(reg: dict, now: dt.datetime, usage, teams, events, sets=None) -> dict:
     return {
         'schemaVersion': SCHEMA_TOURNAMENTS if (usage or {}).get('source', {}).get('kind') == 'tournaments' else SCHEMA,
         'generatedAt': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
         'regulation': {'code': reg['code'], 'name': reg['name']},
-        'usage': usage, 'teams': teams, 'events': events,
+        'usage': usage, 'teams': teams, 'events': events, 'sets': sets,
     }
 
 
@@ -374,7 +496,7 @@ def validate(doc: dict, regulation_code: str | None = None, allow_empty: bool = 
     if regulation_code:
         need(reg['code'] == regulation_code, f"regulación {reg['code']} ≠ {regulation_code}")
     need(re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', doc.get('generatedAt', '')), 'generatedAt')
-    parts = [doc.get(k) for k in ('usage', 'teams', 'events')]
+    parts = [doc.get(k) for k in ('usage', 'teams', 'events', 'sets')]
     need(any(parts) or allow_empty, 'sin datos: usage, teams y events vacíos')
     u = doc.get('usage')
     if u:
@@ -392,6 +514,18 @@ def validate(doc: dict, regulation_code: str | None = None, allow_empty: bool = 
             need(p['name'] and p['moves'], 'usage: Pokémon sin movimientos')
             for sp in p['spreads']:
                 need(len(sp['sp']) == 6 and sum(sp['sp']) <= 66 and max(sp['sp']) <= 32, f"reparto {sp['sp']}")
+    st = doc.get('sets')
+    if st:
+        need(st['source']['url'], 'sets.source')
+        fmt = st['source']['format']
+        need(fmt == reg['code'] or fmt.endswith(re.sub(r'[^a-z0-9]', '', reg['name'].lower())), 'sets de otra regulación')
+        need(st['list'], 'sets.list')
+        for e in st['list']:
+            need(e['species'] and e['sets'], 'sets: Pokémon sin sets')
+            for x in e['sets']:
+                need(1 <= len(x['moves']) <= 4, f"sets: movimientos de {e['species']}")
+                if x.get('sp') is not None:
+                    need(len(x['sp']) == 6 and sum(x['sp']) <= 66 and max(x['sp']) <= 32, f"sets: reparto {x['sp']}")
     for key in ('teams', 'events'):
         sec = doc.get(key)
         if not sec:
@@ -412,7 +546,7 @@ def build_meta(reg: dict, now: dt.datetime, prev: dict | None, smogon_usage, cal
     torneos de la regulación vigente; si no hay bastantes, vacío. Una sección que
     hoy no se pudo bajar conserva la anterior solo si es de la misma regulación;
     con regulación nueva y sin datos se escribe vacío (nunca datos viejos)."""
-    usage = teams = events = None
+    usage = teams = events = sets = None
     cache: dict[str, list] = {}
 
     def standings(tid):
@@ -427,6 +561,7 @@ def build_meta(reg: dict, now: dt.datetime, prev: dict | None, smogon_usage, cal
         print(f'aviso: torneos: {e}', file=sys.stderr)
     try:
         usage = smogon_usage(reg, now)
+        sets = (usage or {}).pop('_sets', None)
     except MetaError as e:
         print(f'aviso: uso Smogon: {e}', file=sys.stderr)
     if tournaments is not None:
@@ -439,11 +574,17 @@ def build_meta(reg: dict, now: dt.datetime, prev: dict | None, smogon_usage, cal
                 usage = usage_from_tournaments(reg, now, tournaments, standings)
             except (MetaError, ValueError, KeyError) as e:
                 print(f'aviso: uso desde torneos: {e}', file=sys.stderr)
+        if sets is None:
+            try:
+                sets = sets_from_tournaments(reg, now, tournaments, standings)
+            except (MetaError, ValueError, KeyError) as e:
+                print(f'aviso: sets desde torneos: {e}', file=sys.stderr)
     same = bool(prev) and prev.get('regulation', {}).get('code') == reg['code']
     if same:
         usage = usage or prev.get('usage')
         teams, events = teams or prev.get('teams'), events or prev.get('events')
-    doc = assemble(reg, now, usage, teams, events)
+        sets = sets or prev.get('sets')
+    doc = assemble(reg, now, usage, teams, events, sets)
     validate(doc, reg['code'], allow_empty=not same)
     return doc
 

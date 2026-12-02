@@ -264,6 +264,116 @@ class TournamentUsageTest(unittest.TestCase):
             self.build(t, st)
 
 
+class SuggestedSetsTest(unittest.TestCase):
+    def build(self, t=None, st=None):
+        t0, st0 = synthetic()
+        t, st = t if t is not None else t0, st if st is not None else st0
+        return g.sets_from_tournaments(REG_D, NOW_D, t, lambda tid: st[tid])
+
+    def test_full_set_grouping(self):
+        by = {e['species']: e for e in self.build()['list']}
+        inc = by['Incineroar']
+        self.assertEqual(inc['teams'], 60)
+        self.assertEqual(inc['usage'], 100.0)
+        # 4 combinaciones completas: se quedan las 3 más comunes, de más a menos
+        self.assertEqual([x['teams'] for x in inc['sets']], [24, 21, 9])
+        top = inc['sets'][0]
+        self.assertEqual((top['item'], top['ability'], top['nature']), ('Sitrus Berry', 'Intimidate', 'Jolly'))
+        self.assertEqual(top['moves'], ['Fake Out', 'Parting Shot'])
+        self.assertEqual(top['pct'], 40.0)
+        self.assertNotIn('composite', top)
+        self.assertEqual(inc['sets'][2]['item'], 'Safety Goggles')
+        self.assertEqual(by['Garchomp']['sets'][0]['teams'], 20)
+        self.assertEqual(by['Garchomp']['teams'], 20)
+
+    def test_same_moves_other_order_is_same_set(self):
+        t, st = synthetic()
+        for rows in st.values():
+            for r in rows:
+                for p in r['decklist']:
+                    if p['name'] == 'Rillaboom':
+                        p['attacks'] = ['Protect', 'Grassy Glide'] if r['placing'] % 2 else ['Grassy Glide', 'Protect']
+        self.assertEqual(self.build(t, st)['list'][1]['sets'][0]['teams'], 60)
+
+    def test_minimum_sample(self):
+        by = {e['species'] for e in self.build()['list']}
+        self.assertIn('Garchomp', by)
+        old, g.MIN_SET_TEAMS = g.MIN_SET_TEAMS, 25
+        try:
+            by = {e['species'] for e in self.build()['list']}
+        finally:
+            g.MIN_SET_TEAMS = old
+        self.assertEqual(by, {'Incineroar', 'Rillaboom'})
+
+    def test_composite_when_no_full_set_repeats(self):
+        t, st = synthetic()
+        for i, rows in enumerate(st.values()):
+            for k, r in enumerate(rows[:5]):
+                r['decklist'].append(mon('Charizard', 'Charcoal' if k else 'Sitrus Berry', 'Blaze', (f'Move{i}{k}', 'Protect')))
+        e = {x['species']: x for x in self.build(t, st)['list']}['Charizard']
+        self.assertEqual(e['teams'], 15)
+        self.assertEqual(len(e['sets']), 1)
+        c = e['sets'][0]
+        self.assertTrue(c['composite'])
+        self.assertEqual((c['item'], c['ability'], c['nature']), ('Charcoal', 'Blaze', 'Jolly'))
+        self.assertEqual(c['moves'][0], 'Protect')
+        self.assertNotIn('teams', c)
+
+    def test_regulation_filter_and_minimums(self):
+        t, st = synthetic()
+        t[0]['format'] = 'M-C'
+        t[1]['date'] = '2026-12-01T10:00:00.000Z'  # antes del inicio de M-D
+        with self.assertRaises(g.MetaError):
+            self.build(t, st)
+        t, st = synthetic()
+        with self.assertRaises(g.MetaError):
+            self.build(t[:2], st)
+
+    def test_smogon_sets(self):
+        d = g.sets_from_smogon(REG, 'gen9championsvgc2026regmc', '2026-10', text('usage-1630.txt'), text('moveset-1630.txt'))
+        self.assertEqual(d['source']['kind'], 'smogon')
+        sn = d['list'][0]
+        self.assertEqual(sn['species'], 'Sneasler')
+        self.assertLessEqual(len(sn['sets']), 3)
+        s0 = sn['sets'][0]
+        self.assertEqual((s0['item'], s0['ability'], s0['nature']), ('White Herb', 'Unburden', 'Adamant'))
+        self.assertEqual(s0['sp'], [2, 32, 0, 0, 0, 32])
+        self.assertEqual(s0['moves'][0], 'Close Combat')
+        self.assertEqual(len(s0['moves']), 4)
+
+    def test_smogon_minimum_usage(self):
+        old, g.MIN_SMOGON_USAGE = g.MIN_SMOGON_USAGE, 33.0
+        try:
+            d = g.sets_from_smogon(REG, 'gen9championsvgc2026regmc', '2026-10', text('usage-1630.txt'), text('moveset-1630.txt'))
+        finally:
+            g.MIN_SMOGON_USAGE = old
+        self.assertEqual([e['species'] for e in d['list']], ['Sneasler', 'Rillaboom'])
+
+    def test_in_document_and_validated(self):
+        t, st = synthetic()
+        call = lambda path: t if path.startswith('tournaments?') else st[path.split('/')[1]]  # noqa: E731
+        none = lambda reg, now: (_ for _ in ()).throw(g.MetaError('x'))  # noqa: E731
+        d = g.build_meta(REG_D, NOW_D, None, none, call)
+        self.assertEqual(d['sets']['source']['format'], 'M-D')
+        self.assertEqual(d['sets']['source']['minTeams'], g.MIN_SET_TEAMS)
+        g.validate(d, 'M-D')
+        d['sets']['list'][0]['sets'][0]['sp'] = [40, 0, 0, 0, 0, 0]
+        with self.assertRaises(g.MetaError):
+            g.validate(d, 'M-D')
+
+    def test_smogon_wins_over_tournaments(self):
+        t, st = synthetic()
+        call = lambda path: t if path.startswith('tournaments?') else st[path.split('/')[1]]  # noqa: E731
+
+        def smogon(reg, now):
+            u = g.usage_from_text(REG, 'gen9championsvgc2026regmc', '2026-10', text('usage-1630.txt'), text('moveset-1630.txt'))
+            u['_sets'] = g.sets_from_smogon(REG, 'gen9championsvgc2026regmc', '2026-10', text('usage-1630.txt'), text('moveset-1630.txt'))
+            return u
+        d = g.build_meta(REG, NOW, None, smogon, call)
+        self.assertEqual(d['sets']['source']['kind'], 'smogon')
+        self.assertNotIn('_sets', d['usage'])
+
+
 class BuildMetaTest(unittest.TestCase):
     def call_for(self, t, st):
         return lambda path: t if path.startswith('tournaments?') else st[path.split('/')[1]]

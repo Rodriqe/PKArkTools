@@ -139,6 +139,16 @@ objeto, habilidad y Mega. Se comprueban las reglas del formato (cláusula de
 especie y de objeto, tamaño del equipo). Si la regulación cambia y un miembro
 deja de estar permitido, **se marca, no se borra**.
 
+**Sets sugeridos**: bajo cada miembro (y con **Cargar set sugerido** en la
+calculadora de estadísticas) hay una fila de botones, uno por set, con su
+papel («Cañón de cristal», «Apoyo Sorpresa»…) y su uso. Un toque lo aplica
+(con **Deshacer**); una pulsación larga enseña el set completo. Son los más
+comunes de la regulación vigente según las estadísticas de uso de Smogon o, si
+aún no las hay, los equipos de torneo de Limitless (estos no traen reparto de
+puntos: se conservan los tuyos). Lo que el Pokémon no pueda usar en Champions
+se omite y se avisa, y los puntos respetan el tope de 32 por estadística y 66
+en total. Más en [datos-top.md](../datos-top.md).
+
 **Dónde se guardan**: en tu Arca, en la carpeta **`Competitive/Teams/`**
 (un `.json` legible por equipo, con el nombre del equipo), así que viajan con
 la copia de seguridad, se sincronizan con la nube igual que el resto y se

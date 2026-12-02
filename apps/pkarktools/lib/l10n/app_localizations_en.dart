@@ -5692,4 +5692,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String compSpLeft(int n) {
     return '$n left';
   }
+
+  @override
+  String get setsTitle => 'Suggested sets';
+
+  @override
+  String get setsLoad => 'Load suggested set';
+
+  @override
+  String get setsApply => 'Apply';
+
+  @override
+  String setsUsedTournaments(String pct, String reg) {
+    return 'On $pct% of $reg tournament teams · Limitless VGC';
+  }
+
+  @override
+  String setsUsedSmogon(String pct, String reg, String month) {
+    return '$pct% usage in $reg · Smogon $month';
+  }
+
+  @override
+  String setsShareTeams(int teams, String pct) {
+    return '$teams teams · $pct% of those running it';
+  }
+
+  @override
+  String setsShareSpread(String pct) {
+    return '$pct% of uses have this spread';
+  }
+
+  @override
+  String get setsComposite =>
+      'Most common pick for each field (no full combination repeats)';
+
+  @override
+  String setsNoData(String reg) {
+    return 'No suggested sets for regulation $reg yet: they will appear once there are enough tournaments or usage stats.';
+  }
+
+  @override
+  String setsNoneForMon(String reg) {
+    return 'No suggested sets for this Pokémon in $reg: too few teams run it.';
+  }
+
+  @override
+  String get setsApplied => 'Set applied.';
+
+  @override
+  String setsAppliedPartial(int n) {
+    return 'Set applied, but $n items are not valid for this Pokémon in Champions and were skipped.';
+  }
+
+  @override
+  String get setsPointsKept =>
+      'This set has no points spread: current points are kept.';
+
+  @override
+  String get setsNotAllowed =>
+      'This Pokémon is not allowed in the current regulation.';
+
+  @override
+  String get setsPoints => 'Points';
+
+  @override
+  String get setsUndo => 'Undo';
+
+  @override
+  String setsUsagePct(String pct) {
+    return '$pct%';
+  }
+
+  @override
+  String get setsMostCommon => 'Most common';
+
+  @override
+  String get setsRoleScarf => 'Choice Scarf sweeper';
+
+  @override
+  String get setsRoleTrickRoom => 'Trick Room setter';
+
+  @override
+  String get setsRoleFakeOut => 'Fake Out support';
+
+  @override
+  String get setsRoleSetup => 'Setup sweeper';
+
+  @override
+  String get setsRoleGlass => 'Glass cannon';
+
+  @override
+  String get setsRoleBulky => 'Bulky support';
+
+  @override
+  String get setsRoleTank => 'Tank / pivot';
+
+  @override
+  String get setsRoleBalanced => 'All-round attacker';
 }

@@ -16,6 +16,7 @@ import '../tools/tools_common.dart';
 import 'build_editor.dart';
 import 'damage_screen.dart';
 import 'stats_screen.dart' show defaultChampionsBuild;
+import 'suggested_sets.dart';
 import 'team_coverage_screen.dart';
 
 /// Equipos guardados en `Competitive/Teams/` del Arca (null si el Arca aún no
@@ -485,6 +486,8 @@ class _TeamEditorScreenState extends ConsumerState<TeamEditorScreen> {
                   childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
                   children: [
                     ChampionsBuildEditor(build: m, keyPrefix: 'member$i', onChanged: _changed),
+                    const SizedBox(height: 12),
+                    if (m.species != null) SuggestedSetsSection(keyPrefix: 'member$i-sets', member: m, onApplied: _changed),
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 8,

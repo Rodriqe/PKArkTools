@@ -4312,5 +4312,99 @@
         "type": "int"
       }
     }
-  }
+  },
+  "setsTitle": "Sets sugeridos",
+  "setsLoad": "Cargar set sugerido",
+  "setsApply": "Aplicar",
+  "setsUsedTournaments": "En el {pct}% de los equipos de torneo {reg} · Limitless VGC",
+  "@setsUsedTournaments": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "reg": {
+        "type": "String"
+      }
+    }
+  },
+  "setsUsedSmogon": "{pct}% de uso en {reg} · Smogon {month}",
+  "@setsUsedSmogon": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "reg": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "setsShareTeams": "{teams} equipos · {pct}% de los que lo llevan",
+  "@setsShareTeams": {
+    "placeholders": {
+      "teams": {
+        "type": "int"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setsShareSpread": "{pct}% de los usos tiene este reparto",
+  "@setsShareSpread": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setsComposite": "Lo más común de cada campo (ninguna combinación completa se repite)",
+  "setsNoData": "Aún no hay sets sugeridos para la regulación {reg}: aparecerán en cuanto haya torneos o estadísticas de uso suficientes.",
+  "@setsNoData": {
+    "placeholders": {
+      "reg": {
+        "type": "String"
+      }
+    }
+  },
+  "setsNoneForMon": "Sin sets sugeridos para este Pokémon en {reg}: muy pocos equipos lo llevan.",
+  "@setsNoneForMon": {
+    "placeholders": {
+      "reg": {
+        "type": "String"
+      }
+    }
+  },
+  "setsApplied": "Set aplicado.",
+  "setsAppliedPartial": "Set aplicado, pero {n} elementos no valen para este Pokémon en Champions y se omitieron.",
+  "@setsAppliedPartial": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setsPointsKept": "Este set no trae reparto de puntos: se conservan los actuales.",
+  "setsNotAllowed": "Este Pokémon no está permitido en la regulación vigente.",
+  "setsPoints": "Puntos",
+  "setsUndo": "Deshacer",
+  "setsUsagePct": "{pct}%",
+  "@setsUsagePct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setsMostCommon": "Lo más común",
+  "setsRoleScarf": "Atacante Pañuelo Elección",
+  "setsRoleTrickRoom": "Activa Espacio Raro",
+  "setsRoleFakeOut": "Apoyo Sorpresa",
+  "setsRoleSetup": "Barrido con mejoras",
+  "setsRoleGlass": "Cañón de cristal",
+  "setsRoleBulky": "Apoyo resistente",
+  "setsRoleTank": "Tanque / pivote",
+  "setsRoleBalanced": "Atacante equilibrado"
 }

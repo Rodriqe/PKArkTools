@@ -159,6 +159,71 @@ class MetaUsage {
   }
 }
 
+/// Un set sugerido para un Pokémon: lo más común de las estadísticas de uso
+/// (Smogon) o de las listas de equipos de torneo (Limitless); nunca texto de
+/// análisis de nadie.
+@immutable
+class SuggestedSet {
+  const SuggestedSet({
+    this.item = '',
+    this.ability = '',
+    this.nature = '',
+    this.moves = const [],
+    this.sp,
+    this.teams,
+    this.pct,
+    this.composite = false,
+  });
+
+  factory SuggestedSet.fromJson(Map<String, Object?> j) => SuggestedSet(
+    item: (j['item'] as String?) ?? '',
+    ability: (j['ability'] as String?) ?? '',
+    nature: (j['nature'] as String?) ?? '',
+    moves: [for (final m in (j['moves'] as List?) ?? const []) m as String],
+    sp: j['sp'] == null ? null : [for (final v in j['sp']! as List) (v as num).toInt()],
+    teams: (j['teams'] as num?)?.toInt(),
+    pct: (j['pct'] as num?)?.toDouble(),
+    composite: j['composite'] == true,
+  );
+
+  final String item, ability, nature;
+  final List<String> moves;
+
+  /// Reparto de puntos (PS, At, Df, AE, DE, Ve); null si la fuente no lo da
+  /// (listas de equipos de torneo).
+  final List<int>? sp;
+
+  /// Equipos que llevan exactamente este set (torneos).
+  final int? teams;
+
+  /// % de los que llevan el Pokémon que usan este set (o este reparto, en Smogon).
+  final double? pct;
+
+  /// No es un set real repetido sino lo más común de cada campo.
+  final bool composite;
+}
+
+/// Sets sugeridos de un Pokémon, con cuánto se usa.
+@immutable
+class SuggestedSpecies {
+  const SuggestedSpecies({required this.species, required this.usage, required this.sets, this.teams});
+
+  factory SuggestedSpecies.fromJson(Map<String, Object?> j) => SuggestedSpecies(
+    species: j['species']! as String,
+    usage: (j['usage'] as num?)?.toDouble() ?? 0,
+    teams: (j['teams'] as num?)?.toInt(),
+    sets: [for (final s in (j['sets'] as List?) ?? const []) SuggestedSet.fromJson((s as Map).cast())],
+  );
+
+  /// Nombre en Showdown (`Incineroar`, `Rotom-Wash`).
+  final String species;
+
+  /// % de equipos (torneos) o de uso (Smogon) del Pokémon.
+  final double usage;
+  final int? teams;
+  final List<SuggestedSet> sets;
+}
+
 class MetaException implements Exception {
   MetaException(this.message, {this.futureSchema});
   final String message;
@@ -178,6 +243,8 @@ class ChampionsMeta {
     required this.teamsSource,
     required this.events,
     required this.eventsSource,
+    this.sets = const [],
+    this.setsSource,
   });
 
   /// 1 = uso de Smogon; 2 = además admite uso calculado desde torneos.
@@ -192,7 +259,30 @@ class ChampionsMeta {
   final List<({String name, String date, String url, int players, List<MetaTeam> results})> events;
   final Map<String, Object?>? eventsSource;
 
-  bool get isEmpty => usage.isEmpty && teams.isEmpty && events.isEmpty;
+  /// Sets sugeridos por Pokémon (más que el Top: todos los que tienen datos
+  /// suficientes) y su fuente.
+  final List<SuggestedSpecies> sets;
+  final Map<String, Object?>? setsSource;
+
+  bool get isEmpty => usage.isEmpty && teams.isEmpty && events.isEmpty && sets.isEmpty;
+
+  /// Los sets salen de torneos (Limitless) y no de Smogon.
+  bool get setsFromTournaments => setsSource?['kind'] == 'tournaments';
+
+  /// Sets sugeridos para el Pokémon (o la Mega) de [b]; null si no hay.
+  SuggestedSpecies? suggestionsFor(ChampionsBuild b) {
+    final ids = {b.speciesId, b.megaId}..remove('');
+    for (final s in sets) {
+      if (s.sets.isNotEmpty && ids.contains(ChampionsDex.toId(s.species))) return s;
+    }
+    // Nombres con forma que Showdown escribe distinto (`Urshifu-Rapid-Strike`).
+    for (final s in sets) {
+      if (s.sets.isEmpty) continue;
+      final id = MetaSet(species: s.species).toBuild()?.speciesId;
+      if (id != null && id == b.speciesId) return s;
+    }
+    return null;
+  }
 
   /// «Smogon usage stats, 2026-10».
   String? get usageMonth => usageSource?['month'] as String?;
@@ -219,6 +309,7 @@ class ChampionsMeta {
       final u = own(j['usage']);
       final t = own(j['teams']);
       final e = own(j['events']);
+      final st = own(j['sets']);
       return ChampionsMeta._(
         regulationCode: reg,
         generatedAt: DateTime.parse(j['generatedAt']! as String),
@@ -239,6 +330,8 @@ class ChampionsMeta {
             ),
         ],
         eventsSource: src(e),
+        sets: [for (final r in (st?['list'] as List?) ?? const []) SuggestedSpecies.fromJson((r as Map).cast())],
+        setsSource: src(st),
       );
     } on MetaException {
       rethrow;

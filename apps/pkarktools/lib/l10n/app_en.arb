@@ -1604,5 +1604,99 @@
   "topSecNatures": "Natures",
   "topSourceNote": "Names come from the source, in English.",
   "compSpCapped": "Points capped at 32 per stat and 66 in total.",
-  "compSpLeft": "{n} left"
+  "compSpLeft": "{n} left",
+  "setsTitle": "Suggested sets",
+  "setsLoad": "Load suggested set",
+  "setsApply": "Apply",
+  "setsUsedTournaments": "On {pct}% of {reg} tournament teams · Limitless VGC",
+  "@setsUsedTournaments": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "reg": {
+        "type": "String"
+      }
+    }
+  },
+  "setsUsedSmogon": "{pct}% usage in {reg} · Smogon {month}",
+  "@setsUsedSmogon": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "reg": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "setsShareTeams": "{teams} teams · {pct}% of those running it",
+  "@setsShareTeams": {
+    "placeholders": {
+      "teams": {
+        "type": "int"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setsShareSpread": "{pct}% of uses have this spread",
+  "@setsShareSpread": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setsComposite": "Most common pick for each field (no full combination repeats)",
+  "setsNoData": "No suggested sets for regulation {reg} yet: they will appear once there are enough tournaments or usage stats.",
+  "@setsNoData": {
+    "placeholders": {
+      "reg": {
+        "type": "String"
+      }
+    }
+  },
+  "setsNoneForMon": "No suggested sets for this Pokémon in {reg}: too few teams run it.",
+  "@setsNoneForMon": {
+    "placeholders": {
+      "reg": {
+        "type": "String"
+      }
+    }
+  },
+  "setsApplied": "Set applied.",
+  "setsAppliedPartial": "Set applied, but {n} items are not valid for this Pokémon in Champions and were skipped.",
+  "@setsAppliedPartial": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setsPointsKept": "This set has no points spread: current points are kept.",
+  "setsNotAllowed": "This Pokémon is not allowed in the current regulation.",
+  "setsPoints": "Points",
+  "setsUndo": "Undo",
+  "setsUsagePct": "{pct}%",
+  "@setsUsagePct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setsMostCommon": "Most common",
+  "setsRoleScarf": "Choice Scarf sweeper",
+  "setsRoleTrickRoom": "Trick Room setter",
+  "setsRoleFakeOut": "Fake Out support",
+  "setsRoleSetup": "Setup sweeper",
+  "setsRoleGlass": "Glass cannon",
+  "setsRoleBulky": "Bulky support",
+  "setsRoleTank": "Tank / pivot",
+  "setsRoleBalanced": "All-round attacker"
 }
