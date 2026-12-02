@@ -215,7 +215,22 @@ class ChampionsData {
   bool isNewerThan(ChampionsData other) => generatedAt.isAfter(other.generatedAt);
 
   // Tablas derivadas (se calculan una vez por juego de datos).
-  late final List<(int, int)> allowed = [for (final id in allowedIds) ?_resolveOne(id)];
+  /// Ids de especie/forma vetados por la propia regulación (`flatRules.banlist`,
+  /// p. ej. `Greninja-Bond` → `greninjabond`). Pueden salir en la lista de
+  /// elegibles oficial (la oficial pone «0658-001 Greninja (Battle Bond)»),
+  /// pero Showdown los prohíbe: esa forma no existe hoy en Champions, así que
+  /// la app no la ofrece ni la cuenta como permitida.
+  late final Set<String> bannedIds = {for (final b in flatBanlist) b.toLowerCase().replaceAll(RegExp('[^a-z0-9]'), '')};
+
+  late final Set<int> bannedKeys = {
+    for (final id in bannedIds)
+      if (_resolveOne(id) case (final s, final f)) s * 100 + f,
+  };
+
+  late final List<(int, int)> allowed = [
+    for (final id in allowedIds)
+      if (!bannedIds.contains(id)) ?_resolveOne(id),
+  ];
   late final Set<int> allowedKeys = {for (final (s, f) in allowed) s * 100 + f};
   late final Set<int> allowedSpecies = {for (final (s, _) in allowed) s};
   late final Set<int> megaSpecies = {
@@ -341,6 +356,9 @@ abstract final class ChampionsFormat {
   /// Ids de Showdown que no se pudieron traducir a especie y forma.
   static List<String> get unresolved => _data.unresolved;
 
+  /// ¿Está vetado [id] (id de Showdown) por la regulación vigente?
+  static bool isBannedId(String id) => _data.bannedIds.contains(id);
+
   /// Especies y formas permitidas (orden de la tabla: Pokédex Nacional).
   static List<(int, int)> get allowed => _data.allowed;
 
@@ -360,6 +378,7 @@ abstract final class ChampionsFormat {
     if (_mythicals.contains(s)) return const [ChampionsReason.mythical];
     if (_restricted.contains(s)) return const [ChampionsReason.restricted];
     if (!_data.allowedSpecies.contains(s)) return const [ChampionsReason.speciesNotAllowed];
+    if (_data.bannedKeys.contains(s * 100 + f)) return const [ChampionsReason.formNotAllowed];
     if (!_data.allowedKeys.contains(s * 100 + f)) {
       // Formas solo estéticas (Vivillon, Alcremie…): cuentan como la forma base.
       final cosmetic = _data.allowedKeys.contains(s * 100) && !SpeciesForms.formsDiffer(s, 0, f, game);

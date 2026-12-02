@@ -153,3 +153,9 @@ entre otras cosas, que todos los ids se traducen a especie y forma).
 
 El resto de herramientas de Champions (calculadoras de estadísticas y de
 daño, equipos, Showdown) están en [Competitivo](competitivo.md).
+
+**Formas vetadas.** Si la lista oficial incluye una forma que la `banlist` de las
+reglas de Showdown veta (hoy `Greninja-Bond`, «0658-001 Greninja (Battle Bond)»:
+esa forma no existe ahora mismo en Champions), la app la excluye de los
+selectores y de lo elegible, y al importarla (Showdown, Top, partida, equipo
+guardado) la carga como la forma base (Greninja).

@@ -424,11 +424,12 @@ Bashful Nature
       expect(ChampionsFormat.check(sq, GameVersion.scarletViolet).eligible, isTrue);
     });
 
-    test('M-D: Greninja Vínculo (forma 1) y Tatsugiri por forma son elegibles', () {
+    test('M-D: Tatsugiri por forma es elegible y Greninja Vínculo (vetada) no', () {
       expect(Showdown.resolveId('greninjabond', GameVersion.scarletViolet), (658, 1));
       expect(Showdown.resolveId('tatsugiridroopy', GameVersion.scarletViolet), (978, 1));
       expect(Showdown.resolveId('tatsugiristretchy', GameVersion.scarletViolet), (978, 2));
-      for (final k in [(658, 0), (658, 1), (978, 0), (978, 1), (978, 2)]) {
+      expect(ChampionsFormat.isAllowed(658, 1), isFalse);
+      for (final k in [(658, 0), (978, 0), (978, 1), (978, 2)]) {
         expect(ChampionsFormat.isAllowed(k.$1, k.$2), isTrue, reason: '$k');
         expect(ChampionsDex.byKey(k.$1, k.$2), isNotNull, reason: '$k');
       }
@@ -474,6 +475,11 @@ Bashful Nature
       final d = ChampionsData.builtin;
       expect(d.unresolved, isEmpty);
       expect(d.allowedIds, hasLength(290));
+      // Greninja Vínculo viene en la lista oficial pero Showdown la veta
+      // (banlist «Greninja-Bond»): la app no la cuenta como permitida.
+      expect(d.bannedIds, contains('greninjabond'));
+      expect(d.allowed, isNot(contains((658, 1))));
+      expect(d.allowed, hasLength(289));
       expect(
         d.allowed,
         containsAll([
@@ -484,7 +490,6 @@ Bashful Nature
           (931, 3),
           (711, 3),
           (128, 3),
-          (658, 1),
           (978, 1),
           (978, 2),
         ]),
@@ -497,7 +502,9 @@ Bashful Nature
       for (final e in list as List) {
         final [String id, _, String name] = e as List;
         final s = int.parse(id.substring(0, 4)), f = int.parse(id.substring(5));
-        if (f == 0 || name.contains('(')) {
+        if (id == '0658-001') {
+          expect(d.allowed, isNot(contains((s, f))), reason: '$id $name');
+        } else if (f == 0 || name.contains('(')) {
           expect(d.allowed, contains((s, f)), reason: '$id $name');
         } else {
           expect(d.allowedSpecies, contains(s), reason: '$id $name');

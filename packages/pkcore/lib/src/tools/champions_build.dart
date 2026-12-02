@@ -90,10 +90,18 @@ class ChampionsBuild {
     if (targets.isNotEmpty) 'targets': targets,
   };
 
+  /// Id de especie usable en la regulación vigente: una forma vetada (Greninja
+  /// Vínculo, `greninjabond`) pasa a la forma base (`greninja`).
+  static String playableId(String id) {
+    if (!ChampionsFormat.isBannedId(id)) return id;
+    final s = ChampionsDex.species(id);
+    return (s == null ? null : ChampionsDex.byKey(s.num, 0)?.id) ?? id;
+  }
+
   static ChampionsBuild fromJson(Map<String, Object?> j) {
     final sp = j['sp'];
     return ChampionsBuild(
-      speciesId: j['species'] is String ? j['species']! as String : '',
+      speciesId: playableId(j['species'] is String ? j['species']! as String : ''),
       megaId: j['mega'] is String ? j['mega']! as String : '',
       nickname: j['nickname'] is String ? j['nickname']! as String : '',
       nature: Showdown.natureId(j['nature'] is String ? j['nature']! as String : '') ?? 0,
@@ -201,6 +209,8 @@ class ChampionsBuild {
       }
     }
     if (s == null) return null;
+    final bannedForm = ChampionsFormat.isBannedId(s.id);
+    s = ChampionsDex.species(playableId(s.id)) ?? s;
     final raw = [for (var i = 0; i < 6; i++) set.evs[i] ?? 0];
     final classic =
         raw.any((v) => v > ChampionsStats.maxPerStat) || raw.fold(0, (a, b) => a + b) > ChampionsStats.maxTotal;
@@ -218,7 +228,8 @@ class ChampionsBuild {
         nickname: set.nickname ?? '',
         nature: Showdown.natureId(set.nature ?? '') ?? 0,
         sp: classic ? raw.map(ChampionsStats.spFromEv).toList() : raw,
-        ability: ChampionsDex.toId(set.ability ?? ''),
+        // Greninja Vínculo → Greninja: su habilidad (Vínculo Batalla) no es de la base.
+        ability: bannedForm ? s.abilities.first : ChampionsDex.toId(set.ability ?? ''),
         item: item,
         moves: [for (final m in set.moves.take(4)) ChampionsDex.toId(m.replaceAll(RegExp(r'\[.*\]'), ''))],
       ),
@@ -232,8 +243,9 @@ class ChampionsBuild {
   /// [ChampionsStats.spFromEv] (misma estadística a nivel 50 con IVs 31; no
   /// es la regla oficial de HOME). null si la especie no tiene datos.
   static ChampionsBuild? fromPkm(Pkm pk) {
-    final s = ChampionsDex.byKey(pk.species, pk.form) ?? ChampionsDex.byKey(pk.species, 0);
+    var s = ChampionsDex.byKey(pk.species, pk.form) ?? ChampionsDex.byKey(pk.species, 0);
     if (s == null) return null;
+    s = ChampionsDex.species(playableId(s.id)) ?? s;
     String byNum<T>(Iterable<T> all, int Function(T) num, String Function(T) id, int n) {
       if (n <= 0) return '';
       for (final x in all) {

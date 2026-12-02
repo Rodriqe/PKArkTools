@@ -18,11 +18,30 @@ void main() {
     final b = ChampionsData.builtin;
     expect(b.regulation.code, (j['regulation']! as Map)['code']);
     expect(b.allowedIds, allowed);
+    expect(b.allowed.length, allowed.length - 1, reason: 'sin la forma vetada');
     expect(b.megaIds, megas);
   });
 
+  // Showdown (banlist «Greninja-Bond») la veta: no existe hoy en Champions,
+  // aunque la lista oficial incluya «0658-001 Greninja (Battle Bond)».
+  final banned = allowed.where(ChampionsFormat.isBannedId).toList();
+
+  test('Greninja Vínculo está vetado: no se ofrece en ningún selector', () {
+    expect(banned, ['greninjabond']);
+    expect(ChampionsDex.allowedSpecies().map((s) => s.id), isNot(contains('greninjabond')));
+    expect(ChampionsDex.allowedSpecies().map((s) => s.id), contains('greninja'));
+    expect(ChampionsFormat.isAllowed(658, 1), isFalse);
+    expect(ChampionsFormat.isAllowed(658, 0), isTrue);
+    // Al importarlo (Showdown, Top, partida, equipo guardado) pasa a Greninja.
+    final set = Showdown.parse('Greninja-Bond @ Focus Sash\nAbility: Battle Bond\n- Surf').first;
+    final b = ChampionsBuild.fromShowdown(set)!.build;
+    expect(b.speciesId, 'greninja');
+    expect(ChampionsDex.species('greninja')!.abilities, contains(b.ability));
+    expect(ChampionsBuild.fromJson({'species': 'greninjabond'}).speciesId, 'greninja');
+  });
+
   group('especies y formas permitidas', () {
-    for (final id in allowed) {
+    for (final id in allowed.where((i) => !banned.contains(i))) {
       test(id, () {
         final s = ChampionsDex.species(id);
         expect(s, isNotNull, reason: '$id no está en el dex de combate');

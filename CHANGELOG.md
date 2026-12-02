@@ -14,6 +14,9 @@ developer documentation in `docs/` is in Spanish.
 ### Fixed
 - **Reg M-D: Floette's Mega Evolution** (Floette-Mega) was not selectable in Competitive (damage, stats, My teams): its data pointed at a Floette form that doesn't exist in Champions. It now points at Floette (Eternal Flower), the only one that does. A new check runs every Pokémon and Mega of the current regulation through the pickers' data (base stats, types, abilities, moves, items and Mega stones, icon, Spanish/English names).
 
+- **Greninja Battle Bond is not offered in Competitive.** Showdown bans `Greninja-Bond` in Reg M-D (that form doesn't currently exist in Champions) even though the official eligible list includes it, so it no longer appears in the damage/stat calculators, My teams or the Top import pickers and is not counted as allowed for your Pokémon. A team or Showdown set containing it is loaded as plain Greninja.
+- **Pokédex: Greninja Battle Bond (Fuerte Afecto) has its own icon** (the Ash-Greninja one, as in Pokémon HOME) instead of the plain Greninja icon.
+
 ### Added
 - **Combat data is now downloaded too.** Like the regulation list, the species/Mega stats, types, abilities, learnable moves and items are regenerated daily from Pokémon Showdown's Champions mod, downloaded (one anonymous GET, at most every 24 hours), kept locally and used when newer than the app's copy; offline or on any problem, the built-in data is used. A new regulation no longer needs a new app release unless it adds a species/form the app can't yet map to a Pokédex number.
 

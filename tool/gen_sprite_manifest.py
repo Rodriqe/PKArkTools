@@ -114,6 +114,8 @@ HAND_FORMS = {
     128: {1: 'paldea_combat', 2: 'paldea_blaze', 3: 'paldea_aqua'}, 194: {1: 'paldea'},
     # Kalos / Alola / Galar sin entrada en el volcado
     670: {5: 'eternal'},
+    # Greninja Vínculo (Fuerte Afecto, forma 1): el icono de Greninja-Ash (como HOME).
+    658: {1: 'ash'},
     718: {2: '10', 3: None},
     774: {**{f: 'meteor' for f in range(7)}, 7: None, 8: 'orange', 9: 'yellow', 10: 'green', 11: 'blue', 12: 'indigo', 13: 'violet'},
     854: {1: 'antique'}, 855: {1: 'antique'},

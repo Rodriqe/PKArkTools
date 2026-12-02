@@ -31,6 +31,8 @@ void main() {
       expect(Sprites.pokemon(3, form: 1, shiny: true)!.key, 'pokemon_small_shiny/0003-001-Venusaur-Mega');
       expect(Sprites.pokemon(36, form: 1, shiny: true)!.key, 'pokemon_champions/sclefable-omega-s');
       expect(Sprites.pokemon(479, form: 2)!.key, 'pokemon/srotom-owash'); // Rotom Lavado
+      expect(Sprites.pokemon(658, form: 1)!.key, 'pokemon/sgreninja-oash'); // Greninja Vínculo (Fuerte Afecto)
+      expect(Sprites.pokemon(658, form: 0)!.key, 'pokemon/sgreninja');
       expect(Sprites.pokemon(25, form: 99)!.key, 'pokemon/spikachu'); // forma sin icono → especie
       expect(Sprites.pokemon(592, female: true)!.key, 'pokemon/sfrillish-f');
       expect(Sprites.pokemon(25, female: true)!.key, 'pokemon/spikachu'); // sin icono de hembra

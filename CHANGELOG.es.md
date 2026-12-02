@@ -14,6 +14,9 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 ### Corregido
 - **Reg M-D: la Megaevolución de Floette** (Floette-Mega) no se podía elegir en Competitivo (daño, estadísticas, Mis equipos): sus datos apuntaban a una forma de Floette que no existe en Champions. Ahora apunta a Floette (Flor Eterna), la única que existe. Una comprobación nueva pasa cada Pokémon y Mega de la regulación vigente por los datos de los selectores (estadísticas base, tipos, habilidades, movimientos, objetos y piedras Mega, icono, nombres en español e inglés).
 
+- **Greninja Vínculo (Battle Bond) ya no se ofrece en Competitivo.** Showdown veta `Greninja-Bond` en la Reg M-D (esa forma hoy no existe en Champions) aunque la lista oficial de elegibles la incluya, así que ya no sale en los calculadores de daño y estadísticas, Mis equipos ni la importación del Top, y no cuenta como permitida para tus Pokémon. Un equipo o set de Showdown que la contenga se carga como Greninja normal.
+- **Pokédex: Greninja Vínculo (Fuerte Afecto) tiene su propio icono** (el de Greninja-Ash, como en Pokémon HOME) en lugar del de Greninja normal.
+
 ### Añadido
 - **Los datos de combate también se descargan.** Igual que la lista de la regulación, las estadísticas, tipos, habilidades, movimientos que aprende cada especie/Mega y los objetos se regeneran cada día desde el mod Champions de Pokémon Showdown, se descargan (un único GET anónimo, como mucho cada 24 horas), se guardan en local y se usan si son más recientes que los de la app; sin conexión o ante cualquier problema se usan los integrados. Una regulación nueva ya no necesita una versión nueva de la app, salvo que añada una especie/forma que la app aún no sepa asociar a un número de Pokédex.
 

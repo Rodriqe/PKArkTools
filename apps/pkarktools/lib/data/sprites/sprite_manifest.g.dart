@@ -270,6 +270,7 @@ const Map<String, String> kPokemonIconForms = {
   '649-2': 'sgenesect-oshock',
   '649-3': 'sgenesect-oburn',
   '649-4': 'sgenesect-ochill',
+  '658-1': 'sgreninja-oash',
   '658-2': 'sgreninja-oash',
   '666-0': 'svivillon-oicy_snow',
   '666-1': 'svivillon-opolar',
