@@ -280,8 +280,8 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
   String _summary(ChampionsBuild b) {
     final parts = <String>[
       Showdown.natureName(b.nature),
-      if (b.item.isNotEmpty) b.item,
-      if (b.ability.isNotEmpty) b.ability,
+      if (b.item.isNotEmpty) ChampionsDex.itemName(b.item, context.dataLang),
+      if (b.ability.isNotEmpty) ChampionsDex.abilityName(b.ability, context.dataLang),
       context.l10n.compSpShort(b.sp.fold(0, (x, v) => x + v)),
     ];
     return parts.join(' · ');
@@ -334,6 +334,12 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
                             key: ValueKey('$prefix-summary'),
                             style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
                           ),
+                          if (!open && m.build.item.isNotEmpty)
+                            Text(
+                              ChampionsDex.itemDesc(m.build.item, context.dataLang),
+                              key: ValueKey('$prefix-item-desc'),
+                              style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
+                            ),
                         ],
                       ),
                     ),
