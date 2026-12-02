@@ -455,7 +455,11 @@ def main():
     try:
         if args.validate:
             doc = json.load(open(args.validate, encoding='utf-8'))
-            validate(doc)
+            # Un documento vacío solo es válido para la regulación vigente
+            # (la nueva, aún sin datos). Que una regulación con datos no se
+            # vacíe lo garantiza build_meta al generar.
+            cur = json.load(open(CHAMPIONS, encoding='utf-8'))['regulation']['code'] if CHAMPIONS.exists() else None
+            validate(doc, allow_empty=bool(cur) and (doc.get('regulation') or {}).get('code') == cur)
             print('meta.json válido')
             return
         champions = json.load(open(CHAMPIONS, encoding='utf-8'))

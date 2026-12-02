@@ -125,6 +125,37 @@ class DocumentTest(unittest.TestCase):
         with self.assertRaises(g.MetaError):
             g.validate(d, 'M-C')
 
+    def run_validate(self, doc, current):
+        import contextlib, io, tempfile
+        with tempfile.TemporaryDirectory(dir=ROOT / '.scratch' if (ROOT / '.scratch').is_dir() else None) as t:
+            f, ch = Path(t) / 'meta.json', Path(t) / 'champions.json'
+            f.write_text(json.dumps(doc), encoding='utf-8')
+            ch.write_text(json.dumps({'regulation': {'code': current}}), encoding='utf-8')
+            old_c, old_argv = g.CHAMPIONS, sys.argv
+            g.CHAMPIONS, sys.argv = ch, ['x', '--validate', str(f)]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    g.main()
+            finally:
+                g.CHAMPIONS, sys.argv = old_c, old_argv
+
+    def test_cli_validate_empty_doc_of_current_regulation(self):
+        empty = g.assemble(REG, NOW, None, None, None)
+        self.run_validate(empty, 'M-C')  # regulación nueva sin datos: válido
+        with self.assertRaises(SystemExit):
+            self.run_validate(empty, 'M-D')  # vacío de otra regulación: no
+        self.run_validate(self.doc(), 'M-C')
+
+    def test_empty_same_regulation_with_previous_data_fails(self):
+        # Hoy no se bajó nada, pero la regulación ya tenía datos: se conservan
+        # (nunca se escribe vacío) y, si no hubiera nada, falla.
+        prev = self.doc()
+        d = g.build_meta(REG, NOW, prev, lambda *a: (_ for _ in ()).throw(g.MetaError('x')), lambda p: (_ for _ in ()).throw(g.MetaError('x')))
+        self.assertTrue(d['usage'] or d['teams'] or d['events'])
+        prev_empty = g.assemble(REG, NOW, None, None, None)
+        with self.assertRaises(g.MetaError):
+            g.validate(prev_empty, 'M-C')
+
     def test_bad_spread_fails(self):
         d = self.doc()
         d['usage']['pokemon'][0]['spreads'][0]['sp'] = [40, 0, 0, 0, 0, 0]
@@ -141,7 +172,9 @@ class DocumentTest(unittest.TestCase):
         p = ROOT / 'data/champions/meta.json'
         if p.exists():
             d = json.loads(p.read_text(encoding='utf-8'))
-            g.validate(d)  # sin exigir la regulación: puede ir un día por detrás de champions.json
+            # Sin exigir la regulación (puede ir un día por detrás de champions.json);
+            # vacío solo si es el de una regulación nueva.
+            g.validate(d, allow_empty=True)
 
 
 REG_D = {'code': 'M-D', 'name': 'VGC 2026 Reg M-D', 'startsAt': '2026-12-02T02:00:00Z'}
