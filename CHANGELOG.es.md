@@ -14,6 +14,9 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 ### Añadido
 - Competitivo: cada objeto equipado muestra ahora qué hace — en el selector de objetos (segunda línea por objeto), bajo el campo de objeto del editor de equipos y de las calculadoras de daño y de estadísticas, y en las listas de uso del Top. Texto en inglés de Showdown (MIT, dentro de los datos de combate descargables); en español, los textos oficiales de los juegos vía PokeAPI (BSD-3-Clause, `tool/gen_item_es.py`). Las megapiedras usan la plantilla «Permite que X megaevolucione en combate.» si no hay texto.
 
+### Corregido
+- Competitivo: los límites de puntos de estadística (32 por estadística y 66 en total) se aplican ahora en el modelo para todas las vías de entrada — el editor de miembros y la calculadora de daño (valores escritos y deslizadores), la importación de Showdown/texto, los archivos de equipo, los sets del Top y los Pokémon de partida. Lo que sobra se recorta con un aviso y se muestran los puntos que quedan.
+
 ## [2.3.4] — 2026-12-02
 
 ### Corregido

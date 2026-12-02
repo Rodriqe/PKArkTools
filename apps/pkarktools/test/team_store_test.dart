@@ -57,7 +57,7 @@ void main() {
     expect(json['schemaVersion'], 1);
 
     // Editar y renombrar: el archivo pasa a llamarse como el equipo.
-    s.team.members.first.sp[3] = 0;
+    s.team.members.first.setSp(3, 0);
     s.team.name = 'Arena';
     s = await store.save(s.team, previous: s);
     expect(s.path, 'Competitive/Teams/Arena.json');

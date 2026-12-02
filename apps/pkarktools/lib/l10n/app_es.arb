@@ -4287,13 +4287,30 @@
   "topAttrUsageTournaments": "Uso en torneos de {reg} (Limitless VGC), {nTournaments} torneos · {nTeams} equipos · actualizado {date}",
   "@topAttrUsageTournaments": {
     "placeholders": {
-      "reg": {"type": "String"},
-      "nTournaments": {"type": "int"},
-      "nTeams": {"type": "int"},
-      "date": {"type": "String"}
+      "reg": {
+        "type": "String"
+      },
+      "nTournaments": {
+        "type": "int"
+      },
+      "nTeams": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
     }
   },
   "topUsageEarlyNote": "Al principio de una regulación las cifras cambian rápido.",
   "topSecNatures": "Naturalezas",
-  "topSourceNote": "Los nombres vienen de la fuente, en inglés."
+  "topSourceNote": "Los nombres vienen de la fuente, en inglés.",
+  "compSpCapped": "Puntos limitados a 32 por estadística y 66 en total.",
+  "compSpLeft": "Quedan {n}",
+  "@compSpLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

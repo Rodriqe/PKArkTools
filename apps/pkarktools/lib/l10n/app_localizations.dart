@@ -9241,6 +9241,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Los nombres vienen de la fuente, en inglés.'**
   String get topSourceNote;
+
+  /// No description provided for @compSpCapped.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos limitados a 32 por estadística y 66 en total.'**
+  String get compSpCapped;
+
+  /// No description provided for @compSpLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedan {n}'**
+  String compSpLeft(int n);
 }
 
 class _AppLocalizationsDelegate

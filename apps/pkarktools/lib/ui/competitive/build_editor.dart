@@ -380,16 +380,25 @@ class _ChampionsBuildEditorState extends State<ChampionsBuildEditor> {
           stats: stats,
           nature: b.nature,
           lang: lang,
-          onChanged: (i, v) => _set(() => b.sp[i] = v),
+          onChanged: (i, v) => _set(() => b.setSp(i, v)),
         ),
         const SizedBox(height: 6),
         Text(
-          context.l10n.compSpTotal(ChampionsStats.maxTotal, total),
+          '${context.l10n.compSpTotal(ChampionsStats.maxTotal, total)} · ${context.l10n.compSpLeft(ChampionsStats.left(b.sp))}',
           key: ValueKey('$p-sp-total'),
           style: context.text.bodySmall!.copyWith(
             color: total > ChampionsStats.maxTotal ? context.colors.error : context.tokens.muted,
           ),
         ),
+        if (b.spClamped)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              context.l10n.compSpCapped,
+              key: ValueKey('$p-sp-capped'),
+              style: context.text.bodySmall!.copyWith(color: context.colors.error),
+            ),
+          ),
         if (widget.full && s != null) ...[
           const SizedBox(height: 12),
           _MovesPicker(prefix: p, set: b, species: s, onChanged: () => _set(() {})),
@@ -534,7 +543,7 @@ class _SpFieldState extends State<_SpField> {
     textAlign: TextAlign.right,
     inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(2)],
     decoration: const InputDecoration(isDense: true, border: OutlineInputBorder(), contentPadding: EdgeInsets.all(6)),
-    onChanged: (v) => widget.onChanged((int.tryParse(v) ?? 0).clamp(0, ChampionsStats.maxPerStat)),
+    onChanged: (v) => widget.onChanged(int.tryParse(v) ?? 0),
   );
 }
 

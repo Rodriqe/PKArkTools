@@ -87,8 +87,8 @@ void main() {
           var best = 999;
           for (var hp = 0; hp <= 32; hp++) {
             for (var d = 0; d <= 32; d++) {
-              final b = me()..sp[0] = hp;
-              b.sp[defIdx] = d;
+              final b = me()..setSpUnchecked(0, hp);
+              b.setSpUnchecked(defIdx, d);
               final r = ChampionsDamage.calculate(
                 attacker: ChampionsSide(t.attacker.resolve([m.isPhysical ? 1 : 3])),
                 defender: ChampionsSide(b),
@@ -102,8 +102,8 @@ void main() {
           expect(res.total, best);
           // Y el reparto elegido de verdad aguanta.
           final b = me()
-            ..sp[0] = res.sp![0]
-            ..sp[defIdx] = res.sp![defIdx];
+            ..setSpUnchecked(0, res.sp![0])
+            ..setSpUnchecked(defIdx, res.sp![defIdx]);
           final r = ChampionsDamage.calculate(
             attacker: ChampionsSide(t.attacker.resolve([m.isPhysical ? 1 : 3])),
             defender: ChampionsSide(b),
@@ -159,7 +159,7 @@ void main() {
         final def = t.rival.resolve([0, 2]);
         int? best;
         for (var a = 0; a <= 32 && best == null; a++) {
-          final b = me()..sp[1] = a;
+          final b = me()..setSpUnchecked(1, a);
           final r = ChampionsDamage.calculate(attacker: ChampionsSide(b), defender: ChampionsSide(def), move: m);
           if (r.max > 0 && r.koChance(uses) >= 1 - 1e-9) best = a;
         }

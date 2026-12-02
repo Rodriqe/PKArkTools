@@ -368,6 +368,33 @@ abstract final class ChampionsStats {
     for (var i = 0; i < 6; i++) stat(i, base: base[i], sp: sp[i], nature: nature, shedinja: shedinja),
   ];
 
+  /// Cuántos puntos admite la estadística [i] de [sp] como máximo: 32 por
+  /// estadística y lo que quede de los 66 en total (contando los que ya
+  /// tienen las demás).
+  static int room(List<int> sp, int i) {
+    var others = 0;
+    for (var j = 0; j < sp.length; j++) {
+      if (j != i) others += sp[j].clamp(0, maxPerStat);
+    }
+    return (maxTotal - others).clamp(0, maxPerStat);
+  }
+
+  /// Puntos que sobran hasta [maxTotal] (0 si ya se gastaron todos).
+  static int left(List<int> sp) => (maxTotal - sp.fold<int>(0, (a, v) => a + v.clamp(0, maxPerStat).toInt())).clamp(0, maxTotal).toInt();
+
+  /// Un reparto válido a partir de [sp]: cada valor entre 0 y [maxPerStat] y,
+  /// si el total pasa de [maxTotal], se conservan las primeras estadísticas
+  /// (PS, Ataque…) y se recortan las últimas. Siempre de 6 valores.
+  static List<int> clampSp(List<int> sp) {
+    final out = List<int>.filled(6, 0);
+    var left = maxTotal;
+    for (var i = 0; i < 6 && i < sp.length; i++) {
+      out[i] = sp[i].clamp(0, maxPerStat).clamp(0, left);
+      left -= out[i];
+    }
+    return out;
+  }
+
   /// Problemas de un reparto de puntos (vacío si es válido).
   static List<String> problems(List<int> sp, {required bool es}) {
     final out = <String>[];

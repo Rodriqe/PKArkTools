@@ -195,7 +195,8 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
   void _setSp(int i, int v) {
     final maxFit = (_build.sp[i] + _left).clamp(0, ChampionsStats.maxPerStat);
     setState(() {
-      _build.sp[i] = v.clamp(0, maxFit);
+      _build.setSp(i, v.clamp(0, maxFit));
+      _build.spClamped = v > maxFit;
     });
   }
 
@@ -476,6 +477,12 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               ),
             ],
           ),
+          if (_build.spClamped)
+            Text(
+              l10n.compSpCapped,
+              key: const ValueKey('stats-sp-capped'),
+              style: context.text.bodySmall!.copyWith(color: context.colors.error),
+            ),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,

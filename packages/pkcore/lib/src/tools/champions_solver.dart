@@ -137,7 +137,7 @@ class RivalSpec {
     if (ability.isEmpty && bs != null && bs.abilities.isNotEmpty) b.ability = bs.abilities.first;
     if (kind == SpreadKind.none) return b;
     for (final i in relevant) {
-      b.sp[i] = ChampionsStats.maxPerStat;
+      b.setSpUnchecked(i, ChampionsStats.maxPerStat);
     }
     if (kind == SpreadKind.max) {
       final main = relevant.lastWhere((i) => i > 0, orElse: () => 0);
@@ -362,8 +362,8 @@ class SurviveTarget extends SolverTarget {
   /// ¿Aguanta con estos PS y defensa?
   ChampionsDamageResult run(ChampionsBuild me, ChampionsMods mods, {int? hp, int? def}) {
     final b = me.copy();
-    if (hp != null) b.sp[0] = hp;
-    if (def != null) b.sp[defStat] = def;
+    if (hp != null) b.setSpUnchecked(0, hp);
+    if (def != null) b.setSpUnchecked(defStat, def);
     final m = move!;
     final atk = attacker.resolve([_moveStat(m, offense: true)]);
     return ChampionsDamage.calculate(
@@ -450,7 +450,7 @@ class KoTarget extends SolverTarget {
 
   ChampionsDamageResult run(ChampionsBuild me, ChampionsMods mods, {int? points}) {
     final b = me.copy();
-    if (points != null) b.sp[offStat] = points;
+    if (points != null) b.setSpUnchecked(offStat, points);
     final m = move!;
     final def = rival.resolve([0, _moveStat(m, offense: false)]);
     return ChampionsDamage.calculate(

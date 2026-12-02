@@ -19,9 +19,11 @@ class ChampionsBuild {
     this.item = '',
     List<String>? moves,
     List<Map<String, Object?>>? targets,
-  }) : sp = sp ?? List<int>.filled(6, 0),
-       moves = moves ?? <String>[],
-       targets = targets ?? <Map<String, Object?>>[];
+  }) : moves = moves ?? <String>[],
+       targets = targets ?? <Map<String, Object?>>[] {
+    this.sp = sp ?? List<int>.filled(6, 0);
+    // La construcción no cuenta como recorte salvo que lo pedido no cupiera.
+  }
 
   /// Id de Showdown de la especie o forma (`garchomp`, `rotomwash`).
   String speciesId;
@@ -33,8 +35,43 @@ class ChampionsBuild {
   /// Naturaleza (id de PKArkTools, 0 = Fuerte).
   int nature;
 
-  /// Puntos de estadística (PS … Vel).
-  List<int> sp;
+  List<int> _sp = List<int>.filled(6, 0);
+
+  /// Puntos de estadística (PS … Vel): siempre 6 valores de 0 a 32 que suman
+  /// 66 como mucho. Asignar una lista que no cabe la recorta
+  /// ([ChampionsStats.clampSp]) y activa [spClamped]; para cambiar uno solo,
+  /// [setSp]. No modificar la lista en sitio.
+  List<int> get sp => List.unmodifiable(_sp);
+  set sp(List<int> v) {
+    final c = ChampionsStats.clampSp(v);
+    spClamped = v.length != 6 || !_sameList(v, c);
+    _sp = c;
+  }
+
+  /// Si el último reparto asignado (o cargado) se recortó por pasar los límites.
+  bool spClamped = false;
+
+  static bool _sameList(List<int> a, List<int> b) {
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  /// Solo para hipótesis del solucionador (un rival «máximo» puede pasar de
+  /// 66): pone [v] puntos sin comprobar límites. Nunca desde la interfaz.
+  void setSpUnchecked(int i, int v) {
+    _sp = [..._sp]..[i] = v;
+  }
+
+  /// Pone [v] puntos en la estadística [i] sin pasar de 32 ni de 66 en total;
+  /// devuelve los que se aplicaron (menos que [v] si no cabían).
+  int setSp(int i, int v) {
+    final applied = v.clamp(0, ChampionsStats.room(_sp, i));
+    _sp = [..._sp]..[i] = applied;
+    spClamped = applied != v;
+    return applied;
+  }
 
   /// Ids de Showdown.
   String ability;
@@ -64,19 +101,18 @@ class ChampionsBuild {
     return ability;
   }
 
-  ChampionsBuild copy() => ChampionsBuild(
+  ChampionsBuild copy() => (ChampionsBuild(
     speciesId: speciesId,
     megaId: megaId,
     nickname: nickname,
     nature: nature,
-    sp: [...sp],
     ability: ability,
     item: item,
     moves: [...moves],
     targets: [
       for (final t in targets) {...t},
     ],
-  );
+  )).._sp = [..._sp];
 
   Map<String, Object?> toJson() => {
     'species': speciesId,
@@ -105,7 +141,7 @@ class ChampionsBuild {
       megaId: j['mega'] is String ? j['mega']! as String : '',
       nickname: j['nickname'] is String ? j['nickname']! as String : '',
       nature: Showdown.natureId(j['nature'] is String ? j['nature']! as String : '') ?? 0,
-      sp: sp is List && sp.length == 6 && sp.every((v) => v is int) ? sp.cast<int>().toList() : null,
+      sp: sp is List && sp.every((v) => v is int) ? sp.cast<int>().toList() : null,
       ability: j['ability'] is String ? j['ability']! as String : '',
       item: j['item'] is String ? j['item']! as String : '',
       moves: [

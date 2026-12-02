@@ -1586,13 +1586,23 @@
   "topAttrUsageTournaments": "Usage in {reg} tournaments (Limitless VGC), {nTournaments} tournaments · {nTeams} teams · updated {date}",
   "@topAttrUsageTournaments": {
     "placeholders": {
-      "reg": {"type": "String"},
-      "nTournaments": {"type": "int"},
-      "nTeams": {"type": "int"},
-      "date": {"type": "String"}
+      "reg": {
+        "type": "String"
+      },
+      "nTournaments": {
+        "type": "int"
+      },
+      "nTeams": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
     }
   },
   "topUsageEarlyNote": "Early in a regulation the numbers change quickly.",
   "topSecNatures": "Natures",
-  "topSourceNote": "Names come from the source, in English."
+  "topSourceNote": "Names come from the source, in English.",
+  "compSpCapped": "Points capped at 32 per stat and 66 in total.",
+  "compSpLeft": "{n} left"
 }

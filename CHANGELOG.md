@@ -14,6 +14,9 @@ developer documentation in `docs/` is in Spanish.
 ### Added
 - Competitive: every held item now shows what it does — in the item picker (second line per item), under the item field in the team editor, damage calculator and stat calculator, and in the Top usage lists. English text from Showdown (MIT, part of the downloadable combat data); Spanish from the official game texts via PokeAPI (BSD-3-Clause, `tool/gen_item_es.py`). Mega stones fall back to a "Lets X Mega Evolve in battle." template when there is no text.
 
+### Fixed
+- Competitive: the stat point limits (32 per stat, 66 in total) are now enforced in the model for every entry point — the team member editor and damage calculator (typed values and sliders), Showdown/text import, team files, Top sets and game Pokémon. Excess points are clamped with a note, and the points left are shown.
+
 ## [2.3.4] — 2026-12-02
 
 ### Fixed

@@ -5720,4 +5720,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get topSourceNote => 'Los nombres vienen de la fuente, en inglés.';
+
+  @override
+  String get compSpCapped =>
+      'Puntos limitados a 32 por estadística y 66 en total.';
+
+  @override
+  String compSpLeft(int n) {
+    return 'Quedan $n';
+  }
 }
