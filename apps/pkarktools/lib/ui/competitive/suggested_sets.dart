@@ -307,18 +307,20 @@ class _MoveChip extends StatelessWidget {
     final color = TypePalette.of(type);
     return Container(
       key: const ValueKey('member-move'),
-      padding: const EdgeInsets.fromLTRB(8, 4, 8, 5),
+      padding: const EdgeInsets.fromLTRB(8, 3, 6, 3),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
         border: Border.all(color: color.withValues(alpha: 0.55)),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      // «Nombre [Tipo]» en una línea: si no cabe se recorta el nombre, nunca el tipo.
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.bodySmall),
-          const SizedBox(height: 2),
+          Flexible(
+            child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.bodySmall),
+          ),
+          const SizedBox(width: 6),
           TypeChip(type, dense: true),
         ],
       ),
@@ -403,24 +405,17 @@ class MemberGearSummary extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: LayoutBuilder(
-              builder: (context, c) {
-                // En móvil, dos por fila; en pantallas anchas, a su ancho.
-                final w = c.maxWidth < 460 ? (c.maxWidth - 4) / 2 : null;
-                return Wrap(
-                  spacing: 4,
-                  runSpacing: 4,
-                  children: [
-                    for (final m in moves)
-                      SizedBox(
-                        width: w,
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: _MoveChip(ChampionsDex.moveName(m, lang), championsPokemonType(m.type)),
-                        ),
-                      ),
-                  ],
-                );
-              },
+              builder: (context, c) => Wrap(
+                spacing: 4,
+                runSpacing: 4,
+                children: [
+                  for (final m in moves)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: c.maxWidth),
+                      child: _MoveChip(ChampionsDex.moveName(m, lang), championsPokemonType(m.type)),
+                    ),
+                ],
+              ),
             ),
           ),
       ],
