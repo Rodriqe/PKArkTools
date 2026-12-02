@@ -62,6 +62,27 @@ class FolderListing {
   /// Todos los archivos listados (ruta relativa → entrada), para saber el
   /// tamaño y la fecha de cualquier archivo con problema.
   final Map<String, FsEntry> entries = {};
+
+  /// Subcarpetas que el sistema o el proveedor no pudo listar.
+  int unreadableDirs = 0;
+
+  /// Se leyeron todas las carpetas y no hay archivos aún sin descargar.
+  bool get complete => unreadableDirs == 0 && placeholders.isEmpty;
+
+  /// Listado del que se puede fiar un paso que retira algo: completo y con
+  /// archivos (un proveedor que devuelve 0 entradas nunca cuenta).
+  bool get trustworthy => complete && entries.isNotEmpty;
+}
+
+/// La carpeta del Arca está en un NAS (de una versión anterior: una carpeta
+/// de red ya no puede elegirse como Arca). Se abre en solo lectura:
+/// PKArkTools no escribe, cambia, mueve ni borra nada en ella.
+class ArcaReadOnlyException implements Exception {
+  const ArcaReadOnlyException(this.label);
+  final String label;
+  @override
+  String toString() => 'El Arca está en una carpeta de red ($label) y es de solo lectura: PKArkTools no escribe nada en ella. '
+      '/ The Ark is on a network folder ($label) and is read-only: PKArkTools never writes anything there.';
 }
 
 /// La carpeta del Arca: layout + acceso a archivos.
@@ -75,6 +96,14 @@ class ArcaFolder {
   final String prefix;
 
   String get label => fs.label;
+
+  /// Carpeta de red (NAS): solo lectura. Nada se escribe, reemplaza, mueve
+  /// ni borra (una carpeta de red solo sirve para importar desde ella).
+  bool get networkReadOnly => fs.isNetwork;
+
+  void _writable() {
+    if (networkReadOnly) throw ArcaReadOnlyException(label);
+  }
 
   String _full(String rel) => prefix.isEmpty ? rel : '$prefix/$rel';
 
@@ -134,6 +163,7 @@ class ArcaFolder {
   /// Escribe el README si falta, o lo actualiza si es nuestro y de una
   /// versión anterior de la estructura (un README ajeno nunca se toca).
   Future<void> ensureReadme() async {
+    if (networkReadOnly) return;
     final path = _full(ArcaLayout.readmeName);
     if (await fs.exists(path)) {
       try {
@@ -157,7 +187,78 @@ class ArcaFolder {
 
   Future<bool> exists(String rel) => fs.exists(_full(rel));
 
-  Future<void> delete(String rel) => fs.delete(_full(rel));
+  /// Aparta [rel] a `_cuarentena/[subdir]/<rel>`: así es como el Arca retira
+  /// cualquier archivo, nunca borrándolo.
+  ///
+  /// Copia el archivo (nombre libre con sufijo si ya existe), relee la copia
+  /// y comprueba su SHA-256, exige que aparezca con su tamaño en un listado
+  /// nuevo de su carpeta (una relectura puede venir de una caché local de un
+  /// proveedor que aún no la ha guardado), escribe una nota y solo entonces
+  /// retira el original. Si algo falla, el original se queda donde estaba.
+  /// En una carpeta de red lanza [ArcaReadOnlyException] sin tocar nada.
+  Future<String> retire(String rel, String reason, {String subdir = ''}) async {
+    _writable();
+    final clean = rel.split('/').where((s) => s.isNotEmpty).join('/');
+    if (clean.isEmpty) throw ArgumentError.value(rel, 'rel', 'ruta vacía');
+    if (clean.split('/').first == ArcaLayout.quarantineDir) throw StateError('$rel ya está en ${ArcaLayout.quarantineDir}/');
+    final bytes = await read(clean);
+    final sha = sha256Of(bytes);
+    String? dest;
+    for (var n = 0; n < 50 && dest == null; n++) {
+      final candidate = '${ArcaLayout.quarantineDir}/${subdir.isEmpty ? '' : '$subdir/'}$clean${n == 0 ? '' : ' ($n)'}';
+      try {
+        await fs.writeNew(_full(candidate), bytes);
+        dest = candidate;
+      } on FsExistsException {
+        if (sha256Of(await read(candidate)) == sha) dest = candidate;
+      }
+    }
+    if (dest == null) throw StateError('sin nombre libre en ${ArcaLayout.quarantineDir}/');
+    await readVerified(dest, sha);
+    final destDir = dest.substring(0, dest.lastIndexOf('/'));
+    final destFull = toNfc(_full(dest));
+    final listed = await fs.list(_full(destDir));
+    if (!listed.any((e) => toNfc(e.path) == destFull && e.size == bytes.length)) {
+      throw StateError('la copia apartada $dest no aparece al listar su carpeta: $clean se queda donde está');
+    }
+    final note = [
+      'PKArkTools · cuarentena / quarantine',
+      'Archivo / File: $clean',
+      'Motivo / Reason: $reason',
+      'Fecha / Date: ${DateTime.now().toUtc().toIso8601String()}',
+      'SHA-256: $sha',
+      '',
+      'Nada se ha borrado: este archivo es el original, apartado para que no moleste.',
+      'Nothing was deleted: this is the original file, set aside so it stops getting in the way.',
+      '',
+    ].join('\n');
+    try {
+      await fs.writeReplace(_full('$dest.nota.txt'), Uint8List.fromList(utf8.encode(note)));
+    } catch (_) {
+      // La nota es una ayuda: la copia ya está verificada.
+    }
+    await fs.delete(_full(clean));
+    return dest;
+  }
+
+  /// Vuelve a listar y confirma [first]: un paso que retira algo exige que la
+  /// carpeta se haya listado bien dos veces seguidas, completa, con archivos
+  /// y con el mismo contenido (rutas y tamaños). Nunca en una carpeta de red.
+  Future<bool> confirmListing(FolderListing first, {String sub = ''}) async {
+    if (networkReadOnly || !first.trustworthy) return false;
+    final FolderListing second;
+    try {
+      second = await listing(sub: sub);
+    } catch (_) {
+      return false;
+    }
+    if (!second.trustworthy || second.entries.length != first.entries.length) return false;
+    for (final MapEntry(:key, :value) in first.entries.entries) {
+      final other = second.entries[key];
+      if (other == null || other.size != value.size) return false;
+    }
+    return true;
+  }
 
   /// Archivos de la carpeta [relDir] (rutas relativas a la raíz del Arca).
   /// Vacío si no existe.
@@ -169,11 +270,19 @@ class ArcaFolder {
     ];
   }
 
-  /// Escribe un archivo nuevo (nunca sobrescribe).
-  Future<void> writeNew(String rel, Uint8List bytes) => fs.writeNew(_full(rel), bytes);
+  /// Escribe un archivo nuevo (nunca sobrescribe). En una carpeta de red
+  /// lanza [ArcaReadOnlyException].
+  Future<void> writeNew(String rel, Uint8List bytes) async {
+    _writable();
+    await fs.writeNew(_full(rel), bytes);
+  }
 
-  /// Escribe o reemplaza de forma atómica un archivo derivado.
-  Future<void> writeReplace(String rel, Uint8List bytes) => fs.writeReplace(_full(rel), bytes);
+  /// Escribe o reemplaza de forma atómica un archivo derivado. En una
+  /// carpeta de red lanza [ArcaReadOnlyException].
+  Future<void> writeReplace(String rel, Uint8List bytes) async {
+    _writable();
+    await fs.writeReplace(_full(rel), bytes);
+  }
 
   /// Escribe save + sidecar de un snapshot nuevo y devuelve la ruta del save.
   ///
@@ -183,6 +292,7 @@ class ArcaFolder {
   /// dispositivo que vea solo el save lo marca como "falta el .json" y lo
   /// recoge en el siguiente reindexado.
   Future<String> writeSnapshot(Uint8List bytes, SnapshotMeta meta) async {
+    _writable();
     await ensureReadme();
     for (var attempt = 0; attempt < 50; attempt++) {
       final rel = canonicalCase(ArcaLayout.savePath(
@@ -213,11 +323,10 @@ class ArcaFolder {
   }
 
   /// Reescribe el sidecar de un snapshot (p. ej. al fijar la versión a mano).
-  Future<void> rewriteMeta(String saveRel, SnapshotMeta meta) async {
-    final side = _full(ArcaLayout.sidecarFor(saveRel));
-    if (await fs.exists(side)) await fs.delete(side);
-    await fs.writeNew(side, Uint8List.fromList(utf8.encode(meta.encode())));
-  }
+  /// Reemplazo atómico: el `.json` anterior nunca falta ni un momento. En una
+  /// carpeta de red lanza [ArcaReadOnlyException].
+  Future<void> rewriteMeta(String saveRel, SnapshotMeta meta) =>
+      writeReplace(ArcaLayout.sidecarFor(saveRel), Uint8List.fromList(utf8.encode(meta.encode())));
 
   Future<SnapshotMeta> readMeta(String saveRel) async =>
       SnapshotMeta.decode(utf8.decode(await fs.read(_full(ArcaLayout.sidecarFor(saveRel)))));
@@ -235,6 +344,7 @@ class ArcaFolder {
   Future<FolderListing> listing({String sub = ''}) async {
     final out = FolderListing();
     final entries = await fs.list(sub.isEmpty ? prefix : _full(sub));
+    out.unreadableDirs = fs.lastListUnreadable;
     final byPath = <String, FsEntry>{};
     for (final e in entries) {
       // Nombres en NFC: macOS (smbfs, AFP) los devuelve descompuestos.

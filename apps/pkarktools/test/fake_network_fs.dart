@@ -45,9 +45,14 @@ class FakeNetworkFs implements FolderFs {
   @override
   String? get nativePath => null;
 
+  /// `false` mientras se prepara el contenido (un Arca de una versión
+  /// anterior): una carpeta de red es de solo lectura para PKArkTools.
+  bool network = true;
+
   @override
-  VolumeInfo? get volume =>
-      const VolumeInfo(fsType: 'smbfs', mountPoint: '/Volumes/Compartido', source: '//ana@NAS._smb._tcp.local/Compartido');
+  VolumeInfo? get volume => network
+      ? const VolumeInfo(fsType: 'smbfs', mountPoint: '/Volumes/Compartido', source: '//ana@NAS._smb._tcp.local/Compartido')
+      : null;
 
   static String _norm(String p) => p.split('/').where((s) => s.isNotEmpty).join('/');
   static String _key(String p) => toNfc(_norm(p)).toLowerCase();
@@ -131,6 +136,9 @@ class FakeNetworkFs implements FolderFs {
     await _op('delete', path);
     files.remove(_key(path));
   }
+
+  @override
+  int get lastListUnreadable => 0;
 
   @override
   Future<bool> checkAccess() async {

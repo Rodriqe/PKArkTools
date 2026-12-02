@@ -105,14 +105,17 @@ typedef MainHashCache = Map<String, (int, DateTime?, String)>;
 abstract final class ArcaMainFiles {
   /// Recalcula los principales: escribe los que faltan o están atrasados,
   /// detecta los reemplazados a mano, retira copias de conflicto ya conocidas
-  /// y actualiza `ultima.json`. Nunca borra contenido que no esté en el
-  /// historial.
+  /// y actualiza `ultima.json`. Las copias de conflicto solo se apartan a la
+  /// cuarentena (nunca se borran) si [mayRetire] lo confirma (listado
+  /// verificado dos veces). En una carpeta de red (solo lectura) no se
+  /// escribe ni se aparta nada: solo se informa.
   static Future<MainSyncReport> sync({
     required ArcaFolder folder,
     required FolderListing listing,
     required List<HistoryEntry> history,
     MainHashCache? cache,
     Set<String>? knownShas,
+    Future<bool> Function()? mayRetire,
   }) async {
     final report = MainSyncReport();
     final hashes = cache ?? <String, (int, DateTime?, String)>{};
@@ -176,7 +179,7 @@ abstract final class ArcaMainFiles {
         try {
           if (existing == null) {
             final placeholder = placeholders.contains(_join(dir, '.$name.icloud'));
-            if (behind || placeholder) {
+            if (behind || placeholder || folder.networkReadOnly) {
               report.mains.add(status(MainState.pending));
               continue;
             }
@@ -187,7 +190,7 @@ abstract final class ArcaMainFiles {
             if (sha == latest.sha256) {
               report.mains.add(status(MainState.current, sha: sha));
             } else if (known.contains(sha)) {
-              if (behind) {
+              if (behind || folder.networkReadOnly) {
                 report.mains.add(status(MainState.pending, sha: sha));
                 continue;
               }
@@ -217,8 +220,9 @@ abstract final class ArcaMainFiles {
         final owner = names.keys.followedBy(prevFiles.keys).where((n) => ArcaLayout.isConflictOf(fileName, n)).firstOrNull;
         if (owner == null) continue;
         try {
-          if (known.contains(await hashOf(e))) {
-            await folder.delete(e.path);
+          if (known.contains(await hashOf(e)) && mayRetire != null && await mayRetire()) {
+            await folder.retire(e.path, 'Copia de conflicto ya guardada en el historial / Conflict copy already in the history',
+                subdir: ArcaLayout.retiredDir);
             hashes.remove(e.path);
             report.conflictsCleaned++;
             report.cleanedPaths.add(e.path);
@@ -229,7 +233,7 @@ abstract final class ArcaMainFiles {
         }
       }
 
-      if (names.isNotEmpty && !_sameFiles(prevFiles, nextFiles)) {
+      if (names.isNotEmpty && !_sameFiles(prevFiles, nextFiles) && !folder.networkReadOnly) {
         try {
           await folder.writeReplace(ArcaLayout.latestPath(dir), encodeLatest(nextFiles));
         } catch (_) {

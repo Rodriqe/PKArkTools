@@ -99,9 +99,17 @@ abstract class FolderFs {
   /// README), nunca para el historial.
   Future<void> writeReplace(String path, Uint8List bytes);
 
+  /// Borra un archivo propio de la app. Nunca borra una carpeta: lanza si
+  /// [path] es una carpeta o la raíz. El Arca no lo usa para retirar datos
+  /// del usuario (eso es [ArcaFolder.retire], que los aparta a la cuarentena).
   Future<void> delete(String path);
 
-  /// Comprueba que la carpeta sigue accesible y se puede escribir.
+  /// Subcarpetas que no se pudieron leer en el último [list] (0 = listado
+  /// completo). Un listado incompleto nunca justifica retirar nada.
+  int get lastListUnreadable;
+
+  /// Comprueba que la carpeta sigue accesible (y, si no es de red, que se
+  /// puede escribir). En una carpeta de red no escribe nada.
   Future<bool> checkAccess();
 
   /// Volumen donde está la carpeta, si se sabe (para detectar un NAS).
@@ -109,9 +117,17 @@ abstract class FolderFs {
 }
 
 extension FolderFsNetwork on FolderFs {
-  /// La carpeta está en un volumen de red (NAS).
-  bool get isNetwork => volume?.isNetwork ?? false;
+  /// La carpeta está en un volumen de red (NAS): un montaje SMB/AFP/NFS, un
+  /// proveedor SMB de Android o un servidor de la app Archivos de iOS.
+  /// Nunca puede ser el Arca; una antigua en un NAS se abre en solo lectura.
+  bool get isNetwork => (volume?.isNetwork ?? false) || isIosNetworkShare(nativePath ?? '');
 }
+
+/// Prefijo de las sondas de escritura de [FolderFs.checkAccess].
+const accessProbePrefix = '.pkarktools-acceso-';
+
+/// `true` si [name] es una sonda de acceso que dejó una versión anterior.
+bool isAccessProbe(String name) => name.startsWith(accessProbePrefix) && name.endsWith('.tmp');
 
 /// [FolderFs] sobre `dart:io`.
 ///
@@ -268,8 +284,14 @@ class IoFolderFs implements FolderFs {
     return nfc;
   }
 
+  int _lastUnreadable = 0;
+
+  @override
+  int get lastListUnreadable => _lastUnreadable;
+
   @override
   Future<List<FsEntry>> list(String dir) async {
+    _lastUnreadable = 0;
     _guard();
     final base = Directory(await _locate(dir));
     if (!await base.exists()) {
@@ -286,6 +308,7 @@ class IoFolderFs implements FolderFs {
         if (!await root.exists()) throw FolderAccessLostException('La carpeta ${root.path} ya no existe: ${e.message}');
         rethrow;
       }
+      _lastUnreadable = listing.unreadable;
       scanLog('arca list ${base.path}: ${listing.entries.length} entries, ${listing.unreadable} unreadable folders');
       for (final l in listing.log) {
         scanLog('arca $l');
@@ -318,9 +341,10 @@ class IoFolderFs implements FolderFs {
             }
           }
         } on FileSystemException {
-          // Una subcarpeta ilegible no detiene el listado del resto; si es
-          // la raíz del listado, el error sube.
+          // Una subcarpeta ilegible no detiene el listado del resto (pero el
+          // listado queda marcado como incompleto); si es la raíz, el error sube.
           if (d.path == base.path) rethrow;
+          _lastUnreadable++;
         }
       }
     } on FileSystemException catch (e) {
@@ -421,8 +445,12 @@ class IoFolderFs implements FolderFs {
   @override
   Future<void> delete(String path) async {
     _guard();
-    final f = File(await _locate(path));
-    if (await f.exists()) await f.delete();
+    if (path.split('/').every((s) => s.isEmpty)) throw FileSystemException('No se borra la raíz', root.path);
+    final abs = await _locate(path);
+    final type = await FileSystemEntity.type(abs, followLinks: false);
+    if (type == FileSystemEntityType.notFound) return;
+    if (type != FileSystemEntityType.file) throw FileSystemException('Solo se borran archivos, nunca carpetas', abs);
+    await File(abs).delete();
   }
 
   @override
@@ -430,14 +458,43 @@ class IoFolderFs implements FolderFs {
     try {
       _guard();
       if (!await root.exists()) return false;
-      final probe = File(p.join(root.path, '.pkarktools-acceso-${_rand.nextInt(1 << 32).toRadixString(16)}.tmp'));
-      await probe.writeAsString('ok', flush: true);
-      await probe.delete();
+      // Red (NAS): solo lectura, sin sondas de escritura (ya se comprobó que
+      // el recurso está montado y la carpeta existe).
+      if (isNetwork) return true;
+      final probe = File(p.join(root.path, '$accessProbePrefix${_rand.nextInt(1 << 32).toRadixString(16)}.tmp'));
+      try {
+        await probe.writeAsString('ok', flush: true);
+      } finally {
+        try {
+          if (await probe.exists()) await probe.delete();
+        } on FileSystemException {
+          // Se retira en la próxima comprobación.
+        }
+      }
+      await _sweepProbes();
       return true;
     } on FolderAccessLostException {
       return false;
     } on FileSystemException {
       return false;
+    }
+  }
+
+  /// Retira las sondas de acceso que dejaron versiones anteriores en la raíz
+  /// (solo en carpetas locales: en un NAS nunca se borra nada).
+  Future<void> _sweepProbes() async {
+    try {
+      await for (final e in root.list(followLinks: false)) {
+        if (e is File && isAccessProbe(p.basename(e.path))) {
+          try {
+            await e.delete();
+          } on FileSystemException {
+            // Bloqueada o sin permiso: se deja.
+          }
+        }
+      }
+    } on FileSystemException {
+      // Sin listado: no pasa nada.
     }
   }
 }

@@ -265,7 +265,20 @@ class MainActivity : FlutterActivity() {
         while (stack.isNotEmpty() && out.size < 50000) {
             val (docId, prefix, depth) = stack.removeLast()
             val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, docId)
-            contentResolver.query(children, projection, null, null, null)?.use { c ->
+            val cursor = try {
+                contentResolver.query(children, projection, null, null, null)
+            } catch (e: SecurityException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+            if (cursor == null) {
+                // El proveedor no pudo listar esta carpeta: el listado queda
+                // marcado como incompleto y nada se retira a partir de él.
+                out.add(mapOf("unreadable" to true, "path" to prefix))
+                continue
+            }
+            cursor.use { c ->
                 while (c.moveToNext()) {
                     val id = c.getString(0)
                     val name = c.getString(1) ?: id
@@ -385,8 +398,18 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /**
+     * Borra un archivo. Nunca una carpeta ni la raíz: en SAF borrar una
+     * carpeta borra todo su contenido.
+     */
     private fun treeDelete(tree: Uri, path: String) {
-        val id = resolve(tree, path) ?: return
+        val segs = segments(path)
+        if (segs.isEmpty()) throw SafError("refused", "No se borra la raíz")
+        val parentId = resolve(tree, segs.dropLast(1).joinToString("/")) ?: return
+        val (id, mime) = childId(tree, parentId, segs.last()) ?: return
+        if (mime == DocumentsContract.Document.MIME_TYPE_DIR) {
+            throw SafError("refused", "Solo se borran archivos, nunca carpetas: $path")
+        }
         DocumentsContract.deleteDocument(contentResolver, DocumentsContract.buildDocumentUriUsingTree(tree, id))
     }
 }

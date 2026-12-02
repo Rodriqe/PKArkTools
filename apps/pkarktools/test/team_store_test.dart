@@ -61,7 +61,9 @@ void main() {
     s.team.name = 'Arena';
     s = await store.save(s.team, previous: s);
     expect(s.path, 'Competitive/Teams/Arena.json');
-    expect(fs.files.keys.where((k) => k.contains('Lluvia')), isEmpty);
+    // El archivo anterior se aparta a la cuarentena (nunca se borra).
+    expect(fs.files.keys.where((k) => k.contains('Lluvia') && !k.contains('/_cuarentena/')), isEmpty);
+    expect(fs.files.keys, contains('$root/_cuarentena/retirados/Competitive/Teams/Lluvia - Sol.json'));
 
     // Otro equipo con el mismo nombre no pisa el primero.
     final other = await store.save(sample('Arena'));
@@ -77,6 +79,7 @@ void main() {
 
     await store.delete(dup);
     expect((await store.list()).teams, hasLength(2));
+    expect(fs.files.keys, contains('$root/_cuarentena/eliminados/${dup.path}'));
   });
 
   test('importar un .json exportado y un equipo de Showdown (ida y vuelta)', () async {
@@ -142,8 +145,9 @@ void main() {
     final from = ArcaFolder(MemoryFolderFs());
     final to = ArcaFolder(MemoryFolderFs());
     await TeamStore(from).save(sample('Viaja'));
-    await ArcaMigration.copyFolder(from: from, to: to, move: true);
+    await ArcaMigration.copyFolder(from: from, to: to);
     expect((await TeamStore(to).list()).teams.single.team.name, 'Viaja');
-    expect((await TeamStore(from).list()).teams, isEmpty);
+    // El origen nunca se toca.
+    expect((await TeamStore(from).list()).teams.single.team.name, 'Viaja');
   });
 }

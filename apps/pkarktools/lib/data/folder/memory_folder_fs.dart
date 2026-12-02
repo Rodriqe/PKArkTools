@@ -26,14 +26,30 @@ class MemoryFolderFs implements FolderFs {
     if (!accessible) throw const FolderAccessLostException('Carpeta no disponible');
   }
 
+  /// Subcarpetas «ilegibles» que declara cada listado (pruebas de listados
+  /// incompletos).
+  int unreadable = 0;
+
+  /// Filtro del listado (pruebas: un proveedor que devuelve 0 entradas o un
+  /// listado parcial sin error, como SMB en iOS).
+  List<FsEntry> Function(List<FsEntry> all)? listView;
+
+  /// Listados hechos (para pruebas).
+  int listCount = 0;
+
+  @override
+  int get lastListUnreadable => unreadable;
+
   @override
   Future<List<FsEntry>> list(String dir) async {
     _check();
+    listCount++;
     final prefix = _norm(dir);
-    return [
+    final all = [
       for (final MapEntry(key: path, value: (bytes, at)) in files.entries)
         if (prefix.isEmpty || path.startsWith('$prefix/')) FsEntry(path, bytes.length, at),
     ];
+    return listView?.call(all) ?? all;
   }
 
   @override
@@ -52,6 +68,8 @@ class MemoryFolderFs implements FolderFs {
     _check();
     final key = _norm(path);
     if (files.containsKey(key)) throw FsExistsException(path);
+    final e = failWrite?.call(key);
+    if (e != null) throw e;
     files[key] = (Uint8List.fromList(bytes), DateTime.now());
   }
 
@@ -65,8 +83,22 @@ class MemoryFolderFs implements FolderFs {
     files[_norm(path)] = (Uint8List.fromList(bytes), DateTime.now());
   }
 
+  /// Lo que falla al borrar (pruebas): ruta → error.
+  Object? Function(String path)? failDelete;
+
+  /// Lo que falla al escribir un archivo nuevo (pruebas): ruta → error.
+  Object? Function(String path)? failWrite;
+
   @override
-  Future<void> delete(String path) async => files.remove(_norm(path));
+  Future<void> delete(String path) async {
+    final key = _norm(path);
+    if (key.isEmpty || (!files.containsKey(key) && files.keys.any((k) => k.startsWith('$key/')))) {
+      throw StateError('Solo se borran archivos, nunca carpetas: $path');
+    }
+    final e = failDelete?.call(key);
+    if (e != null) throw e;
+    files.remove(key);
+  }
 
   @override
   Future<bool> checkAccess() async => accessible;

@@ -172,8 +172,12 @@ void main() {
         initial: '/ajustes',
         size: const Size(1280, 1600));
     expect(find.text('Carpeta de red (NAS) · MINAS/Juegos'), findsOneWidget);
-    expect(find.byIcon(Icons.lan_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.lan_rounded), findsWidgets);
     expect(find.byKey(const ValueKey('folder-network-hint')), findsOneWidget);
+    // Un Arca en un NAS (de una versión anterior) es de solo lectura: aviso
+    // con «Copiar a una carpeta nueva».
+    expect(find.byKey(const ValueKey('network-ark-banner')), findsOneWidget);
+    expect(find.text('Copiar a una carpeta nueva'), findsOneWidget);
   });
 
   testWidgets('Ajustes: carpeta, reindexar y arreglar (adoptar) un save suelto', (tester) async {
@@ -199,7 +203,11 @@ void main() {
     expect(find.textContaining('1 archivo omitido'), findsOneWidget);
 
     await tester.tap(find.text('Reindexar'));
-    await settle(tester, until: find.textContaining('Reindexado:'));
+    // Con copias de conflicto el reindexado lista la carpeta dos veces antes
+    // de retirar nada: más idas y vueltas de E/S real.
+    for (var i = 0; i < 5 && find.textContaining('Reindexado:').evaluate().isEmpty; i++) {
+      await settle(tester, until: find.textContaining('Reindexado:'));
+    }
     expect(find.textContaining('Reindexado: 0 nuevas'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('arca-problems-summary')));
@@ -207,7 +215,7 @@ void main() {
     expect(find.text('Save suelto (1)'), findsOneWidget);
     expect(find.text('Platino copiado.sav'), findsOneWidget);
     await tester.tap(find.byTooltip('Arreglar'));
-    for (var i = 0; i < 5 && find.textContaining('1 arreglado').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 20 && find.textContaining('1 arreglado').evaluate().isEmpty; i++) {
       await settle(tester, until: find.textContaining('1 arreglado'));
     }
     expect(find.textContaining('1 arreglado'), findsWidgets);

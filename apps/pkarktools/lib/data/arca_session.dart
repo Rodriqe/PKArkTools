@@ -91,6 +91,20 @@ class LegacyArca {
   }
 }
 
+/// Una carpeta de red (NAS por SMB/AFP/NFS, proveedor SMB de Android,
+/// servidor de la app Archivos de iOS) no puede ser el Arca: solo sirve
+/// para importar saves desde ella.
+class NetworkArkNotAllowedException implements Exception {
+  const NetworkArkNotAllowedException(this.label);
+  final String label;
+  @override
+  String toString() => 'Las carpetas de red (NAS) sirven para importar saves, pero no como Arca: $label '
+      '/ Network folders (NAS) can be used to import saves, but not as the Ark: $label';
+}
+
+/// `true` si [opened] está en una carpeta de red (nunca puede ser el Arca).
+bool isNetworkFolder(OpenedFolder opened) => opened.location.network || opened.fs.isNetwork;
+
 /// Valor inicial del estado (lo fija `main` tras abrir el índice).
 final initialArcaSetupProvider = Provider<ArcaSetup>((ref) => const SetupReady(ArcaLocation(LocationKind.appLocal)));
 
@@ -169,6 +183,7 @@ class ArcaController extends Notifier<ArcaSetup> {
   /// Primer arranque: usa [opened] como carpeta del Arca, migrando el Arca
   /// interna si la hay. Devuelve el resultado de la migración (o null).
   Future<MigrationResult?> setUp(OpenedFolder opened, {MigrationProgress? onProgress}) async {
+    if (isNetworkFolder(opened)) throw NetworkArkNotAllowedException(opened.location.label);
     final folder = await ArcaFolder.open(opened.fs);
     MigrationResult? result;
     final legacy = ref.read(legacyArcaProvider);
@@ -182,10 +197,12 @@ class ArcaController extends Notifier<ArcaSetup> {
     return result;
   }
 
-  /// Cambia de carpeta copiando (o moviendo) todas las copias con verificación.
-  Future<MigrationResult> changeFolder(OpenedFolder opened, {required bool move, MigrationProgress? onProgress}) async {
+  /// Cambia de carpeta copiando todas las copias con verificación. La carpeta
+  /// anterior nunca se toca: el usuario la borra a mano si quiere.
+  Future<MigrationResult> changeFolder(OpenedFolder opened, {MigrationProgress? onProgress}) async {
+    if (isNetworkFolder(opened)) throw NetworkArkNotAllowedException(opened.location.label);
     final dest = await ArcaFolder.open(opened.fs);
-    final result = await ArcaMigration.copyFolder(from: _repo.folder, to: dest, move: move, onProgress: onProgress);
+    final result = await ArcaMigration.copyFolder(from: _repo.folder, to: dest, onProgress: onProgress);
     await _activate(opened.location, dest);
     return result;
   }

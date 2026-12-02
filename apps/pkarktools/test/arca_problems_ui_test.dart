@@ -198,7 +198,7 @@ void main() {
 
     await tapCentered(tester, find.byKey(const ValueKey('arca-problems-fix-all')));
     await tester.tap(find.byKey(const ValueKey('arca-problems-confirm-fix')));
-    for (var i = 0; i < 8 && find.textContaining('3 arreglados').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 25 && find.textContaining('3 arreglados').evaluate().isEmpty; i++) {
       await settle(tester, until: find.textContaining('3 arreglados'));
     }
     expect(find.textContaining('3 arreglados'), findsWidgets);

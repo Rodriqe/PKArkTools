@@ -7,6 +7,7 @@ import '../../data/folder/folder_access.dart';
 import '../../data/folder/folder_fs.dart';
 import '../../theme/app_theme.dart';
 import '../common/format.dart';
+import '../common/network_ark_banner.dart';
 import 'arca_problems_section.dart';
 import 'game_folders.dart';
 import '../onboarding/folder_flows.dart';
@@ -75,6 +76,7 @@ class _ArcaFolderSectionState extends ConsumerState<ArcaFolderSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const NetworkArkBanner(padding: EdgeInsets.only(bottom: 12)),
         Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(

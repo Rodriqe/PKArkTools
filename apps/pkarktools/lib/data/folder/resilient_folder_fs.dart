@@ -114,6 +114,9 @@ class ResilientFolderFs implements FolderFs {
   Future<void> delete(String path) => _run('borrar $path', () => inner.delete(path));
 
   @override
+  int get lastListUnreadable => inner.lastListUnreadable;
+
+  @override
   Future<bool> checkAccess() async {
     try {
       return await inner.checkAccess().timeout(timeout);

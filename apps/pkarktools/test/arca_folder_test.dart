@@ -462,7 +462,7 @@ void main() {
       expect((rep.added, rep.loose.length, rep.issues.length), (1, 0, 0));
     });
 
-    test('cambiar de carpeta: mover verifica y solo borra lo verificado', () async {
+    test('cambiar de carpeta: copia verificando y nunca toca el origen', () async {
       final from = Directory(p.join(tmp.path, 'vieja'));
       final to = Directory(p.join(tmp.path, 'nueva'));
       final a = device(from, 'A');
@@ -474,24 +474,17 @@ void main() {
       final badFile = File(p.join(from.path, 'PKArkTools', bad));
       badFile.writeAsBytesSync(Uint8List.fromList(badFile.readAsBytesSync()..[200] ^= 1));
       File(p.join(from.path, 'PKArkTools', 'suelto.sav')).writeAsBytesSync(emerald(name: 'X'));
+      final before = filesIn(from)..sort();
 
       final progress = <(int, int)>[];
       final r = await ArcaMigration.copyFolder(
-          from: a.folder, to: ArcaFolder(IoFolderFs(to)), move: true, onProgress: (d, t) => progress.add((d, t)));
+          from: a.folder, to: ArcaFolder(IoFolderFs(to)), onProgress: (d, t) => progress.add((d, t)));
       expect(r.copied, 1);
       expect(r.failures.single, contains(bad));
       expect(r.leftBehind, 1);
       expect(progress.last, (2, 2));
-      // Origen: queda la copia dañada (nunca se borra), su archivo principal
-      // y el suelto; el principal de lo movido se retira.
-      final badDir = ArcaLayout.ownerDirOf(bad);
-      expect(filesIn(from).where((f) => !f.endsWith('README.txt')).toList()..sort(), [
-        'PKArkTools/$bad',
-        'PKArkTools/$bad.json',
-        'PKArkTools/$badDir/Pokémon Platino.sav',
-        'PKArkTools/$badDir/ultima.json',
-        'PKArkTools/suelto.sav',
-      ]..sort());
+      // Origen: exactamente igual que antes (nada se borra ni se mueve).
+      expect(filesIn(from)..sort(), before);
       // Destino: la copia buena, verificada, y reindexable.
       final b = device(to, 'A');
       expect((await b.reindex()).added, 1);

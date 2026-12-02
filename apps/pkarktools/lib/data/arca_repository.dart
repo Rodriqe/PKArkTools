@@ -187,6 +187,10 @@ class ReindexReport {
   /// Copias del diseño anterior movidas a `historial/` en este reindexado.
   MigrationResult? historyMigration;
 
+  /// El listado vino vacío o incompleto (carpetas ilegibles, archivos aún
+  /// sin descargar): el índice conserva lo que no se vio y nada se retiró.
+  bool listingIncomplete = false;
+
   /// Saves recogidos de la bandeja de entrada (`<Juego>/archivo`) en este
   /// reindexado: archivo, juego y entrenador.
   List<(String, GameVersion, String)> inboxAdopted = [];
@@ -569,7 +573,12 @@ class ArcaRepository {
     final folder = this.folder;
     final report = ReindexReport(at: DateTime.now());
     var listing = await folder.listing();
-    if (ArcaMigration.needsHistoryLayout(listing)) {
+    // Retirar algo (a la cuarentena, nunca borrarlo) exige la carpeta listada
+    // bien dos veces seguidas; se comprueba antes de escribir nada y solo si
+    // hay algo que retirar. En un NAS nunca.
+    bool? confirmed;
+    Future<bool> mayRetire() async => confirmed ??= await folder.confirmListing(listing);
+    if (ArcaMigration.needsHistoryLayout(listing) && await mayRetire()) {
       // Diseño anterior: las copias pasan a historial/ conservando sus filas
       // del índice (mismo id), y se vuelve a listar.
       await folder.ensureReadme();
@@ -577,8 +586,12 @@ class ArcaRepository {
         await (db.update(db.snapshots)..where((s) => s.relPath.equals(from))).write(SnapshotsCompanion(relPath: Value(to)));
       });
       listing = await folder.listing();
+      confirmed = null;
     }
+    final needsRetire = !folder.networkReadOnly && (listing.conflicts.isNotEmpty || _inboxOf(listing.loose).isNotEmpty);
+    if (needsRetire) await mayRetire();
     report
+      ..listingIncomplete = !listing.trustworthy
       ..loose = listing.loose
       ..ignored = listing.ignored
       ..placeholders = listing.placeholders;
@@ -593,9 +606,12 @@ class ArcaRepository {
     final known = <String, Snapshot>{for (final r in rows) if (r.relPath != null) r.relPath!: r};
 
     // 1. Quitar del índice lo que ya no está en la carpeta (o no tiene ruta).
+    // Con un listado vacío o incompleto (un proveedor que devuelve 0
+    // entradas, una subcarpeta ilegible, archivos sin descargar) no se quita
+    // nada: «no lo veo» no es «no existe».
     final gone = [
       for (final r in rows)
-        if (r.relPath == null || !listing.pairs.containsKey(r.relPath)) r.id,
+        if (r.relPath == null || (listing.trustworthy && !listing.pairs.containsKey(r.relPath))) r.id,
     ];
     // 2. Revisar los que siguen (tamaño) y leer los nuevos.
     final metas = <(String, SnapshotMeta, String?)>[];
@@ -696,7 +712,12 @@ class ArcaRepository {
       }
     }
     final mains = await ArcaMainFiles.sync(
-        folder: folder, listing: listing, history: history, cache: _mainHashes, knownShas: {for (final r in indexed.values) r.sha256});
+        folder: folder,
+        listing: listing,
+        history: history,
+        cache: _mainHashes,
+        knownShas: {for (final r in indexed.values) r.sha256},
+        mayRetire: mayRetire);
     final looseNow = {for (final e in mains.loose) e.path};
     report.historyDuplicates = _historyDuplicates([
       for (final rel in listing.pairs.keys)
@@ -717,9 +738,15 @@ class ArcaRepository {
               ArcaLayout.isHistoryConflict(c.path.split('/').last))
             c,
       ];
-    await _processInbox(report);
+    await _processInbox(report, mayRetire);
     return report;
   }
+
+  /// Saves sueltos directamente en `<Juego>/` (bandeja de entrada).
+  static List<FsEntry> _inboxOf(List<FsEntry> loose) => [
+        for (final e in loose)
+          if (e.path.split('/').length == 2 && ArcaGameFolders.gameOfDir(e.path.split('/').first) != null) e,
+      ];
 
   /// Duplicados por contenido dentro de cada carpeta de entrenador: se
   /// conserva la copia más antigua (y, a igual fecha, la de ruta menor, la
@@ -749,24 +776,35 @@ class ArcaRepository {
   /// se guarda como copia nueva de su entrenador (y pasa a ser la última
   /// versión) y, con la copia verificada por su hash, se retira de la bandeja.
   /// Lo que no se puede leer o es de otro juego se queda donde está.
-  Future<void> _processInbox(ReindexReport report) async {
-    final inbox = [
-      for (final e in report.loose)
-        if (e.path.split('/').length == 2 && ArcaGameFolders.gameOfDir(e.path.split('/').first) != null) e,
-    ];
-    if (inbox.isEmpty) return;
+  ///
+  /// El save recogido se aparta a `_cuarentena/retirados/` (nunca se borra) y
+  /// solo con la carpeta listada bien dos veces. Si el listado no se confirma
+  /// la bandeja espera al próximo reindexado. En un Arca de red (solo
+  /// lectura) no se recoge nada: se quedan como saves sueltos.
+  Future<void> _processInbox(ReindexReport report, Future<bool> Function() mayRetire) async {
+    final inbox = _inboxOf(report.loose);
+    if (inbox.isEmpty || folder.networkReadOnly) return;
     final now = DateTime.now();
     final problems = <InboxProblem>[];
     final handled = <String>{};
+    final settled = <FsEntry>[];
     for (final e in inbox) {
-      final folderGame = ArcaGameFolders.gameOfDir(e.path.split('/').first)!;
-      final name = e.path.split('/').last;
+      handled.add(e.path);
       if (e.modified != null && now.difference(e.modified!) < inboxSettle) {
         report.inboxPending++;
-        handled.add(e.path);
-        continue;
+      } else {
+        settled.add(e);
       }
-      handled.add(e.path);
+    }
+    // Sin listado confirmado no se recoge nada: se intenta en el próximo
+    // reindexado (mientras, se ven como saves sueltos).
+    if (settled.isNotEmpty && !await mayRetire()) {
+      handled.removeAll(settled.map((e) => e.path));
+      settled.clear();
+    }
+    for (final e in settled) {
+      final folderGame = ArcaGameFolders.gameOfDir(e.path.split('/').first)!;
+      final name = e.path.split('/').last;
       final Uint8List bytes;
       final SaveFile save;
       try {
@@ -800,7 +838,8 @@ class ArcaRepository {
         continue;
       }
       try {
-        await folder.delete(e.path);
+        await folder.retire(e.path, 'Recogido de la bandeja y guardado en el historial / Picked up from the inbox and saved to the history',
+            subdir: ArcaLayout.retiredDir);
       } catch (_) {
         // Se retira en el próximo reindexado (la copia ya está a salvo).
       }
@@ -854,7 +893,8 @@ class ArcaRepository {
       'DELETE FROM save_slots WHERE id NOT IN (SELECT DISTINCT slot_id FROM snapshots)');
 
   /// Adopta un save suelto de la carpeta: lo identifica, lo coloca en su sitio
-  /// con su `.json` y, una vez verificada la copia, borra el suelto.
+  /// con su `.json` y, una vez verificada la copia, aparta el suelto a
+  /// `_cuarentena/retirados/` (en un NAS se queda donde está).
   Future<ImportOutcome> adopt(String relPath) async {
     final name = relPath.split('/').last;
     final Uint8List bytes;
@@ -870,7 +910,13 @@ class ArcaRepository {
       ImportDuplicate() => true,
       ImportFailed() => false,
     };
-    if (keep) await folder.delete(relPath);
+    if (keep && !folder.networkReadOnly) {
+      try {
+        await folder.retire(relPath, 'Adoptado en el historial / Adopted into the history', subdir: ArcaLayout.retiredDir);
+      } catch (_) {
+        // Se queda donde está: su contenido ya está a salvo en el historial.
+      }
+    }
     await reindex();
     return out;
   }
@@ -993,8 +1039,6 @@ class ArcaRepository {
       importBytes(bytes,
           fileName: fileName, origin: ImportOrigin.edit, sourcePath: sourcePath, now: now, note: note, forceSlotId: slotId);
 
-  /// Elimina una partida: borra del índice y de la carpeta sus copias (save +
-  /// `.json`). Los demás dispositivos lo verán en su próximo reindexado.
   /// Fija a mano la versión concreta de una partida (cuando el save no la
   /// guarda). Se escribe en el .json de cada snapshot de la partida, así
   /// sobrevive a un reindexado y viaja con la carpeta del Arca.
@@ -1015,12 +1059,17 @@ class ArcaRepository {
         .write(SaveSlotsCompanion(versionId: Value(versionId ?? fallback)));
   }
 
+  /// Elimina una partida: sus copias (save + `.json`), los principales
+  /// derivados de ellas y su `ultima.json` se apartan a
+  /// `_cuarentena/eliminados/` (nunca se borran) y salen del índice. Los demás
+  /// dispositivos lo verán en su próximo reindexado. En una carpeta de red
+  /// lanza [ArcaReadOnlyException] sin tocar nada.
   Future<void> deleteSlot(int slotId) async {
+    final folder = this.folder;
+    if (folder.networkReadOnly) throw ArcaReadOnlyException(folder.label);
+    const reason = 'Partida eliminada por el usuario / Game deleted by the user';
+    const sub = ArcaLayout.deletedDir;
     final snaps = await (db.select(db.snapshots)..where((s) => s.slotId.equals(slotId))).get();
-    await db.transaction(() async {
-      await (db.delete(db.snapshots)..where((s) => s.slotId.equals(slotId))).go();
-      await (db.delete(db.saveSlots)..where((s) => s.id.equals(slotId))).go();
-    });
     final dirs = <String>{};
     final shas = {for (final s in snaps) s.sha256};
     for (final s in snaps) {
@@ -1028,8 +1077,9 @@ class ArcaRepository {
       if (rel == null) continue;
       dirs.add(ArcaLayout.ownerDirOf(rel));
       // Primero el .json: sin él, otro dispositivo nunca indexa un save a medias.
-      await folder.delete(ArcaLayout.sidecarFor(rel));
-      await folder.delete(rel);
+      final side = ArcaLayout.sidecarFor(rel);
+      if (await folder.exists(side)) await folder.retire(side, reason, subdir: sub);
+      if (await folder.exists(rel)) await folder.retire(rel, reason, subdir: sub);
     }
     // Archivos principales derivados de esas copias (nunca uno modificado a mano).
     for (final dir in dirs) {
@@ -1037,11 +1087,20 @@ class ArcaRepository {
       for (final name in names) {
         final path = ArcaLayout.mainPath(dir, name);
         try {
-          if (await folder.exists(path) && shas.contains(ArcaFolder.sha256Of(await folder.read(path)))) await folder.delete(path);
+          if (await folder.exists(path) && shas.contains(ArcaFolder.sha256Of(await folder.read(path)))) {
+            await folder.retire(path, reason, subdir: sub);
+          }
         } catch (_) {}
       }
-      await folder.delete(ArcaLayout.latestPath(dir));
+      try {
+        final latest = ArcaLayout.latestPath(dir);
+        if (await folder.exists(latest)) await folder.retire(latest, reason, subdir: sub);
+      } catch (_) {}
     }
+    await db.transaction(() async {
+      await (db.delete(db.snapshots)..where((s) => s.slotId.equals(slotId))).go();
+      await (db.delete(db.saveSlots)..where((s) => s.id.equals(slotId))).go();
+    });
   }
 
   /// SHA-256 de todos los snapshots del Arca (para detectar duplicados antes de importar).

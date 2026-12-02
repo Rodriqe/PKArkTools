@@ -261,10 +261,11 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Se borrarán sus $count copias guardadas.',
-      one: 'Se borrará su copia guardada.',
+      other:
+          'Sus $count copias guardadas se moverán a la carpeta _cuarentena del Arca.',
+      one: 'Su copia guardada se moverá a la carpeta _cuarentena del Arca.',
     );
-    return '$_temp0 Los archivos originales no se tocan.';
+    return '$_temp0 No se borra nada.';
   }
 
   @override
@@ -1509,17 +1510,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get folderChange => 'Cambiar carpeta…';
 
   @override
-  String get folderChangeTitle => '¿Mover o copiar el Arca?';
+  String get folderChangeTitle => '¿Copiar el Arca a esta carpeta?';
 
   @override
   String get folderChangeBody =>
-      'Las copias se escribirán en la carpeta nueva y se comprobará cada una por su SHA-256. Al mover, la carpeta anterior solo se vacía de las copias ya verificadas.';
+      'Las copias se copiarán a la carpeta nueva y se comprobará cada una por su SHA-256. La carpeta anterior nunca se toca: cuando hayas comprobado la nueva, puedes borrarla tú.';
 
   @override
-  String get folderMove => 'Mover';
+  String get folderCopy => 'Copiar';
 
   @override
-  String get folderCopy => 'Copiar y conservar la anterior';
+  String get folderOldKept => 'La carpeta anterior se ha quedado tal cual.';
+
+  @override
+  String get arcaNetworkReadOnly =>
+      'Esta Arca está en una carpeta de red (NAS) y es de solo lectura: PKArkTools nunca escribe, cambia, mueve ni borra nada allí.';
+
+  @override
+  String get arcaNetworkNotAllowed =>
+      'Las carpetas de red (NAS) sirven para importar saves, pero no como Arca. Elige iCloud Drive, una carpeta local o una carpeta sincronizada en la nube.';
+
+  @override
+  String get networkArkReadOnly =>
+      'Esta Arca está en una carpeta de red (NAS). Una carpeta de red ya no puede ser el Arca: se abre en solo lectura y no se escribe nada en ella. Cópiala a una carpeta nueva (iCloud Drive, una carpeta local o una carpeta sincronizada en la nube); el NAS no se toca.';
+
+  @override
+  String get networkArkCopy => 'Copiar a una carpeta nueva';
 
   @override
   String folderChangeDone(int copied, int skipped) {

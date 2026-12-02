@@ -7,6 +7,7 @@ import '../settings/arca_problems_section.dart' show ArcaProblemsNotice;
 import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../common/format.dart';
+import '../common/network_ark_banner.dart';
 import '../import/import_flow.dart';
 import 'arca_filter.dart';
 import 'arca_filter_state.dart';
@@ -124,6 +125,8 @@ class _ArcaScreenState extends ConsumerState<ArcaScreen> {
                           ArcaFilterBar(all: all, showFiltersButton: !sidePanel),
                           // Como mucho una línea discreta: el detalle vive en Ajustes.
                           const ArcaProblemsNotice(),
+                          // Arca en un NAS (versión anterior): solo lectura.
+                          const NetworkArkBanner(),
                         ]),
                       ),
                     ),

@@ -7,7 +7,6 @@ import 'arca_repository.dart';
 import 'folder/arca_folder.dart';
 import 'folder/arca_layout.dart';
 import 'folder/arca_main_files.dart';
-import 'folder/folder_fs.dart';
 
 /// Tipos de problema de la carpeta del Arca que Ajustes resume y sabe
 /// arreglar. El orden es el de los grupos en pantalla (lo grave primero).
@@ -186,12 +185,46 @@ class ArcaRepair {
 
   ArcaFolder get folder => repo.folder;
 
+  static const unreadableFolderMessage = 'La carpeta no se pudo leer completa: no se ha tocado nada. '
+      '/ The folder could not be read completely: nothing was changed.';
+
   /// Arregla [problems] en orden y reindexa una vez al final.
   Future<FixSummary> fixAll(List<ArcaProblem> problems, {void Function(int done, int total)? onProgress}) async {
     final summary = FixSummary();
     onProgress?.call(0, problems.length);
+    // Arreglar aparta y reescribe archivos: nunca en un NAS, y solo con la
+    // carpeta listada bien dos veces (completa, con archivos, sin cambios).
+    String? refusal;
+    FolderListing? listed;
+    if (folder.networkReadOnly) {
+      refusal = ArcaReadOnlyException(folder.label).toString();
+    } else {
+      try {
+        listed = await folder.listing();
+        if (!await folder.confirmListing(listed)) refusal = unreadableFolderMessage;
+      } catch (e) {
+        refusal = '$unreadableFolderMessage ($e)';
+      }
+    }
+    if (refusal != null) {
+      for (final p in problems) {
+        summary
+          ..add(FixOutcome.failed)
+          ..errors.add('${p.path}: $refusal');
+      }
+      onProgress?.call(problems.length, problems.length);
+      return summary;
+    }
     for (final (i, p) in problems.indexed) {
       FixOutcome o;
+      if (p.kind != ArcaProblemKind.mainFailed && !listed!.entries.containsKey(p.path)) {
+        // El archivo del problema ya no está en el listado confirmado.
+        summary
+          ..add(FixOutcome.failed)
+          ..errors.add('${p.path}: no está en la carpeta / not in the folder');
+        onProgress?.call(i + 1, problems.length);
+        continue;
+      }
       try {
         o = await fix(p);
       } catch (e) {
@@ -235,46 +268,18 @@ class ArcaRepair {
     }
   }
 
-  /// Mueve [rel] a `_cuarentena/<rel>` (sufijo si ya existe), comprueba la
-  /// copia por su SHA-256, escribe una nota al lado y solo entonces retira el
-  /// original. Devuelve la ruta en cuarentena.
-  Future<String> quarantine(String rel, String reason, {String subdir = ''}) async {
-    final bytes = await folder.read(rel);
-    final sha = ArcaFolder.sha256Of(bytes);
-    String? dest;
-    for (var n = 0; n < 50 && dest == null; n++) {
-      final candidate = '${ArcaLayout.quarantineDir}/${subdir.isEmpty ? '' : '$subdir/'}$rel${n == 0 ? '' : ' ($n)'}';
-      try {
-        await folder.writeNew(candidate, bytes);
-        dest = candidate;
-      } on FsExistsException {
-        if (ArcaFolder.sha256Of(await folder.read(candidate)) == sha) dest = candidate;
-      }
-    }
-    if (dest == null) throw StateError('sin nombre libre en ${ArcaLayout.quarantineDir}/');
-    await folder.readVerified(dest, sha);
-    final note = [
-      'PKArkTools · cuarentena / quarantine',
-      'Archivo / File: $rel',
-      'Motivo / Reason: $reason',
-      'Fecha / Date: ${DateTime.now().toUtc().toIso8601String()}',
-      'SHA-256: $sha',
-      '',
-      'Nada se ha borrado: este archivo es el original, apartado para que no moleste.',
-      'Nothing was deleted: this is the original file, set aside so it stops getting in the way.',
-      '',
-    ].join('\n');
-    try {
-      await folder.writeReplace('$dest.nota.txt', Uint8List.fromList(utf8.encode(note)));
-    } catch (_) {
-      // La nota es una ayuda: la copia ya está verificada.
-    }
-    await folder.delete(rel);
-    return dest;
-  }
+  /// Aparta [rel] a `_cuarentena/<rel>` ([ArcaFolder.retire]): copia
+  /// verificada por su SHA-256 y por un listado nuevo, nota al lado y solo
+  /// entonces se retira el original. Devuelve la ruta en cuarentena.
+  Future<String> quarantine(String rel, String reason, {String subdir = ''}) =>
+      folder.retire(rel, reason, subdir: subdir);
 
   /// Subcarpeta de la cuarentena para las copias duplicadas del historial.
   static const duplicatesDir = 'duplicados';
+
+  /// Subcarpeta de la cuarentena para lo ya guardado en el historial (saves
+  /// sueltos, copias de conflicto, bandeja).
+  static const retiredDir = ArcaLayout.retiredDir;
 
   /// Duplicado del historial: con la copia que se conserva verificada por su
   /// SHA-256, el duplicado y su `.json` van a `_cuarentena/duplicados/`.
@@ -308,12 +313,12 @@ class ArcaRepair {
       case ImportAdded(:final snapshotId):
         final s = await repo.snapshot(snapshotId);
         await folder.readVerified(s.relPath!, sha);
-        if (!keepSource) await folder.delete(rel);
+        if (!keepSource) await quarantine(rel, 'Guardado en el historial / Saved to the history: ${s.relPath}', subdir: retiredDir);
         return FixOutcome.fixed;
       case ImportDuplicate():
         if (!await _inHistory(sha)) return FixOutcome.failed;
         if (keepSource) return FixOutcome.fixed;
-        await folder.delete(rel);
+        await quarantine(rel, 'Su contenido ya está en el historial / Its content is already in the history', subdir: retiredDir);
         return FixOutcome.retired;
     }
   }

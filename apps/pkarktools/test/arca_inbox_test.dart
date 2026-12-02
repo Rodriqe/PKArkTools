@@ -160,9 +160,16 @@ void main() {
       expect(r.inboxAdopted, isEmpty);
       expect(fs.files.containsKey('$emeraldDir/llegando.sav'), isTrue);
       expect(r.loose.map((e) => e.path), ['Otra carpeta/suelto.sav']);
-      // Pasado el margen se recoge.
+      // Pasado el margen, pero con un archivo aún sin descargar (listado
+      // incompleto), no se retira nada.
       final later = device(fs);
+      expect((await later.reindex()).inboxAdopted, isEmpty);
+      expect(fs.files.containsKey('$emeraldDir/llegando.sav'), isTrue);
+      // Descargado el archivo de la nube, se recoge (y se aparta, no se borra).
+      fs.files.remove('$emeraldDir/.llegando2.sav.icloud');
       expect((await later.reindex()).inboxAdopted, hasLength(1));
+      expect(fs.files.containsKey('$emeraldDir/llegando.sav'), isFalse);
+      expect(fs.files.keys.where((k) => k.startsWith('PKArkTools/_cuarentena/retirados/') && k.endsWith('llegando.sav')), hasLength(1));
     });
 
     test('carpetas de juego creadas a mano también funcionan como bandeja', () async {

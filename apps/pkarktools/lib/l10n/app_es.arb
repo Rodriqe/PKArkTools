@@ -161,7 +161,7 @@
   },
   "deleteSave": "Eliminar del Arca",
   "deleteTitle": "¿Eliminar esta partida del Arca?",
-  "deleteBody": "{count, plural, =1{Se borrará su copia guardada.} other{Se borrarán sus {count} copias guardadas.}} Los archivos originales no se tocan.",
+  "deleteBody": "{count, plural, =1{Su copia guardada se moverá a la carpeta _cuarentena del Arca.} other{Sus {count} copias guardadas se moverán a la carpeta _cuarentena del Arca.}} No se borra nada.",
   "@deleteBody": {
     "placeholders": {
       "count": {
@@ -946,10 +946,14 @@
   "folderAppLocal": "Carpeta local de la app",
   "folderReindex": "Reindexar",
   "folderChange": "Cambiar carpeta…",
-  "folderChangeTitle": "¿Mover o copiar el Arca?",
-  "folderChangeBody": "Las copias se escribirán en la carpeta nueva y se comprobará cada una por su SHA-256. Al mover, la carpeta anterior solo se vacía de las copias ya verificadas.",
-  "folderMove": "Mover",
-  "folderCopy": "Copiar y conservar la anterior",
+  "folderChangeTitle": "¿Copiar el Arca a esta carpeta?",
+  "folderChangeBody": "Las copias se copiarán a la carpeta nueva y se comprobará cada una por su SHA-256. La carpeta anterior nunca se toca: cuando hayas comprobado la nueva, puedes borrarla tú.",
+  "folderCopy": "Copiar",
+  "folderOldKept": "La carpeta anterior se ha quedado tal cual.",
+  "arcaNetworkReadOnly": "Esta Arca está en una carpeta de red (NAS) y es de solo lectura: PKArkTools nunca escribe, cambia, mueve ni borra nada allí.",
+  "arcaNetworkNotAllowed": "Las carpetas de red (NAS) sirven para importar saves, pero no como Arca. Elige iCloud Drive, una carpeta local o una carpeta sincronizada en la nube.",
+  "networkArkReadOnly": "Esta Arca está en una carpeta de red (NAS). Una carpeta de red ya no puede ser el Arca: se abre en solo lectura y no se escribe nada en ella. Cópiala a una carpeta nueva (iCloud Drive, una carpeta local o una carpeta sincronizada en la nube); el NAS no se toca.",
+  "networkArkCopy": "Copiar a una carpeta nueva",
   "folderChangeDone": "Arca en la carpeta nueva: {copied} copiadas, {skipped} ya estaban.",
   "@folderChangeDone": {
     "placeholders": {

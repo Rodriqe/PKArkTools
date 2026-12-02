@@ -304,7 +304,7 @@ void main() {
   });
 
   group('Arca sobre un NAS simulado (SMB con latencia y fallos)', () {
-    test('importar, reindexar y converger con NFD, mayúsculas, AppleDouble y fallos', () async {
+    test('Arca antigua en el NAS: se lee y converge con NFD, mayúsculas, AppleDouble y fallos, sin escribir nada', () async {
       var failures = 0;
       final nas = FakeNetworkFs(failPlan: (op, path, n) {
         // Uno de cada 5 accesos falla una vez con un error pasajero.
@@ -313,34 +313,34 @@ void main() {
           return osError(TransientErrors.eagain, path);
         }
         return null;
-      });
-      final fs = ResilientFolderFs(nas, backoff: const Duration(milliseconds: 1));
-      final mac = ArcaRepository(db(), ArcaFolder(fs), deviceName: 'Mac');
+      })
+        ..network = false;
+      // Una versión anterior creó el Arca en el NAS.
+      final old = ArcaRepository(db(), ArcaFolder(ResilientFolderFs(nas, backoff: const Duration(milliseconds: 1))),
+          deviceName: 'Mac 2.3.1');
       for (final (name, hours) in [('MAY', 10), ('MAY', 11), ('BRENDAN', 5)]) {
-        final out = await mac.importBytes(emerald(name: name, hours: hours), fileName: 'Esmeralda.sav', origin: ImportOrigin.file);
+        final out = await old.importBytes(emerald(name: name, hours: hours), fileName: 'Esmeralda.sav', origin: ImportOrigin.file);
         expect(out, isA<ImportAdded>());
       }
       expect(failures, greaterThan(0));
-      // Los nombres vuelven en NFD (Pokémon) y con AppleDouble: el índice no cambia.
+      nas.network = true;
+      final writes = nas.writes;
+      final mutations = {for (final op in ['writeNew', 'writeReplace', 'delete']) op: nas.calls[op] ?? 0};
+      final fs = ResilientFolderFs(nas, backoff: const Duration(milliseconds: 1));
+      final mac = ArcaRepository(db(), ArcaFolder(fs), deviceName: 'Mac');
+      // Los nombres vuelven en NFD (Pokémon) y con AppleDouble: se indexa todo.
       final r1 = await mac.reindex();
-      expect((r1.added, r1.removed), (0, 0));
+      expect((r1.added, r1.removed), (3, 0));
       expect(r1.issues, isEmpty);
       expect(r1.loose, isEmpty);
-      final writes = nas.writes;
       final r2 = await mac.reindex();
       expect((r2.added, r2.removed), (0, 0));
-      // Reindexar no reescribe los archivos principales (nada que cambie).
+      expect(await mac.db.select(mac.db.saveSlots).get(), hasLength(2));
+      // Solo lectura: importar falla y nada se escribe ni se borra.
+      final dup = await mac.importBytes(emerald(name: 'MAY', hours: 99), fileName: 'main', origin: ImportOrigin.file);
+      expect(dup, isA<ImportFailed>());
       expect(nas.writes, writes);
-
-      // Otro dispositivo (Android por SAF con un proveedor SMB) ve lo mismo.
-      final android = ArcaRepository(db(), ArcaFolder(ResilientFolderFs(nas, backoff: const Duration(milliseconds: 1))),
-          deviceName: 'Android');
-      final ra = await android.reindex();
-      expect(ra.added, 3);
-      expect(await android.db.select(android.db.saveSlots).get(), hasLength(2));
-      // Misma copia desde los dos: no se duplica.
-      final dup = await android.importBytes(emerald(name: 'MAY', hours: 11), fileName: 'main', origin: ImportOrigin.file);
-      expect(dup, isA<ImportDuplicate>());
+      expect({for (final op in mutations.keys) op: nas.calls[op] ?? 0}, mutations);
     });
 
     test('una carpeta con otra grafía se reutiliza (SMB no distingue mayúsculas)', () async {
@@ -355,9 +355,12 @@ void main() {
     });
 
     test('el NAS se desmonta durante el uso: sin acceso y con el índice intacto', () async {
-      final nas = FakeNetworkFs();
+      final nas = FakeNetworkFs()..network = false;
+      await ArcaRepository(db(), ArcaFolder(nas), deviceName: 'Mac 2.3.1')
+          .importBytes(emerald(), fileName: 'E.sav', origin: ImportOrigin.file);
+      nas.network = true;
       final repo = ArcaRepository(db(), ArcaFolder(nas), deviceName: 'Mac');
-      await repo.importBytes(emerald(), fileName: 'E.sav', origin: ImportOrigin.file);
+      await repo.reindex();
       nas.mounted = false;
       final out = await repo.importBytes(emerald(hours: 99), fileName: 'E.sav', origin: ImportOrigin.file);
       expect(out, isA<ImportFailed>());
@@ -370,7 +373,8 @@ void main() {
     test('una carpeta con PKArkTools/ existente la reconoce y no crea otra', () async {
       // Réplica sintética de /Volumes/Juegos/Partidas con su Arca.
       final share = Directory(p.join(tmp.path, 'Partidas'))..createSync();
-      final other = ArcaRepository(db(), ArcaFolder(IoFolderFs(share, mounts: mountsFor(share))), deviceName: 'iPhone');
+      // (Creada por una versión anterior: hoy un NAS ya no puede ser el Arca.)
+      final other = ArcaRepository(db(), ArcaFolder(IoFolderFs(share, mounts: StaticMountTable(const []))), deviceName: 'iPhone');
       await other.importBytes(emerald(), fileName: 'E.sav', origin: ImportOrigin.file);
       // Sin README raíz (solo carpetas de juego con LEEME): igual se reconoce.
       File(p.join(share.path, 'PKArkTools', 'README.txt')).deleteSync();
@@ -384,8 +388,8 @@ void main() {
       expect(r.added, 1);
       expect(Directory(p.join(share.path, 'PKArkTools', 'PKArkTools')).existsSync(), isFalse);
       expect(share.listSync().map((e) => p.basename(e.path)), ['PKArkTools']);
-      // Solo se repone el README (y nada fuera de PKArkTools/).
-      expect(filesIn(share).toSet().difference(before.toSet()), {'PKArkTools/README.txt'});
+      // Solo lectura: ni siquiera se repone el README.
+      expect(filesIn(share), before);
     });
 
     test('elegir la propia carpeta PKArkTools (sin README) no anida otra', () async {

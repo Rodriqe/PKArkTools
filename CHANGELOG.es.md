@@ -9,6 +9,15 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
+## [2.3.3] — 2026-12-01
+
+### Corregido
+- **Seguridad: el Arca nunca retira archivos cuando una carpeta no se puede leer completa.** Si el listado de una carpeta sale vacío, incompleto (una subcarpeta no se pudo leer) o con archivos aún en iCloud, o si dos listados seguidos no coinciden, PKArkTools no retira ni mueve nada y conserva el índice del Arca tal cual («no lo veo» no es «no existe»).
+- **Seguridad: el Arca nunca borra tus archivos.** Lo que aparta (duplicados, copias de conflicto, saves recogidos de una carpeta de juego, una partida eliminada, un equipo renombrado o eliminado, copias del diseño anterior) se mueve a la carpeta `_cuarentena` del Arca, con una nota; la copia se comprueba por su SHA-256 y debe aparecer en un listado nuevo antes de retirar el original, y si algo falla el original se queda donde estaba. Las carpetas nunca se borran.
+- **Cambiar la carpeta del Arca solo copia.** La carpeta anterior nunca se toca: cuando hayas comprobado la nueva, puedes borrarla tú. (Antes, «Mover» retiraba las copias antiguas tras comprobarlas, y elegir otra vez el mismo Arca podía vaciarla.)
+- **Una carpeta de red (NAS) ya no puede ser el Arca.** Sigue sirviendo para importar saves. Un Arca que una versión anterior dejó en un NAS se abre en solo lectura (no se escribe, cambia, mueve ni borra nada allí) con un aviso que ofrece «Copiar a una carpeta nueva».
+- Ya no quedan atrás los archivos de comprobación `.pkarktools-acceso-*.tmp` (los antiguos de un Arca local se retiran; en un NAS ni se crean).
+
 ## [2.3.2] — 2026-12-01
 
 ### Corregido

@@ -306,12 +306,22 @@ class SafFolderFs implements FolderFs {
 
   Never _lost(PlatformException e) => throw FolderAccessLostException(e.message ?? 'Sin acceso a la carpeta');
 
+  int _lastUnreadable = 0;
+
+  @override
+  int get lastListUnreadable => _lastUnreadable;
+
   @override
   Future<List<FsEntry>> list(String dir) async {
+    _lastUnreadable = 0;
     try {
       final r = await _ch.invokeListMethod<Map<Object?, Object?>>('treeList', {'tree': tree, 'dir': dir});
+      // Una entrada `{unreadable: true}` marca una carpeta que el proveedor
+      // no pudo listar: el listado queda incompleto.
+      _lastUnreadable = (r ?? const []).where((e) => e['unreadable'] == true).length;
       return [
         for (final e in r ?? const <Map<Object?, Object?>>[])
+          if (e['unreadable'] != true)
           FsEntry(
             e['path']! as String,
             (e['size'] as num?)?.toInt() ?? 0,

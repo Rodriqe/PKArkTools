@@ -73,6 +73,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
     final errorText = _error == null
         ? null
+        : _error == networkArkError
+        ? l10n.arcaNetworkNotAllowed
         : _error!.startsWith('migration:')
             ? l10n.migrationFailures(int.parse(_error!.substring(10)))
             : l10n.folderPickFailed(_error!);

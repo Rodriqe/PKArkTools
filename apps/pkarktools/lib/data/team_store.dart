@@ -63,11 +63,13 @@ class TeamStore {
   }
 
   /// Guarda [stored] (nuevo si `path` está vacío). Si el nombre cambió, el
-  /// archivo pasa a llamarse como el equipo y el anterior se borra después
-  /// de comprobar el nuevo.
+  /// archivo pasa a llamarse como el equipo y el anterior se aparta a
+  /// `_cuarentena/` después de comprobar el nuevo (nunca se borra). Un Arca
+  /// de red es de solo lectura ([ArcaReadOnlyException]).
   Future<StoredTeam> save(ChampionsTeam team, {StoredTeam? previous}) async {
-    team.updatedAt = DateTime.now().toUtc();
     final old = previous?.path;
+    if (folder.networkReadOnly) throw ArcaReadOnlyException(folder.label);
+    team.updatedAt = DateTime.now().toUtc();
     var rel = old;
     final wanted = await _pathFor(team, current: old);
     if (old == null || _stem(old) != _stem(wanted)) rel = wanted;
@@ -77,7 +79,7 @@ class TeamStore {
     if (!_same(back, bytes)) throw StateError('El equipo no se guardó bien ($rel)');
     if (old != null && old != rel) {
       try {
-        await folder.delete(old);
+        await folder.retire(old, 'Equipo renombrado / Team renamed: $rel', subdir: ArcaLayout.retiredDir);
       } catch (_) {}
     }
     return StoredTeam(team, rel);
@@ -86,7 +88,11 @@ class TeamStore {
   /// Equipo nuevo a partir de otro (otro id, «… (copia)»).
   Future<StoredTeam> duplicate(StoredTeam s, String newName) => save(s.team.duplicate(newName));
 
-  Future<void> delete(StoredTeam s) => folder.delete(s.path);
+  /// Aparta el equipo a `_cuarentena/eliminados/` (nunca se borra). En un
+  /// Arca de red lanza [ArcaReadOnlyException].
+  Future<void> delete(StoredTeam s) async {
+    await folder.retire(s.path, 'Equipo eliminado por el usuario / Team deleted by the user', subdir: ArcaLayout.deletedDir);
+  }
 
   /// Importa un `.json` de equipo exportado en otro dispositivo: siempre
   /// como un equipo nuevo (nuevo id), sin pisar ninguno.

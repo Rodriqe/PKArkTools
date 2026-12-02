@@ -44,6 +44,13 @@ abstract final class ArcaLayout {
   /// Nunca se indexa ni se ofrece para adoptar.
   static const quarantineDir = '_cuarentena';
 
+  /// Subcarpetas de la cuarentena: lo ya guardado en el historial (saves
+  /// sueltos, bandeja, copias de conflicto), lo que el usuario eliminó y lo
+  /// que dejó atrás la migración al diseño con `historial/`.
+  static const retiredDir = 'retirados';
+  static const deletedDir = 'eliminados';
+  static const migratedDir = 'migrados';
+
   /// Datos propios de la app que no son partidas (equipos de Competitivo):
   /// nunca se indexan como saves ni cuentan como archivos sin reconocer.
   static const competitiveDir = 'Competitive';

@@ -437,7 +437,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteBody.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{Se borrará su copia guardada.} other{Se borrarán sus {count} copias guardadas.}} Los archivos originales no se tocan.'**
+  /// **'{count, plural, =1{Su copia guardada se moverá a la carpeta _cuarentena del Arca.} other{Sus {count} copias guardadas se moverán a la carpeta _cuarentena del Arca.}} No se borra nada.'**
   String deleteBody(int count);
 
   /// No description provided for @delete.
@@ -2555,26 +2555,50 @@ abstract class AppLocalizations {
   /// No description provided for @folderChangeTitle.
   ///
   /// In es, this message translates to:
-  /// **'¿Mover o copiar el Arca?'**
+  /// **'¿Copiar el Arca a esta carpeta?'**
   String get folderChangeTitle;
 
   /// No description provided for @folderChangeBody.
   ///
   /// In es, this message translates to:
-  /// **'Las copias se escribirán en la carpeta nueva y se comprobará cada una por su SHA-256. Al mover, la carpeta anterior solo se vacía de las copias ya verificadas.'**
+  /// **'Las copias se copiarán a la carpeta nueva y se comprobará cada una por su SHA-256. La carpeta anterior nunca se toca: cuando hayas comprobado la nueva, puedes borrarla tú.'**
   String get folderChangeBody;
-
-  /// No description provided for @folderMove.
-  ///
-  /// In es, this message translates to:
-  /// **'Mover'**
-  String get folderMove;
 
   /// No description provided for @folderCopy.
   ///
   /// In es, this message translates to:
-  /// **'Copiar y conservar la anterior'**
+  /// **'Copiar'**
   String get folderCopy;
+
+  /// No description provided for @folderOldKept.
+  ///
+  /// In es, this message translates to:
+  /// **'La carpeta anterior se ha quedado tal cual.'**
+  String get folderOldKept;
+
+  /// No description provided for @arcaNetworkReadOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta Arca está en una carpeta de red (NAS) y es de solo lectura: PKArkTools nunca escribe, cambia, mueve ni borra nada allí.'**
+  String get arcaNetworkReadOnly;
+
+  /// No description provided for @arcaNetworkNotAllowed.
+  ///
+  /// In es, this message translates to:
+  /// **'Las carpetas de red (NAS) sirven para importar saves, pero no como Arca. Elige iCloud Drive, una carpeta local o una carpeta sincronizada en la nube.'**
+  String get arcaNetworkNotAllowed;
+
+  /// No description provided for @networkArkReadOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta Arca está en una carpeta de red (NAS). Una carpeta de red ya no puede ser el Arca: se abre en solo lectura y no se escribe nada en ella. Cópiala a una carpeta nueva (iCloud Drive, una carpeta local o una carpeta sincronizada en la nube); el NAS no se toca.'**
+  String get networkArkReadOnly;
+
+  /// No description provided for @networkArkCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar a una carpeta nueva'**
+  String get networkArkCopy;
 
   /// No description provided for @folderChangeDone.
   ///

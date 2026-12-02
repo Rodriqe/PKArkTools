@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pkcore/pkcore.dart';
 
 import '../../data/db/arca_database.dart';
+import '../../data/folder/arca_folder.dart' show ArcaReadOnlyException;
 import '../../data/folder/arca_layout.dart';
 import '../../editing/draft.dart';
 import '../../providers.dart';
@@ -214,8 +215,21 @@ class _SaveDetailScreenState extends ConsumerState<SaveDetailScreen> {
       destructive: true,
     );
     if (!ok || !context.mounted) return;
+    final repo = ref.read(arcaRepositoryProvider);
+    if (repo.hasFolder && repo.folder.networkReadOnly) {
+      // Un Arca en un NAS nunca se modifica desde la app.
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.arcaNetworkReadOnly)));
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
     context.go('/arca');
-    await ref.read(arcaRepositoryProvider).deleteSlot(widget.slotId);
+    try {
+      await repo.deleteSlot(widget.slotId);
+    } on ArcaReadOnlyException {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.arcaNetworkReadOnly)));
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text('$e')));
+    }
   }
 }
 

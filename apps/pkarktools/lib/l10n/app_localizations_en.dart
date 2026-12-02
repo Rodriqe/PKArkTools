@@ -261,10 +261,12 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Its $count stored copies will be deleted.',
-      one: 'Its stored copy will be deleted.',
+      other:
+          'Its $count stored copies will be moved to the _cuarentena folder of the Ark.',
+      one:
+          'Its stored copy will be moved to the _cuarentena folder of the Ark.',
     );
-    return '$_temp0 Original files are untouched.';
+    return '$_temp0 Nothing is deleted.';
   }
 
   @override
@@ -1507,17 +1509,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get folderChange => 'Change folder…';
 
   @override
-  String get folderChangeTitle => 'Move or copy the Ark?';
+  String get folderChangeTitle => 'Copy the Ark to this folder?';
 
   @override
   String get folderChangeBody =>
-      'Backups will be written to the new folder and each one checked by its SHA-256. When moving, only verified backups are removed from the previous folder.';
+      'Backups will be copied to the new folder and each one checked by its SHA-256. The previous folder is never changed: once you have checked the new one, you can delete it yourself.';
 
   @override
-  String get folderMove => 'Move';
+  String get folderCopy => 'Copy';
 
   @override
-  String get folderCopy => 'Copy and keep the old one';
+  String get folderOldKept => 'The previous folder was left untouched.';
+
+  @override
+  String get arcaNetworkReadOnly =>
+      'This Ark is on a network folder (NAS) and is read-only: PKArkTools never writes, changes, moves or deletes anything there.';
+
+  @override
+  String get arcaNetworkNotAllowed =>
+      'Network folders (NAS) can be used to import saves, but not as the Ark. Choose iCloud Drive, a local folder or a synced cloud folder.';
+
+  @override
+  String get networkArkReadOnly =>
+      'This Ark is on a network folder (NAS). Network folders can no longer be the Ark: it is open read-only and nothing is written to it. Copy it to a new folder (iCloud Drive, a local folder or a synced cloud folder); the NAS is left untouched.';
+
+  @override
+  String get networkArkCopy => 'Copy to a new folder';
 
   @override
   String folderChangeDone(int copied, int skipped) {

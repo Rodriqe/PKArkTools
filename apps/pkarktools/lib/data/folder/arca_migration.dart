@@ -108,22 +108,24 @@ abstract final class ArcaMigration {
         ),
       );
 
-  /// Copia todas las copias gestionadas de [from] a [to] y, si [move], borra
-  /// del origen solo las que se verificaron en el destino. Las copias dañadas
-  /// del origen se informan y nunca se borran.
+  /// Copia todas las copias gestionadas de [from] a [to], verificando cada
+  /// una por su SHA-256. **Nunca toca el origen**: cambiar de carpeta solo
+  /// copia, y el usuario borra la carpeta anterior a mano cuando haya
+  /// comprobado la nueva (una relectura en un proveedor de red o de la nube
+  /// puede salir de una caché local que aún no se ha guardado). Un listado
+  /// del origen vacío o incompleto se informa como fallo.
   static Future<MigrationResult> copyFolder({
     required ArcaFolder from,
     required ArcaFolder to,
-    bool move = false,
     MigrationProgress? onProgress,
   }) async {
     final result = MigrationResult();
     final listing = await from.listing();
+    if (!listing.complete) {
+      result.failures.add('${from.label}: la carpeta no se pudo leer completa / the folder could not be read completely');
+    }
     final pairs = listing.pairs.keys.toList()..sort();
     await to.ensureReadme();
-    final verified = <String>[];
-    final movedShas = <String>{};
-    // Archivos principales (derivados) de las copias del origen.
     final mains = <String>{};
     var done = 0;
     onProgress?.call(0, pairs.length);
@@ -137,8 +139,6 @@ abstract final class ArcaMigration {
         final destRel = await to.writeSnapshot(bytes, meta);
         await _verify(to, destRel, meta.sha256);
         existed ? result.skipped++ : result.copied++;
-        verified.add(rel);
-        movedShas.add(meta.sha256);
       } catch (e) {
         result.failures.add('$rel: $e');
       }
@@ -150,30 +150,12 @@ abstract final class ArcaMigration {
       try {
         final bytes = await from.read(rel);
         if (!await to.exists(rel)) await to.writeNew(rel, bytes);
-        if (move && ArcaFolder.sha256Of(await to.read(rel)) == ArcaFolder.sha256Of(bytes)) await from.delete(rel);
       } catch (e) {
         result.failures.add('$rel: $e');
       }
     }
     result.leftBehind =
         listing.loose.where((e) => !mains.contains(e.path)).length + listing.missingSidecar.length + listing.missingSave.length;
-    if (move) {
-      for (final rel in verified) {
-        await from.delete(ArcaLayout.sidecarFor(rel));
-        await from.delete(rel);
-      }
-      // Los principales derivados de lo movido se retiran también (el destino
-      // los regenera); uno cambiado a mano se queda.
-      final remaining = {for (final r in pairs) if (!verified.contains(r)) ArcaLayout.ownerDirOf(r)};
-      for (final path in mains) {
-        final dir = ArcaLayout.ownerDirOf(path);
-        if (remaining.contains(dir)) continue;
-        try {
-          if (await from.exists(path) && movedShas.contains(ArcaFolder.sha256Of(await from.read(path)))) await from.delete(path);
-          await from.delete(ArcaLayout.latestPath(dir));
-        } catch (_) {}
-      }
-    }
     return result;
   }
 
@@ -187,7 +169,9 @@ abstract final class ArcaMigration {
   ///
   /// Para cada copia: comprueba su SHA-256, la escribe en `historial/` (sin
   /// sobrescribir nunca), relee y verifica save y `.json`, avisa con
-  /// [onMoved] y solo entonces borra el original (primero el `.json`).
+  /// [onMoved] y solo entonces aparta el original a `_cuarentena/migrados/`
+  /// (primero el `.json`; nunca se borra). Solo se llama con la carpeta
+  /// listada bien dos veces y nunca en un NAS.
   /// Es idempotente: si se corta a mitad, la siguiente ejecución reconoce lo
   /// ya copiado por su hash y termina el trabajo sin duplicar ni perder nada.
   static Future<MigrationResult> toHistoryLayout(
@@ -229,8 +213,8 @@ abstract final class ArcaMigration {
           throw StateError('el .json de $dest no corresponde a la copia');
         }
         await onMoved?.call(rel, dest);
-        await folder.delete(ArcaLayout.sidecarFor(rel));
-        await folder.delete(rel);
+        await folder.retire(ArcaLayout.sidecarFor(rel), _migrated, subdir: ArcaLayout.migratedDir);
+        await folder.retire(rel, _migrated, subdir: ArcaLayout.migratedDir);
         existed ? result.skipped++ : result.copied++;
       } catch (e) {
         result.failures.add('$rel: $e');
@@ -248,7 +232,7 @@ abstract final class ArcaMigration {
           if (ArcaFolder.sha256Of(bytes) == meta.sha256) {
             await folder.readVerified(dest, meta.sha256);
             await onMoved?.call(e.path, dest);
-            await folder.delete(e.path);
+            await folder.retire(e.path, _migrated, subdir: ArcaLayout.migratedDir);
             result.skipped++;
           }
         }
@@ -259,6 +243,8 @@ abstract final class ArcaMigration {
     }
     return result;
   }
+
+  static const _migrated = 'Copiado a historial/ / Copied to historial/';
 
   static Future<void> _verify(ArcaFolder dest, String rel, String sha) async {
     await dest.readVerified(rel, sha);

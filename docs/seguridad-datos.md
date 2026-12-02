@@ -15,18 +15,23 @@
    se conserva hasta que lo guardes como copia nueva).
    Nada se sobrescribe: si el nombre está ocupado por otro contenido se añade
    un sufijo. Editar y guardar crea otra copia; la anterior queda en el
-   historial. Lo único que borra copias es **Eliminar del Arca**, siempre con
-   confirmación explícita (primero el `.json` y luego el save, para que otro
-   dispositivo nunca indexe una copia a medias).
+   historial. **Nada se borra nunca**: lo que el Arca aparta (duplicados,
+   copias de conflicto, la bandeja, **Eliminar del Arca**) se mueve a
+   `_cuarentena/` con una nota, comprobando la copia por SHA-256 y en un
+   listado nuevo antes de retirar el original; si algo falla, el original se
+   queda. Ningún paso que aparte algo se hace con un listado vacío, incompleto
+   (subcarpetas ilegibles, archivos aún en iCloud) o que cambie entre dos
+   lecturas, y nunca se borra una carpeta. Una carpeta de red (NAS) no puede
+   ser el Arca; una antigua en un NAS se abre en solo lectura.
 3. **Escritura atómica.** Cada archivo se escribe en un temporal oculto
    (`.…tmp`) y se renombra; el `.json` se escribe después del save. Una copia a
    medias nunca parece completa.
 4. **Integridad comprobada.** El `.json` guarda el SHA-256 completo y se
-   comprueba cada vez que se lee la copia. Mover o copiar el Arca, migrar la
-   versión antigua, pasar al diseño con `historial/`, recoger la bandeja de
-   entrada, adoptar saves sueltos y restaurar un zip verifican el
-   SHA-256 en el destino antes de dar nada por hecho (y, al mover, antes de
-   retirar el origen).
+   comprueba cada vez que se lee la copia. Copiar el Arca a otra carpeta (la
+   anterior nunca se toca), migrar la versión antigua, pasar al diseño con
+   `historial/`, recoger la bandeja de entrada, adoptar saves sueltos y
+   restaurar un zip verifican el SHA-256 en el destino antes de dar nada por
+   hecho.
 5. **Verificación post-exportación.** Al exportar o guardar en el Arca, el
    archivo generado se relee con el mismo lector, se recalculan sus checksums y
    se compara con el borrador: entrenador, equipo, cajas, inventario, Pokédex y

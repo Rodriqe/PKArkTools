@@ -161,14 +161,16 @@ PKArkTools/_cuarentena/     ← lo que «Arreglar» no pudo reparar, con una not
   nada. Las «copias en conflicto» del archivo (`main (1)`, `conflicted copy`,
   `.icloud`) se retiran solas si su contenido está en el historial; si no, se
   ofrecen para adoptar.
-* **En un NAS (SMB/AFP/NFS/WebDAV).** Funciona igual: la app detecta que la
-  carpeta está en red (Ajustes muestra «Carpeta de red (NAS)» con el nombre del
-  NAS y del recurso), revisa la carpeta cada minuto mientras está en primer
-  plano, reintenta los cortes breves, ignora los archivos del sistema del NAS
-  (`._*`, `.DS_Store`, `@eaDir`, `#recycle`, `.snapshot`, `$RECYCLE.BIN`,
-  `Thumbs.db`) y nunca escribe si el recurso no está montado. Mac y Android
-  (con un proveedor SMB) pueden usar la misma carpeta con las mismas reglas.
-  Ver [Primeros pasos › En un NAS](primeros-pasos.md#en-un-nas-carpeta-de-red).
+* **En un NAS (SMB/AFP/NFS/WebDAV).** Una carpeta de red no puede ser el
+  Arca (sí sirve para importar saves). Un Arca que una versión anterior dejó en
+  un NAS se abre en solo lectura, con un aviso para copiarla a una carpeta
+  nueva sin tocar el NAS. Ver
+  [Primeros pasos › En un NAS](primeros-pasos.md#en-un-nas-carpeta-de-red).
+* **Nada se borra.** Lo que el Arca aparta (duplicados, copias de conflicto,
+  saves recogidos de la bandeja, una partida eliminada) va a la carpeta
+  `_cuarentena/` con una nota, y solo con la carpeta listada bien dos veces:
+  si un listado sale vacío, incompleto o con archivos aún en iCloud, no se
+  retira nada.
 
 ## Bandeja de entrada
 

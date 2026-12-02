@@ -240,6 +240,8 @@ void main() {
       expect(snaps.every((s) => ArcaLayout.inHistory(s.relPath!)), isTrue);
       // Mismos bytes en historial/, nada suelto y principales generados.
       for (final MapEntry(:key, :value) in fs.files.entries) {
+        // Los originales del diseño anterior se apartan a la cuarentena.
+        if (key.startsWith('PKArkTools/_cuarentena/')) continue;
         if (key.contains('/historial/')) expect(sha(value.$1), hashes[key.split('/').last], reason: key);
         expect(ArcaLayout.managedSave.hasMatch(key.split('/').last) && !key.contains('/historial/'), isFalse, reason: key);
       }
@@ -281,7 +283,9 @@ void main() {
         expect(r.issues, isEmpty, reason: 'corte $cut: ${r.issues}');
         expect({for (final e in fs.files.entries) if (e.key.contains('/historial/')) e.key: sha(e.value.$1)}, expected,
             reason: 'corte $cut');
-        expect(fs.files.keys.where((k) => ArcaLayout.managedSave.hasMatch(k.split('/').last) && !k.contains('/historial/')),
+        expect(
+            fs.files.keys.where((k) =>
+                ArcaLayout.managedSave.hasMatch(k.split('/').last) && !k.contains('/historial/') && !k.contains('/_cuarentena/')),
             isEmpty);
         expect((await b.allSlots()).single.$2, hasLength(2));
         expect(fs.files[mayMain]!.$1, emerald(hours: 60));
@@ -321,7 +325,7 @@ void main() {
       expect(r.historyMigration!.copied, 2);
       expect((await b.allSlots()).single.$2, hasLength(2));
       expect(fs.files[mayMain]!.$1, emerald(hours: 60));
-      final sidecars = fs.files.entries.where((e) => e.key.endsWith('.sav.json'));
+      final sidecars = fs.files.entries.where((e) => e.key.endsWith('.sav.json') && !e.key.contains('/_cuarentena/'));
       expect(sidecars, hasLength(2));
       for (final e in sidecars) {
         expect(e.key, contains('/historial/'));
@@ -359,10 +363,17 @@ void main() {
       await fs.writeNew("$mayDir/Pokémon Esmeralda (Ana's conflicted copy).sav", stranger);
       await fs.writeNew('$mayDir/.Pokémon Esmeralda.sav.icloud', Uint8List(10));
       await fs.writeNew('$mayDir/ultima (1).json', Uint8List.fromList(utf8.encode('{}')));
+      // Con un archivo aún sin descargar (listado incompleto) no se retira nada.
+      final pending = await repo.reindex();
+      expect(pending.conflictsCleaned, 0);
+      expect(fs.files.containsKey('$mayDir/Pokémon Esmeralda (1).sav'), isTrue);
+      fs.files.remove('$mayDir/.Pokémon Esmeralda.sav.icloud');
       final r = await repo.reindex();
       expect(r.conflictsCleaned, 2);
       expect(fs.files.containsKey('$mayDir/Pokémon Esmeralda (1).sav'), isFalse);
       expect(fs.files.containsKey('$mayDir/Pokémon Esmeralda 2.sav'), isFalse);
+      // Apartadas a la cuarentena, nunca borradas.
+      expect(fs.files.keys.where((k) => k.startsWith('PKArkTools/_cuarentena/retirados/') && k.endsWith('.sav')), hasLength(2));
       expect(r.loose.single.path, "$mayDir/Pokémon Esmeralda (Ana's conflicted copy).sav".substring('PKArkTools/'.length));
       expect(fs.files[mayMain]!.$1, v1);
       // Adoptarla la pasa al historial antes de retirarla: nada se pierde.

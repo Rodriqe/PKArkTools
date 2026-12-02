@@ -9,6 +9,15 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
+## [2.3.3] — 2026-12-01
+
+### Fixed
+- **Safety: the Ark never removes files when a folder can't be read completely.** If a folder listing comes back empty, partial (a subfolder could not be read) or with files still in iCloud, or if two listings in a row don't match, PKArkTools removes and moves nothing, and keeps the Ark's index as it was ("I can't see it" is not "it doesn't exist").
+- **Safety: the Ark never deletes your files.** Anything it sets aside (duplicates, conflict copies, saves picked up from a game folder, a deleted game, a renamed or deleted team, old-layout copies) is moved to the Ark's `_cuarentena` folder, with a note; the copy is checked by its SHA-256 and must show up in a fresh listing before the original is removed, and if anything fails the original stays where it was. Folders are never deleted.
+- **Changing the Ark folder only copies.** The previous folder is never changed: once you have checked the new one, you can delete it yourself. (Before, "Move" removed the old copies after checking them, and picking the same Ark again could empty it.)
+- **Network folders (NAS) can no longer be the Ark.** They can still be used to import saves. An Ark that an earlier version put on a NAS opens read-only (nothing is written, changed, moved or deleted there) with a notice offering "Copy to a new folder".
+- The `.pkarktools-acceso-*.tmp` check files are no longer left behind (old ones in a local Ark are removed; on a NAS none are created).
+
 ## [2.3.2] — 2026-12-01
 
 ### Fixed
