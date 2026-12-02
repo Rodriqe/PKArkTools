@@ -1,6 +1,6 @@
 // GENERADO por tool/gen_champions_data.py — no editar a mano.
 // Fuentes: las oficiales de Pokémon Champions (regulación, fechas y lista)
-// y Pokémon Showdown (MIT; Flat Rules y Megas), commit c7fa6f16503de510c319239b5b2d29d4f7abd8c4.
+// y Pokémon Showdown (MIT; Flat Rules y Megas), commit 0be6e147c741c0b09d5b00a8c4b944694273afd1.
 // Es la misma información que data/champions/champions.json: la copia que
 // lleva la app para cuando no puede descargar la última.
 // ignore_for_file: lines_longer_than_80_chars
@@ -8,34 +8,21 @@
 const kChampionsBuiltinJson = r'''
 {
  "schemaVersion": 1,
- "generatedAt": "2026-11-25T17:07:00Z",
+ "generatedAt": "2026-12-02T13:15:58Z",
  "source": {
   "name": "Pokémon Showdown",
   "repo": "smogon/pokemon-showdown",
   "url": "https://github.com/smogon/pokemon-showdown/blob/master/data/mods/champions/formats-data.ts",
-  "commit": "c7fa6f16503de510c319239b5b2d29d4f7abd8c4",
-  "date": "2026-11-25"
+  "commit": "0be6e147c741c0b09d5b00a8c4b944694273afd1",
+  "date": "2026-12-02"
  },
  "official": {
   "name": "Pokémon Champions (news and Eligible Pokémon)",
   "feed": "https://champions-news.pokemon-home.com/en/json/list.json",
-  "regulationPage": "https://champions-news.pokemon-home.com/en/page/816.html",
-  "eligibleUrl": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs178713870219xeaaio/en/pokemon.html"
+  "regulationPage": "https://champions-news.pokemon-home.com/en/page/878.html",
+  "eligibleUrl": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/en/pokemon.html"
  },
  "regulation": {
-  "code": "M-C",
-  "name": "VGC 2026 Reg M-C",
-  "from": "2026-09-09",
-  "until": "2026-12-02",
-  "datesSource": "https://champions-news.pokemon-home.com/en/page/816.html",
-  "datesConfirmed": true,
-  "officialName": "Regulation Set M-C",
-  "startsAt": "2026-09-09T02:00:00Z",
-  "endsAt": "2026-12-02T01:59:00Z",
-  "eligibleUrl": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs178713870219xeaaio/en/pokemon.html",
-  "allowedSource": "official"
- },
- "nextRegulation": {
   "code": "M-D",
   "name": "VGC 2026 Reg M-D",
   "from": "2026-12-02",
@@ -45,17 +32,11 @@ const kChampionsBuiltinJson = r'''
   "officialName": "Regulation Set M-D",
   "startsAt": "2026-12-02T02:00:00Z",
   "endsAt": "2027-03-03T01:59:00Z",
-  "eligibleUrl": null,
-  "allowedPublished": false
+  "eligibleUrl": "https://web-view.app.pokemonchampions.jp/battle/pages/events/rs179440087330payxlf/en/pokemon.html",
+  "allowedSource": "official"
  },
+ "nextRegulation": null,
  "regulations": [
-  {
-   "code": "M-C",
-   "from": "2026-09-09",
-   "until": "2026-12-02",
-   "source": "https://champions-news.pokemon-home.com/en/page/816.html",
-   "confirmed": true
-  },
   {
    "code": "M-D",
    "from": "2026-12-02",
@@ -163,15 +144,25 @@ const kChampionsBuiltinJson = r'''
   "sharpedo",
   "camerupt",
   "torkoal",
+  "grumpig",
+  "flygon",
   "altaria",
+  "zangoose",
+  "seviper",
   "milotic",
   "castform",
+  "kecleon",
   "banette",
   "chimecho",
   "absol",
   "glalie",
   "salamence",
   "metagross",
+  "regirock",
+  "regice",
+  "registeel",
+  "latias",
+  "latios",
   "torterra",
   "infernape",
   "empoleon",
@@ -193,6 +184,7 @@ const kChampionsBuiltinJson = r'''
   "glaceon",
   "gliscor",
   "mamoswine",
+  "porygonz",
   "gallade",
   "froslass",
   "rotom",
@@ -201,6 +193,8 @@ const kChampionsBuiltinJson = r'''
   "rotomfrost",
   "rotomfan",
   "rotommow",
+  "heatran",
+  "regigigas",
   "serperior",
   "emboar",
   "samurott",
@@ -228,14 +222,19 @@ const kChampionsBuiltinJson = r'''
   "eelektross",
   "chandelure",
   "beartic",
+  "cryogonal",
   "stunfisk",
   "stunfiskgalar",
   "golurk",
   "hydreigon",
   "volcarona",
+  "cobalion",
+  "terrakion",
+  "virizion",
   "chesnaught",
   "delphox",
   "greninja",
+  "greninjabond",
   "diggersby",
   "talonflame",
   "vivillon",
@@ -316,6 +315,8 @@ const kChampionsBuiltinJson = r'''
   "indeedeef",
   "morpeko",
   "dragapult",
+  "regieleki",
+  "regidrago",
   "wyrdeer",
   "kleavor",
   "basculegion",
@@ -337,6 +338,7 @@ const kChampionsBuiltinJson = r'''
   "ceruledge",
   "bellibolt",
   "mabosstiff",
+  "grafaiai",
   "scovillain",
   "espathra",
   "tinkaton",
@@ -344,6 +346,11 @@ const kChampionsBuiltinJson = r'''
   "orthworm",
   "glimmora",
   "houndstone",
+  "flamigo",
+  "dondozo",
+  "tatsugiri",
+  "tatsugiridroopy",
+  "tatsugiristretchy",
   "annihilape",
   "farigiraf",
   "kingambit",
@@ -403,6 +410,8 @@ const kChampionsBuiltinJson = r'''
   "froslassmega",
   "salamencemega",
   "metagrossmega",
+  "latiasmega",
+  "latiosmega",
   "staraptormega",
   "lopunnymega",
   "garchompmega",
@@ -410,6 +419,7 @@ const kChampionsBuiltinJson = r'''
   "lucariomega",
   "lucariomegaz",
   "abomasnowmega",
+  "heatranmega",
   "emboarmega",
   "excadrillmega",
   "audinomega",
@@ -435,6 +445,9 @@ const kChampionsBuiltinJson = r'''
   "falinksmega",
   "scovillainmega",
   "baxcaliburmega",
+  "tatsugiricurlymega",
+  "tatsugiridroopymega",
+  "tatsugiristretchymega",
   "glimmoramega"
  ],
  "banned": [

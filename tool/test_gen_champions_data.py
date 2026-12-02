@@ -154,8 +154,21 @@ class OfficialParsers(unittest.TestCase):
         self.assertEqual(m(666, 18, 'Vivillon'), ['vivillon'])
         self.assertEqual(m(925, 1, 'Maushold'), ['maushold'])
         self.assertEqual(m(931, 2, 'Squawkabilly'), ['squawkabilly', 'squawkabillyblue', 'squawkabillyyellow', 'squawkabillywhite'])
+        self.assertEqual(m(658, 1, 'Greninja (Battle Bond)'), ['greninjabond'])
+        self.assertEqual(m(978, 0, 'Tatsugiri (Curly Form)'), ['tatsugiri'])
+        self.assertEqual(m(978, 1, 'Tatsugiri (Droopy Form)'), ['tatsugiridroopy'])
+        self.assertEqual(m(978, 2, 'Tatsugiri (Stretchy Form)'), ['tatsugiristretchy'])
         with self.assertRaises(off.OfficialError):
             m(1017, 1, 'Ogerpon (Wellspring Mask)')
+
+    def test_md_list_maps_entirely(self):
+        """La lista oficial real de M-D (2026-12-02): ninguna forma sin mapear."""
+        entries = off.parse_pokemons((FIX / 'pokemon_878.html').read_text(encoding='utf-8'))
+        self.assertEqual(len(entries), 288)
+        ids = off.allowed_ids(entries)
+        self.assertEqual(len(ids), 290)
+        for sid in ('greninjabond', 'tatsugiri', 'tatsugiridroopy', 'tatsugiristretchy', 'meowsticf'):
+            self.assertIn(sid, ids)
 
     def test_mc_list_against_showdown_list_of_2_0(self):
         """La lista oficial de M-C frente a la de Showdown que llevaba la 2.0:
@@ -257,6 +270,24 @@ class Build(unittest.TestCase):
         self.assertIsNone(d['nextRegulation'])
         self.assertEqual([x['code'] for x in d['regulations']], ['M-D'])
         self.assertTrue(any('no está publicada' in w for w in warnings))
+
+    def test_md_published_list(self):
+        """M-D con su lista oficial real: Greninja Vínculo y Tatsugiri por forma;
+        la «Mega Tatsugiri» de la noticia no añade un id que Showdown no tiene."""
+        shutil.copy(FIX / 'page_878_published.html', self.off / 'page_878.html')
+        sd = ['tatsugiri', 'tatsugiricurlymega', 'tatsugiridroopymega', 'tatsugiristretchymega']
+        self.write(formats(NATDEX, REG_MC, REG_MD), species([i for i in official_ids() if i != 'meowsticf'] + sd))
+        d, _ = gen.build(self.off, self.showdown(), None, at('2026-12-02T03:00:00Z'), 'x')
+        gen.validate(d)
+        r = d['regulation']
+        self.assertEqual((r['code'], r['allowedSource'], r['startsAt'], r['endsAt']),
+                         ('M-D', 'official', '2026-12-02T02:00:00Z', '2027-03-03T01:59:00Z'))
+        self.assertIsNone(d['nextRegulation'])
+        self.assertEqual(len(d['allowed']), 290)
+        for sid in ('greninjabond', 'tatsugiridroopy', 'tatsugiristretchy'):
+            self.assertIn(sid, d['allowed'])
+        self.assertNotIn('tatsugirimega', d['megas'])
+        self.assertIn('tatsugiridroopymega', d['megas'])
 
     def test_official_list_of_next_when_published(self):
         page = (self.off / 'page_878.html').read_text(encoding='utf-8')

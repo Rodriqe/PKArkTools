@@ -103,6 +103,12 @@ Maushold); excepciones: Floette (solo la de la Flor Eterna) y Squawkabilly
 (los cuatro plumajes). Una etiqueta desconocida es un error: se añade a
 `FORM_LABELS` y se vuelve a generar.
 
+**M-D**: 290 ids. Formas nuevas respecto a M-C: **Greninja (Battle Bond)**
+(forma 1 de la 658, la que PKHeX llama «Ash»; en Showdown `greninjabond`) y
+**Tatsugiri** (`Droopy Form` → `droopy`, `Stretchy Form` → `stretchy`). La
+noticia anuncia «Mega Tatsugiri» sin forma: no se añade un id propio, ya que
+Showdown tiene las tres Megas por forma.
+
 **M-C, oficial frente a Showdown**: 264 ids frente a 267. La oficial incluye
 **Meowstic hembra** (Showdown no la tiene en el mod, así que la 2.0 la daba
 por «forma no permitida»); Showdown incluye **Castform Sol/Lluvia/Nieve y

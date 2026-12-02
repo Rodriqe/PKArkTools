@@ -261,6 +261,11 @@ def build(official: Path, showdown, prev, now: dt.datetime, generated_at: str):
         warnings.append('Showdown no disponible: Flat Rules, Megas y fuente del último JSON')
     megas = list(base['megas'])
     for m in cur['newMegas']:
+        # «Mega Tatsugiri» en la noticia cubre las Megas por forma que Showdown
+        # ya tiene (tatsugiricurlymega, ...): no se añade un id que no existe.
+        stem = m[:-4] if m.endswith('mega') else None
+        if stem and any(x.startswith(stem) and x.endswith('mega') and x != m for x in megas):
+            continue
         if m not in megas:
             megas.append(m)
             if sd_same:

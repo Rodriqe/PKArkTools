@@ -379,7 +379,11 @@ abstract final class Showdown {
   /// Forma de [species] cuyo nombre encaja con [suffix]. El segundo valor es
   /// `true` si el sufijo es «-F» en una especie sin formas por género.
   static (int, bool)? _resolveForm(int species, String suffix, GameVersion game) {
-    final s = _formAliases[norm(suffix)] ?? norm(suffix);
+    var s = _formAliases[norm(suffix)] ?? norm(suffix);
+    // Greninja de Vínculo (Showdown «greninjabond», «Greninja (Battle Bond)» en
+    // la lista oficial de Champions): es la forma 1 de la 658, la que PKHeX
+    // llama «Ash».
+    if (species == 658 && s == 'bond') s = 'ash';
     var names = SpeciesForms.formNames(species, game, DataLanguage.en);
     if (names.isEmpty) {
       final g = SpeciesForms.resolveGame(species, 1, game);

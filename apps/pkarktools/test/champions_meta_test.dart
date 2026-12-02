@@ -12,10 +12,12 @@ import 'package:pkarktools/data/folder/folder_fs.dart';
 import 'package:pkarktools/data/team_store.dart';
 import 'package:pkarktools/data/update/app_update.dart' show MemoryUpdateStore;
 import 'package:pkarktools/data/update/champions_meta.dart';
+import 'package:pkarktools/data/update/champions_update.dart';
 import 'package:pkarktools/l10n/app_localizations.dart';
 import 'package:pkarktools/theme/app_theme.dart';
 import 'package:pkarktools/ui/common/species_avatar.dart';
 import 'package:pkarktools/ui/competitive/top_screen.dart';
+import 'package:pkcore/pkcore.dart' show ChampionsData, ChampionsFormat;
 
 import 'arca_folder_test.dart' show memoryDb;
 import 'arca_screen_test.dart' show settle;
@@ -57,7 +59,44 @@ String tournamentSample({String format = 'M-C'}) {
   return jsonEncode(j);
 }
 
+/// Los datos de ejemplo son de M-C: se fija esa regulación como vigente (la
+/// integrada cambia con cada regulación nueva).
+ChampionsData useMcRegulation() {
+  final j = jsonDecode(ChampionsData.builtinJson) as Map<String, Object?>;
+  final reg = j['regulation']! as Map<String, Object?>;
+  j['regulation'] = {
+    ...reg,
+    'code': 'M-C',
+    'name': 'VGC 2026 Reg M-C',
+    'from': '2026-09-09',
+    'until': '2026-12-02',
+    'startsAt': '2026-09-09T02:00:00Z',
+    'endsAt': '2026-12-02T01:59:00Z',
+  };
+  j['regulations'] = [
+    {
+      'code': 'M-C',
+      'from': '2026-09-09',
+      'until': '2026-12-02',
+      'source': reg['datesSource'],
+      'confirmed': true,
+    },
+  ];
+  final d = ChampionsData.parse(jsonEncode(j));
+  ChampionsFormat.use(d);
+  return d;
+}
+
+/// El controlador de datos del formato aplicaría la regulación integrada (M-D).
+class _McData extends ChampionsDataController {
+  @override
+  Future<ChampionsStatus> build() async =>
+      ChampionsStatus(data: useMcRegulation(), origin: ChampionsOrigin.builtin);
+}
+
 void main() {
+  setUp(() => useMcRegulation());
+  tearDownAll(ChampionsFormat.reset);
   group('datos', () {
     test('esquema: Top de uso, equipos y torneos', () {
       final m = ChampionsMeta.parse(sample());
@@ -234,6 +273,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           arcaRepositoryProvider.overrideWithValue(repo),
+          championsDataProvider.overrideWith(_McData.new),
           championsMetaUpdaterProvider.overrideWithValue(
             ChampionsMetaUpdater(
               store: store,

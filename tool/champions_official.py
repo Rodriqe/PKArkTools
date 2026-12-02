@@ -200,6 +200,11 @@ FORM_LABELS = {
     'Midnight Form': 'midnight',
     'Dusk Form': 'dusk',
     'Low Key Form': 'lowkey',
+    # Greninja de Vínculo (Battle Bond): especie base 658 con la habilidad
+    # Vínculo Batalla; Showdown la lista aparte (greninjabond).
+    'Battle Bond': 'bond',
+    'Droopy Form': 'droopy',
+    'Stretchy Form': 'stretchy',
 }
 
 # Formas sin etiqueta y distintas de 000: la lista oficial pone un solo icono

@@ -424,6 +424,16 @@ Bashful Nature
       expect(ChampionsFormat.check(sq, GameVersion.scarletViolet).eligible, isTrue);
     });
 
+    test('M-D: Greninja Vínculo (forma 1) y Tatsugiri por forma son elegibles', () {
+      expect(Showdown.resolveId('greninjabond', GameVersion.scarletViolet), (658, 1));
+      expect(Showdown.resolveId('tatsugiridroopy', GameVersion.scarletViolet), (978, 1));
+      expect(Showdown.resolveId('tatsugiristretchy', GameVersion.scarletViolet), (978, 2));
+      for (final k in [(658, 0), (658, 1), (978, 0), (978, 1), (978, 2)]) {
+        expect(ChampionsFormat.isAllowed(k.$1, k.$2), isTrue, reason: '$k');
+        expect(ChampionsDex.byKey(k.$1, k.$2), isNotNull, reason: '$k');
+      }
+    });
+
     test('cláusulas del equipo', () {
       final team = [mon('Garchomp @ Life Orb'), mon('Garchomp @ Leftovers'), mon('Rotom-Wash @ Life Orb')];
       final issues = {for (final i in ChampionsFormat.teamIssues(team, GameVersion.scarletViolet)) i.$1};
@@ -447,32 +457,42 @@ Bashful Nature
       expect(ChampionsData.builtinJson.trim(), file.trim());
       final d = ChampionsData.builtin;
       expect(d.schemaVersion, ChampionsData.supportedSchemaVersion);
-      expect(d.regulation.code, 'M-C');
-      expect(d.regulation.name, 'VGC 2026 Reg M-C');
-      expect(d.regulation.until, DateTime(2026, 12, 2));
+      expect(d.regulation.code, 'M-D');
+      expect(d.regulation.name, 'VGC 2026 Reg M-D');
+      expect(d.regulation.from, DateTime(2026, 12, 2));
+      expect(d.regulation.until, DateTime(2027, 3, 3));
       // Fechas de la fuente oficial (noticias del juego).
-      expect(d.regulation.from, DateTime(2026, 9, 9));
       expect(d.regulation.datesConfirmed, isTrue);
       expect(d.regulation.datesSource, startsWith('https://champions-news.pokemon-home.com/'));
-      // Solo la vigente y la siguiente (sus fechas, sin lista).
-      expect(d.nextRegulation!.code, 'M-D');
-      expect(d.nextRegulation!.name, 'VGC 2026 Reg M-D');
-      expect(d.nextRegulation!.from, DateTime(2026, 12, 2));
-      expect(d.nextRegulation!.until, DateTime(2027, 3, 3));
-      expect(d.nextRegulation!.datesConfirmed, isTrue);
-      expect(d.regulations.map((r) => r.code), ['M-C', 'M-D']);
+      // Solo la vigente (aún no hay siguiente anunciada).
+      expect(d.nextRegulation, isNull);
+      expect(d.regulations.map((r) => r.code), ['M-D']);
       expect(d.megaIds, contains('garchompmega'));
     });
 
-    test('lista oficial de M-C: todos los ids se resuelven y Meowstic hembra es elegible', () {
+    test('lista oficial de M-D: todos los ids se resuelven y Meowstic hembra es elegible', () {
       final d = ChampionsData.builtin;
       expect(d.unresolved, isEmpty);
-      expect(d.allowedIds, hasLength(264));
-      expect(d.allowed, containsAll([(678, 0), (678, 1), (670, 5), (931, 0), (931, 3), (711, 3), (128, 3)]));
+      expect(d.allowedIds, hasLength(290));
+      expect(
+        d.allowed,
+        containsAll([
+          (678, 0),
+          (678, 1),
+          (670, 5),
+          (931, 0),
+          (931, 3),
+          (711, 3),
+          (128, 3),
+          (658, 1),
+          (978, 1),
+          (978, 2),
+        ]),
+      );
       // Cada especie-forma de la lista oficial (copia real) es la misma
       // especie y forma que resuelve la app desde el id de Showdown; las
       // entradas sin etiqueta son un icono de la especie (todas sus formas).
-      final html = File('../../tool/fixtures/champions_official/pokemon_816.html').readAsStringSync();
+      final html = File('../../tool/fixtures/champions_official/pokemon_878.html').readAsStringSync();
       final list = jsonDecode(RegExp(r'const pokemons\s*=\s*(\[.*?\])\s*;', dotAll: true).firstMatch(html)!.group(1)!);
       for (final e in list as List) {
         final [String id, _, String name] = e as List;
@@ -492,26 +512,38 @@ Bashful Nature
       expect(ChampionsFormat.check(f, GameVersion.scarletViolet).eligible, isTrue);
     });
 
-    test('el JSON del cambio a M-D (siguiente: ninguna) lo entiende el parser de la 2.0', () {
-      // Lo que escribirá el workflow desde las 02:00 UTC del 2 de diciembre:
-      // M-D vigente (con lista) y sin siguiente anunciada; campos nuevos
-      // opcionales que la 2.0 ignora.
-      final cur = {...base()['nextRegulation'] as Map<String, Object?>, 'allowedSource': 'official'};
+    test('el JSON de un cambio de regulación (siguiente: ninguna) lo entiende el parser', () {
+      // Lo que escribirá el workflow al empezar la siguiente regulación:
+      // vigente con lista, sin siguiente anunciada; campos nuevos opcionales
+      // que se ignoran.
+      final cur = {
+        ...base()['regulation'] as Map<String, Object?>,
+        'code': 'M-E',
+        'name': 'VGC 2027 Reg M-E',
+        'from': '2027-03-03',
+        'until': '2027-06-02',
+        'startsAt': '2027-03-03T02:00:00Z',
+        'endsAt': '2027-06-02T01:59:00Z',
+        'allowedSource': 'official',
+      };
       final j = base()
-        ..['generatedAt'] = '2026-12-02T02:30:00Z'
+        ..['generatedAt'] = '2027-03-03T02:30:00Z'
         ..['regulation'] = cur
         ..['nextRegulation'] = null
-        ..['regulations'] = [(base()['regulations'] as List).last]
-        ..['allowed'] = [...base()['allowed'] as List, 'heatran', 'dondozo', 'tatsugiri']
-        ..['megas'] = [...base()['megas'] as List, 'heatranmega', 'tatsugirimega']
+        ..['regulations'] = [
+          {'code': 'M-E', 'from': '2027-03-03', 'until': '2027-06-02', 'source': cur['datesSource'], 'confirmed': true},
+        ]
+        ..['allowed'] = [...(base()['allowed'] as List).where((id) => id != 'garchomp')]
+        ..['megas'] = [...(base()['megas'] as List).where((id) => id != 'garchompmega')]
         ..['someFutureField'] = {'x': 1};
       final d = parse(j);
       expect(d.isNewerThan(ChampionsData.builtin), isTrue);
-      expect(d.regulation.code, 'M-D');
-      expect(d.regulation.from, DateTime(2026, 12, 2));
+      expect(d.regulation.code, 'M-E');
+      expect(d.regulation.from, DateTime(2027, 3, 3));
       expect(d.nextRegulation, isNull);
       expect(d.unresolved, isEmpty);
-      expect(d.megaSpecies, containsAll([485, 978]));
+      expect(d.allowed, isNot(contains((445, 0))));
+      expect(d.megaIds, isNot(contains('garchompmega')));
     });
 
     test('válido: otra regulación cambia lo que se permite', () {
