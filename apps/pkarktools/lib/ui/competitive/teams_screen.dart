@@ -482,7 +482,14 @@ class _TeamEditorScreenState extends ConsumerState<TeamEditorScreen> {
                           key: ValueKey('member-not-allowed-$i'),
                           style: TextStyle(color: context.colors.error),
                         )
-                      : Text(m.stats.join(' / '), style: context.text.bodySmall),
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(m.stats.join(' / '), style: context.text.bodySmall),
+                            const SizedBox(height: 4),
+                            MemberGearSummary(m),
+                          ],
+                        ),
                   childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
                   children: [
                     ChampionsBuildEditor(build: m, keyPrefix: 'member$i', onChanged: _changed),
