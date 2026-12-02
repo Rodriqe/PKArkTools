@@ -9,6 +9,14 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
+## [2.3.4] — 2026-12-02
+
+### Fixed
+- **Reg M-D: Floette's Mega Evolution** (Floette-Mega) was not selectable in Competitive (damage, stats, My teams): its data pointed at a Floette form that doesn't exist in Champions. It now points at Floette (Eternal Flower), the only one that does. A new check runs every Pokémon and Mega of the current regulation through the pickers' data (base stats, types, abilities, moves, items and Mega stones, icon, Spanish/English names).
+
+### Added
+- **Combat data is now downloaded too.** Like the regulation list, the species/Mega stats, types, abilities, learnable moves and items are regenerated daily from Pokémon Showdown's Champions mod, downloaded (one anonymous GET, at most every 24 hours), kept locally and used when newer than the app's copy; offline or on any problem, the built-in data is used. A new regulation no longer needs a new app release unless it adds a species/form the app can't yet map to a Pokédex number.
+
 ## [2.3.3] — 2026-12-01
 
 ### Fixed

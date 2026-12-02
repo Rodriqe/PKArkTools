@@ -441,6 +441,8 @@ void main() {
       (tester) async {
         final raw = File('../../data/champions/meta.json').readAsStringSync();
         final m = ChampionsMeta.parse(raw);
+        // Al empezar una regulación el documento va vacío hasta que haya datos.
+        if (m.usage.isEmpty) return;
         expect(m.usage, hasLength(50));
         expect(
           m.usage.map((u) => u.rank).toList(),

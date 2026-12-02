@@ -4,6 +4,9 @@ name: Champions data
 # empieza el 2026-12-02 02:00 UTC): vuelve a generar data/champions/champions.json
 # (y su copia integrada champions_data.dart) y, solo si cambió, lo sube a main.
 # La app lo descarga al abrir «Formato oficial» (docs/usuario/formato-oficial.md).
+# También regenera data/champions/champions_dex.json (datos de combate: especies,
+# Megas, movimientos, objetos, qué aprende cada una) desde el mod `champions` de
+# Showdown, que la app descarga como mucho cada 24 h.
 #
 # Fuentes: primero las OFICIALES del juego (noticias + «Eligible Pokémon»);
 # Pokémon Showdown solo para Flat Rules/Megas, para comprobar la lista (las
@@ -57,9 +60,35 @@ jobs:
         run: |
           python3 tool/gen_champions_data.py --validate data/champions/champions.json
           python3 tool/test_gen_champions_data.py
+      - name: Regenerate combat dex
+        if: steps.src.outcome == 'success'
+        continue-on-error: true
+        env:
+          COMMIT: ${{ steps.src.outputs.commit }}
+        run: |
+          set -e
+          # Si algo falla, el dex del repositorio se queda como estaba.
+          trap 'git checkout -- data/champions/champions_dex.json packages/pkcore/lib/src/data/generated/champions_dex.dart' ERR
+          ps="$RUNNER_TEMP/ps"
+          git init -q "$ps"
+          git -C "$ps" fetch -q --depth 1 https://github.com/smogon/pokemon-showdown "$COMMIT"
+          git -C "$ps" checkout -q FETCH_HEAD
+          (cd "$ps" && node build >/dev/null)
+          node tool/gen_champions_dex.js "$ps"
+          # El dex integrado en la app solo cambia con cada versión.
+          git checkout -- packages/pkcore/lib/src/data/generated/champions_dex.dart
+          python3 - <<'PY'
+          import json
+          d = json.load(open('data/champions/champions_dex.json'))
+          c = json.load(open('data/champions/champions.json'))
+          ids = {s[0] for s in d['species']}
+          assert len(d['species']) > 300 and len(d['moves']) > 300, 'dex incompleto'
+          missing = [i for i in c['allowed'] + c['megas'] if i not in ids]
+          assert not missing, f'faltan en el dex: {missing}'
+          PY
       - name: Commit if changed
         run: |
-          files="data/champions/champions.json packages/pkcore/lib/src/data/generated/champions_data.dart"
+          files="data/champions/champions.json packages/pkcore/lib/src/data/generated/champions_data.dart data/champions/champions_dex.json"
           if git diff --quiet -- $files; then
             echo "No changes."
             exit 0

@@ -50,6 +50,14 @@ regulación vigente ni para que cambie de una a otra:
    actualizaciones** consulta en el momento.
 3. Sin conexión, o si la descarga falla o no es válida, usa la última copia
    guardada o la que lleva la app (la más reciente de las dos).
+4. Los **datos de combate** (estadísticas base, tipos, habilidades, movimientos
+   que aprende cada especie, objetos y piedras Mega) también se descargan, como
+   mucho una vez cada 24 horas, de
+   `.../main/data/champions/champions_dex.json`, que la misma Action regenera
+   desde el mod `champions` de Pokémon Showdown. Solo se usan si son válidos y
+   más recientes (por la fecha del commit de Showdown) que los de la app;
+   si no, los integrados. Una especie o forma que la app aún no sabe asociar a
+   su número de la Pokédex sigue necesitando una versión nueva de la app.
 
 Si la fuente oficial no responde o cambia algo que el generador no entiende,
 el job falla **sin subir nada** y la app sigue con el último JSON bueno

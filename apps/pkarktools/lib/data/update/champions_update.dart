@@ -20,6 +20,7 @@ class ChampionsStatus {
   const ChampionsStatus({
     required this.data,
     required this.origin,
+    this.dexOrigin = ChampionsOrigin.builtin,
     this.checkedAt,
     this.check = ChampionsCheck.none,
     this.futureSchema,
@@ -27,6 +28,9 @@ class ChampionsStatus {
 
   final ChampionsData data;
   final ChampionsOrigin origin;
+
+  /// De dónde salen los datos de combate (especies, movimientos, objetos).
+  final ChampionsOrigin dexOrigin;
 
   /// Última vez que se consultó GitHub (con o sin éxito).
   final DateTime? checkedAt;
@@ -39,12 +43,14 @@ class ChampionsStatus {
   ChampionsStatus copyWith({
     ChampionsData? data,
     ChampionsOrigin? origin,
+    ChampionsOrigin? dexOrigin,
     DateTime? checkedAt,
     ChampionsCheck? check,
     int? Function()? futureSchema,
   }) => ChampionsStatus(
     data: data ?? this.data,
     origin: origin ?? this.origin,
+    dexOrigin: dexOrigin ?? this.dexOrigin,
     checkedAt: checkedAt ?? this.checkedAt,
     check: check ?? this.check,
     futureSchema: futureSchema != null ? futureSchema() : this.futureSchema,
@@ -133,7 +139,90 @@ class ChampionsUpdater {
       return current.copyWith(checkedAt: now, check: ChampionsCheck.upToDate, futureSchema: () => null);
     }
     await store.write(keyJson, text);
-    return ChampionsStatus(data: d, origin: ChampionsOrigin.downloaded, checkedAt: now, check: ChampionsCheck.updated);
+    return ChampionsStatus(
+      data: d,
+      origin: ChampionsOrigin.downloaded,
+      dexOrigin: current.dexOrigin,
+      checkedAt: now,
+      check: ChampionsCheck.updated,
+    );
+  }
+
+  static Future<String> httpGet(Uri url) => anonymousGet(url, maxBytes: maxBytes, timeout: timeout);
+}
+
+/// Descarga los datos de combate (especies y Megas con sus estadísticas, tipos
+/// y habilidades, movimientos, objetos y qué aprende cada una) que regenera cada
+/// día `.github/workflows/champions-data.yml` desde Pokémon Showdown, para que
+/// una regulación nueva no necesite una versión nueva de la app.
+///
+/// Como [ChampionsUpdater]: un GET anónimo (sin cabeceras ni identificadores),
+/// como mucho una vez cada 24 h, copia local y, si falla o no es más reciente
+/// o no se entiende, los datos integrados.
+class ChampionsDexUpdater {
+  ChampionsDexUpdater({required this.store, Future<String> Function(Uri url)? fetch, DateTime Function()? now})
+    : _fetch = fetch ?? httpGet,
+      _now = now ?? DateTime.now;
+
+  static final url = Uri.parse(
+    'https://raw.githubusercontent.com/Rodriqe/PKArkTools/main/data/champions/champions_dex.json',
+  );
+
+  static const interval = Duration(hours: 24);
+  static const timeout = Duration(seconds: 20);
+
+  /// El JSON ocupa unos 250 KB.
+  static const maxBytes = 2 * 1024 * 1024;
+
+  static const keyJson = 'championsDexJson';
+  static const keyCheckedAt = 'championsDexCheckedAt';
+
+  final UpdateStore store;
+  final Future<String> Function(Uri url) _fetch;
+  final DateTime Function() _now;
+
+  /// Aplica la copia guardada si es válida y más reciente que los datos
+  /// integrados; si no, los integrados. Devuelve el origen y la última consulta.
+  Future<(ChampionsOrigin, DateTime?)> load() async {
+    final checked = DateTime.tryParse(await store.read(keyCheckedAt) ?? '');
+    final cached = await store.read(keyJson);
+    if (cached != null) {
+      try {
+        final d = ChampionsDex.validate(cached);
+        final b = ChampionsDex.builtinDate;
+        if (b == null || d.isAfter(b)) {
+          ChampionsDex.use(cached);
+          return (ChampionsOrigin.cache, checked);
+        }
+      } on ChampionsDataException {
+        // Una copia guardada que ya no vale se ignora.
+      } catch (_) {}
+    }
+    ChampionsDex.use(null);
+    return (ChampionsOrigin.builtin, checked);
+  }
+
+  bool due(DateTime? checkedAt) {
+    if (checkedAt == null) return true;
+    final age = _now().difference(checkedAt);
+    return age >= interval || age.isNegative;
+  }
+
+  /// Consulta GitHub. Nunca lanza. Devuelve `true` si ha pasado a usar datos
+  /// más recientes que los que estaban en uso.
+  Future<bool> check() async {
+    await store.write(keyCheckedAt, _now().toUtc().toIso8601String());
+    try {
+      final text = await _fetch(url).timeout(timeout);
+      final d = ChampionsDex.validate(text);
+      final cur = DateTime.tryParse(ChampionsDex.sourceDate);
+      if (cur != null && !d.isAfter(cur)) return false;
+      ChampionsDex.use(text);
+      await store.write(keyJson, text);
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   static Future<String> httpGet(Uri url) => anonymousGet(url, maxBytes: maxBytes, timeout: timeout);
@@ -142,6 +231,11 @@ class ChampionsUpdater {
 /// Sustituible en los tests.
 final championsUpdaterProvider = Provider<ChampionsUpdater>(
   (ref) => ChampionsUpdater(store: RepositoryUpdateStore(() => ref.read(arcaRepositoryProvider))),
+);
+
+/// Sustituible en los tests.
+final championsDexUpdaterProvider = Provider<ChampionsDexUpdater>(
+  (ref) => ChampionsDexUpdater(store: RepositoryUpdateStore(() => ref.read(arcaRepositoryProvider))),
 );
 
 /// Datos del formato oficial en uso. Al construirse (al abrir «Formato
@@ -153,10 +247,23 @@ class ChampionsDataController extends AsyncNotifier<ChampionsStatus> {
 
   @override
   Future<ChampionsStatus> build() async {
-    final s = await _u.load();
+    final dex = ref.read(championsDexUpdaterProvider);
+    final (dexOrigin, dexChecked) = await dex.load();
+    final s = (await _u.load()).copyWith(dexOrigin: dexOrigin);
     ChampionsFormat.use(s.data);
     if (_u.due(s)) unawaited(Future(() => checkNow(silent: true)));
+    if (dex.due(dexChecked)) unawaited(Future(_checkDex));
     return s;
+  }
+
+  /// Datos de combate: consulta aparte (máximo cada 24 h) y, si hay datos
+  /// nuevos, avisa a las pantallas para que vuelvan a leer las especies.
+  Future<void> _checkDex() async {
+    final updated = await ref.read(championsDexUpdaterProvider).check();
+    if (!updated || !ref.mounted) return;
+    final cur = state.value ?? await future;
+    if (!ref.mounted) return;
+    state = AsyncData(cur.copyWith(dexOrigin: ChampionsOrigin.downloaded));
   }
 
   /// «Buscar actualizaciones» (o la consulta automática si [silent]).

@@ -9,6 +9,14 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
+## [2.3.4] — 2026-12-02
+
+### Corregido
+- **Reg M-D: la Megaevolución de Floette** (Floette-Mega) no se podía elegir en Competitivo (daño, estadísticas, Mis equipos): sus datos apuntaban a una forma de Floette que no existe en Champions. Ahora apunta a Floette (Flor Eterna), la única que existe. Una comprobación nueva pasa cada Pokémon y Mega de la regulación vigente por los datos de los selectores (estadísticas base, tipos, habilidades, movimientos, objetos y piedras Mega, icono, nombres en español e inglés).
+
+### Añadido
+- **Los datos de combate también se descargan.** Igual que la lista de la regulación, las estadísticas, tipos, habilidades, movimientos que aprende cada especie/Mega y los objetos se regeneran cada día desde el mod Champions de Pokémon Showdown, se descargan (un único GET anónimo, como mucho cada 24 horas), se guardan en local y se usan si son más recientes que los de la app; sin conexión o ante cualquier problema se usan los integrados. Una regulación nueva ya no necesita una versión nueva de la app, salvo que añada una especie/forma que la app aún no sepa asociar a un número de Pokédex.
+
 ## [2.3.3] — 2026-12-01
 
 ### Corregido

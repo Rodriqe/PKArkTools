@@ -153,66 +153,54 @@ class ChampionsAbility {
 /// Qué especies se pueden usar lo decide la regulación vigente
 /// ([ChampionsFormat]); estos datos solo dicen cómo es cada una.
 abstract final class ChampionsDex {
-  static String get sourceCommit => kChampionsDexCommit;
+  static String get sourceCommit => _d.commit;
 
-  static final Map<String, Object?> _raw = jsonDecode(kChampionsDexJson) as Map<String, Object?>;
+  /// Fecha (ISO 8601) del commit de Showdown de donde salen los datos; vacía
+  /// si no se conoce.
+  static String get sourceDate => _d.date;
 
-  static final List<ChampionsSpecies> allSpecies = [
-    for (final e in (_raw['species'] as List).cast<List<Object?>>())
-      ChampionsSpecies._(
-        e[0] as String,
-        e[1] as String,
-        e[2] as int,
-        (e[3] as List).cast<int>(),
-        (e[4] as List).cast<String>(),
-        (e[5] as List).cast<String>(),
-        (e[6] as num).toDouble(),
-        e[7] as String,
-        e[8] as String,
-      ),
-  ];
-  static final Map<String, ChampionsSpecies> _species = {for (final s in allSpecies) s.id: s};
+  static _DexData _d = _DexData.parse(kChampionsDexJson);
 
-  static final List<ChampionsMove> allMoves = [
-    for (final (i, e) in (_raw['moves'] as List).cast<List<Object?>>().indexed)
-      ChampionsMove._(
-        i,
-        e[0] as String,
-        e[1] as String,
-        e[2] as int,
-        e[3] as String,
-        e[4] as String,
-        e[5] as int,
-        e[6] as String,
-        e[7] as int,
-        {...(e[8] as String).split(' ').where((f) => f.isNotEmpty)},
-        e[9] is List ? (e[9] as List)[0] as int : 1,
-        e[9] is List ? (e[9] as List)[1] as int : 1,
-        e[10] as int,
-        (e[11] as Map).cast<String, Object?>(),
-        e[12] as int,
-        e[13] as int,
-        e[14] as String,
-      ),
-  ];
-  static final Map<String, ChampionsMove> _moves = {for (final m in allMoves) m.id: m};
+  /// Datos que lleva la app.
+  static final DateTime? builtinDate = DateTime.tryParse(_d.date);
 
-  static final List<ChampionsItem> allItems = [
-    for (final e in (_raw['items'] as List).cast<List<Object?>>())
-      ChampionsItem._(e[0] as String, e[1] as String, e[2] as int),
-  ];
-  static final Map<String, ChampionsItem> _items = {for (final i in allItems) i.id: i};
+  /// Comprueba que [json] es un dex de combate usable (lanza
+  /// [ChampionsDataException] si no) y devuelve su fecha. No lo aplica.
+  static DateTime validate(String json) {
+    final _DexData d;
+    try {
+      d = _DexData.parse(json);
+    } catch (e) {
+      throw ChampionsDataException('dex: $e');
+    }
+    if (d.schema > supportedSchemaVersion) {
+      throw ChampionsDataException('dex: newer schema', futureSchema: d.schema);
+    }
+    final date = DateTime.tryParse(d.date);
+    if (date == null) throw const ChampionsDataException('dex: date');
+    // Cota mínima: no sustituir los datos por algo vacío o truncado.
+    if (d.species.length < 100 || d.moves.length < 100 || d.items.isEmpty || d.abilities.isEmpty) {
+      throw const ChampionsDataException('dex: incomplete');
+    }
+    return date;
+  }
 
-  static final List<ChampionsAbility> allAbilities = [
-    for (final e in (_raw['abilities'] as List).cast<List<Object?>>())
-      ChampionsAbility._(e[0] as String, e[1] as String, e[2] as int, e.length > 3 ? e[3] as String : ''),
-  ];
-  static final Map<String, ChampionsAbility> _abilities = {for (final a in allAbilities) a.id: a};
+  /// Versión del formato del JSON que entiende esta versión de la app.
+  static const supportedSchemaVersion = 1;
 
-  static final Map<String, List<int>> _learn = {
-    for (final MapEntry(:key, :value) in (_raw['learnsets'] as Map).cast<String, List<Object?>>().entries)
-      key: value.cast<int>(),
-  };
+  /// Pasa a usar [json] (ya comprobado con [validate]); `null` vuelve a los
+  /// datos integrados.
+  static void use(String? json) => _d = _DexData.parse(json ?? kChampionsDexJson);
+
+  static List<ChampionsSpecies> get allSpecies => _d.species;
+  static List<ChampionsMove> get allMoves => _d.moves;
+  static List<ChampionsItem> get allItems => _d.items;
+  static List<ChampionsAbility> get allAbilities => _d.abilities;
+  static Map<String, ChampionsSpecies> get _species => _d.speciesById;
+  static Map<String, ChampionsMove> get _moves => _d.movesById;
+  static Map<String, ChampionsItem> get _items => _d.itemsById;
+  static Map<String, ChampionsAbility> get _abilities => _d.abilitiesById;
+  static Map<String, List<int>> get _learn => _d.learn;
 
   static ChampionsSpecies? species(String id) => _species[id];
   static ChampionsMove? move(String id) => _moves[id];
@@ -356,4 +344,81 @@ abstract final class ChampionsStats {
   /// («el primer punto vale 4 EVs y los demás 8»), útil para cargar un
   /// Pokémon de una partida.
   static int spFromEv(int ev) => ((ev.clamp(0, 252) ~/ 4) + 1) ~/ 2;
+}
+
+/// Una copia ya leída del JSON del dex de combate.
+class _DexData {
+  _DexData._(this.raw)
+    : schema = (raw['schemaVersion'] as int?) ?? 1,
+      commit = ((raw['source'] as Map?)?['commit'] as String?) ?? '',
+      date = ((raw['source'] as Map?)?['date'] as String?) ?? '' {
+    species = [
+      for (final e in (raw['species'] as List).cast<List<Object?>>())
+        ChampionsSpecies._(
+          e[0] as String,
+          e[1] as String,
+          e[2] as int,
+          (e[3] as List).cast<int>(),
+          (e[4] as List).cast<String>(),
+          (e[5] as List).cast<String>(),
+          (e[6] as num).toDouble(),
+          e[7] as String,
+          e[8] as String,
+        ),
+    ];
+    moves = [
+      for (final (i, e) in (raw['moves'] as List).cast<List<Object?>>().indexed)
+        ChampionsMove._(
+          i,
+          e[0] as String,
+          e[1] as String,
+          e[2] as int,
+          e[3] as String,
+          e[4] as String,
+          e[5] as int,
+          e[6] as String,
+          e[7] as int,
+          {...(e[8] as String).split(' ').where((f) => f.isNotEmpty)},
+          e[9] is List ? (e[9] as List)[0] as int : 1,
+          e[9] is List ? (e[9] as List)[1] as int : 1,
+          e[10] as int,
+          (e[11] as Map).cast<String, Object?>(),
+          e[12] as int,
+          e[13] as int,
+          e[14] as String,
+        ),
+    ];
+    items = [
+      for (final e in (raw['items'] as List).cast<List<Object?>>())
+        ChampionsItem._(e[0] as String, e[1] as String, e[2] as int),
+    ];
+    abilities = [
+      for (final e in (raw['abilities'] as List).cast<List<Object?>>())
+        ChampionsAbility._(e[0] as String, e[1] as String, e[2] as int, e.length > 3 ? e[3] as String : ''),
+    ];
+    learn = {
+      for (final MapEntry(:key, :value) in (raw['learnsets'] as Map).cast<String, List<Object?>>().entries)
+        key: value.cast<int>(),
+    };
+    speciesById = {for (final s in species) s.id: s};
+    movesById = {for (final m in moves) m.id: m};
+    itemsById = {for (final i in items) i.id: i};
+    abilitiesById = {for (final a in abilities) a.id: a};
+  }
+
+  factory _DexData.parse(String json) => _DexData._(jsonDecode(json) as Map<String, Object?>);
+
+  final Map<String, Object?> raw;
+  final int schema;
+  final String commit;
+  final String date;
+  late final List<ChampionsSpecies> species;
+  late final List<ChampionsMove> moves;
+  late final List<ChampionsItem> items;
+  late final List<ChampionsAbility> abilities;
+  late final Map<String, List<int>> learn;
+  late final Map<String, ChampionsSpecies> speciesById;
+  late final Map<String, ChampionsMove> movesById;
+  late final Map<String, ChampionsItem> itemsById;
+  late final Map<String, ChampionsAbility> abilitiesById;
 }

@@ -16,11 +16,16 @@ const { execFileSync } = require('child_process');
 
 const ps = path.resolve(process.argv[2] || '.scratch/sd/ps');
 const out = path.resolve(__dirname, '../packages/pkcore/lib/src/data/generated/champions_dex.dart');
+// Misma información para que la app la descargue (la regenera cada día .github/workflows/champions-data.yml).
+const outJson = path.resolve(__dirname, '../data/champions/champions_dex.json');
 const { Dex } = require(path.join(ps, 'dist/sim'));
 const dex = Dex.mod('champions');
 const abilityText = require(path.join(ps, 'dist/data/text/abilities')).AbilitiesText;
 const moveText = require(path.join(ps, 'dist/data/text/moves')).MovesText;
 const commit = execFileSync('git', ['-C', ps, 'rev-parse', 'HEAD']).toString().trim();
+// Fecha del commit (UTC): la app descarga el dex solo si es más reciente que el suyo.
+const date = new Date(execFileSync('git', ['-C', ps, 'log', '-1', '--format=%cI', 'HEAD']).toString().trim())
+  .toISOString().replace(/\.\d+Z$/, 'Z');
 
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 const legal = s => s.exists && s.num > 0 && s.tier !== 'Illegal' && !s.isNonstandard;
@@ -28,6 +33,16 @@ const legal = s => s.exists && s.num > 0 && s.tier !== 'Illegal' && !s.isNonstan
 // Especies (con sus Megas y formas) que existen en Champions.
 const species = dex.species.all().filter(legal).sort((a, b) => a.num - b.num || a.id.localeCompare(b.id));
 const speciesIds = new Set(species.map(s => s.id));
+
+// Especie de la que sale una Mega. Showdown la liga a la especie base (Floette),
+// pero en Champions solo existe una de sus formas (Floette-Eternal): si la base
+// no es legal, la única forma legal de esa especie.
+function megaBase(s) {
+  const base = dex.species.get(s.baseSpecies);
+  if (speciesIds.has(base.id)) return base.id;
+  const forms = species.filter(x => !x.isMega && x.baseSpecies === base.name);
+  return forms.length === 1 ? forms[0].id : base.id;
+}
 
 // Movimientos que se pueden aprender en Champions.
 function learnset(s) {
@@ -55,12 +70,13 @@ const abilities = [...abilityIds].map(id => dex.abilities.get(id)).sort((a, b) =
 
 const FLAGS = ['contact', 'punch', 'bite', 'sound', 'pulse', 'slicing', 'bullet', 'wind', 'protect'];
 const data = {
-  source: { repo: 'smogon/pokemon-showdown', mod: 'champions', commit },
+  schemaVersion: 1,
+  source: { repo: 'smogon/pokemon-showdown', mod: 'champions', commit, date },
   // [id, nombre, num, [ps..vel], [tipos], [habilidades], peso kg, megaDe, objeto]
   species: species.map(s => [
     s.id, s.name, s.num, STATS.map(k => s.baseStats[k]), s.types,
     Object.values(s.abilities).map(a => dex.abilities.get(a).id), s.weightkg,
-    s.isMega ? dex.species.get(s.baseSpecies).id : '', s.requiredItem ? dex.items.get(s.requiredItem).id : '',
+    s.isMega ? megaBase(s) : '', s.requiredItem ? dex.items.get(s.requiredItem).id : '',
   ]),
   // [id, nombre, num, tipo, categoría, potencia, objetivo, prioridad, flags, golpes, crit, extra,
   //  precisión (0 = no falla), PP, descripción corta en inglés]
@@ -109,4 +125,5 @@ ${json}
 ''';
 `;
 fs.writeFileSync(out, dart);
+fs.writeFileSync(outJson, json + '\n');
 console.log(`species=${species.length} moves=${moves.length} items=${items.length} abilities=${abilities.length} bytes=${dart.length}`);
