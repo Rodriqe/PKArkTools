@@ -9,6 +9,11 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
+## [Unreleased]
+
+### Añadido
+- Competitivo: cada objeto equipado muestra ahora qué hace — en el selector de objetos (segunda línea por objeto), bajo el campo de objeto del editor de equipos y de las calculadoras de daño y de estadísticas, y en las listas de uso del Top. Texto en inglés de Showdown (MIT, dentro de los datos de combate descargables); en español, los textos oficiales de los juegos vía PokeAPI (BSD-3-Clause, `tool/gen_item_es.py`). Las megapiedras usan la plantilla «Permite que X megaevolucione en combate.» si no hay texto.
+
 ## [2.3.4] — 2026-12-02
 
 ### Corregido

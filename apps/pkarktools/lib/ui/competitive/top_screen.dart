@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../common/format.dart';
 import '../common/species_avatar.dart';
+import '../editor/pickers.dart' show GameTextX;
 import 'damage_screen.dart';
 import 'stats_screen.dart';
 import 'teams_screen.dart' show teamStoreProvider, teamsProvider;
@@ -282,13 +283,16 @@ class _UsageTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final muted = context.text.bodySmall!.copyWith(color: context.tokens.muted);
-    Widget block(String title, List<String> lines) => Padding(
+    Widget block(String title, List<String> lines, {List<String> subs = const []}) => Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title, style: context.text.labelLarge),
-          for (final l in lines) Text(l, style: context.text.bodyMedium),
+          for (final (i, l) in lines.indexed) ...[
+            Text(l, style: context.text.bodyMedium),
+            if (i < subs.length && subs[i].isNotEmpty) Text(subs[i], style: muted),
+          ],
         ],
       ),
     );
@@ -310,6 +314,8 @@ class _UsageTile extends ConsumerWidget {
           ]),
           block(l10n.topSecItems, [
             for (final a in u.items) '${a.$1} · ${_pct(a.$2)}',
+          ], subs: [
+            for (final a in u.items) ChampionsDex.itemDesc(ChampionsDex.itemByName(a.$1)?.id ?? '', context.dataLang),
           ]),
           block(l10n.topSecMoves, [
             for (final a in u.moves) '${a.$1} · ${_pct(a.$2)}',

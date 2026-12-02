@@ -21,6 +21,7 @@ const outJson = path.resolve(__dirname, '../data/champions/champions_dex.json');
 const { Dex } = require(path.join(ps, 'dist/sim'));
 const dex = Dex.mod('champions');
 const abilityText = require(path.join(ps, 'dist/data/text/abilities')).AbilitiesText;
+const itemText = require(path.join(ps, 'dist/data/text/items')).ItemsText;
 const moveText = require(path.join(ps, 'dist/data/text/moves')).MovesText;
 const commit = execFileSync('git', ['-C', ps, 'rev-parse', 'HEAD']).toString().trim();
 // Fecha del commit (UTC): la app descarga el dex solo si es más reciente que el suyo.
@@ -107,7 +108,7 @@ const data = {
     ];
   }),
   // [id, nombre, num]
-  items: items.map(i => [i.id, i.name, i.num]),
+  items: items.map(i => [i.id, i.name, i.num, (itemText[i.id] || {}).shortDesc || (itemText[i.id] || {}).desc || '']),
   abilities: abilities.map(a => [a.id, a.name, a.num, (abilityText[a.id] || {}).shortDesc || (abilityText[a.id] || {}).desc || '']),
   // id de especie -> índices de movimientos
   learnsets: Object.fromEntries(species.map(s => [s.id, learn.get(s.id).filter(m => moveIndex.has(m)).map(m => moveIndex.get(m))])),

@@ -9,6 +9,11 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
+## [Unreleased]
+
+### Added
+- Competitive: every held item now shows what it does — in the item picker (second line per item), under the item field in the team editor, damage calculator and stat calculator, and in the Top usage lists. English text from Showdown (MIT, part of the downloadable combat data); Spanish from the official game texts via PokeAPI (BSD-3-Clause, `tool/gen_item_es.py`). Mega stones fall back to a "Lets X Mega Evolve in battle." template when there is no text.
+
 ## [2.3.4] — 2026-12-02
 
 ### Fixed

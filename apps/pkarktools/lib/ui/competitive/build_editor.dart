@@ -340,17 +340,31 @@ class _ChampionsBuildEditorState extends State<ChampionsBuildEditor> {
                   ),
                   SizedBox(
                     width: _fieldWidth(w, 280),
-                    child: SearchPicker(
-                      key: ValueKey('$p-item'),
-                      label: context.l10n.toolsItem,
-                      allowNone: true,
-                      wrap: true,
-                      options: [
-                        for (final (i, it) in ChampionsDex.allItems.indexed)
-                          PickOption(i + 1, ChampionsDex.itemName(it.id, lang)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SearchPicker(
+                          key: ValueKey('$p-item'),
+                          label: context.l10n.toolsItem,
+                          allowNone: true,
+                          wrap: true,
+                          options: [
+                            for (final (i, it) in ChampionsDex.allItems.indexed)
+                              PickOption(i + 1, ChampionsDex.itemName(it.id, lang), subtitle: ChampionsDex.itemDesc(it.id, lang)),
+                          ],
+                          value: ChampionsDex.allItems.indexWhere((x) => x.id == b.item) + 1,
+                          onSelected: (i) => _set(() => b.item = i == 0 ? '' : ChampionsDex.allItems[i - 1].id),
+                        ),
+                        if (ChampionsDex.itemDesc(b.item, lang).isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4, left: 2),
+                            child: Text(
+                              ChampionsDex.itemDesc(b.item, lang),
+                              key: ValueKey('$p-item-desc'),
+                              style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
+                            ),
+                          ),
                       ],
-                      value: ChampionsDex.allItems.indexWhere((x) => x.id == b.item) + 1,
-                      onSelected: (i) => _set(() => b.item = i == 0 ? '' : ChampionsDex.allItems[i - 1].id),
                     ),
                   ),
                 ],

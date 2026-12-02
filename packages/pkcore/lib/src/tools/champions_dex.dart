@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../data/game_data.dart';
 import '../data/generated/ability_es.dart';
+import '../data/generated/item_es.dart';
 import '../data/generated/move_es.dart';
 import '../data/generated/champions_dex.dart';
 import '../model/game.dart';
@@ -130,10 +131,14 @@ class ChampionsMove {
 }
 
 class ChampionsItem {
-  const ChampionsItem._(this.id, this.name, this.num);
+  const ChampionsItem._(this.id, this.name, this.num, this.shortDesc);
   final String id;
   final String name;
   final int num;
+
+  /// Descripción corta en inglés (Showdown); en español, ver
+  /// [ChampionsDex.itemDesc].
+  final String shortDesc;
 }
 
 class ChampionsAbility {
@@ -205,6 +210,16 @@ abstract final class ChampionsDex {
   static ChampionsSpecies? species(String id) => _species[id];
   static ChampionsMove? move(String id) => _moves[id];
   static ChampionsItem? item(String id) => _items[id];
+
+  /// Objeto por su nombre en inglés (sin distinguir mayúsculas), p. ej. el de
+  /// las estadísticas de uso; null si no existe.
+  static ChampionsItem? itemByName(String name) {
+    final n = name.trim().toLowerCase();
+    for (final i in _d.items) {
+      if (i.name.toLowerCase() == n) return i;
+    }
+    return null;
+  }
   static ChampionsAbility? ability(String id) => _abilities[id];
 
   /// Normaliza un nombre a id de Showdown (`Rotom-Wash` → `rotomwash`).
@@ -285,6 +300,34 @@ abstract final class ChampionsDex {
     if (a == null) return id;
     final n = a.num > 0 ? GameStrings.ability(a.num, lang) : '';
     return n.isEmpty ? a.name : n;
+  }
+
+  static final Map<String, String> _itemEs = (jsonDecode(kItemEsJson) as Map).cast<String, String>();
+
+  /// Commit de PokeAPI de donde salen las descripciones de objetos en español.
+  static String get itemEsCommit => kItemEsCommit;
+
+  /// Descripción de un objeto: en español, el texto oficial de los juegos
+  /// (PokeAPI); en inglés, la corta de Showdown. Si falta, una plantilla para
+  /// las megapiedras y, si no, el inglés.
+  static String itemDesc(String id, DataLanguage lang) {
+    final en = _items[id]?.shortDesc ?? '';
+    final es = lang == DataLanguage.es;
+    if (es && _itemEs[id] != null) return _itemEs[id]!;
+    if (en.isNotEmpty && !(es && _megaOfStone(id) != null)) return en;
+    final mon = _megaOfStone(id);
+    if (mon == null) return en;
+    final base = species(mon.megaOf);
+    final gs = base == null ? '' : GameStrings.species(base.num, lang);
+    final n = gs.isEmpty ? (base?.name ?? mon.name) : gs;
+    return es ? 'Permite que $n megaevolucione en combate.' : 'Lets $n Mega Evolve in battle.';
+  }
+
+  static ChampionsSpecies? _megaOfStone(String id) {
+    for (final s in _d.species) {
+      if (s.megaStone == id) return s;
+    }
+    return null;
   }
 
   static String itemName(String id, DataLanguage lang) {
@@ -390,7 +433,7 @@ class _DexData {
     ];
     items = [
       for (final e in (raw['items'] as List).cast<List<Object?>>())
-        ChampionsItem._(e[0] as String, e[1] as String, e[2] as int),
+        ChampionsItem._(e[0] as String, e[1] as String, e[2] as int, e.length > 3 ? e[3] as String : ''),
     ];
     abilities = [
       for (final e in (raw['abilities'] as List).cast<List<Object?>>())
