@@ -11,6 +11,8 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+## [2.3.6] — 2026-12-02
+
 ### Corregido
 - Champions: un objeto vacío ya no muestra una descripción ajena (salía la de la Venusaurita) en el editor de miembros, la calculadora de daño y el Top.
 - Editor de miembros de Champions: las filas de stats (etiqueta, Base, slider, caja de puntos y stat final) quedan juntas en una sola fila de ancho máximo 760 px alineada a la izquierda con los campos de arriba, con fondo alterno/hover sutil y resaltado de la fila que se arrastra o edita.

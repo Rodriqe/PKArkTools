@@ -11,6 +11,8 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+## [2.3.6] — 2026-12-02
+
 ### Fixed
 - Champions: an empty item no longer shows a stale description (it showed the Venusaurite text) in the member editor, damage calculator and Top.
 - Champions member editor: the stat rows (label, Base, slider, points box, final stat) now stay together in one row capped at 760 px and left-aligned with the fields above, with subtle alternating/hover backgrounds and a highlight on the row being dragged or edited.
