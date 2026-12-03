@@ -20,6 +20,12 @@ void main() {
     expect(same, isEmpty);
   });
 
+  test('objeto vacío: sin descripción (no la de una especie sin megapiedra)', () {
+    for (final l in DataLanguage.values) {
+      expect(ChampionsDex.itemDesc('', l), isEmpty);
+    }
+  });
+
   test('megapiedras: plantilla si falta el texto y objeto desconocido vacío', () {
     final stones = {for (final s in ChampionsDex.allSpecies) if (s.megaStone.isNotEmpty) s.megaStone};
     expect(stones, isNotEmpty);

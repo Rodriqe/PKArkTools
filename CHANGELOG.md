@@ -12,6 +12,7 @@ developer documentation in `docs/` is in Spanish.
 ## [Unreleased]
 
 ### Fixed
+- Champions: an empty item no longer shows a stale description (it showed the Venusaurite text) in the member editor, damage calculator and Top.
 - Champions member editor: the stat rows (label, Base, slider, points box, final stat) now stay together in one row capped at 760 px and left-aligned with the fields above, with subtle alternating/hover backgrounds and a highlight on the row being dragged or edited.
 - Icons: 43 Champions items had no icon — Greninjite and 38 other new Legends Z-A Mega Stones (Clefablite … Glimmoranite, Raichunite X/Y, Absolite Z, Garchompite Z, Lucarionite Z), plus Mirror Herb and Fairy Feather — because the PKHeX icon set stops at item 1606. They now use the matching Showdown item icon (downloaded on demand like the rest). Mega Meowstic (male and female) also showed the plain Meowstic icon; they now show their own.
 

@@ -26,7 +26,13 @@ void main() {
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
       final key = GlobalKey();
-      final b = ChampionsBuild(speciesId: 'salamencemega', ability: 'aerilate', item: '', moves: ['dragondance']);
+      final b = ChampionsBuild(
+        speciesId: 'salamence',
+        megaId: 'salamencemega',
+        ability: 'intimidate',
+        item: 'salamencite',
+        moves: ['dragondance'],
+      );
       await t.pumpWidget(
         RepaintBoundary(
           key: key,

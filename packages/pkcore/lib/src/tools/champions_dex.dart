@@ -318,6 +318,7 @@ abstract final class ChampionsDex {
   /// (PokeAPI); en inglés, la corta de Showdown. Si falta, una plantilla para
   /// las megapiedras y, si no, el inglés.
   static String itemDesc(String id, DataLanguage lang) {
+    if (id.isEmpty) return '';
     final en = _items[id]?.shortDesc ?? '';
     final es = lang == DataLanguage.es;
     if (es && _itemEs[id] != null) return _itemEs[id]!;
@@ -331,6 +332,7 @@ abstract final class ChampionsDex {
   }
 
   static ChampionsSpecies? _megaOfStone(String id) {
+    if (id.isEmpty) return null;
     for (final s in _d.species) {
       if (s.megaStone == id) return s;
     }
