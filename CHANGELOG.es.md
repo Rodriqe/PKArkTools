@@ -12,6 +12,7 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 ## [Unreleased]
 
 ### Corregido
+- Editor de miembros de Champions: las filas de stats (etiqueta, Base, slider, caja de puntos y stat final) quedan juntas en una sola fila de ancho máximo 760 px alineada a la izquierda con los campos de arriba, con fondo alterno/hover sutil y resaltado de la fila que se arrastra o edita.
 - Iconos: 43 objetos de Champions no tenían icono — Greninjita y otras 38 Megapiedras nuevas de Leyendas Z-A (Clefablita … Glimmoranita, Raichunita X/Y, Absolita Z, Garchompita Z, Lucarionita Z), además de la Hierba Espejo y la Pluma Hada — porque los iconos de PKHeX acaban en el objeto 1606. Ahora usan el icono de objeto de Showdown (se descarga bajo demanda como el resto). Mega-Meowstic (macho y hembra) también mostraba el icono de Meowstic normal; ahora tiene el suyo.
 
 ### Añadido

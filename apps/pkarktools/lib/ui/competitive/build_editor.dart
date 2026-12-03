@@ -74,7 +74,9 @@ String moveSummary(ChampionsMove m, bool es) {
 /// Detalle completo (precisión, PP, contacto, objetivo, descripción) para el tooltip.
 String moveDetail(ChampionsMove m, bool es, DataLanguage lang) {
   final acc = m.accuracy == 0 ? (es ? 'no falla' : 'never misses') : '${m.accuracy}%';
-  final target = m.isSpread ? (es ? 'varios objetivos en dobles' : 'spread in doubles') : (es ? 'un objetivo' : 'single target');
+  final target = m.isSpread
+      ? (es ? 'varios objetivos en dobles' : 'spread in doubles')
+      : (es ? 'un objetivo' : 'single target');
   final contact = m.isContact ? (es ? 'hace contacto' : 'makes contact') : (es ? 'sin contacto' : 'no contact');
   return [
     ?movePriorityLabel(m, es),
@@ -98,7 +100,9 @@ class MoveInfoLine extends StatelessWidget {
     final muted = context.text.bodySmall!.copyWith(color: context.tokens.muted);
     final pr = movePriorityLabel(move, es);
     final desc = ChampionsDex.moveDesc(move, context.dataLang);
-    final base = move.basePower > 0 ? '${moveCategoryLabel(move.category, es)} · ${es ? 'Pot.' : 'Power'} ${move.basePower}' : moveCategoryLabel(move.category, es);
+    final base = move.basePower > 0
+        ? '${moveCategoryLabel(move.category, es)} · ${es ? 'Pot.' : 'Power'} ${move.basePower}'
+        : moveCategoryLabel(move.category, es);
     return Tooltip(
       message: moveDetail(move, es, context.dataLang),
       child: Column(
@@ -125,14 +129,16 @@ class MoveInfoLine extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Text.rich(
-                TextSpan(children: [
-                  if (pr != null)
-                    TextSpan(
-                      text: desc.isEmpty ? pr : '$pr · ',
-                      style: TextStyle(fontWeight: FontWeight.w700, color: context.colors.primary),
-                    ),
-                  if (desc.isNotEmpty) TextSpan(text: desc),
-                ]),
+                TextSpan(
+                  children: [
+                    if (pr != null)
+                      TextSpan(
+                        text: desc.isEmpty ? pr : '$pr · ',
+                        style: TextStyle(fontWeight: FontWeight.w700, color: context.colors.primary),
+                      ),
+                    if (desc.isNotEmpty) TextSpan(text: desc),
+                  ],
+                ),
                 key: const ValueKey('move-info-desc'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -451,75 +457,175 @@ class _SpTable extends StatelessWidget {
   final DataLanguage lang;
   final void Function(int, int) onChanged;
 
+  static const double maxWidth = 760;
+
   @override
   Widget build(BuildContext context) {
-    final num = context.text.titleMedium!.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
-    return Table(
-      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-      columnWidths: const {
-        0: FlexColumnWidth(1.4),
-        1: FixedColumnWidth(40),
-        2: FlexColumnWidth(3),
-        3: FixedColumnWidth(52),
-      },
-      children: [
-        TableRow(
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: maxWidth),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox.shrink(),
-            Text('Base', style: context.text.labelSmall, textAlign: TextAlign.right),
-            Padding(
-              padding: const EdgeInsets.only(left: 12),
-              child: Text(context.l10n.compStatPoints, style: context.text.labelSmall),
+            Row(
+              children: [
+                const SizedBox(width: _SpRow.labelW),
+                SizedBox(
+                  width: _SpRow.baseW,
+                  child: Text('Base', style: context.text.labelSmall, textAlign: TextAlign.right),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 12),
+                    child: Text(context.l10n.compStatPoints, style: context.text.labelSmall),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox.shrink(),
+            for (var i = 0; i < 6; i++)
+              _SpRow(
+                key: ValueKey('$prefix-sp-row-$i'),
+                prefix: prefix,
+                index: i,
+                zebra: i.isOdd,
+                base: base[i],
+                sp: sp[i],
+                stat: stats[i],
+                natureTenths: StatCalc.natureTenths(nature, i),
+                lang: lang,
+                onChanged: onChanged,
+              ),
           ],
         ),
-        for (var i = 0; i < 6; i++)
-          TableRow(
-            children: [
-              Text(
-                Legality.statName(i, lang),
+      ),
+    );
+  }
+}
+
+class _SpRow extends StatefulWidget {
+  const _SpRow({
+    super.key,
+    required this.prefix,
+    required this.index,
+    required this.zebra,
+    required this.base,
+    required this.sp,
+    required this.stat,
+    required this.natureTenths,
+    required this.lang,
+    required this.onChanged,
+  });
+  static const double labelW = 76, baseW = 36, fieldW = 44, statW = 44;
+  final String prefix;
+  final int index;
+  final bool zebra;
+  final int base, sp, stat, natureTenths;
+  final DataLanguage lang;
+  final void Function(int, int) onChanged;
+
+  @override
+  State<_SpRow> createState() => _SpRowState();
+}
+
+class _SpRowState extends State<_SpRow> {
+  final _focus = FocusNode();
+  bool _dragging = false, _hover = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final i = widget.index;
+    final num = context.text.titleMedium!.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+    final active = _dragging || _focus.hasFocus;
+    final cs = context.colors;
+    final bg = active
+        ? cs.primary.withValues(alpha: 0.14)
+        : _hover
+        ? cs.onSurface.withValues(alpha: 0.07)
+        : widget.zebra
+        ? cs.onSurface.withValues(alpha: 0.035)
+        : Colors.transparent;
+    final natureColor = switch (widget.natureTenths) {
+      11 => cs.primary,
+      9 => cs.error,
+      _ => null,
+    };
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: Container(
+        key: ValueKey('${widget.prefix}-sp-bg-$i'),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(8)),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Row(
+          children: [
+            SizedBox(
+              width: _SpRow.labelW,
+              child: Text(
+                Legality.statName(i, widget.lang),
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: switch (StatCalc.natureTenths(nature, i)) {
-                    11 => context.colors.primary,
-                    9 => context.colors.error,
-                    _ => null,
-                  },
-                ),
+                style: TextStyle(color: natureColor, fontWeight: active ? FontWeight.w700 : null),
               ),
-              Text(
-                '${base[i]}',
+            ),
+            SizedBox(
+              width: _SpRow.baseW,
+              child: Text(
+                '${widget.base}',
                 textAlign: TextAlign.right,
                 style: TextStyle(color: context.tokens.muted),
               ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Slider(
-                      key: ValueKey('$prefix-sp-slider-$i'),
-                      value: sp[i].clamp(0, ChampionsStats.maxPerStat).toDouble(),
-                      max: ChampionsStats.maxPerStat.toDouble(),
-                      divisions: ChampionsStats.maxPerStat,
-                      onChanged: (v) => onChanged(i, v.round()),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 44,
-                    child: _SpField(key: ValueKey('$prefix-sp-$i'), value: sp[i], onChanged: (v) => onChanged(i, v)),
-                  ),
-                ],
+            ),
+            Expanded(
+              child: Slider(
+                key: ValueKey('${widget.prefix}-sp-slider-$i'),
+                value: widget.sp.clamp(0, ChampionsStats.maxPerStat).toDouble(),
+                max: ChampionsStats.maxPerStat.toDouble(),
+                divisions: ChampionsStats.maxPerStat,
+                onChangeStart: (_) => setState(() => _dragging = true),
+                onChangeEnd: (_) => setState(() => _dragging = false),
+                onChanged: (v) => widget.onChanged(i, v.round()),
               ),
-              Text('${stats[i]}', key: ValueKey('$prefix-stat-$i'), textAlign: TextAlign.right, style: num),
-            ],
-          ),
-      ],
+            ),
+            SizedBox(
+              width: _SpRow.fieldW,
+              child: _SpField(
+                key: ValueKey('${widget.prefix}-sp-$i'),
+                value: widget.sp,
+                focusNode: _focus,
+                onChanged: (v) => widget.onChanged(i, v),
+              ),
+            ),
+            SizedBox(
+              width: _SpRow.statW,
+              child: Text(
+                '${widget.stat}',
+                key: ValueKey('${widget.prefix}-stat-$i'),
+                textAlign: TextAlign.right,
+                style: num,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
 
 class _SpField extends StatefulWidget {
-  const _SpField({super.key, required this.value, required this.onChanged});
+  const _SpField({super.key, required this.value, required this.onChanged, this.focusNode});
+  final FocusNode? focusNode;
   final int value;
   final ValueChanged<int> onChanged;
 
@@ -545,6 +651,7 @@ class _SpFieldState extends State<_SpField> {
   @override
   Widget build(BuildContext context) => TextField(
     controller: _c,
+    focusNode: widget.focusNode,
     keyboardType: TextInputType.number,
     textAlign: TextAlign.right,
     inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(2)],
