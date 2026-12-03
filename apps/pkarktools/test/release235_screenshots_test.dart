@@ -15,18 +15,12 @@ import 'package:pkarktools/data/folder/arca_folder.dart';
 import 'package:pkarktools/data/folder/folder_fs.dart';
 import 'package:pkarktools/data/sprites/sprite_cache.dart';
 import 'package:pkarktools/data/team_store.dart';
-import 'package:pkarktools/data/tracking_store.dart';
 import 'package:pkarktools/data/update/app_update.dart' show MemoryUpdateStore;
 import 'package:pkarktools/data/update/champions_meta.dart';
-import 'package:pkarktools/l10n/app_localizations.dart';
 import 'package:pkarktools/providers.dart';
-import 'package:pkarktools/theme/app_theme.dart';
-import 'package:pkarktools/ui/editor/pokemon_editor.dart';
 import 'package:pkcore/pkcore.dart';
-import 'package:pkcore/testing.dart';
 
 import 'arca_folder_test.dart' show memoryDb;
-import 'global_search_ui_test.dart' show sampleDex;
 import 'shots_i18n.dart';
 import 'suggested_sets_support.dart' show setsMetaJson;
 
@@ -36,7 +30,6 @@ import 'suggested_sets_support.dart' show setsMetaJson;
 ///
 /// Sin la define se omite (el CI no reescribe capturas).
 const _enabled = bool.fromEnvironment('SHOTS_V235');
-const _key = 'c0ffee-3039-d431';
 
 Future<void> _loadFonts() async {
   final flutterRoot = io.Platform.environment['FLUTTER_ROOT'];
@@ -57,17 +50,6 @@ Future<void> _loadFonts() async {
 }
 
 ChampionsBuild _set(String text) => ChampionsBuild.fromShowdown(Showdown.parse(text).single)!.build;
-
-GlobalDex _trackedDex() {
-  final route = RibbonMaster.route(25, 0)!;
-  final first = route.steps.firstWhere((s) => s.ribbons.any((r) => r.counts)).ribbons.firstWhere((r) => r.counts).key;
-  final sp = DexSpecimen(species: 25, level: 30, box: 1, slot: 4, nickname: 'Chispa', key: _key, ribbons: [first]);
-  const game = GameVersion.emerald;
-  return GlobalDex.build([
-    DexSource(id: 1, game: game, trainer: 'MAY', scan: SaveDexScan(game: game, specimens: [sp])),
-  ]);
-}
-
 
 String _meta() {
   final j = jsonDecode(setsMetaJson(tournaments: true)) as Map<String, Object?>;
@@ -195,8 +177,6 @@ void main() {
       await settle(8);
     }
 
-    const desktop = Size(1440, 900);
-    const phone = Size(360, 780);
     Future<void> teamList(Size size, String name) async {
       await open('/competitivo/equipos', size);
       await settle(40);
