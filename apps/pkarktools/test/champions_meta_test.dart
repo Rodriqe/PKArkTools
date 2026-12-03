@@ -240,6 +240,15 @@ void main() {
     );
   });
 
+  test(
+    'el meta.json real del repo es válido (humo: sin depender de sus datos)',
+    () {
+      final raw = File('../../data/champions/meta.json').readAsStringSync();
+      final m = ChampionsMeta.parse(raw);
+      expect(m.regulationCode, isNotEmpty);
+    },
+  );
+
   group('pantalla Top', () {
     late ArcaDatabase db;
     late Directory tmp;
@@ -425,7 +434,14 @@ void main() {
         );
         await tester.tap(find.byKey(const ValueKey('top-import')).first);
         await settle(tester, until: find.byType(SnackBar));
-        final teams = (await tester.runAsync(TeamStore(repo.folder).list))!;
+        // El guardado es asíncrono: se espera a que el equipo esté en disco.
+        var teams = (await tester.runAsync(TeamStore(repo.folder).list))!;
+        for (var i = 0; i < 50 && teams.teams.isEmpty; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          teams = (await tester.runAsync(TeamStore(repo.folder).list))!;
+        }
         final t = teams.teams.single.team;
         expect(t.members, hasLength(6));
         final src = m.teams.first.sets;
@@ -439,10 +455,9 @@ void main() {
     testWidgets(
       'el Top de Pokémon llega a 50 y se recorre entero a 320×640 sin desbordes',
       (tester) async {
-        final raw = File('../../data/champions/meta.json').readAsStringSync();
+        // Copia fija (Smogon 2026-11, M-C): el meta.json real cambia a diario.
+        final raw = File('test/fixtures/meta_full_mc.json').readAsStringSync();
         final m = ChampionsMeta.parse(raw);
-        // Al empezar una regulación el documento va vacío hasta que haya datos.
-        if (m.usage.isEmpty) return;
         expect(m.usage, hasLength(50));
         expect(
           m.usage.map((u) => u.rank).toList(),
