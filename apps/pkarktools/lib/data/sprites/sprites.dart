@@ -42,11 +42,12 @@ abstract final class Sprites {
     'pokemon_champions': 0.88,
     'pokemon_preview': 0.88,
     'item': 0.88,
+    'item_sd': 0.88,
   };
 
   /// Grupos de arte de píxeles (se amplían con vecino más próximo). Los
   /// iconos de HOME, tipos y cintas son ilustraciones y se suavizan.
-  static bool isPixelArt(String group) => group == 'item' || group == 'ball';
+  static bool isPixelArt(String group) => group == 'item' || group == 'item_sd' || group == 'ball';
 
   static final Map<String, double> _oversize = {
     for (final e in kSpriteOversize.entries)
@@ -150,7 +151,10 @@ abstract final class Sprites {
     if (generation == 2) id = item < kItem2to4.length ? kItem2to4[item] : 65535;
     if (generation <= 1) return null;
     if (id <= 0 || id == 65535) return null;
-    return exists('item', 'bitem_$id') ? SpriteRef('item', 'bitem_$id') : null;
+    if (exists('item', 'bitem_$id')) return SpriteRef('item', 'bitem_$id');
+    // Los objetos que PKHeX aún no dibuja (Megapiedras de Z-A…) usan el icono de Showdown.
+    final extra = kItemIconExtra[id];
+    return extra != null && exists('item_sd', extra) ? SpriteRef('item_sd', extra) : null;
   }
 
   /// Icono de una Poké Ball (ids de PKHeX `Ball`).

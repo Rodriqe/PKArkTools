@@ -9,6 +9,14 @@ que la siguen son los hitos internos de desarrollo que llevaron a ella.
 Esta es la traducción al español de [CHANGELOG.md](CHANGELOG.md) (en inglés),
 que es el que usan las notas de los Releases; se actualizan a la par.
 
+## [Unreleased]
+
+### Corregido
+- Iconos: 43 objetos de Champions no tenían icono — Greninjita y otras 38 Megapiedras nuevas de Leyendas Z-A (Clefablita … Glimmoranita, Raichunita X/Y, Absolita Z, Garchompita Z, Lucarionita Z), además de la Hierba Espejo y la Pluma Hada — porque los iconos de PKHeX acaban en el objeto 1606. Ahora usan el icono de objeto de Showdown (se descarga bajo demanda como el resto). Mega-Meowstic (macho y hembra) también mostraba el icono de Meowstic normal; ahora tiene el suyo.
+
+### Añadido
+- Competitivo: la lista de objetos del editor de equipos muestra el icono de cada objeto. Un test nuevo comprueba que cada uno de los 178 objetos de Champions y cada forma Mega tienen su propio icono.
+
 ## [2.3.5] — 2026-12-02
 
 ### Añadido

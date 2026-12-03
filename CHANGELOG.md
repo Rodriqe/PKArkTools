@@ -9,6 +9,14 @@ sections after it are the internal development milestones that led to it.
 Versión en español: [CHANGELOG.es.md](CHANGELOG.es.md). The user and
 developer documentation in `docs/` is in Spanish.
 
+## [Unreleased]
+
+### Fixed
+- Icons: 43 Champions items had no icon — Greninjite and 38 other new Legends Z-A Mega Stones (Clefablite … Glimmoranite, Raichunite X/Y, Absolite Z, Garchompite Z, Lucarionite Z), plus Mirror Herb and Fairy Feather — because the PKHeX icon set stops at item 1606. They now use the matching Showdown item icon (downloaded on demand like the rest). Mega Meowstic (male and female) also showed the plain Meowstic icon; they now show their own.
+
+### Added
+- Competitive: the item list in the team editor now shows each item's icon. A new test checks that every one of the 178 Champions items and every Mega form has its own icon.
+
 ## [2.3.5] — 2026-12-02
 
 ### Added

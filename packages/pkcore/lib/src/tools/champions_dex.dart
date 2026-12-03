@@ -61,7 +61,14 @@ class ChampionsSpecies {
   /// si no se resuelve, la de la especie base.
   late final (int, int)? iconKey = !isMega
       ? key
-      : (Showdown.resolveId(id, GameVersion.legendsZA) ?? Showdown.resolveId(id, GameVersion.scarletViolet) ?? key);
+      : (_megaIconForms[id] ??
+          Showdown.resolveId(id, GameVersion.legendsZA) ??
+          Showdown.resolveId(id, GameVersion.scarletViolet) ??
+          key);
+
+  /// Megas cuyo id de Showdown no resuelve su forma de PKHeX (Meowstic macho y
+  /// hembra: formas 2 y 3 de la especie 678).
+  static const _megaIconForms = {'meowsticmmega': (678, 2), 'meowsticfmega': (678, 3)};
 
   /// Tipos como ids de PKArkTools (Normal = 0 …).
   List<int> get typeIds => [for (final t in types) Showdown.typeId(t) ?? 0];

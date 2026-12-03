@@ -8,7 +8,7 @@ import '../common/format.dart';
 
 /// Una opción de un selector con búsqueda.
 class PickOption {
-  const PickOption(this.id, this.label, {this.hint, this.highlight = false, this.subtitle, this.trailing});
+  const PickOption(this.id, this.label, {this.hint, this.highlight = false, this.subtitle, this.trailing, this.leading});
   final int id;
   final String label;
 
@@ -20,6 +20,9 @@ class PickOption {
 
   /// Widget a la derecha (chips de tipo…); sustituye a [hint].
   final Widget? trailing;
+
+  /// Widget a la izquierda del nombre (icono de objeto…).
+  final Widget? leading;
 
   /// Opciones destacadas (p. ej. movimientos aprendibles) van primero.
   final bool highlight;
@@ -187,6 +190,8 @@ class _SearchPickerState extends State<SearchPicker> {
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                             child: Row(
                               children: [
+                                if (o.leading != null)
+                                  Padding(padding: const EdgeInsets.only(right: 10), child: o.leading!),
                                 if (o.highlight)
                                   Padding(
                                     padding: const EdgeInsets.only(right: 8),

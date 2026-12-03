@@ -5,6 +5,7 @@ import 'package:pkcore/pkcore.dart';
 
 import '../../theme/app_theme.dart';
 import '../common/format.dart';
+import '../common/game_icons.dart';
 import '../common/species_avatar.dart';
 import '../dex/dex_tile.dart' show TypeChip;
 import '../editor/pickers.dart';
@@ -350,7 +351,12 @@ class _ChampionsBuildEditorState extends State<ChampionsBuildEditor> {
                           wrap: true,
                           options: [
                             for (final (i, it) in ChampionsDex.allItems.indexed)
-                              PickOption(i + 1, ChampionsDex.itemName(it.id, lang), subtitle: ChampionsDex.itemDesc(it.id, lang)),
+                              PickOption(
+                                i + 1,
+                                ChampionsDex.itemName(it.id, lang),
+                                subtitle: ChampionsDex.itemDesc(it.id, lang),
+                                leading: ItemIcon(item: Showdown.itemId(it.name, 9) ?? 0, size: 28),
+                              ),
                           ],
                           value: ChampionsDex.allItems.indexWhere((x) => x.id == b.item) + 1,
                           onSelected: (i) => _set(() => b.item = i == 0 ? '' : ChampionsDex.allItems[i - 1].id),

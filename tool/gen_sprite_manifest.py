@@ -61,6 +61,9 @@ EXTRA_SETS = {
     'pokemon_small_shiny': 'src/_uncategorized/canonical/home/small-shiny',
     'pokemon_champions': 'src/champions',
     'pokemon_preview': 'src/previews/gen9',
+    # Iconos de objeto de Showdown: los que PKHeX no tiene (Megapiedras de Z-A,
+    # Hierba Espejo, Pluma Hada…), solo los de los objetos de Champions.
+    'item_sd': 'src/minisprites/items',
 }
 
 # Megas de Leyendas Z-A (y Mega Dimensión): (especie, forma de PKHeX) → forma
@@ -267,6 +270,28 @@ def special_tables(base, forms, files):
     return extra, shiny, gmax, gmax_shiny, used
 
 
+def champions_item_extras(pkhex_icons):
+    """Objetos de Champions (data/champions/champions_dex.json) cuyo icono no
+    está en PKHeX (`bitem_<id>`) → archivo de Showdown (`i<nombre>`) del grupo
+    `item_sd`. Falla si alguno no tiene icono en ninguna de las dos fuentes."""
+    import json
+    here = os.path.dirname(os.path.abspath(__file__))
+    items = json.load(open(os.path.join(here, '..', 'data', 'champions', 'champions_dex.json'), encoding='utf-8'))['items']
+    text = open(os.path.join(PKHEX, 'PKHeX.Core/Resources/text/items/text_Items_en.txt'), encoding='utf-8-sig').read().splitlines()
+    ids = {re.sub(r'[^a-z0-9]', '', t.lower()): i for i, t in enumerate(text) if t}
+    sd = {os.path.basename(p)[:-4] for p in git(SMOGON, 'ls-tree', '--name-only', 'HEAD', EXTRA_SETS['item_sd'] + '/').splitlines() if p.endswith('.png')}
+    out = {}
+    for sid, name, *_ in items:
+        pid = ids[re.sub(r'[^a-z0-9]', '', name.lower())]
+        if f'bitem_{pid}' in pkhex_icons:
+            continue
+        cands = ['i' + re.sub(r'[^a-z0-9]+', '_', name.lower()).strip('_'), 'i' + sid]
+        hit = next((c for c in cands if c in sd), None)
+        assert hit, ('objeto de Champions sin icono', name, pid)
+        out[pid] = hit
+    return out
+
+
 def main():
     commits = {}
     files = {}
@@ -284,6 +309,8 @@ def main():
         measure(group, clone, d, sorted(f for f in os.listdir(os.path.join(clone, d)) if f.endswith('.png')))
     base, forms, female = pokemon_tables({n for n, _ in files['pokemon']})
     extra, shiny, gmax, gmax_shiny, used = special_tables(base, forms, {n for n, _ in files['pokemon']})
+    item_extra = champions_item_extras({n for n, _ in files['item']})
+    used['item_sd'] = {n for n in item_extra.values()}
     for group, d in EXTRA_SETS.items():
         SETS[group] = ('smogon/sprites', SMOGON, d)
         measure(group, SMOGON, d, sorted(f'{n}.png' for n in used[group]))
@@ -349,6 +376,11 @@ def main():
     out.append('/// Especies con icono propio de hembra («<base>-f»).')
     out.append('const Set<int> kPokemonIconFemale = {' + ', '.join(map(str, sorted(female))) + '};')
     out.append('')
+    out.append('/// Objetos de Champions sin icono en PKHeX (id de PKHeX → archivo del grupo `item_sd`).')
+    out.append('const Map<int, String> kItemIconExtra = {')
+    for k, n in sorted(item_extra.items()):
+        out.append(f"  {k}: '{n}',")
+    out += ['};', '']
     out.append('/// Icono de huevo.')
     out.append("const String kPokemonIconEgg = 'xegg';")
     out.append('')

@@ -21,6 +21,7 @@ const Map<String, (String, String)> kSpriteSources = {
   'pokemon_small_shiny': ('smogon/sprites', 'src/_uncategorized/canonical/home/small-shiny'),
   'pokemon_champions': ('smogon/sprites', 'src/champions'),
   'pokemon_preview': ('smogon/sprites', 'src/previews/gen9'),
+  'item_sd': ('smogon/sprites', 'src/minisprites/items'),
 };
 
 /// Archivos de cada grupo (sin «.png») y su tamaño en bytes, «nombre:tamaño» separados por comas.
@@ -34,9 +35,10 @@ const Map<String, String> kSpriteFiles = {
   'pokemon_small_shiny': '0003-001-Venusaur-Mega:12404,0006-000-Charizard-Gmax:13304,0006-001-Charizard-Mega~X:11284,0006-002-Charizard-Mega~Y:9719,0009-001-Blastoise-Mega:11691,0012-000-Butterfree-Gmax:9809,0015-001-Beedrill-Mega:10050,0018-001-Pidgeot-Mega:9639,0025-000-Pikachu-Gmax:7913,0052-000-Meowth-Gmax:5696,0065-001-Alakazam-Mega:8729,0068-000-Machamp-Gmax:10584,0080-001-Slowbro-Mega:9083,0094-000-Gengar-Gmax:11694,0094-001-Gengar-Mega:9759,0099-000-Kingler-Gmax:10790,0115-001-Kangaskhan-Mega:13203,0127-001-Pinsir-Mega:8334,0130-001-Gyarados-Mega:9738,0131-000-Lapras-Gmax:10762,0133-000-Eevee-Gmax:9947,0142-001-Aerodactyl-Mega:7165,0143-000-Snorlax-Gmax:10407,0150-001-Mewtwo-Mega~X:5985,0150-002-Mewtwo-Mega~Y:5747,0181-001-Ampharos-Mega:10283,0208-001-Steelix-Mega:8757,0212-001-Scizor-Mega:9105,0214-001-Heracross-Mega:8472,0229-001-Houndoom-Mega:7518,0248-001-Tyranitar-Mega:10932,0254-001-Sceptile-Mega:6803,0257-001-Blaziken-Mega:7493,0260-001-Swampert-Mega:14664,0282-001-Gardevoir-Mega:6956,0302-001-Sableye-Mega:9986,0303-001-Mawile-Mega:11213,0306-001-Aggron-Mega:11110,0308-001-Medicham-Mega:7836,0310-001-Manectric-Mega:9268,0319-001-Sharpedo-Mega:8596,0323-001-Camerupt-Mega:11109,0334-001-Altaria-Mega:8406,0354-001-Banette-Mega:10804,0359-001-Absol-Mega:9136,0362-001-Glalie-Mega:12638,0373-001-Salamence-Mega:6938,0376-001-Metagross-Mega:11131,0380-001-Latias-Mega:8325,0381-001-Latios-Mega:6271,0382-001-Kyogre-Primal:7852,0383-001-Groudon-Primal:8651,0384-001-Rayquaza-Mega:10591,0428-001-Lopunny-Mega:8656,0445-001-Garchomp-Mega:7544,0448-001-Lucario-Mega:8870,0460-001-Abomasnow-Mega:12908,0475-001-Gallade-Mega:7777,0531-001-Audino-Mega:8022,0569-000-Garbodor-Gmax:13288,0719-001-Diancie-Mega:10464,0800-003-Necrozma-Ultra:5541,0809-000-Melmetal-Gmax:11272,0823-000-Corviknight-Gmax:7969,0826-000-Orbeetle-Gmax:9101,0834-000-Drednaw-Gmax:15771,0839-000-Coalossal-Gmax:11418,0841-000-Flapple-Gmax:10971,0844-000-Sandaconda-Gmax:10371,0849-000-Toxtricity-Gmax:12380,0851-000-Centiskorch-Gmax:7583,0858-000-Hatterene-Gmax:10470,0861-000-Grimmsnarl-Gmax:7279,0869-000-Alcremie-Gmax:9770,0879-000-Copperajah-Gmax:13071,0884-000-Duraludon-Gmax:11030',
   'pokemon_champions': 'sabsol-omega_z-s:12998,sabsol-omega_z:12795,sbarbaracle-omega-s:13831,sbarbaracle-omega:12877,sbaxcalibur-omega-s:8628,sbaxcalibur-omega:8572,schandelure-omega-s:10537,schandelure-omega:10695,schesnaught-omega-s:14974,schesnaught-omega:15524,schimecho-omega-s:18036,schimecho-omega:18075,sclefable-omega-s:6515,sclefable-omega:6524,scrabominable-omega-s:17077,scrabominable-omega:16352,sdelphox-omega-s:14204,sdelphox-omega:13391,sdragalge-omega-s:11833,sdragalge-omega:11662,sdragonite-omega-s:12482,sdragonite-omega:12398,sdrampa-omega-s:11097,sdrampa-omega:11150,seelektross-omega-s:8636,seelektross-omega:8553,semboar-omega-s:13101,semboar-omega:12644,sexcadrill-omega-s:10538,sexcadrill-omega:10402,sfalinks-omega-s:9780,sfalinks-omega:9689,sferaligatr-omega-s:10992,sferaligatr-omega:10624,sfloette-omega-s:7664,sfloette-omega:7726,sfroslass-omega-s:10626,sfroslass-omega:10634,sgarchomp-omega_z-s:8921,sgarchomp-omega_z:9013,sglimmora-omega-s:13889,sglimmora-omega:13783,sgolisopod-omega-s:17229,sgolisopod-omega:16778,sgolurk-omega-s:15540,sgolurk-omega:17019,sgreninja-omega-s:7977,sgreninja-omega:8240,shawlucha-omega-s:11434,shawlucha-omega:11378,slucario-omega_z-s:12895,slucario-omega_z:12761,smalamar-omega-s:9376,smalamar-omega:9419,smeganium-omega-s:14072,smeganium-omega:14319,smeowstic-of_mega-s:8846,smeowstic-of_mega:8261,smeowstic-om_mega-s:8846,smeowstic-om_mega:8261,spyroar-omega-s:11958,spyroar-omega:11731,sraichu-omega_x-s:9773,sraichu-omega_x:9844,sraichu-omega_y-s:9675,sraichu-omega_y:9777,sscolipede-omega-s:11013,sscolipede-omega:11379,sscovillain-omega-s:14277,sscovillain-omega:13847,sscrafty-omega-s:10058,sscrafty-omega:10253,sskarmory-omega-s:12748,sskarmory-omega:12069,sstaraptor-omega-s:13941,sstaraptor-omega:13615,sstarmie-omega-s:11343,sstarmie-omega:11299,svictreebel-omega-s:10281,svictreebel-omega:10267',
   'pokemon_preview': 'sappletun-g-s:115150,sappletun-g:114650,sblastoise-g-s:174633,sblastoise-g:175491,scinderace-g-s:128082,scinderace-g:127505,sdarkrai-omega-s:56400,sdarkrai-omega:38305,sheatran-omega-s:111160,sheatran-omega:112207,sinteleon-g-s:48987,sinteleon-g:49050,smagearna-omega-s:103438,smagearna-omega:118418,smagearna-ooriginal_mega-s:115181,smagearna-ooriginal_mega:124744,srillaboom-g-s:141416,srillaboom-g:138968,statsugiri-ocurly_mega-s:113133,statsugiri-ocurly_mega:105990,statsugiri-odroopy_mega-s:113398,statsugiri-odroopy_mega:110219,statsugiri-ostretchy_mega-s:108125,statsugiri-ostretchy_mega:106380,sterapagos-ostellar:212759,sterapagos-oterastal:134717,stoxtricity-olow_key-g-s:145069,stoxtricity-olow_key-g:145610,surshifu-g-s:128120,surshifu-g:128004,surshifu-orapid_strike-g-s:130425,surshifu-orapid_strike-g:130943,svenusaur-g-s:112528,svenusaur-g:112991,szeraora-omega-s:104042,szeraora-omega:107008,szygarde-omega-s:98144,szygarde-omega:111422',
+  'item_sd': 'iabsolite_z:198,ibarbaracite:215,ibaxcalibrite:215,ichandelurite:215,ichesnaughtite:215,ichimechite:198,iclefablite:215,icrabominite:212,idelphoxite:215,idragalgite:215,idragoninite:215,idrampanite:215,ieelektrossite:215,iemboarite:215,iexcadrite:215,ifairy_feather:214,ifalinksite:215,iferaligite:215,ifloettite:215,ifroslassite:215,igarchompite_z:207,iglimmoranite:212,igolisopite:215,igolurkite:214,igreninjite:215,ihawluchanite:215,iheatranite:215,ilucarionite_z:207,imalamarite:216,imeganiumite:215,imeowsticite:215,imirror_herb:296,ipyroarite:215,iraichunite_x:215,iraichunite_y:215,iscolipite:215,iscovillainite:212,iscraftinite:215,iskarmorite:215,istaraptite:215,istarminite:214,itatsugirinite:212,ivictreebelite:215',
 };
 
-const int kSpriteTotalBytes = 23412994;
+const int kSpriteTotalBytes = 23422256;
 
 /// Recuadro de contenido de referencia de cada grupo, en píxeles del sprite:
 /// percentil 92 del lado de hueco que necesita el contenido no transparente
@@ -51,6 +53,7 @@ const Map<String, double> kSpriteContentRef = {
   'pokemon_small_shiny': 104.0,
   'pokemon_champions': 124.0,
   'pokemon_preview': 496.0,
+  'item_sd': 14.0,
 };
 
 /// Sprites que superan la referencia de su grupo y el lado que necesitan.
@@ -64,6 +67,7 @@ const Map<String, String> kSpriteOversize = {
   'pokemon_small_shiny': '0006-000-Charizard-Gmax:106.0,0445-001-Garchomp-Mega:106.0',
   'pokemon_champions': '',
   'pokemon_preview': 'sblastoise-g:498.0,sblastoise-g-s:498.0,sterapagos-ostellar:508.0',
+  'item_sd': 'ifairy_feather:20.0,imirror_herb:22.0',
 };
 
 /// Icono de HOME de cada especie (índice = número de Pokédex nacional; 0 vacío).
@@ -660,6 +664,53 @@ const Map<String, (String, String)> kPokemonIconGmaxShiny = {
 
 /// Especies con icono propio de hembra («<base>-f»).
 const Set<int> kPokemonIconFemale = {521, 592, 593, 668};
+
+/// Objetos de Champions sin icono en PKHeX (id de PKHeX → archivo del grupo `item_sd`).
+const Map<int, String> kItemIconExtra = {
+  1883: 'imirror_herb',
+  2401: 'ifairy_feather',
+  2559: 'iclefablite',
+  2560: 'ivictreebelite',
+  2561: 'istarminite',
+  2562: 'idragoninite',
+  2563: 'imeganiumite',
+  2564: 'iferaligite',
+  2565: 'iskarmorite',
+  2566: 'ifroslassite',
+  2567: 'iheatranite',
+  2569: 'iemboarite',
+  2570: 'iexcadrite',
+  2571: 'iscolipite',
+  2572: 'iscraftinite',
+  2573: 'ieelektrossite',
+  2574: 'ichandelurite',
+  2575: 'ichesnaughtite',
+  2576: 'idelphoxite',
+  2577: 'igreninjite',
+  2578: 'ipyroarite',
+  2579: 'ifloettite',
+  2580: 'imalamarite',
+  2581: 'ibarbaracite',
+  2582: 'idragalgite',
+  2583: 'ihawluchanite',
+  2585: 'idrampanite',
+  2587: 'ifalinksite',
+  2635: 'iraichunite_x',
+  2636: 'iraichunite_y',
+  2637: 'ichimechite',
+  2638: 'iabsolite_z',
+  2639: 'istaraptite',
+  2640: 'igarchompite_z',
+  2641: 'ilucarionite_z',
+  2642: 'igolurkite',
+  2643: 'imeowsticite',
+  2644: 'icrabominite',
+  2645: 'igolisopite',
+  2647: 'iscovillainite',
+  2648: 'ibaxcalibrite',
+  2649: 'itatsugirinite',
+  2650: 'iglimmoranite',
+};
 
 /// Icono de huevo.
 const String kPokemonIconEgg = 'xegg';
