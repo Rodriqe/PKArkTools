@@ -54,6 +54,7 @@ Drive, OneDrive, Dropbox or Syncthing and all your devices share it.
 - **Competitive › Top**: the 50 most used Pokémon and 20 Top 8 teams of the current regulation (Smogon usage stats, Limitless VGC), refreshed daily; send any of them to the damage calc, the stat calc or *My teams*.
 - **Stat calculator**: 0–32 sliders per stat (haptic notches on phones), editable point numbers, and spread targets (outspeed, survive, KO).
 - **Origin symbol chips** in the editor, **Living Dex in Colosseum and XD**, and clearer event / Shadow / shiny badges on box slots.
+- **2.3.1–2.3.5**: team rows show item, ability, nature and typed move chips; the member editor adds the item description, the *Points 66/66 · 0 left* cap note and **Suggested sets** role buttons (from tournament or Smogon usage); item pickers and damage-calc cards show item descriptions; the Top uses tournament usage (Limitless) early in a new regulation; Greninja's Battle Bond form has its icon in the Dex.
 
 | Top | Stat sliders and targets | Team coverage |
 |---|---|---|
@@ -64,6 +65,13 @@ Drive, OneDrive, Dropbox or Syncthing and all your devices share it.
 | <img src="docs/screenshots/v2.3/07_ribbon_route.png" alt="Route"> | <img src="docs/screenshots/v2.3/09_dex_all_saves.png" alt="Combined Dex"> | <img src="docs/screenshots/v2.3/12_editor_origin_chips.png" alt="Origin chips"> |
 | **Box marks** | **Living Dex in Colosseum** | **On a phone** |
 | <img src="docs/screenshots/v2.3/10_box_marks_shiny.png" alt="Box marks"> | <img src="docs/screenshots/v2.3/13_living_dex_colosseum.png" alt="Living Dex Colosseum"> | <img src="docs/screenshots/v2.3/phone_02_stats_sliders.png" alt="Phone stats"> <img src="docs/screenshots/v2.3/phone_01_top.png" alt="Phone top"> |
+
+
+| Team list | Member editor | Damage calc with items |
+|---|---|---|
+| <img src="docs/screenshots/v2.3.5/01_team_list.png" alt="Team list with items and typed moves"> | <img src="docs/screenshots/v2.3.5/02_member_editor.png" alt="Member editor: item description, points cap and suggested sets"> | <img src="docs/screenshots/v2.3.5/04_damage_calculator.png" alt="Damage calculator with item names and descriptions"> |
+| **Top from tournaments** | **Greninja Battle Bond** | **Phone: team, editor, item picker** |
+| <img src="docs/screenshots/v2.3.5/05_top_tournaments.png" alt="Top: usage in M-D tournaments (Limitless)"> | <img src="docs/screenshots/v2.3.5/06_dex_greninja_bond.png" alt="Dex: Greninja with its Battle Bond form"> | <img src="docs/screenshots/v2.3.5/phone_01_team_list.png" width="32%" alt="Phone team list"> <img src="docs/screenshots/v2.3.5/phone_02_member_editor.png" width="32%" alt="Phone member editor"> <img src="docs/screenshots/v2.3.5/phone_03_item_picker.png" width="32%" alt="Phone item picker"> |
 
 ## New in 2.2
 

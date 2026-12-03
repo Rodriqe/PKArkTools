@@ -49,6 +49,8 @@ sobre el total). Tocar una cifra o el icono de gráfica abre el **Progreso**.
 
 ## Ficha de especie
 
+![Greninja con su forma Battle Bond y sus ejemplares](../screenshots/v2.3.5/06_dex_greninja_bond.png)
+
 Al tocar una casilla se abre su ficha (con ‹ › pasas a la anterior o la
 siguiente):
 

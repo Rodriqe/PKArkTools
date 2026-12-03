@@ -103,6 +103,8 @@ como A, cambia puntos o naturaleza y mira las dos columnas con la diferencia) y
 
 ## Calculadora de daño
 
+![Calculadora de daño con el nombre y la descripción de los objetos](../screenshots/v2.3.5/04_damage_calculator.png)
+
 Atacante y defensor (con todo su set: especie, Mega, naturaleza, puntos,
 habilidad, objeto), movimiento, y el combate: **dobles o individuales**,
 clima, campo, **Reflejo / Pantalla de Luz / Velo Aurora**, **crítico**, ataque
@@ -131,6 +133,10 @@ anteriores, curaciones en el KO…) se avisa debajo del resultado con
 [Mecánicas de Champions](../champions-mecanicas.md#daño).
 
 ## Mis equipos
+
+![Equipo con objeto, habilidad, naturaleza y movimientos con su tipo](../screenshots/v2.3.5/01_team_list.png)
+
+![Editor de miembro: descripción del objeto, tope de puntos y sets sugeridos](../screenshots/v2.3.5/02_member_editor.png)
 
 Equipos de hasta 6 Pokémon: crear, renombrar, duplicar y borrar. Cada
 miembro: especie (de la regulación vigente), apodo, naturaleza, puntos (con las
@@ -200,6 +206,8 @@ del Arca como texto. Importar Showdown **a una partida** sigue dentro de la
 partida (botón **Importar de Showdown** de su sección Pokémon).
 
 ## Top
+
+![Top con el uso en torneos de la regulación nueva (Limitless)](../screenshots/v2.3.5/05_top_tournaments.png)
 
 Tres pestañas, **solo con la regulación vigente** (si cambia, hasta que haya
 datos nuevos verás «Aún no hay datos»):
