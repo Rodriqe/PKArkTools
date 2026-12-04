@@ -8,6 +8,7 @@ import '../dex/dex_tile.dart' show TypeChip;
 import '../editor/pickers.dart';
 import 'build_editor.dart' show championsPokemonType, championsSpeciesOptions, moveSummary;
 import 'damage_screen.dart' show TeamMemberPicker;
+import 'mega_ability.dart';
 import 'team_coverage_screen.dart' show championsSpeciesLabel;
 
 String _weatherName(BuildContext c, ChampionsWeather w) => switch (w) {
@@ -762,6 +763,8 @@ class _RivalEditor extends StatelessWidget {
             },
           ),
         ],
+        if (showAbility && spec.kind != SpreadKind.build && bs != null && bs.isMega)
+          MegaAbilityNote(key: ValueKey('$prefix-mega-ability'), mega: bs, top: 6),
       ],
     );
   }

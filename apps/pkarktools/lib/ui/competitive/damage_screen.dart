@@ -11,6 +11,7 @@ import '../dex/dex_tile.dart' show TypeChip;
 import '../editor/pickers.dart';
 import '../tools/tools_common.dart';
 import 'build_editor.dart';
+import 'mega_ability.dart';
 import 'stats_screen.dart' show defaultChampionsBuild;
 import 'teams_screen.dart' show teamsProvider;
 
@@ -281,7 +282,7 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
     final parts = <String>[
       Showdown.natureName(b.nature),
       if (b.item.isNotEmpty) ChampionsDex.itemName(b.item, context.dataLang),
-      if (b.ability.isNotEmpty) ChampionsDex.abilityName(b.ability, context.dataLang),
+      if (b.ability.isNotEmpty || b.mega != null) abilityWithMega(context, b.ability, b.mega),
       context.l10n.compSpShort(b.sp.fold(0, (x, v) => x + v)),
     ];
     return parts.join(' · ');

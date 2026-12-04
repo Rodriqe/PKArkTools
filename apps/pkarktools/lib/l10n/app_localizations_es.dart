@@ -5826,4 +5826,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setsRoleBalanced => 'Atacante equilibrado';
+
+  @override
+  String compMegaAbility(String name) {
+    return '✦ Al megaevolucionar: $name';
+  }
+
+  @override
+  String compAbilityToMega(String base, String mega) {
+    return '$base → $mega (Mega)';
+  }
+
+  @override
+  String compAbilityMegaOnly(String mega) {
+    return '$mega (Mega)';
+  }
 }

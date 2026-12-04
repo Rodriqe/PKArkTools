@@ -10,6 +10,7 @@ import '../common/species_avatar.dart';
 import '../dex/dex_tile.dart' show TypeChip;
 import '../editor/pickers.dart';
 import '../tools/champions_screen.dart' show championsCandidatesProvider;
+import 'mega_ability.dart';
 
 /// Opciones de especie: solo las permitidas en la regulación vigente.
 List<PickOption> championsSpeciesOptions(BuildContext context) {
@@ -342,6 +343,7 @@ class _ChampionsBuildEditorState extends State<ChampionsBuildEditor> {
                               style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
                             ),
                           ),
+                        MegaAbilityNote(key: ValueKey('$p-mega-ability'), mega: b.shownMega),
                       ],
                     ),
                   ),

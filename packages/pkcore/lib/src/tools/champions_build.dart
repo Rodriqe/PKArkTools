@@ -94,6 +94,13 @@ class ChampionsBuild {
     return ChampionsStats.all(base: s.baseStats, sp: sp, nature: nature, shedinja: s.num == 292);
   }
 
+  /// La Mega que se enseña en pantalla: la elegida o, si no hay, la que activa
+  /// la megapiedra que lleva. (En combate solo cuenta la elegida: [mega].)
+  ChampionsSpecies? get shownMega => mega ?? ChampionsDex.megaForStone(species, item);
+
+  /// Habilidad de [shownMega] (vacía si no hay Mega).
+  String get shownMegaAbility => ChampionsDex.megaAbilityId(shownMega);
+
   /// Habilidad en combate: la Mega tiene la suya.
   String get battleAbility {
     final m = mega;

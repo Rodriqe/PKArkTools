@@ -60,6 +60,13 @@ class MetaSet {
     return b.toString();
   }
 
+  /// La Mega que activa su objeto (la megapiedra de la especie); null si no lleva.
+  ChampionsSpecies? get mega {
+    if (item.isEmpty) return null;
+    final b = toBuild();
+    return b?.mega ?? ChampionsDex.megaForStone(b?.species, ChampionsDex.toId(item));
+  }
+
   /// A [ChampionsBuild]; null si la especie no existe en Champions.
   ChampionsBuild? toBuild() {
     final sets = Showdown.parse(toShowdown());

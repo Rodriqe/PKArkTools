@@ -11,6 +11,7 @@ import '../common/format.dart';
 import '../common/species_avatar.dart';
 import '../editor/pickers.dart' show GameTextX;
 import 'damage_screen.dart';
+import 'mega_ability.dart';
 import 'stats_screen.dart';
 import 'teams_screen.dart' show teamStoreProvider, teamsProvider;
 
@@ -290,13 +291,19 @@ class _UsageTile extends ConsumerWidget {
         children: [
           Text(title, style: context.text.labelLarge),
           for (final (i, l) in lines.indexed) ...[
-            Text(l, style: context.text.bodyMedium),
+            Text(l, style: context.text.bodyMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
             if (i < subs.length && subs[i].isNotEmpty) Text(subs[i], style: muted),
           ],
         ],
       ),
     );
     final build = u.commonSet.toBuild();
+    final mega = u.commonSet.mega;
+    // Con Mega en el set más común, cada habilidad va como «Base → Mega (Mega)».
+    String ability(String raw) {
+      final id = ChampionsDex.toId(raw);
+      return mega == null || ChampionsDex.ability(id) == null ? raw : abilityWithMega(context, id, mega);
+    }
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ExpansionTile(
@@ -310,7 +317,7 @@ class _UsageTile extends ConsumerWidget {
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         children: [
           block(l10n.topSecAbilities, [
-            for (final a in u.abilities) '${a.$1} · ${_pct(a.$2)}',
+            for (final a in u.abilities) '${ability(a.$1)} · ${_pct(a.$2)}',
           ]),
           block(l10n.topSecItems, [
             for (final a in u.items) '${a.$1} · ${_pct(a.$2)}',
@@ -368,6 +375,13 @@ class _UsageTile extends ConsumerWidget {
   }
 }
 
+/// Habilidad de un set del Top; con la megapiedra de su especie, «Base → Mega (Mega)».
+String _setAbility(BuildContext context, MetaSet s) {
+  final mega = s.mega;
+  final id = ChampionsDex.toId(s.ability);
+  return mega == null || ChampionsDex.ability(id) == null ? s.ability : abilityWithMega(context, id, mega);
+}
+
 class _TeamTile extends ConsumerWidget {
   const _TeamTile({super.key, required this.team, required this.showEvent});
   final MetaTeam team;
@@ -420,7 +434,7 @@ class _TeamTile extends ConsumerWidget {
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Text(
                     '${s.species}${s.item.isEmpty ? '' : ' @ ${s.item}'}\n'
-                    '${[if (s.ability.isNotEmpty) s.ability, if (s.nature.isNotEmpty) s.nature].join(' · ')}'
+                    '${[if (s.ability.isNotEmpty) _setAbility(context, s), if (s.nature.isNotEmpty) s.nature].join(' · ')}'
                     '${s.moves.isEmpty ? '' : '\n${s.moves.join(' / ')}'}',
                     style: context.text.bodyMedium,
                   ),

@@ -9409,6 +9409,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Atacante equilibrado'**
   String get setsRoleBalanced;
+
+  /// No description provided for @compMegaAbility.
+  ///
+  /// In es, this message translates to:
+  /// **'✦ Al megaevolucionar: {name}'**
+  String compMegaAbility(String name);
+
+  /// No description provided for @compAbilityToMega.
+  ///
+  /// In es, this message translates to:
+  /// **'{base} → {mega} (Mega)'**
+  String compAbilityToMega(String base, String mega);
+
+  /// No description provided for @compAbilityMegaOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'{mega} (Mega)'**
+  String compAbilityMegaOnly(String mega);
 }
 
 class _AppLocalizationsDelegate

@@ -250,6 +250,20 @@ abstract final class ChampionsDex {
       if (m.megaOf == s.id) m,
   ];
 
+  /// La Mega de [s] que activa la megapiedra [itemId] (null si no es una
+  /// megapiedra de esa especie).
+  static ChampionsSpecies? megaForStone(ChampionsSpecies? s, String itemId) {
+    if (s == null || itemId.isEmpty) return null;
+    for (final m in megasOf(s)) {
+      if (m.megaStone == itemId) return m;
+    }
+    return null;
+  }
+
+  /// Habilidad de una Mega (la única que tiene); vacío si [mega] no lo es.
+  static String megaAbilityId(ChampionsSpecies? mega) =>
+      mega == null || !mega.isMega || mega.abilities.isEmpty ? '' : mega.abilities.first;
+
   /// Movimientos que puede aprender [s] en Champions (los de la especie base
   /// si es una Mega).
   static List<ChampionsMove> learnset(ChampionsSpecies s) => [

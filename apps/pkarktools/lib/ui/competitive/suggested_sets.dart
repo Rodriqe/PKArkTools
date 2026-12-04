@@ -13,6 +13,7 @@ import '../common/game_icons.dart';
 import '../dex/dex_tile.dart' show TypeChip;
 import '../editor/pickers.dart' show GameTextX;
 import 'build_editor.dart' show championsPokemonType;
+import 'mega_ability.dart';
 
 /// Nombres de las seis estadísticas (PS … Vel) en el idioma de la interfaz.
 List<String> _statNames(bool es) =>
@@ -155,6 +156,7 @@ class SuggestedSetsList extends ConsumerWidget {
               _SetButton(
                 key: ValueKey('$keyPrefix-card-$i'),
                 set: set,
+                species: member.species,
                 label: labels[i],
                 applyKey: ValueKey('$keyPrefix-apply-$i'),
                 onApply: () => _apply(context, set),
@@ -231,7 +233,7 @@ List<String> setLabels(AppLocalizations l10n, DataLanguage lang, List<SuggestedS
 }
 
 /// Detalle completo del set (objeto, habilidad, naturaleza, movimientos y puntos).
-String setDetail(BuildContext context, SuggestedSet set) {
+String setDetail(BuildContext context, SuggestedSet set, {ChampionsSpecies? species}) {
   final l10n = context.l10n;
   final lang = context.dataLang;
   final item = ChampionsDex.itemByName(set.item);
@@ -240,7 +242,12 @@ String setDetail(BuildContext context, SuggestedSet set) {
   final sp = set.sp;
   return [
     if (set.item.isNotEmpty) item == null ? set.item : ChampionsDex.itemName(item.id, lang),
-    if (set.ability.isNotEmpty) ChampionsDex.abilityName(ChampionsDex.toId(set.ability), lang),
+    if (set.ability.isNotEmpty)
+      abilityWithMega(
+        context,
+        ChampionsDex.toId(set.ability),
+        ChampionsDex.megaForStone(species, item?.id ?? ChampionsDex.toId(set.item)),
+      ),
     if (set.nature.isNotEmpty) nat == null ? set.nature : GameStrings.nature(nat, lang),
     [
       for (final m in set.moves)
@@ -256,8 +263,16 @@ String setDetail(BuildContext context, SuggestedSet set) {
 /// Un set como botón: su papel («Cañón de cristal») y, pequeño, su uso. Un
 /// toque lo aplica; pulsación larga o ratón encima enseñan el detalle.
 class _SetButton extends StatelessWidget {
-  const _SetButton({super.key, required this.set, required this.label, required this.applyKey, required this.onApply});
+  const _SetButton({
+    super.key,
+    required this.set,
+    required this.species,
+    required this.label,
+    required this.applyKey,
+    required this.onApply,
+  });
   final SuggestedSet set;
+  final ChampionsSpecies? species;
   final String label;
   final Key applyKey;
   final VoidCallback onApply;
@@ -267,7 +282,7 @@ class _SetButton extends StatelessWidget {
     final l10n = context.l10n;
     final muted = context.text.bodySmall!.copyWith(color: context.tokens.muted, fontSize: 11);
     return Tooltip(
-      message: setDetail(context, set),
+      message: setDetail(context, set, species: species),
       triggerMode: TooltipTriggerMode.longPress,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minWidth: 130, maxWidth: 220),
@@ -370,8 +385,7 @@ class MemberGearSummary extends StatelessWidget {
     final muted = context.text.bodySmall!.copyWith(color: context.tokens.muted);
     final item = ChampionsDex.item(member.item);
     final iconId = item == null ? null : Showdown.itemId(item.name, 9);
-    final ab = member.battleAbility;
-    final abName = ab.isEmpty ? '' : ChampionsDex.abilityName(ab, lang);
+    final abName = abilityWithMega(context, member.ability, member.shownMega);
     final natName = GameStrings.nature(member.nature, lang);
     final moves = [for (final id in member.moves) ?ChampionsDex.move(id)];
     return Column(
@@ -397,7 +411,14 @@ class MemberGearSummary extends StatelessWidget {
                   ),
                 ],
               ),
-            if (abName.isNotEmpty) Text(abName, key: const ValueKey('member-ability'), style: context.text.bodySmall),
+            if (abName.isNotEmpty)
+              Text(
+                abName,
+                key: const ValueKey('member-ability'),
+                style: context.text.bodySmall,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
             Text(natName, key: const ValueKey('member-nature'), style: muted),
           ],
         ),

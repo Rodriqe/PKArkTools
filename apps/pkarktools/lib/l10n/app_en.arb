@@ -1698,5 +1698,8 @@
   "setsRoleGlass": "Glass cannon",
   "setsRoleBulky": "Bulky support",
   "setsRoleTank": "Tank / pivot",
-  "setsRoleBalanced": "All-round attacker"
+  "setsRoleBalanced": "All-round attacker",
+  "compMegaAbility": "✦ On Mega Evolution: {name}",
+  "compAbilityToMega": "{base} → {mega} (Mega)",
+  "compAbilityMegaOnly": "{mega} (Mega)"
 }

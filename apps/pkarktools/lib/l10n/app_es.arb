@@ -4406,5 +4406,32 @@
   "setsRoleGlass": "Cañón de cristal",
   "setsRoleBulky": "Apoyo resistente",
   "setsRoleTank": "Tanque / pivote",
-  "setsRoleBalanced": "Atacante equilibrado"
+  "setsRoleBalanced": "Atacante equilibrado",
+  "compMegaAbility": "✦ Al megaevolucionar: {name}",
+  "@compMegaAbility": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "compAbilityToMega": "{base} → {mega} (Mega)",
+  "@compAbilityToMega": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "mega": {
+        "type": "String"
+      }
+    }
+  },
+  "compAbilityMegaOnly": "{mega} (Mega)",
+  "@compAbilityMegaOnly": {
+    "placeholders": {
+      "mega": {
+        "type": "String"
+      }
+    }
+  }
 }
