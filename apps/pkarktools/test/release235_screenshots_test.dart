@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io' hide Platform;
 import 'dart:io' as io show Platform;
 import 'dart:typed_data';
@@ -22,7 +21,6 @@ import 'package:pkcore/pkcore.dart';
 
 import 'arca_folder_test.dart' show memoryDb;
 import 'shots_i18n.dart';
-import 'suggested_sets_support.dart' show setsMetaJson;
 
 /// Capturas de la 2.3.5 (`<SHOTS_OUT>/v2.3.5/*.png`, escritorio y móvil), offscreen:
 ///
@@ -50,34 +48,6 @@ Future<void> _loadFonts() async {
 }
 
 ChampionsBuild _set(String text) => ChampionsBuild.fromShowdown(Showdown.parse(text).single)!.build;
-
-String _meta() {
-  final j = jsonDecode(setsMetaJson(tournaments: true)) as Map<String, Object?>;
-  final reg = ChampionsFormat.regulation.code;
-  j['generatedAt'] = '2026-12-02T12:00:00Z';
-  ((j['sets']! as Map)['source'] as Map)['to'] = '2026-12-02';
-  List<List<Object>> p(List<(String, double)> v) => [for (final e in v) [e.$1, e.$2]];
-  Map<String, Object?> mon(int rank, String name, double u, List<(String, double)> ab, List<(String, double)> it, List<(String, double)> mv) =>
-      {'rank': rank, 'name': name, 'usage': u, 'abilities': p(ab), 'items': p(it), 'moves': p(mv)};
-  j['usage'] = {
-    'source': {'kind': 'tournaments', 'name': 'Limitless VGC', 'url': 'https://play.limitlesstcg.com/', 'format': reg, 'tournaments': 3, 'teams': 118},
-    'pokemon': [
-      mon(1, 'Incineroar', 34.2, [('Intimidate', 100)], [('Sitrus Berry', 41), ('Safety Goggles', 22)], [('Fake Out', 96), ('Flare Blitz', 78), ('Parting Shot', 51)]),
-      mon(2, 'Sneasler', 28.6, [('Unburden', 58), ('Poison Touch', 42)], [('White Herb', 46), ('Focus Sash', 30)], [('Close Combat', 97), ('Dire Claw', 74), ('Fake Out', 63)]),
-      mon(3, 'Latios', 14.1, [('Levitate', 100)], [('Life Orb', 52), ('Choice Specs', 21)], [('Draco Meteor', 91), ('Psychic', 70), ('Protect', 64)]),
-      mon(4, 'Greninja', 9.8, [('Protean', 100)], [('Focus Sash', 61)], [('Hydro Pump', 88), ('Dark Pulse', 79), ('Ice Beam', 55)]),
-      mon(5, 'Garchomp', 8.6, [('Rough Skin', 100)], [('Choice Scarf', 38), ('Garchompite', 24)], [('Earthquake', 95), ('Dragon Claw', 70), ('Protect', 60)]),
-      mon(6, 'Pelipper', 8.1, [('Drizzle', 100)], [('Damp Rock', 44)], [('Hurricane', 92), ('Weather Ball', 80), ('Wide Guard', 55)]),
-      mon(7, 'Archaludon', 7.4, [('Stamina', 100)], [('Life Orb', 35), ('Assault Vest', 28)], [('Electro Shot', 94), ('Flash Cannon', 82), ('Draco Meteor', 60)]),
-      mon(8, 'Kingambit', 6.9, [('Defiant', 70), ('Supreme Overlord', 30)], [('Black Glasses', 40), ('Focus Sash', 25)], [('Sucker Punch', 96), ('Kowtow Cleave', 90), ('Protect', 62)]),
-      mon(9, 'Sinistcha', 6.2, [('Hospitality', 100)], [('Sitrus Berry', 45)], [('Matcha Gotcha', 90), ('Rage Powder', 85), ('Life Dew', 40)]),
-      mon(10, 'Dragonite', 5.8, [('Inner Focus', 55), ('Multiscale', 45)], [('Lum Berry', 30), ('Choice Band', 20)], [('Extreme Speed', 88), ('Dragon Claw', 70), ('Fake Out', 36)]),
-      mon(11, 'Gengar', 5.1, [('Cursed Body', 100)], [('Focus Sash', 50)], [('Shadow Ball', 90), ('Sludge Bomb', 75), ('Protect', 60)]),
-      mon(12, 'Corviknight', 4.6, [('Pressure', 60), ('Mirror Armor', 40)], [('Leftovers', 35)], [('Brave Bird', 92), ('Iron Head', 70), ('Tailwind', 60)]),
-    ],
-  };
-  return jsonEncode(j);
-}
 
 GlobalDex _bondDex() => GlobalDex.build([
   DexSource(
@@ -113,16 +83,17 @@ void main() {
         ChampionsTeam(
           name: 'Rain',
           members: [
+            _set('Typhlosion-Hisui @ Choice Specs\nAbility: Blaze\nEVs: 32 SpA / 32 Spe / 2 HP\nModest Nature\n- Eruption\n- Shadow Ball\n- Heat Wave\n- Protect'),
+            _set('Ninetales-Alola @ Light Clay\nAbility: Snow Warning\nEVs: 32 HP / 32 SpD / 2 Spe\nTimid Nature\n- Blizzard\n- Aurora Veil\n- Moonblast\n- Protect'),
+            _set('Garchomp @ Garchompite\nAbility: Rough Skin\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Claw\n- Rock Slide\n- Protect'),
             _set('Pelipper @ Damp Rock\nAbility: Drizzle\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hurricane\n- Weather Ball\n- Wide Guard\n- Protect'),
-            _set('Archaludon @ Life Orb\nAbility: Stamina\nEVs: 32 SpA / 32 Spe / 2 HP\nModest Nature\n- Electro Shot\n- Flash Cannon\n- Draco Meteor\n- Protect'),
-            _set('Garchomp @ Choice Scarf\nAbility: Rough Skin\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Claw\n- Rock Slide\n- Protect'),
             _set('Incineroar @ Sitrus Berry\nAbility: Intimidate\nEVs: 32 HP / 32 SpD / 2 Spe\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Taunt'),
           ],
         ),
       ),
     );
     final metaStore = MemoryUpdateStore()
-      ..values[ChampionsMetaUpdater.keyJson] = _meta()
+      ..values[ChampionsMetaUpdater.keyJson] = File('../../data/champions/meta.json').readAsStringSync()
       ..values[ChampionsMetaUpdater.keyCheckedAt] = DateTime.now().toUtc().toIso8601String();
     final emptyStore = MemoryUpdateStore()
       ..values[ChampionsMetaUpdater.keyJson] = File('../../data/champions/meta.json').readAsStringSync()
@@ -179,7 +150,7 @@ void main() {
 
     Future<void> teamList(Size size, String name) async {
       await open('/competitivo/equipos', size);
-      await settle(40);
+      await settle(80);
       await tapKey('team-Rain');
       await write(name);
     }
@@ -189,10 +160,10 @@ void main() {
     // Editor de miembro.
     Future<void> member(Size size, String name) async {
       await open('/competitivo/equipos', size);
-      await settle(40);
+      await settle(80);
       await tapKey('team-Rain');
-      await tapKey('member-3-0');
-      await tapKey('member3-sets-tile');
+      await tapKey('member-2-0');
+      await tapKey('member2-sets-tile');
       await write(name);
     }
 
@@ -200,12 +171,12 @@ void main() {
     await member(const Size(360, 2450), 'phone_02_member_editor');
     // Selector de objeto (móvil).
     await open('/competitivo/equipos', const Size(360, 2900));
-    await settle(40);
+    await settle(80);
     await tapKey('team-Rain');
-    await tapKey('member-3-0');
-    final itemField = find.descendant(of: find.byKey(const ValueKey('member3-item')), matching: find.byType(TextField)).first;
+    await tapKey('member-2-0');
+    final itemField = find.descendant(of: find.byKey(const ValueKey('member2-item')), matching: find.byType(TextField)).first;
         await tester.tap(itemField);
-    await tester.enterText(itemField, 'be');
+    await tester.enterText(itemField, 'greninj');
     await settle(10);
     await write('phone_03_item_picker');
     await open('/competitivo/danio', const Size(1440, 1000));
@@ -221,8 +192,6 @@ void main() {
     await write('05_top_tournaments');
     await open('/competitivo/top', const Size(360, 800));
     await write('phone_05_top_tournaments');
-    await open('/competitivo/top', const Size(1440, 700), empty: true);
-    await write('05b_top_just_started');
     await open('/dex/especie/658', const Size(1440, 1250));
     await write('06_dex_greninja_bond');
     await tester.pumpWidget(const SizedBox());

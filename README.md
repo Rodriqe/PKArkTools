@@ -55,6 +55,7 @@ Drive, OneDrive, Dropbox or Syncthing and all your devices share it.
 - **Stat calculator**: 0–32 sliders per stat (haptic notches on phones), editable point numbers, and spread targets (outspeed, survive, KO).
 - **Origin symbol chips** in the editor, **Living Dex in Colosseum and XD**, and clearer event / Shadow / shiny badges on box slots.
 - **2.3.1–2.3.5**: team rows show item, ability, nature and typed move chips; the member editor adds the item description, the *Points 66/66 · 0 left* cap note and **Suggested sets** role buttons (from tournament or Smogon usage); item pickers and damage-calc cards show item descriptions; the Top uses tournament usage (Limitless) early in a new regulation; Greninja's Battle Bond form has its icon in the Dex.
+- **2.3.6–2.3.7**: correct icons for regional and special forms (Hisuian, Alolan, Megas…), mega stone icons in item pickers, and the Mega ability shown as *Base → Mega (Mega)* in the team list and editor.
 
 | Top | Stat sliders and targets | Team coverage |
 |---|---|---|

@@ -58,6 +58,7 @@ comparten.
 - **Calculadora de estadísticas**: deslizadores 0–32 por estadística (muescas hápticas en el móvil), número de puntos editable y objetivos de reparto (superar, sobrevivir, KO).
 - **Chips de símbolo de origen** en el editor, **Living Dex en Colosseum y XD** e insignias de evento / oscuro / variocolor más claras en las cajas.
 - **2.3.1–2.3.5**: las filas de equipo muestran objeto, habilidad, naturaleza y movimientos con su tipo; el editor de miembro añade la descripción del objeto, el aviso de tope *Puntos 66/66 · 0 libres* y los botones de rol de **Sets sugeridos** (según uso en torneos o Smogon); los selectores de objeto y las fichas de la calculadora de daño muestran la descripción; el Top usa el uso en torneos (Limitless) al inicio de una regulación nueva; la forma Battle Bond de Greninja tiene su icono en la Dex.
+- **2.3.6–2.3.7**: iconos correctos para formas regionales y especiales (de Hisui, de Alola, Megas…), iconos de megapiedras en los selectores de objeto y la habilidad de la Mega como *Base → Mega (Mega)* en la lista del equipo y el editor.
 
 | Top | Deslizadores y objetivos | Cobertura del equipo |
 |---|---|---|
