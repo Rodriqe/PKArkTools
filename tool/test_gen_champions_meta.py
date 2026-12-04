@@ -91,7 +91,7 @@ class LimitlessTest(unittest.TestCase):
     def test_other_regulation_and_small_events_are_ignored(self):
         t = js('tournaments.json')
         for x in t:
-            x['format'] = 'M-B'
+            x['format'], x['name'] = 'M-B', 'Weekly (Reg M-B)'
         self.assertEqual(self.build(t), (None, None))
         small = [x for x in js('tournaments.json') if x['players'] < g.MIN_PLAYERS_EVENTS]
         self.assertEqual(self.build(small), (None, None))
@@ -408,9 +408,83 @@ class BuildMetaTest(unittest.TestCase):
         d = g.build_meta(REG, NOW, prev, self.smogon_none, self.call_for([], {}))
         self.assertEqual(d['usage'], prev['usage'])
 
-    def test_empty_same_regulation_fails(self):
+    def test_empty_same_regulation_with_data_fails(self):
+        prev = g.build_meta(REG, NOW, None, self.smogon_ok, self.call_for([], {}))
+        kept = g.build_meta(REG, NOW, prev, self.smogon_none, self.call_for(None, {}))
+        self.assertEqual(kept['usage'], prev['usage'])  # nunca se sustituye por vacío
         with self.assertRaises(g.MetaError):
-            g.build_meta(REG, NOW, {'regulation': {'code': 'M-C'}}, self.smogon_none, self.call_for([], {}))
+            g.validate({**prev, 'usage': None, 'teams': None, 'events': None, 'sets': None}, 'M-C')
+        # ...pero sin ningún dato previo (nunca lo hubo) un doc vacío se acepta cada día
+        empty = g.build_meta(REG_D, NOW_D, None, self.smogon_none, self.call_for([], {}))
+        again = g.build_meta(REG_D, NOW_D, empty, self.smogon_none, self.call_for([], {}))
+        self.assertEqual((again['usage'], again['teams'], again['events'], again['sets']), (None,) * 4)
+
+
+class MdSelectionTest(unittest.TestCase):
+    """Torneos reales de Limitless del 2026-12-04, cuando aún no existía el
+    formato «M-D» (tool/fixtures/champions_meta/tournaments_md.json)."""
+    REG = {'code': 'M-D', 'name': 'VGC 2026 Reg M-D', 'startsAt': '2026-12-02T02:00:00Z'}
+    NOW = dt.datetime(2026, 12, 4, 12, tzinfo=dt.timezone.utc)
+
+    def picked(self):
+        return {t['name']: t for _, t in g.select_tournaments(self.REG, js('tournaments_md.json'))}
+
+    def test_custom_with_md_accepted(self):
+        p = self.picked()
+        self.assertIn("Tenki's Cart Weekly #129 - Reg M-D", p)
+        self.assertIn('Amyverse VGC Arena Reg. M-D Special ⭐ Cash Prize!', p)
+
+    def test_mc_labeled_with_reg_md_in_name_accepted(self):
+        self.assertIn('London Corviknights VGC Weekly Tour 24! (Reg M-D)', self.picked())
+
+    def test_unicode_bold_name_accepted(self):
+        self.assertTrue(any(n.startswith('𝗡𝗲𝗺𝗲') for n in self.picked()))
+
+    def test_reg_mc_and_unrelated_rejected(self):
+        p = self.picked()
+        self.assertNotIn('Pre-Vegas Reg MC #2', p)
+        self.assertNotIn('Hydra TCG Serbia VGC REG M-C Tournament', p)
+        self.assertNotIn('VGC Gemeinde Showdown #15', p)  # CUSTOM sin nombrar la regulación
+        self.assertNotIn('🇧🇷 Hit Nexus #5 | Pokémon Champions', p)
+
+    def test_name_tokens(self):
+        for n in ('Reg D cup', 'Weekly RegMD', 'REG MD TOUR-1', 'Champions-MD|#85', 'vgc md'):
+            self.assertEqual(g._reg_tokens(n, 'd')[0], True, n)
+        for n in ('Reg MC #2', 'Reg. M-C', 'MDX open', 'Mid-Dec', 'Wild'):
+            self.assertEqual(g._reg_tokens(n, 'd')[0], False, n)
+        self.assertTrue(g._reg_tokens('Reg MC #2', 'd')[1])
+
+    def test_before_regulation_start_rejected(self):
+        t = [{'game': 'VGC', 'name': 'Old Reg M-D test', 'date': '2026-12-01T10:00:00.000Z', 'format': 'CUSTOM', 'id': 'x', 'players': 50}]
+        self.assertEqual(g.select_tournaments(self.REG, t), [])
+        t[0]['format'] = 'M-D'  # con el formato real no hace falta el nombre
+        self.assertEqual(len(g.select_tournaments(self.REG, t)), 1)
+
+    def test_illegal_teams_dropped_and_tournament_dropped(self):
+        allowed = set(json.loads((ROOT / 'data/champions/champions.json').read_text())['allowed'])
+        st = js('standings_md.json')
+        self.assertEqual(len(g.filter_legal(st, allowed)), 8)
+        self.assertTrue(all(x['decklist'] for x in g.filter_legal(st, allowed)))
+        bad = copy.deepcopy(st)
+        bad[0]['decklist'][0] = {'id': 'mewtwo', 'name': 'Mewtwo', 'attacks': ['Psystrike']}
+        out = g.filter_legal(bad, allowed)
+        self.assertIsNone(out[0]['decklist'])
+        self.assertEqual(sum(1 for x in out if x['decklist']), 7)
+        for x in bad[:5]:
+            x['decklist'][1] = {'id': 'mew', 'name': 'Mew', 'attacks': []}
+        self.assertEqual(g.filter_legal(bad, allowed), [])
+
+    def test_build_events_uses_selection_and_records_tournaments(self):
+        allowed = set(json.loads((ROOT / 'data/champions/champions.json').read_text())['allowed'])
+        t = js('tournaments_md.json')
+        fetch = lambda tid: g.filter_legal(js('standings_md.json'), allowed)  # noqa: E731
+        teams, events = g.build_events(self.REG, self.NOW, t, fetch)
+        self.assertEqual(events['source']['format'], 'M-D')
+        used = {u['name'] for u in events['source']['used']}
+        self.assertIn("Tenki's Cart Weekly #129 - Reg M-D", used)
+        self.assertNotIn('Pre-Vegas Reg MC #2', used)
+        self.assertTrue(all({'id', 'name', 'date'} <= set(u) for u in teams['source']['used']))
+        g.validate(g.assemble(self.REG, self.NOW, None, teams, events), 'M-D')
 
 
 if __name__ == '__main__':

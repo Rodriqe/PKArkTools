@@ -1,0 +1,722 @@
+[
+ {
+  "name": "player",
+  "decklist": [
+   {
+    "id": "froslass",
+    "name": "Froslass",
+    "item": "Froslassite",
+    "ability": "Cursed Body",
+    "attacks": [
+     "Blizzard",
+     "Shadow Ball",
+     "Aurora Veil",
+     "Protect"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "rillaboom",
+    "name": "Rillaboom",
+    "item": "Assault Vest",
+    "ability": "Grassy Surge",
+    "attacks": [
+     "Wood Hammer",
+     "Grassy Glide",
+     "High Horsepower",
+     "Fake Out"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "heatran",
+    "name": "Heatran",
+    "item": "Life Orb",
+    "ability": "Flash Fire",
+    "attacks": [
+     "Heat Wave",
+     "Flash Cannon",
+     "Earth Power",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "White Herb",
+    "ability": "Unburden",
+    "attacks": [
+     "Dire Claw",
+     "Close Combat",
+     "Fake Out",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "garchomp",
+    "name": "Garchomp",
+    "item": "Garchompite Z",
+    "ability": "Rough Skin",
+    "attacks": [
+     "Draco Meteor",
+     "Power Gem",
+     "Earth Power",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "toxapex",
+    "name": "Toxapex",
+    "item": "Leftovers",
+    "ability": "Regenerator",
+    "attacks": [
+     "Infestation",
+     "Toxic",
+     "Wide Guard",
+     "Baneful Bunker"
+    ],
+    "nature": "Relaxed",
+    "tera": null
+   }
+  ],
+  "placing": 1
+ },
+ {
+  "name": "player",
+  "decklist": [
+   {
+    "id": "farigiraf",
+    "name": "Farigiraf",
+    "item": "Sitrus Berry",
+    "ability": "Armor Tail",
+    "attacks": [
+     "Psychic",
+     "Helping Hand",
+     "Trick Room",
+     "Protect"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "zangoose",
+    "name": "Zangoose",
+    "item": "Toxic Orb",
+    "ability": "Toxic Boost",
+    "attacks": [
+     "Fake Out",
+     "Facade",
+     "Knock Off",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "camerupt",
+    "name": "Camerupt",
+    "item": "Cameruptite",
+    "ability": "Magma Armor",
+    "attacks": [
+     "Heat Wave",
+     "Earth Power",
+     "Ancient Power",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "sylveon",
+    "name": "Sylveon",
+    "item": "Fairy Feather",
+    "ability": "Pixilate",
+    "attacks": [
+     "Hyper Voice",
+     "Moonblast",
+     "Quick Attack",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "raichu",
+    "name": "Raichu",
+    "item": "Raichunite Y",
+    "ability": "Lightning Rod",
+    "attacks": [
+     "Fake Out",
+     "Zap Cannon",
+     "Focus Blast",
+     "Protect"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "kingambit",
+    "name": "Kingambit",
+    "item": "Life Orb",
+    "ability": "Defiant",
+    "attacks": [
+     "Kowtow Cleave",
+     "Sucker Punch",
+     "Iron Head",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   }
+  ],
+  "placing": 2
+ },
+ {
+  "name": "player",
+  "decklist": [
+   {
+    "id": "floette-eternal",
+    "name": "Eternal Flower Floette",
+    "item": "Floettite",
+    "ability": "Flower Veil",
+    "attacks": [
+     "Dazzling Gleam",
+     "Moonblast",
+     "Calm Mind",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "raichu",
+    "name": "Raichu",
+    "item": "Raichunite Y",
+    "ability": "Lightning Rod",
+    "attacks": [
+     "Zap Cannon",
+     "Fake Out",
+     "Focus Blast",
+     "Protect"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "incineroar",
+    "name": "Incineroar",
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "attacks": [
+     "Flare Blitz",
+     "Fake Out",
+     "Throat Chop",
+     "Parting Shot"
+    ],
+    "nature": "Careful",
+    "tera": null
+   },
+   {
+    "id": "rillaboom",
+    "name": "Rillaboom",
+    "item": "Assault Vest",
+    "ability": "Grassy Surge",
+    "attacks": [
+     "Grassy Glide",
+     "Fake Out",
+     "Wood Hammer",
+     "High Horsepower"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "heatran",
+    "name": "Heatran",
+    "item": "Leftovers",
+    "ability": "Flash Fire",
+    "attacks": [
+     "Magma Storm",
+     "Earth Power",
+     "Substitute",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "basculegion",
+    "name": "Basculegion",
+    "item": "Choice Scarf",
+    "ability": "Adaptability",
+    "attacks": [
+     "Wave Crash",
+     "Last Respects",
+     "Aqua Jet",
+     "Flip Turn"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   }
+  ],
+  "placing": 3
+ },
+ {
+  "name": "player",
+  "decklist": [
+   {
+    "id": "tatsugiri",
+    "name": "Tatsugiri",
+    "item": "Tatsugirinite",
+    "ability": "Storm Drain",
+    "attacks": [
+     "Baton Pass",
+     "Protect",
+     "Dragon Pulse",
+     "Muddy Water"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "sinistcha",
+    "name": "Sinistcha",
+    "item": "Kasib Berry",
+    "ability": "Hospitality",
+    "attacks": [
+     "Rage Powder",
+     "Trick Room",
+     "Matcha Gotcha",
+     "Shadow Ball"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "ninetales-alola",
+    "name": "Alolan Ninetales",
+    "item": "Never-Melt Ice",
+    "ability": "Snow Cloak",
+    "attacks": [
+     "Aurora Veil",
+     "Protect",
+     "Blizzard",
+     "Freeze-Dry"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "regieleki",
+    "name": "Regieleki",
+    "item": "Choice Specs",
+    "ability": "Transistor",
+    "attacks": [
+     "Volt Switch",
+     "Electroweb",
+     "Thunderbolt",
+     "Hyper Beam"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "flamigo",
+    "name": "Flamigo",
+    "item": "Focus Sash",
+    "ability": "Scrappy",
+    "attacks": [
+     "Wide Guard",
+     "Close Combat",
+     "Dual Wingbeat",
+     "Feint"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "blaziken",
+    "name": "Blaziken",
+    "item": "Blazikenite",
+    "ability": "Speed Boost",
+    "attacks": [
+     "Detect",
+     "Heat Wave",
+     "Aura Sphere",
+     "Rock Slide"
+    ],
+    "nature": "Modest",
+    "tera": null
+   }
+  ],
+  "placing": 4
+ },
+ {
+  "name": "player",
+  "decklist": [
+   {
+    "id": "regieleki",
+    "name": "Regieleki",
+    "item": "Life Orb",
+    "ability": "Transistor",
+    "attacks": [
+     "Electroweb",
+     "Volt Switch",
+     "Thunderbolt",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "froslass",
+    "name": "Froslass",
+    "item": "Froslassite",
+    "ability": "Snow Warning",
+    "attacks": [
+     "Blizzard",
+     "Shadow Ball",
+     "Protect",
+     "Aurora Veil"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "rillaboom",
+    "name": "Rillaboom",
+    "item": "Assault Vest",
+    "ability": "Grassy Surge",
+    "attacks": [
+     "Fake Out",
+     "Grassy Glide",
+     "High Horsepower",
+     "Wood Hammer"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "Grassy Seed",
+    "ability": "Unburden",
+    "attacks": [
+     "Rock Tomb",
+     "Fake Out",
+     "Close Combat",
+     "Dire Claw"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "heatran",
+    "name": "Heatran",
+    "item": "Leftovers",
+    "ability": "Flash Fire",
+    "attacks": [
+     "Magma Storm",
+     "Earth Power",
+     "Substitute",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "garchomp",
+    "name": "Garchomp",
+    "item": "Choice Scarf",
+    "ability": "Rough Skin",
+    "attacks": [
+     "Poison Jab",
+     "Stomping Tantrum",
+     "Dragon Claw",
+     "Rock Slide"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   }
+  ],
+  "placing": 5
+ },
+ {
+  "name": "player",
+  "decklist": [
+   {
+    "id": "gengar",
+    "name": "Gengar",
+    "item": "Gengarite",
+    "ability": "Cursed Body",
+    "attacks": [
+     "Protect",
+     "Shadow Ball",
+     "Substitute",
+     "Perish Song"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "incineroar",
+    "name": "Incineroar",
+    "item": "Chople Berry",
+    "ability": "Intimidate",
+    "attacks": [
+     "Protect",
+     "Parting Shot",
+     "Burning Jealousy",
+     "Fake Out"
+    ],
+    "nature": "Sassy",
+    "tera": null
+   },
+   {
+    "id": "rillaboom",
+    "name": "Rillaboom",
+    "item": "Sitrus Berry",
+    "ability": "Grassy Surge",
+    "attacks": [
+     "Protect",
+     "Wood Hammer",
+     "Grassy Glide",
+     "Fake Out"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "politoed",
+    "name": "Politoed",
+    "item": "Leftovers",
+    "ability": "Drizzle",
+    "attacks": [
+     "Protect",
+     "Weather Ball",
+     "Helping Hand",
+     "Perish Song"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "Grassy Seed",
+    "ability": "Unburden",
+    "attacks": [
+     "Protect",
+     "Close Combat",
+     "Dire Claw",
+     "Acrobatics"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "ninetales-alola",
+    "name": "Alolan Ninetales",
+    "item": "Never-Melt Ice",
+    "ability": "Snow Warning",
+    "attacks": [
+     "Freeze-Dry",
+     "Encore",
+     "Disable",
+     "Protect"
+    ],
+    "nature": "Timid",
+    "tera": null
+   }
+  ],
+  "placing": 6
+ },
+ {
+  "name": "player",
+  "decklist": [
+   {
+    "id": "froslass",
+    "name": "Froslass",
+    "item": "Froslassite",
+    "ability": "Cursed Body",
+    "attacks": [
+     "Blizzard",
+     "Shadow Ball",
+     "Protect",
+     "Aurora Veil"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "salamence",
+    "name": "Salamence",
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "attacks": [
+     "Hyper Voice",
+     "Draco Meteor",
+     "Protect",
+     "Tailwind"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "heatran",
+    "name": "Heatran",
+    "item": "Life Orb",
+    "ability": "Flash Fire",
+    "attacks": [
+     "Heat Wave",
+     "Flash Cannon",
+     "Protect",
+     "Earth Power"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "rillaboom",
+    "name": "Rillaboom",
+    "item": "Assault Vest",
+    "ability": "Grassy Surge",
+    "attacks": [
+     "Wood Hammer",
+     "High Horsepower",
+     "Fake Out",
+     "Grassy Glide"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "Grassy Seed",
+    "ability": "Unburden",
+    "attacks": [
+     "Close Combat",
+     "Dire Claw",
+     "Protect",
+     "Rock Slide"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "basculegion",
+    "name": "Basculegion",
+    "item": "Choice Band",
+    "ability": "Adaptability",
+    "attacks": [
+     "Wave Crash",
+     "Last Respects",
+     "Aqua Jet",
+     "Flip Turn"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   }
+  ],
+  "placing": 7
+ },
+ {
+  "name": "player",
+  "decklist": [
+   {
+    "id": "regidrago",
+    "name": "Regidrago",
+    "item": "Life Orb",
+    "ability": "Dragon's Maw",
+    "attacks": [
+     "Draco Meteor",
+     "Dragon Energy",
+     "Protect",
+     "Earth Power"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "gholdengo",
+    "name": "Gholdengo",
+    "item": "Choice Specs",
+    "ability": "Good as Gold",
+    "attacks": [
+     "Make It Rain",
+     "Shadow Ball",
+     "Power Gem",
+     "Trick"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "charizard",
+    "name": "Charizard",
+    "item": "Charizardite Y",
+    "ability": "Blaze",
+    "attacks": [
+     "Weather Ball",
+     "Heat Wave",
+     "Scorching Sands",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "whimsicott",
+    "name": "Whimsicott",
+    "item": "Focus Sash",
+    "ability": "Prankster",
+    "attacks": [
+     "Tailwind",
+     "Encore",
+     "Protect",
+     "Moonblast"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "White Herb",
+    "ability": "Unburden",
+    "attacks": [
+     "Close Combat",
+     "Gunk Shot",
+     "Rock Tomb",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "rillaboom",
+    "name": "Rillaboom",
+    "item": "Assault Vest",
+    "ability": "Grassy Surge",
+    "attacks": [
+     "Fake Out",
+     "High Horsepower",
+     "Wood Hammer",
+     "Grassy Glide"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   }
+  ],
+  "placing": 8
+ }
+]

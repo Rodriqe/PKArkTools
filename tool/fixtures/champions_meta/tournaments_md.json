@@ -1,0 +1,200 @@
+[
+ {
+  "game": "VGC",
+  "name": "Pre-Vegas Reg MC #2",
+  "date": "2026-12-04T00:00:00.000Z",
+  "format": "M-C",
+  "id": "6b102398e0b5cca158bc21ff",
+  "players": 25,
+  "organizerId": 1278
+ },
+ {
+  "game": "VGC",
+  "name": "𝗡𝗲𝗺𝗲 𝗪𝗲𝗲𝗸𝗹𝘆 𝗠-𝐃 𝗧𝗼𝘂𝗿 🏆 #𝟕𝟖",
+  "date": "2026-12-03T23:15:00.000Z",
+  "format": "CUSTOM",
+  "id": "6b0ec65fe0b5cca158bc192c",
+  "players": 41,
+  "organizerId": 766
+ },
+ {
+  "game": "VGC",
+  "name": "Amyverse VGC Arena Reg. M-D Special ⭐ Cash Prize!",
+  "date": "2026-12-03T19:00:00.000Z",
+  "format": "CUSTOM",
+  "id": "6b05e996ada8eea1c94d1e1e",
+  "players": 26,
+  "organizerId": 2679
+ },
+ {
+  "game": "VGC",
+  "name": "London Corviknights VGC Weekly Tour 24! (Reg M-D)",
+  "date": "2026-12-03T18:30:00.000Z",
+  "format": "M-C",
+  "id": "6ad7442e8a8383117e3efee1",
+  "players": 38,
+  "organizerId": 663
+ },
+ {
+  "game": "VGC",
+  "name": "VGC Gemeinde Showdown #15",
+  "date": "2026-12-03T18:00:00.000Z",
+  "format": "CUSTOM",
+  "id": "6ab2b515e905c1db68747d6a",
+  "players": 21,
+  "organizerId": 730
+ },
+ {
+  "game": "VGC",
+  "name": "Mons at Noon - #1 - $10 Prize!",
+  "date": "2026-12-03T18:00:00.000Z",
+  "format": "CUSTOM",
+  "id": "6b0ce453ada8eea1c94d5d7f",
+  "players": 51,
+  "organizerId": 2349
+ },
+ {
+  "game": "VGC",
+  "name": "Hydra TCG Serbia VGC REG M-C Tournament",
+  "date": "2026-12-03T17:00:00.000Z",
+  "format": "M-C",
+  "id": "6b0e87e0ada8eea1c94d6c45",
+  "players": 6,
+  "organizerId": 2555
+ },
+ {
+  "game": "VGC",
+  "name": "Tenki's Cart Weekly #129 - Reg M-D",
+  "date": "2026-12-03T16:10:00.000Z",
+  "format": "CUSTOM",
+  "id": "6b08bec1e0b5cca158bbe43f",
+  "players": 66,
+  "organizerId": 1752
+ },
+ {
+  "game": "VGC",
+  "name": "Meta Test Unlocked 🔓 ครั้งที่ 1 M-D",
+  "date": "2026-12-03T13:00:00.000Z",
+  "format": "",
+  "id": "6b10ca55ada8eea1c94d7e86",
+  "players": 17,
+  "organizerId": 2876
+ },
+ {
+  "game": "VGC",
+  "name": "Off Meta Fight Club #13 (No restrictions) M-D",
+  "date": "2026-12-03T01:00:00.000Z",
+  "format": "M-C",
+  "id": "6b0ccc55ada8eea1c94d5c33",
+  "players": 59,
+  "organizerId": 2805
+ },
+ {
+  "game": "VGC",
+  "name": "VGC: 1er Torneo Express Reg M-D",
+  "date": "2026-12-02T23:30:00.000Z",
+  "format": "CUSTOM",
+  "id": "6b0dcc4bada8eea1c94d6505",
+  "players": 23,
+  "organizerId": 2856
+ },
+ {
+  "game": "VGC",
+  "name": "🍃HORA DO MATCHA! 🍵",
+  "date": "2026-12-02T23:00:00.000Z",
+  "format": "CUSTOM",
+  "id": "6b104e9fe0b5cca158bc231d",
+  "players": 23,
+  "organizerId": 2812
+ },
+ {
+  "game": "VGC",
+  "name": "🍋Sitrus-Series🍋|Champions-MD|#85",
+  "date": "2026-12-02T23:00:00.000Z",
+  "format": "CUSTOM",
+  "id": "6aff0e979c256f7bbd23ff05",
+  "players": 150,
+  "organizerId": 1468
+ },
+ {
+  "game": "VGC",
+  "name": "Hatterene Series Weekly #14 2027 - 7PM UTC - M-D",
+  "date": "2026-12-02T19:20:00.000Z",
+  "format": "CUSTOM",
+  "id": "6b08764ee0b5cca158bbe0ca",
+  "players": 6,
+  "organizerId": 493
+ },
+ {
+  "game": "VGC",
+  "name": "Alpensee Tour (Reg M-D) #86",
+  "date": "2026-12-02T18:00:00.000Z",
+  "format": "M-C",
+  "id": "6ad8f1978a8383117e3f0c28",
+  "players": 116,
+  "organizerId": 2323
+ },
+ {
+  "game": "VGC",
+  "name": "Chilled Beans - M-D VGC Testfire 4x Heatran Prizes",
+  "date": "2026-12-02T18:00:00.000Z",
+  "format": "CUSTOM",
+  "id": "6afd9c84ee43ef7891477ea1",
+  "players": 20,
+  "organizerId": 808
+ },
+ {
+  "game": "VGC",
+  "name": "ApexVGC REG MD TOUR-1 (Prize-Shiny Tatsugiri)",
+  "date": "2026-12-02T16:00:00.000Z",
+  "format": "CUSTOM",
+  "id": "6b0666d0e0b5cca158bbd01d",
+  "players": 52,
+  "organizerId": 2878
+ },
+ {
+  "game": "VGC",
+  "name": "🇧🇷 Hit Nexus #5 | Pokémon Champions",
+  "date": "2026-12-01T23:00:00.000Z",
+  "format": "M-C",
+  "id": "6b09fd1cada8eea1c94d42a0",
+  "players": 14,
+  "organizerId": 2612
+ },
+ {
+  "game": "VGC",
+  "name": "VGC UmbreNews 01.12.2026 #42 - Champion",
+  "date": "2026-12-01T16:30:00.000Z",
+  "format": "M-C",
+  "id": "6b06a635e0b5cca158bbd108",
+  "players": 26,
+  "organizerId": 2471
+ },
+ {
+  "game": "VGC",
+  "name": "ValkrixVGC Rising Champions League #13",
+  "date": "2026-12-01T12:00:00.000Z",
+  "format": "M-C",
+  "id": "6b0cc242e0b5cca158bc06e5",
+  "players": 24,
+  "organizerId": 2778
+ },
+ {
+  "game": "VGC",
+  "name": "HOTG Online Series - Champions - S105",
+  "date": "2026-12-01T00:00:00.000Z",
+  "format": "M-C",
+  "id": "6b047217ada8eea1c94d0e8a",
+  "players": 4,
+  "organizerId": 2667
+ },
+ {
+  "game": "VGC",
+  "name": "Semanal os Caba #1 edição",
+  "date": "2026-12-01T00:00:00.000Z",
+  "format": "M-C",
+  "id": "6b0dc19cada8eea1c94d6359",
+  "players": 5,
+  "organizerId": 1852
+ }
+]

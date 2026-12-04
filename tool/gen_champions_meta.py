@@ -32,6 +32,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.request
 from pathlib import Path
 
@@ -206,20 +207,95 @@ def _top(counter: dict, n: int, total: int) -> list[list]:
     return [[k, round(100.0 * v / total, 3)] for k, v in rows]
 
 
+def prev_code(code: str) -> str:
+    """«M-D» → «M-C» (formato con el que Limitless etiqueta aún torneos de la nueva)."""
+    m = re.fullmatch(r'(.*-)([A-Z])', code)
+    return m.group(1) + chr(ord(m.group(2)) - 1) if m and m.group(2) > 'A' else ''
+
+
+def _letter(code: str) -> str:
+    return code.rsplit('-', 1)[-1].lower()
+
+
+def _norm_name(name: str) -> str:
+    return unicodedata.normalize('NFKC', name or '').casefold()
+
+
+def _reg_tokens(name: str, letter: str) -> tuple[bool, bool]:
+    """(nombra la regulación `letter`, nombra otra) en el nombre de un torneo.
+    «M-D», «MD», «Reg D», «Reg. M-D», «RegMD»; las letras «matemáticas» en
+    negrita (𝗠-𝐃) se normalizan con NFKC."""
+    s = _norm_name(name)
+    mine = other = False
+    for m in re.finditer(r'(?<![a-z0-9])(?:reg(?:ulation)?[\s.\-_]*(?:m[\s\-_]?)?|m-?)([a-z])(?![a-z0-9])', s):
+        if m.group(1) == letter:
+            mine = True
+        else:
+            other = True
+    return mine, other
+
+
+def select_tournaments(reg: dict, tournaments: list[dict]) -> list[tuple[dt.datetime, dict]]:
+    """Torneos VGC de la regulación vigente: formato == código; o, si Limitless
+    aún no tiene el formato (CUSTOM, el anterior o vacío), con fecha ≥ inicio
+    de la regulación y un nombre que nombre la regulación vigente (y no otra)."""
+    code, start = reg['code'], reg_start(reg)
+    loose = {'CUSTOM', '', prev_code(code)}
+    out = []
+    for t in tournaments:
+        if t.get('game') != 'VGC':
+            continue
+        fmt = t.get('format') or ''
+        d = dt.datetime.fromisoformat(t['date'].replace('Z', '+00:00'))
+        if fmt == code:
+            out.append((d, t))
+        elif fmt in loose and d >= start:
+            mine, other = _reg_tokens(t.get('name', ''), _letter(code))
+            if mine and not other:
+                out.append((d, t))
+    return out
+
+
+def species_key(p: dict) -> str:
+    """Clave de especie/forma de un Pokémon de Limitless («ninetales-alola» → ninetalesalola)."""
+    return re.sub(r'[^a-z0-9]', '', _norm_name(p.get('id') or p.get('name') or ''))
+
+
+def filter_legal(standings: list[dict] | None, eligible: set[str] | None) -> list[dict] | None:
+    """Quita (decklist = None) los equipos con algún Pokémon no elegible; si más
+    de la mitad de los equipos con lista son ilegales, descarta el torneo ([]).
+    Las megas se miran por su especie base (el id de Limitless es la base)."""
+    if eligible is None or not standings:
+        return standings
+    out, with_list, bad = [], 0, 0
+    for x in standings:
+        dl = x.get('decklist')
+        if isinstance(dl, list) and dl:
+            with_list += 1
+            if not all(isinstance(p, dict) and species_key(p) in eligible for p in dl[:6]):
+                bad += 1
+                x = {**x, 'decklist': None}
+        out.append(x)
+    return [] if with_list and bad * 2 > with_list else out
+
+
 def _usage_candidates(reg: dict, now: dt.datetime, tournaments: list[dict]) -> list[tuple[dt.datetime, dict]]:
     """Torneos VGC de la regulación vigente, acabados (≥ 12 h) y con jugadores
     suficientes, desde el inicio de la regulación; los más recientes primero."""
-    code, start = reg['code'], reg_start(reg)
+    start = reg_start(reg)
     cand = []
-    for t in tournaments:
-        if t.get('game') != 'VGC' or t.get('format') != code:
-            continue
-        d = dt.datetime.fromisoformat(t['date'].replace('Z', '+00:00'))
+    for d, t in select_tournaments(reg, tournaments):
         if d < start or d > now - dt.timedelta(hours=12) or t.get('players', 0) < MIN_PLAYERS_USAGE:
             continue
         cand.append((d, t))
     cand.sort(key=lambda x: x[0], reverse=True)
     return cand[:MAX_USAGE_FETCH]
+
+
+def used_list(used: list) -> list[dict]:
+    """[(fecha, torneo)] → [{id, name, date}] para dejar constancia en `source`."""
+    return [{'id': t['id'], 'name': clean_name(t['name']), 'date': d.date().isoformat()}
+            for d, t in sorted(used, key=lambda x: x[0], reverse=True)]
 
 
 def _walk_teams(cand, fetch_standings):
@@ -242,7 +318,7 @@ def _walk_teams(cand, fetch_standings):
             if mons:
                 teams.append(mons)
         if teams:
-            yield d, teams
+            yield d, t, teams
 
 
 def usage_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict], fetch_standings) -> dict:
@@ -253,7 +329,7 @@ def usage_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict],
     cand = _usage_candidates(reg, now, tournaments)
     species: dict[str, dict] = {}
     n_teams, used = 0, []
-    for d, teams in _walk_teams(cand, fetch_standings):
+    for d, t, teams in _walk_teams(cand, fetch_standings):
         for mons in teams:
             for p in mons:
                 s = species.setdefault(p['name'], {'n': 0, 'ab': {}, 'it': {}, 'mv': {}, 'na': {}, 'te': {}})
@@ -264,7 +340,7 @@ def usage_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict],
                 for m in {m for m in (p.get('attacks') or []) if m}:
                     s['mv'][m] = s['mv'].get(m, 0) + 1
         n_teams += len(teams)
-        used.append(d)
+        used.append((d, t))
     if len(used) < MIN_USAGE_TOURNAMENTS or n_teams < MIN_USAGE_TEAMS:
         raise MetaError(f'torneos: {len(used)} torneos y {n_teams} equipos de {code}, por debajo del mínimo')
     ranked = sorted(species.items(), key=lambda kv: (-kv[1]['n'], kv[0]))
@@ -285,8 +361,8 @@ def usage_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict],
         'source': {
             'kind': 'tournaments', 'name': 'Limitless VGC', 'url': 'https://play.limitlesstcg.com/',
             'api': 'https://docs.limitlesstcg.com/developer', 'format': code,
-            'from': min(used).date().isoformat(), 'to': max(used).date().isoformat(),
-            'tournaments': len(used), 'teams': n_teams,
+            'from': min(d for d, _ in used).date().isoformat(), 'to': max(d for d, _ in used).date().isoformat(),
+            'tournaments': len(used), 'teams': n_teams, 'used': used_list(used),
         },
         'pokemon': mons,
     }
@@ -302,7 +378,7 @@ def sets_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict], 
     code = reg['code']
     species: dict[str, dict] = {}
     n_teams, used = 0, []
-    for d, teams in _walk_teams(_usage_candidates(reg, now, tournaments), fetch_standings):
+    for d, t, teams in _walk_teams(_usage_candidates(reg, now, tournaments), fetch_standings):
         for mons in teams:
             for p in mons:
                 moves = [m for m in (p.get('attacks') or []) if m][:4]
@@ -320,7 +396,7 @@ def sets_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict], 
                 for m in set(moves):
                     s['mv'][m] = s['mv'].get(m, 0) + 1
         n_teams += len(teams)
-        used.append(d)
+        used.append((d, t))
     if len(used) < MIN_USAGE_TOURNAMENTS or n_teams < MIN_USAGE_TEAMS:
         raise MetaError(f'sets: {len(used)} torneos y {n_teams} equipos de {code}, por debajo del mínimo')
     out = []
@@ -346,8 +422,8 @@ def sets_from_tournaments(reg: dict, now: dt.datetime, tournaments: list[dict], 
         'source': {
             'kind': 'tournaments', 'name': 'Limitless VGC', 'url': 'https://play.limitlesstcg.com/',
             'api': 'https://docs.limitlesstcg.com/developer', 'format': code,
-            'from': min(used).date().isoformat(), 'to': max(used).date().isoformat(),
-            'tournaments': len(used), 'teams': n_teams, 'minTeams': MIN_SET_TEAMS,
+            'from': min(d for d, _ in used).date().isoformat(), 'to': max(d for d, _ in used).date().isoformat(),
+            'tournaments': len(used), 'teams': n_teams, 'minTeams': MIN_SET_TEAMS, 'used': used_list(used),
         },
         'list': out,
     }
@@ -428,22 +504,20 @@ def build_events(reg: dict, now: dt.datetime, tournaments: list[dict], fetch_sta
     code = reg['code']
     since = now - dt.timedelta(days=WINDOW_DAYS)
     cand = []
-    for t in tournaments:
-        if t.get('game') != 'VGC' or t.get('format') != code:
-            continue
-        d = dt.datetime.fromisoformat(t['date'].replace('Z', '+00:00'))
+    for d, t in select_tournaments(reg, tournaments):
         if d < since or d > now - dt.timedelta(hours=12) or t.get('players', 0) < MIN_PLAYERS_EVENTS:
             continue
         cand.append((d, t))
     cand.sort(key=lambda x: x[0], reverse=True)
     cand = cand[:MAX_EVENTS_FETCH]
-    events, team_rows, seen = [], [], set()
+    events, team_rows, seen, used = [], [], set(), []
     for d, t in cand:
         places = finished_places(fetch_standings(t['id']), TEAM_PLACES)
         if not places:
             continue
         info = {'id': t['id'], 'name': clean_name(t['name']), 'date': d.date().isoformat(), 'players': t['players'],
                 'url': f"https://play.limitlesstcg.com/tournament/{t['id']}"}
+        used.append((d, t))
         if len(events) < EVENTS_SHOWN:
             events.append({**info, 'results': [{'placing': p, 'team': tm} for p, tm in places if p <= EVENT_PLACES]})
         if t['players'] >= MIN_PLAYERS_TEAMS:
@@ -456,6 +530,7 @@ def build_events(reg: dict, now: dt.datetime, tournaments: list[dict], fetch_sta
     team_rows.sort(key=lambda r: r[:3])
     src = {'name': 'Limitless VGC', 'url': 'https://play.limitlesstcg.com/', 'api': 'https://docs.limitlesstcg.com/developer',
            'format': code, 'from': since.date().isoformat(), 'to': now.date().isoformat()}
+    src['used'] = used_list(used)
     teams = {'source': {**src, 'minPlayers': MIN_PLAYERS_TEAMS}, 'list': [r[3] for r in team_rows[:TOP_N]]} if team_rows else None
     evs = {'source': {**src, 'minPlayers': MIN_PLAYERS_EVENTS}, 'list': events} if events else None
     return teams, evs
@@ -541,7 +616,7 @@ def validate(doc: dict, regulation_code: str | None = None, allow_empty: bool = 
             need(e['name'] and e['date'] and e['url'], 'events: evento incompleto')
 
 
-def build_meta(reg: dict, now: dt.datetime, prev: dict | None, smogon_usage, call) -> dict:
+def build_meta(reg: dict, now: dt.datetime, prev: dict | None, smogon_usage, call, eligible: set[str] | None = None) -> dict:
     """Documento de hoy. Uso: Smogon si ya publicó el formato; si no, el de los
     torneos de la regulación vigente; si no hay bastantes, vacío. Una sección que
     hoy no se pudo bajar conserva la anterior solo si es de la misma regulación;
@@ -551,12 +626,12 @@ def build_meta(reg: dict, now: dt.datetime, prev: dict | None, smogon_usage, cal
 
     def standings(tid):
         if tid not in cache:
-            cache[tid] = call(f'tournaments/{tid}/standings')
+            cache[tid] = filter_legal(call(f'tournaments/{tid}/standings'), eligible)
         return cache[tid]
 
     tournaments = None
     try:
-        tournaments = call(f"tournaments?game=VGC&format={reg['code']}&limit=200")
+        tournaments = call('tournaments?game=VGC&limit=200')
     except (MetaError, ValueError, KeyError) as e:
         print(f'aviso: torneos: {e}', file=sys.stderr)
     try:
@@ -585,7 +660,10 @@ def build_meta(reg: dict, now: dt.datetime, prev: dict | None, smogon_usage, cal
         teams, events = teams or prev.get('teams'), events or prev.get('events')
         sets = sets or prev.get('sets')
     doc = assemble(reg, now, usage, teams, events, sets)
-    validate(doc, reg['code'], allow_empty=not same)
+    # Un doc vacío vale mientras esta regulación no haya tenido datos; nunca
+    # sustituye a uno de la misma regulación que sí los tenía.
+    had = same and any(prev.get(k) for k in ('usage', 'teams', 'events', 'sets'))
+    validate(doc, reg['code'], allow_empty=not had)
     return doc
 
 
@@ -607,7 +685,8 @@ def main():
         reg = champions['regulation']
         now = dt.datetime.now(dt.timezone.utc)
         prev = json.load(open(OUT, encoding='utf-8')) if OUT.exists() else None
-        doc = build_meta(reg, now, prev, build_usage, limitless_fetch())
+        eligible = set(champions.get('allowed') or []) or None
+        doc = build_meta(reg, now, prev, build_usage, limitless_fetch(), eligible)
     except MetaError as e:
         raise SystemExit(f'gen_champions_meta: {e}')
     # Sin cambios reales (salvo la hora de generación): no se reescribe.

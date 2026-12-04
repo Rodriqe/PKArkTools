@@ -54,10 +54,17 @@ equipos «ganadores» son los de esos torneos, no los de los eventos oficiales.
   se escribe un documento vacío (no se conserva el anterior), y la app ignora
   cualquier sección cuya regulación no sea la vigente («M-D acaba de empezar:
   el uso aparece cuando se jueguen torneos»).
-* Limitless: solo torneos con `format` igual al código de la regulación, de
-  los últimos 30 días, ya terminados (todos con puesto) y de ≥ 32 jugadores
-  (≥ 48 para «Equipos»).
-* Con la misma regulación, falla sin escribir nada si todo está vacío, si algo
+* Limitless: torneos con `format` igual al código de la regulación o, mientras
+  Limitless no tenga ese formato (llega como `CUSTOM`, vacío o el de la
+  anterior), con fecha ≥ inicio de la regulación y un nombre que la nombre
+  («M-D», «Reg D», «RegMD»…; se rechazan los que nombran otra, «Reg MC»).
+  Cada equipo debe ser legal con la lista de `champions.json` (si no, se
+  descarta; y el torneo si la mayoría lo es). `source.used` de cada sección
+  lista los torneos usados. De los últimos 30 días, ya terminados (todos con
+  puesto) y de ≥ 32 jugadores (≥ 48 para «Equipos»).
+* Un documento vacío vale mientras la regulación no haya tenido datos; nunca
+  sustituye a uno de la misma regulación que sí los tenía. Falla sin escribir
+  nada si algo
   es de otra regulación o si no pasa la validación (`--validate`). Una sección que hoy no se pudo
   bajar conserva la anterior si es de la misma regulación.
 * Pruebas con copias reales recortadas: `tool/fixtures/champions_meta/` y
