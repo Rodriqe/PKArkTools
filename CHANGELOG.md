@@ -11,8 +11,26 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+## [2.3.7] — 2026-12-04
+
+### Added
+
+- Competitive: the Mega Evolution ability is now shown. Abilities change when a
+  Pokémon Mega Evolves (Salamence: Intimidate → Aerilate) and the app only
+  showed the base one. The member editor and the other ability fields show
+  "✦ On Mega Evolution: <ability>" with its description when the Pokémon holds
+  its Mega Stone or a Mega is selected (X/Y, Z: the selected one); the team
+  list, Top rows, sets and team cards, the suggested-set tooltip and the damage
+  card show "Intimidate → Aerilate (Mega)". The damage calculator already used
+  the Mega ability; tests now check it and that every Mega has one with its
+  Spanish and English name and description.
+
 ### Fixed
 
+- Competitive: legality and validation messages show the localized move, item
+  and ability names instead of Showdown ids ("It cannot learn return" now reads
+  "Retribución" in Spanish), including the Mega Stone, the item clause and the
+  damage calculator's "not considered" list.
 - Competitive: wrong Pokémon icons for regional and special forms. Tournament
   names such as "Hisuian Typhlosion", "Alolan Ninetales", "Eternal Flower
   Floette" or "Tatsugiri Droopy Form" were not recognised and showed initials or

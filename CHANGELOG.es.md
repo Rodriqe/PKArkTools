@@ -11,8 +11,27 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+## [2.3.7] — 2026-12-04
+
+### Añadido
+
+- Competitivo: ahora se ve la habilidad de la Megaevolución. Las habilidades
+  cambian al megaevolucionar (Salamence: Intimidación → Piel Celeste) y la app
+  solo enseñaba la base. El editor de miembros y los demás campos de habilidad
+  muestran «✦ Al megaevolucionar: <habilidad>» con su descripción cuando el
+  Pokémon lleva su megapiedra o hay una Mega elegida (X/Y, Z: la elegida); la
+  lista del equipo, las filas, sets y equipos del Top, el tooltip de sets
+  sugeridos y la tarjeta de daño muestran «Intimidación → Piel Celeste (Mega)».
+  La calculadora de daño ya usaba la habilidad de la Mega; ahora lo comprueban
+  los tests, y que cada Mega tenga la suya con nombre y descripción en español
+  e inglés.
+
 ### Corregido
 
+- Competitivo: los avisos de legalidad y validación enseñan el nombre
+  localizado del movimiento, objeto o habilidad en vez del id de Showdown («No
+  puede aprender return» ahora dice «Retribución»), también con la megapiedra,
+  la cláusula de objeto y la lista «no considerado» de la calculadora de daño.
 - Competitivo: iconos de Pokémon equivocados en formas regionales y especiales.
   Nombres de torneo como «Hisuian Typhlosion», «Alolan Ninetales», «Eternal
   Flower Floette» o «Tatsugiri Droopy Form» no se reconocían y salían con
