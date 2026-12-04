@@ -68,11 +68,15 @@ void main() {
 
   testWidgets('base nueva descargada: estado, eventos nuevos marcados y «Buscar eventos nuevos»', (tester) async {
     // Ya se había abierto antes con la base integrada.
+    // La base integrada puede ir por detrás del JSON que sube la Action diaria:
+    // los nuevos esperados son los que el JSON trae de más, más el editado.
+    final text = await tester.runAsync(() => File('../../data/events/events.json').readAsString()) as String;
     final files = MemoryBlobStore()
       ..files[EventsUpdater.fileSeen] = [for (final g in EventData.builtin.gifts) g.key].join('\n');
+    final builtinKeys = {for (final g in EventData.builtin.gifts) g.key};
+    final ahead = EventData.parse(text).gifts.where((g) => !builtinKeys.contains(g.key)).length;
     // La publicada trae un evento con otro título (cuenta como nuevo).
-    final j = jsonDecode(await tester.runAsync(() => File('../../data/events/events.json').readAsString()) as String)
-        as Map<String, Object?>;
+    final j = jsonDecode(text) as Map<String, Object?>;
     j['generatedAt'] = '2030-01-01T00:00:00Z';
     final ev = (j['events']! as List).last as Map<String, Object?>;
     final m = ev['m']! as Map<String, Object?>;
@@ -82,7 +86,7 @@ void main() {
     await host(tester, (_) => const EventExplorerScreen(), updater: updater);
     await tester.pumpAndSettle();
     final status = find.byKey(const ValueKey('events-data-status'));
-    expect(tester.widget<Text>(status).data, contains('1 nuevos desde la última vez'));
+    expect(tester.widget<Text>(status).data, contains('${ahead + 1} nuevos desde la última vez'));
     expect(tester.widget<Text>(status).data, contains('PKHeX ${EventDb.data.sourceCommit.substring(0, 7)}'));
     expect(files.files[EventsUpdater.fileJson], published);
     await tester.enterText(find.byKey(const ValueKey('events-search')), 'Evento de prueba');

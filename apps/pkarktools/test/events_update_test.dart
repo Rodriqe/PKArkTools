@@ -44,10 +44,12 @@ void main() {
     final u = updater(() async => remote(dropLast: true));
     final s = await u.check(await u.load());
     expect(s.check, EventsCheck.updated);
-    expect(s.data.count, EventData.builtin.count - 1);
+    // El recuento es el del JSON publicado (la base integrada puede ir por detrás).
+    final published = EventData.parse(file).count;
+    expect(s.data.count, published - 1);
     final again = await u.load();
     expect(again.origin, EventsOrigin.cache);
-    expect(again.data.count, EventData.builtin.count - 1);
+    expect(again.data.count, published - 1);
     expect(u.due(again), isFalse);
     now = now.add(const Duration(hours: 25));
     expect(u.due(again), isTrue);
