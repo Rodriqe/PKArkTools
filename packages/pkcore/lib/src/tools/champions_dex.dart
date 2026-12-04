@@ -233,6 +233,29 @@ abstract final class ChampionsDex {
   }
   static ChampionsAbility? ability(String id) => _abilities[id];
 
+  /// Nombre en [lang] de un movimiento por su id de Showdown, también si no
+  /// existe en Champions (movimientos de otros juegos); si no se reconoce, el id.
+  static String moveLabel(String id, DataLanguage lang) {
+    final m = _moves[id];
+    if (m != null) return moveName(m, lang);
+    final n = Showdown.moveId(id);
+    final s = n == null ? '' : GameStrings.move(n, lang);
+    return s.isEmpty ? id : s;
+  }
+
+  /// Nombre en [lang] de un movimiento, habilidad u objeto dado por su nombre
+  /// de Showdown (en inglés); si no se reconoce, el mismo texto.
+  static String localizedName(String showdownName, DataLanguage lang) {
+    final id = toId(showdownName);
+    final m = _moves[id];
+    if (m != null && m.name == showdownName) return moveName(m, lang);
+    final a = _abilities[id];
+    if (a != null && a.name == showdownName) return abilityName(id, lang);
+    final i = _items[id];
+    if (i != null && i.name == showdownName) return itemName(id, lang);
+    return showdownName;
+  }
+
   /// Normaliza un nombre a id de Showdown (`Rotom-Wash` → `rotomwash`).
   static String toId(String s) => s.toLowerCase().replaceAll(RegExp('[^a-z0-9]'), '');
 

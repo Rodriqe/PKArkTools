@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import '../data/game_data.dart';
 import '../data/species.dart';
 import 'champions.dart';
 import 'champions_build.dart';
@@ -124,7 +125,7 @@ class ChampionsTeam {
           out.add(
             ChampionsFormat.teamIssueText((
               ChampionsTeamIssue.duplicateItem,
-              ChampionsDex.item(m.item)?.name ?? m.item,
+              ChampionsDex.itemName(m.item, es ? DataLanguage.es : DataLanguage.en),
             ), es: es),
           );
         }

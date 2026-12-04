@@ -1,4 +1,5 @@
 import '../data/forms.dart';
+import '../data/game_data.dart';
 import '../model/game.dart';
 import '../pkm/pkm.dart';
 import 'champions.dart';
@@ -166,6 +167,7 @@ class ChampionsBuild {
 
   /// Avisos del set con la regulación vigente (vacío = sin problemas).
   List<String> problems({required bool es}) {
+    final lang = es ? DataLanguage.es : DataLanguage.en;
     final s = species;
     if (s == null) return [es ? 'Especie sin datos de Champions: $speciesId.' : 'No Champions data for $speciesId.'];
     final out = <String>[];
@@ -182,13 +184,13 @@ class ChampionsBuild {
         out.add(es ? '${m.name} no está en la regulación vigente.' : '${m.name} is not in the current regulation.');
       }
       if (item != m.megaStone) {
-        final stone = ChampionsDex.item(m.megaStone)?.name ?? m.megaStone;
+        final stone = ChampionsDex.itemName(m.megaStone, lang);
         out.add(es ? 'Para megaevolucionar necesita $stone.' : 'It needs $stone to Mega Evolve.');
       }
     }
     for (final id in moves) {
       if (!ChampionsDex.canLearn(s, id)) {
-        final n = ChampionsDex.move(id)?.name ?? id;
+        final n = ChampionsDex.moveLabel(id, lang);
         out.add(es ? 'No puede aprender $n en Champions.' : 'It cannot learn $n in Champions.');
       }
     }

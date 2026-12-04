@@ -737,7 +737,7 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              l10n.compNotConsidered(r.unsupported.join(', ')),
+              l10n.compNotConsidered(r.unsupported.map((n) => ChampionsDex.localizedName(n, context.dataLang)).join(', ')),
               key: const ValueKey('damage-not-considered'),
               style: muted,
             ),
