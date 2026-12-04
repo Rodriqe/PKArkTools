@@ -487,5 +487,15 @@ class MdSelectionTest(unittest.TestCase):
         g.validate(g.assemble(self.REG, self.NOW, None, teams, events), 'M-D')
 
 
+class CommitMessageTest(unittest.TestCase):
+    def test_kinds(self):
+        reg = {'code': 'M-D'}
+        self.assertEqual(g.commit_message({'regulation': reg, 'usage': None}), 'Champions meta: M-D')
+        self.assertEqual(g.commit_message({'regulation': reg, 'usage': {'source': {'kind': 'smogon', 'month': '2026-11'}}}),
+                         'Champions meta: M-D, usage Smogon 2026-11')
+        self.assertEqual(g.commit_message({'regulation': reg, 'usage': {'source': {'kind': 'tournaments', 'tournaments': 8, 'teams': 483}}}),
+                         'Champions meta: M-D, usage tournaments 8/483 teams')
+
+
 if __name__ == '__main__':
     unittest.main()

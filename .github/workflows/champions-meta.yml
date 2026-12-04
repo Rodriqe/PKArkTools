@@ -42,7 +42,7 @@ jobs:
             echo "No changes."
             exit 0
           fi
-          msg=$(python3 -c "import json;d=json.load(open('$file'));u=d['usage'];print('Champions meta: '+d['regulation']['code']+(', usage '+u['source']['month'] if u else ''))")
+          msg=$(python3 tool/gen_champions_meta.py --commit-message $file)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add $file

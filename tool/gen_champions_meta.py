@@ -667,11 +667,27 @@ def build_meta(reg: dict, now: dt.datetime, prev: dict | None, smogon_usage, cal
     return doc
 
 
+def commit_message(doc: dict) -> str:
+    """Mensaje de commit de la Action: regulación y origen del uso (Smogon con
+    mes, o torneos con su recuento)."""
+    msg = 'Champions meta: ' + doc['regulation']['code']
+    src = (doc.get('usage') or {}).get('source') or {}
+    if src.get('kind') == 'tournaments':
+        msg += f", usage tournaments {src.get('tournaments', 0)}/{src.get('teams', 0)} teams"
+    elif src.get('month'):
+        msg += f", usage Smogon {src['month']}"
+    return msg
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--validate', metavar='FILE')
+    ap.add_argument('--commit-message', metavar='FILE', help='imprime el mensaje de commit de un meta.json')
     args = ap.parse_args()
     try:
+        if args.commit_message:
+            print(commit_message(json.load(open(args.commit_message, encoding='utf-8'))))
+            return
         if args.validate:
             doc = json.load(open(args.validate, encoding='utf-8'))
             # Un documento vacío solo es válido para la regulación vigente
