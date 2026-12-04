@@ -46,7 +46,7 @@ void main() {
       'Hisuian Typhlosion', 'Alolan Ninetales', 'Eternal Flower Floette', 'Hisuian Arcanine', 'Hisuian Zoroark',
       'Hisuian Samurott', 'Hisuian Decidueye', 'Hisuian Goodra', 'Hisuian Avalugg', 'Alolan Raichu', 'Alolan Persian',
       'Galarian Slowbro', 'Galarian Slowking', 'Galarian Stunfisk', 'Tauros-Paldea-Aqua', 'Tauros-Paldea-Blaze',
-      'Tauros-Paldea-Combat', 'Tatsugiri Droopy Form', 'Tatsugiri Stretchy Form', 'Vivillon', 'Raichu-Mega-Y',
+      'Tauros-Paldea-Combat', 'Tatsugiri Droopy Form', 'Tatsugiri Stretchy Form', 'Vivillon', 'Raichu', 'Raichu-Mega-X', 'Raichu-Mega-Y', 'Absol-Mega-Z', 'Garchomp-Mega-Z', 'Lucario-Mega-Z', 'Greninja-Mega', 'Clefable-Mega', 'Victreebel-Mega', 'Starmie-Mega', 'Dragonite-Mega', 'Meganium-Mega', 'Feraligatr-Mega', 'Skarmory-Mega', 'Froslass-Mega', 'Heatran-Mega', 'Emboar-Mega', 'Excadrill-Mega', 'Scolipede-Mega', 'Scrafty-Mega', 'Eelektross-Mega', 'Chandelure-Mega', 'Chesnaught-Mega', 'Delphox-Mega', 'Pyroar-Mega', 'Malamar-Mega', 'Barbaracle-Mega', 'Dragalge-Mega', 'Hawlucha-Mega', 'Drampa-Mega', 'Falinks-Mega', 'Chimecho-Mega', 'Staraptor-Mega', 'Golurk-Mega', 'Meowstic-M-Mega', 'Meowstic-F-Mega', 'Crabominable-Mega', 'Golisopod-Mega', 'Scovillain-Mega', 'Baxcalibur-Mega', 'Tatsugiri-Mega', 'Tatsugiri-Droopy-Mega', 'Tatsugiri-Stretchy-Mega', 'Glimmora-Mega',
       'Floette-Mega', 'Indeedee ♀', 'Basculegion ♀', 'Rotom-Wash', 'Maushold-Four',
     ];
     final cells = <Widget>[];
@@ -68,7 +68,7 @@ void main() {
         ),
       );
     }
-    tester.view.physicalSize = const Size(720, 560);
+    tester.view.physicalSize = const Size(720, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final key = GlobalKey();

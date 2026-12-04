@@ -114,6 +114,22 @@ void main() {
     expect(bad, isEmpty, reason: '${bad.length}:\n${bad.join('\n')}');
   });
 
+  test('every Champions Mega has its own Mega icon, different from the base form', () {
+    final bad = <String>[];
+    var n = 0;
+    for (final s in ChampionsDex.allSpecies.where((s) => s.isMega)) {
+      n++;
+      final k = s.iconKey;
+      final ref = k == null ? null : Sprites.pokemon(k.$1, form: k.$2);
+      final base = k == null ? null : Sprites.pokemon(k.$1);
+      final shiny = k == null ? null : Sprites.pokemon(k.$1, form: k.$2, shiny: true);
+      if (ref == null || ref == base || !ref.name.contains('mega')) bad.add('${s.name}: key=$k icon=$ref base=$base');
+      if (shiny == null || shiny == ref) bad.add('${s.name}: no own shiny icon ($shiny)');
+    }
+    expect(n, greaterThan(80));
+    expect(bad, isEmpty, reason: 'no Mega icon in PKHeX nor Showdown sets: $bad');
+  });
+
   test('display spellings canonicalise to Showdown names', () {
     expect(Showdown.canonicalName('Paldean Tauros (Aqua Breed)'), 'Tauros-Paldea-Aqua');
     expect(Showdown.canonicalName('Hisuian Typhlosion'), 'Typhlosion-Hisui');
