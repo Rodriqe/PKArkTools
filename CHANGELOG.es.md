@@ -11,6 +11,16 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+### Corregido
+
+- Competitivo: iconos de Pokémon equivocados en formas regionales y especiales.
+  Nombres de torneo como «Hisuian Typhlosion», «Alolan Ninetales», «Eternal
+  Flower Floette» o «Tatsugiri Droopy Form» no se reconocían y salían con
+  iniciales o con la forma base (filas y equipos del Top, Mis equipos,
+  calculadoras, sets sugeridos); Vivillon salía con el patrón Polo Hielo en vez
+  del Fantasía de Champions. Un test comprueba cada entrada de la Reg M-D, cada
+  Mega y cada nombre de los datos meta contra el icono propio de la forma.
+
 ## [2.3.6] — 2026-12-02
 
 ### Cambiado

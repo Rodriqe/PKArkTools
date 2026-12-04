@@ -341,9 +341,69 @@ abstract final class Showdown {
   static String natureName(int id) => GameStrings.nature(id.clamp(0, 24), DataLanguage.en);
   static int? itemId(String name, int generation) => _itemsFor(generation)[norm(name)];
 
+  static const _regionPrefix = {'alolan': 'Alola', 'galarian': 'Galar', 'hisuian': 'Hisui', 'paldean': 'Paldea'};
+
+  /// Pasa un nombre «de pantalla» (Limitless, Pokémon Champions: «Hisuian
+  /// Typhlosion», «Eternal Flower Floette», «Tatsugiri Droopy Form», «Paldean
+  /// Tauros (Aqua Breed)», «Mega Charizard X», «Indeedee ♀») al de Showdown
+  /// («Typhlosion-Hisui», «Floette-Eternal», «Tatsugiri-Droopy»…). Un nombre
+  /// que ya es de Showdown, o que no se reconoce, queda igual.
+  static String canonicalName(String text) {
+    var t = text.trim().replaceAll('’', "'");
+    if (t.isEmpty) return t;
+    t = t.replaceAllMapped(RegExp(r'\s*♀$'), (_) => '-F').replaceAllMapped(RegExp(r'\s*♂$'), (_) => '-M');
+    if (t.contains('-') && !t.contains(' ')) return t;
+    final extra = <String>[];
+    // «Tauros (Aqua Breed)» / «Tatsugiri (Droopy Form)».
+    final paren = RegExp(r'^(.*?)\s*\((.+)\)$').firstMatch(t);
+    if (paren != null) {
+      t = paren.group(1)!;
+      extra.add(paren.group(2)!);
+    }
+    var megaSuffix = '';
+    final mega = RegExp(r'^Mega\s+(.+?)(?:\s+([XY]))?$', caseSensitive: false).firstMatch(t);
+    if (mega != null) {
+      t = mega.group(1)!;
+      megaSuffix = mega.group(2) == null ? 'Mega' : 'Mega-${mega.group(2)!.toUpperCase()}';
+    }
+    final first = t.split(RegExp(r'\s+')).first.toLowerCase();
+    if (_regionPrefix.containsKey(first)) {
+      t = t.substring(first.length).trim();
+      extra.insert(0, _regionPrefix[first]!);
+    }
+    // «Eternal Flower Floette» → Floette + «Eternal».
+    final flower = RegExp(r'^(\w+) Flower (Floette)$', caseSensitive: false).firstMatch(t);
+    if (flower != null) {
+      t = flower.group(2)!;
+      extra.insert(0, flower.group(1)!);
+    }
+    String clean(String x) => x.replaceAll(RegExp(r'\s+(Form|Forme|Style|Breed|Mask|Cloak|Size|Flower)$', caseSensitive: false), '').trim();
+    // «Rotom Wash», «Tatsugiri Droopy Form»: la especie son las primeras palabras.
+    final words = clean(t).split(RegExp(r'\s+'));
+    var head = words.join(' ');
+    var tail = <String>[];
+    if (!_speciesByName.containsKey(norm(head))) {
+      for (var k = words.length - 1; k >= 1; k--) {
+        if (_speciesByName.containsKey(norm(words.sublist(0, k).join(' ')))) {
+          head = words.sublist(0, k).join(' ');
+          tail = words.sublist(k);
+          break;
+        }
+      }
+    }
+    final parts = [
+      head,
+      ...tail,
+      for (final e in extra) ...clean(e).split(RegExp(r'\s+')),
+      if (megaSuffix.isNotEmpty) megaSuffix,
+    ];
+    return parts.join('-');
+  }
+
   /// Especie y forma de un nombre de Showdown («Rotom-Wash» → (479, 2)).
   /// `formFound` es `false` si había un sufijo de forma que no se reconoció.
   static ({int species, int form, bool formFound, bool female})? resolveSpecies(String text, GameVersion game) {
+    text = canonicalName(text);
     final full = norm(text);
     final direct = _speciesByName[full];
     if (direct != null) return (species: direct, form: 0, formFound: true, female: false);

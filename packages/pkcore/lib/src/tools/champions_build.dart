@@ -226,7 +226,7 @@ class ChampionsBuild {
   /// (algún valor > 32 o total > 66), se convierte a puntos con
   /// [ChampionsStats.spFromEv] y [convertedEvs] lo indica.
   static ({ChampionsBuild build, bool convertedEvs})? fromShowdown(ShowdownSet set) {
-    final id = ChampionsDex.toId(set.speciesText);
+    final id = ChampionsDex.toId(Showdown.canonicalName(set.speciesText));
     var s = ChampionsDex.species(id);
     var megaId = '';
     if (s != null && s.isMega) {

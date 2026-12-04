@@ -60,11 +60,15 @@ class ChampionsSpecies {
   /// Especie y forma del icono: la de la Mega (Z-A es el juego con todas) y,
   /// si no se resuelve, la de la especie base.
   late final (int, int)? iconKey = !isMega
-      ? key
+      ? (_iconForms[id] ?? key)
       : (_megaIconForms[id] ??
           Showdown.resolveId(id, GameVersion.legendsZA) ??
           Showdown.resolveId(id, GameVersion.scarletViolet) ??
           key);
+
+  /// Vivillon de Champions es el patrón Fantasía (0666-018 en la lista oficial);
+  /// el id «vivillon» de Showdown se resuelve a la forma 0 (Polar).
+  static const _iconForms = {'vivillon': (666, 18)};
 
   /// Megas cuyo id de Showdown no resuelve su forma de PKHeX (Meowstic macho y
   /// hembra: formas 2 y 3 de la especie 678).

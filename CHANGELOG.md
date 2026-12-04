@@ -11,6 +11,16 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+### Fixed
+
+- Competitive: wrong Pokémon icons for regional and special forms. Tournament
+  names such as "Hisuian Typhlosion", "Alolan Ninetales", "Eternal Flower
+  Floette" or "Tatsugiri Droopy Form" were not recognised and showed initials or
+  the base form (Top rows and team cards, My teams, calculators, suggested
+  sets); Vivillon showed the Icy Snow pattern instead of Champions' Fancy one.
+  A test now checks every Reg M-D entry, every Mega and every name in the meta
+  data against the form's own icon.
+
 ## [2.3.6] — 2026-12-02
 
 ### Changed
