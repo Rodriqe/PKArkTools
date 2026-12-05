@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-04T14:50:57Z",
+ "generatedAt": "2026-12-05T11:50:52Z",
  "regulation": {
   "code": "M-D",
   "name": "VGC 2026 Reg M-D"
@@ -19,7 +19,7 @@
    "used": [
     {
      "id": "6b05e996ada8eea1c94d1e1e",
-     "name": "Amyverse VGC Arena Reg. M-D Special ⭐ Cash Prize!",
+     "name": "Amyverse VGC Arena Reg. M-D Special ⭐",
      "date": "2026-12-03"
     },
     {
@@ -4098,8 +4098,8 @@
    "url": "https://play.limitlesstcg.com/",
    "api": "https://docs.limitlesstcg.com/developer",
    "format": "M-D",
-   "from": "2026-11-04",
-   "to": "2026-12-04",
+   "from": "2026-11-05",
+   "to": "2026-12-05",
    "used": [
     {
      "id": "6ad7442e8a8383117e3efee1",
@@ -5778,8 +5778,8 @@
    "url": "https://play.limitlesstcg.com/",
    "api": "https://docs.limitlesstcg.com/developer",
    "format": "M-D",
-   "from": "2026-11-04",
-   "to": "2026-12-04",
+   "from": "2026-11-05",
+   "to": "2026-12-05",
    "used": [
     {
      "id": "6ad7442e8a8383117e3efee1",
@@ -7412,7 +7412,7 @@
    "used": [
     {
      "id": "6b05e996ada8eea1c94d1e1e",
-     "name": "Amyverse VGC Arena Reg. M-D Special ⭐ Cash Prize!",
+     "name": "Amyverse VGC Arena Reg. M-D Special ⭐",
      "date": "2026-12-03"
     },
     {
