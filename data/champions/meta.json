@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-05T11:50:52Z",
+ "generatedAt": "2026-12-06T11:47:42Z",
  "regulation": {
   "code": "M-D",
   "name": "VGC 2026 Reg M-D"
@@ -4098,8 +4098,8 @@
    "url": "https://play.limitlesstcg.com/",
    "api": "https://docs.limitlesstcg.com/developer",
    "format": "M-D",
-   "from": "2026-11-05",
-   "to": "2026-12-05",
+   "from": "2026-11-06",
+   "to": "2026-12-06",
    "used": [
     {
      "id": "6ad7442e8a8383117e3efee1",
@@ -5778,8 +5778,8 @@
    "url": "https://play.limitlesstcg.com/",
    "api": "https://docs.limitlesstcg.com/developer",
    "format": "M-D",
-   "from": "2026-11-05",
-   "to": "2026-12-05",
+   "from": "2026-11-06",
+   "to": "2026-12-06",
    "used": [
     {
      "id": "6ad7442e8a8383117e3efee1",
