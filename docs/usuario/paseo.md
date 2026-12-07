@@ -9,6 +9,9 @@ y al volver se guarda una **copia nueva** de la partida con el Pokémon
 actualizado, lo capturado y los objetos. Reglas, rutas, especies, niveles y
 ataques son los del Pokéwalker original.
 
+
+![PokéWalker: new walk, walk and summary](../screenshots/v2.4/phone_01_new_walk.png) ![](../screenshots/v2.4/phone_02_walk.png) ![](../screenshots/v2.4/phone_03_summary.png)
+
 * **Dónde está:** no es una sección de la barra lateral. Se abre con el botón
   **🚶 PokéWalker**, arriba a la derecha de la cabecera del **Arca**, en todas
   las plataformas (teléfono, tableta y escritorio); y con el botón **PokéWalker**

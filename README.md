@@ -49,6 +49,16 @@ file back to your console or emulator.
 No accounts, no servers, no telemetry: put the Ark in iCloud Drive, Google
 Drive, OneDrive, Dropbox or Syncthing and all your devices share it.
 
+## New in 2.4
+
+- **PokéWalker (HeartGold / SoulSilver)**: the Pokéwalker on your phone. Pick a HGSS save from the Ark, a Pokémon and a route, walk, spend the watts on the Poké Radar and the item search, and when you return a **new copy** of the save is written with the updated Pokémon, captures and items. Opens from the **PokéWalker** button in the Ark header. [Guide](docs/usuario/paseo.en.md).
+
+<p align="center"><img src="docs/screenshots/v2.4/01_arca_header_pokewalker.png" width="100%" alt="The Ark with the PokéWalker button in the header"></p>
+
+| New walk (HGSS only) | Walk in progress | Walk summary |
+|---|---|---|
+| <img src="docs/screenshots/v2.4/phone_01_new_walk.png" alt="New walk with the HeartGold/SoulSilver notice"> | <img src="docs/screenshots/v2.4/phone_02_walk.png" alt="Walk screen with steps, watts and captures"> | <img src="docs/screenshots/v2.4/phone_03_summary.png" alt="Walk summary: Pokémon, captures and items"> |
+
 ## New in 2.3
 
 - **Competitive › Top**: the 50 most used Pokémon and 20 Top 8 teams of the current regulation (Smogon usage stats, Limitless VGC), refreshed daily; send any of them to the damage calc, the stat calc or *My teams*.

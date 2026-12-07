@@ -52,6 +52,16 @@ Sin cuentas, sin servidores, sin telemetría: pon el Arca en iCloud Drive,
 Google Drive, OneDrive, Dropbox o Syncthing y todos tus dispositivos la
 comparten.
 
+## Novedades de la 2.4
+
+- **PokéWalker (HeartGold / SoulSilver)**: el Pokéwalker en tu teléfono. Elige una partida HGSS del Arca, un Pokémon y una ruta, camina, gasta los vatios en el Poké Radar y la búsqueda de objetos, y al volver se escribe una **copia nueva** de la partida con el Pokémon actualizado, las capturas y los objetos. Se abre desde el botón **PokéWalker** de la cabecera del Arca. [Guía](docs/usuario/paseo.md).
+
+<p align="center"><img src="docs/screenshots/v2.4/01_arca_header_pokewalker.png" width="100%" alt="El Arca con el botón PokéWalker en la cabecera"></p>
+
+| Nuevo paseo (solo HGSS) | Paseo en curso | Resumen del paseo |
+|---|---|---|
+| <img src="docs/screenshots/v2.4/phone_01_new_walk.png" alt="Nuevo paseo con el aviso de HeartGold/SoulSilver"> | <img src="docs/screenshots/v2.4/phone_02_walk.png" alt="Paseo con pasos, vatios y capturas"> | <img src="docs/screenshots/v2.4/phone_03_summary.png" alt="Resumen: Pokémon, capturas y objetos"> |
+
 ## Novedades de la 2.3
 
 - **Competitivo › Top**: los 50 Pokémon más usados y 20 equipos del Top 8 de la regulación vigente (estadísticas de Smogon, Limitless VGC), actualizados a diario; envía cualquiera a la calculadora de daño, la de estadísticas o *Mis equipos*.

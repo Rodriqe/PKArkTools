@@ -9,6 +9,9 @@ search**; and when you return, a **new copy** of the save is written with the
 updated Pokémon, what you caught and the items. Routes, species, levels and
 moves are those of the original Pokéwalker.
 
+
+![PokéWalker: new walk, walk and summary](../screenshots/v2.4/phone_01_new_walk.png) ![](../screenshots/v2.4/phone_02_walk.png) ![](../screenshots/v2.4/phone_03_summary.png)
+
 * **Where it is:** it is not a side-menu section. It opens from the
   **🚶 PokéWalker** button at the top right of the **Ark** header, on every
   platform (phone, tablet and desktop), and from the **PokéWalker** button in the
