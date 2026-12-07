@@ -5,8 +5,8 @@ import '../model/save.dart';
 import '../pkm/pkm.dart';
 import '../write/save_writer.dart';
 import '../events/gift_tray.dart';
-import 'badges.dart';
 import 'pokedex.dart';
+import 'trade_evolution.dart';
 import 'save_editor.dart';
 
 /// Tipo de edición (para que la interfaz genere descripciones localizadas).
@@ -287,6 +287,178 @@ class SetBadgesEdit extends SaveEditOp {
 
   @override
   String get description => 'Medallas: ${badges.length} cambio(s)';
+}
+
+// ----------------------------------------------------------- selección múltiple (2.5)
+
+/// Libera varios Pokémon a la vez (un solo paso de deshacer). El equipo no
+/// puede quedarse vacío y los huecos bloqueados no se pueden liberar.
+class ReleaseSlotsEdit extends SaveEditOp {
+  ReleaseSlotsEdit(List<SlotRef> refs) : refs = List.unmodifiable(refs);
+  final List<SlotRef> refs;
+
+  @override
+  SaveEditKind get kind => SaveEditKind.batch;
+
+  @override
+  void applyTo(SaveEditor editor) {
+    editor.checkWritable();
+    for (final r in refs) {
+      if (editor.isSlotLocked(r)) throw const SaveEditException('Hay un Pokémon bloqueado en la selección.');
+    }
+    final party = [for (final r in refs) if (r.isParty) r.slot]..sort((a, b) => b.compareTo(a));
+    if (party.isNotEmpty && editor.partyCount - party.length < 1) {
+      throw const SaveEditException('El equipo no puede quedarse vacío.');
+    }
+    for (final r in refs) {
+      if (!r.isParty) editor.set(r, null);
+    }
+    for (final i in party) {
+      editor.set(SlotRef.party(i), null);
+    }
+  }
+
+  @override
+  String get description => 'Liberados: ${refs.length} Pokémon';
+}
+
+/// Mueve varios Pokémon a los primeros huecos libres de una caja.
+class MoveSlotsToBoxEdit extends SaveEditOp {
+  MoveSlotsToBoxEdit(List<SlotRef> refs, this.box) : refs = List.unmodifiable(refs);
+  final List<SlotRef> refs;
+  final int box;
+
+  @override
+  SaveEditKind get kind => SaveEditKind.batch;
+
+  @override
+  void applyTo(SaveEditor editor) {
+    editor.checkWritable();
+    final free = <int>[
+      for (var s = 0; s < editor.boxSlotCount; s++)
+        if (editor.readBoxSlot(box, s) == null && !editor.isSlotLocked(SlotRef.box(box, s))) s,
+    ];
+    final moving = [for (final r in refs) if (!(r.box == box && !r.isParty)) r];
+    if (moving.length > free.length) throw const SaveEditException('La caja de destino no tiene sitio para todos.');
+    final partyMoved = moving.where((r) => r.isParty).length;
+    if (partyMoved > 0 && editor.partyCount - partyMoved < 1) {
+      throw const SaveEditException('El equipo no puede quedarse vacío.');
+    }
+    for (final r in moving) {
+      if (editor.isSlotLocked(r)) throw const SaveEditException('Hay un Pokémon bloqueado en la selección.');
+    }
+    // Se leen todos antes de mover (al sacar del equipo se compacta).
+    final mons = [for (final r in moving) editor.get(r)];
+    final boxRefs = [for (final r in moving) if (!r.isParty) r];
+    final party = [for (final r in moving) if (r.isParty) r.slot]..sort((a, b) => b.compareTo(a));
+    var i = 0;
+    for (final r in moving) {
+      editor.writeBoxSlot(box, free[i++], mons[moving.indexOf(r)]);
+    }
+    for (final r in boxRefs) {
+      editor.writeBoxSlot(r.box, r.slot, null);
+    }
+    for (final slot in party) {
+      editor.set(SlotRef.party(slot), null);
+    }
+  }
+
+  @override
+  String get description => 'Movidos a la caja ${box + 1}: ${refs.length} Pokémon';
+}
+
+/// Duplica varios Pokémon en los primeros huecos libres de las cajas.
+class DuplicateSlotsEdit extends SaveEditOp {
+  DuplicateSlotsEdit(List<SlotRef> refs) : refs = List.unmodifiable(refs);
+  final List<SlotRef> refs;
+
+  @override
+  SaveEditKind get kind => SaveEditKind.batch;
+
+  @override
+  void applyTo(SaveEditor editor) {
+    editor.checkWritable();
+    final mons = [for (final r in refs) editor.get(r)];
+    for (var i = 0; i < refs.length; i++) {
+      final pk = mons[i];
+      if (pk == null) continue;
+      final target = editor.firstEmptyBoxSlot(refs[i].isParty ? 0 : refs[i].box);
+      if (target == null) throw const SaveEditException('Las cajas están llenas.');
+      editor.set(target, pk.clone());
+    }
+  }
+
+  @override
+  String get description => 'Duplicados: ${refs.length} Pokémon';
+}
+
+/// Ordena los Pokémon elegidos entre los huecos de caja que ocupan.
+class SortSlotsEdit extends SaveEditOp {
+  SortSlotsEdit(List<SlotRef> refs, this.compare) : refs = List.unmodifiable(refs);
+  final List<SlotRef> refs;
+  final int Function(Pkm, Pkm) compare;
+
+  @override
+  SaveEditKind get kind => SaveEditKind.batch;
+
+  @override
+  void applyTo(SaveEditor editor) {
+    editor.checkWritable();
+    final boxRefs = [for (final r in refs) if (!r.isParty && !editor.isSlotLocked(r)) r]
+      ..sort((a, b) => a.box != b.box ? a.box.compareTo(b.box) : a.slot.compareTo(b.slot));
+    final mons = [for (final r in boxRefs) editor.get(r)!];
+    mons.sort(compare);
+    for (var i = 0; i < boxRefs.length; i++) {
+      editor.writeBoxSlot(boxRefs[i].box, boxRefs[i].slot, mons[i]);
+    }
+  }
+
+  @override
+  String get description => 'Ordenados: ${refs.length} Pokémon';
+}
+
+/// Evoluciona por intercambio los Pokémon de [refs] (el primero de sus
+/// evoluciones posibles si hay varias o [targets] si se indica la especie).
+///
+/// Los que no pueden evolucionar se saltan; si ninguno puede, lanza
+/// [SaveEditException]. Ver [TradeEvolution].
+class EvolveSlotsEdit extends SaveEditOp {
+  EvolveSlotsEdit(List<SlotRef> refs, {Map<SlotRef, int> targets = const {}})
+      : refs = List.unmodifiable(refs),
+        targets = Map.unmodifiable(targets);
+
+  final List<SlotRef> refs;
+
+  /// Referencia → especie a la que evolucionar (si no, la única posible).
+  final Map<SlotRef, int> targets;
+
+  @override
+  SaveEditKind get kind => SaveEditKind.evolve;
+
+  @override
+  void applyTo(SaveEditor editor) {
+    editor.checkWritable();
+    var done = 0;
+    final trainer = editor.readTrainer();
+    for (final r in refs) {
+      final pk = editor.get(r);
+      if (pk == null) continue;
+      final opts = TradeEvolution.options(pk, editor.game);
+      if (opts.isEmpty) continue;
+      final want = targets[r];
+      final opt = want == null ? opts.first : opts.where((o) => o.toSpecies == want).firstOrNull;
+      if (opt == null) continue;
+      final evolved = TradeEvolution.evolve(pk, opt, editor.game, trainer: trainer);
+      editor.set(r, evolved);
+      final dex = editor.pokedex;
+      if (dex != null) TradeEvolution.registerInPokedex(dex, evolved);
+      done++;
+    }
+    if (done == 0) throw const SaveEditException('Ninguno de los Pokémon elegidos puede evolucionar por intercambio.');
+  }
+
+  @override
+  String get description => 'Evolución por intercambio: ${refs.length} Pokémon';
 }
 
 /// Implementación de [SaveWriter] basada en [SaveEditor].
