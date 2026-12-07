@@ -9,6 +9,7 @@ import '../pkm/pkm.dart';
 import '../strings/string_codec.dart';
 import '../util/bytes.dart';
 import '../util/checksums.dart';
+import 'badges.dart';
 import 'events.dart';
 import 'pokedex.dart';
 import 'save_editor.dart';
@@ -243,6 +244,20 @@ class Gen3Editor extends SaveEditor {
         GameVersion.fireRedLeafGreen => 'frlg',
         _ => 'rs',
       });
+
+  /// Medallas (PKHeX `SAV3.Badges`): ocho flags de evento seguidos.
+  @override
+  BadgeStore get badges {
+    final ev = events;
+    final (start, region, defs) = switch (game) {
+      GameVersion.emerald => (0x867, BadgeRegion.hoenn, BadgeTables.hoenn),
+      GameVersion.fireRedLeafGreen => (0x820, BadgeRegion.kanto, BadgeTables.kanto),
+      _ => (0x807, BadgeRegion.hoenn, BadgeTables.hoenn),
+    };
+    return BadgeStore([
+      BadgeGroup(region, defs, const [0, 1, 2, 3, 4, 5, 6, 7], (b) => ev.getFlag(start + b), (b, v) => ev.setFlag(start + b, v)),
+    ]);
+  }
 
   @override
   Uint8List buildPayload() {

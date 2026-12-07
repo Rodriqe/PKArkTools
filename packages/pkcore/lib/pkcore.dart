@@ -31,6 +31,7 @@ export 'src/legal/plus_moves.dart';
 export 'src/legal/ribbon_master.dart';
 export 'src/legal/ribbon_tracking.dart';
 export 'src/legal/ribbons.dart';
+export 'src/edit/badges.dart';
 export 'src/edit/events.dart';
 export 'src/edit/gc_editor.dart';
 export 'src/edit/storage_editors.dart';

@@ -10,6 +10,7 @@ import '../strings/string_codec.dart';
 import '../util/bytes.dart';
 import '../util/checksums.dart';
 import '../pokewalker/walker_save.dart';
+import 'badges.dart';
 import 'events.dart';
 import 'pokedex.dart';
 import 'save_editor.dart';
@@ -253,6 +254,19 @@ class Gen4Editor extends SaveEditor {
   @override
   HgssWalkerBlock? get pokewalker => _hgss ? HgssWalkerBlock(_general, l.trainer1) : null;
 
+  /// Medallas (PKHeX `SAV4.Badges` y `SAV4HGSS.Badges16`): Sinnoh o Johto en
+  /// el byte +0x1A del entrenador y, en HeartGold/SoulSilver, Kanto en +0x1F.
+  @override
+  BadgeStore get badges {
+    final g = _general, t = l.trainer1;
+    final hgss = game == GameVersion.heartGoldSoulSilver;
+    return BadgeStore([
+      byteBadges(hgss ? BadgeRegion.johto : BadgeRegion.sinnoh, hgss ? BadgeTables.johto : BadgeTables.sinnoh,
+          () => g[t + 0x1A], (v) => g[t + 0x1A] = v),
+      if (hgss) byteBadges(BadgeRegion.kanto, BadgeTables.kanto, () => g[t + 0x1F], (v) => g[t + 0x1F] = v),
+    ]);
+  }
+
   @override
   Uint8List buildPayload() {
     final s = _storage;
@@ -419,6 +433,12 @@ class Gen5Editor extends SaveEditor {
         workCount: work,
         labelKey: _b2w2 ? 'b2w2' : 'bw');
   }
+
+  /// Medallas de Teselia (PKHeX `Misc5.Badges`, byte +4 del bloque de dinero).
+  @override
+  BadgeStore get badges => BadgeStore([
+        byteBadges(BadgeRegion.unova, _b2w2 ? BadgeTables.unovaB2w2 : BadgeTables.unovaBw, () => _d[_misc + 4], (v) => _d[_misc + 4] = v),
+      ]);
 
   @override
   Uint8List buildPayload() {

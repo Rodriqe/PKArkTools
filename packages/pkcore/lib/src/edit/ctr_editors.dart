@@ -10,6 +10,7 @@ import '../pkm/pkm.dart';
 import '../strings/string_codec.dart';
 import '../util/bytes.dart';
 import '../util/checksums.dart';
+import 'badges.dart';
 import 'events.dart';
 import 'pokedex.dart';
 import 'pokedex_modern.dart';
@@ -297,6 +298,15 @@ class CtrEditor extends SaveEditor {
         GameVersion.sunMoon =>
           BitEventStore(_d, workOffset: 0x1C00, workCount: 1000, flagOffset: 0x1C00 + 0x7D0, flagCount: 4000, labelKey: 'sm'),
         _ => BitEventStore(_d, workOffset: 0x1E00, workCount: 1000, flagOffset: 0x1E00 + 0x7D0, flagCount: 4960, labelKey: 'usum'),
+      };
+
+  /// Medallas de Kalos (X/Y) y Hoenn (ORAS): PKHeX `Misc6XY/AO.Badges`, byte +4 tras el dinero.
+  @override
+  BadgeStore? get badges => switch (game) {
+        GameVersion.xy => BadgeStore([byteBadges(BadgeRegion.kalos, BadgeTables.kalos, () => _d[_misc + 4], (v) => _d[_misc + 4] = v)]),
+        GameVersion.omegaRubyAlphaSapphire =>
+          BadgeStore([byteBadges(BadgeRegion.hoenn, BadgeTables.hoenn, () => _d[_misc + 4], (v) => _d[_misc + 4] = v)]),
+        _ => null,
       };
 
   @override

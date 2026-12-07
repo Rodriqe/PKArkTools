@@ -11,6 +11,7 @@ import '../pkm/pk_format.dart';
 import '../pkm/pkm.dart';
 import '../strings/string_codec.dart';
 import '../util/bytes.dart';
+import 'badges.dart';
 import 'events.dart';
 import 'pokedex.dart';
 import 'pokedex_modern.dart';
@@ -727,6 +728,16 @@ class BdspEditor extends SaveEditor {
         }
       }
     }
+  }
+
+  /// Medallas de Sinnoh: flags de sistema 124–131 de `FlagWork8b` (PKHeX `SAV_Trainer8b`).
+  @override
+  BadgeStore get badges {
+    const base = 0x4 + (500 + 4000) * 4 + 124 * 4;
+    return BadgeStore([
+      BadgeGroup(BadgeRegion.sinnoh, BadgeTables.sinnoh, const [0, 1, 2, 3, 4, 5, 6, 7], (b) => _d.u32le(base + b * 4) == 1,
+          (b, v) => _d.setU32le(base + b * 4, v ? 1 : 0)),
+    ]);
   }
 
   @override

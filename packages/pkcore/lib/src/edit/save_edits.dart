@@ -5,11 +5,12 @@ import '../model/save.dart';
 import '../pkm/pkm.dart';
 import '../write/save_writer.dart';
 import '../events/gift_tray.dart';
+import 'badges.dart';
 import 'pokedex.dart';
 import 'save_editor.dart';
 
 /// Tipo de edición (para que la interfaz genere descripciones localizadas).
-enum SaveEditKind { setSlot, clearSlot, swapSlots, trainer, inventory, boxName, pokedex, events, fillBoxes, giftCard, rearrange }
+enum SaveEditKind { setSlot, clearSlot, swapSlots, trainer, inventory, boxName, pokedex, events, fillBoxes, giftCard, rearrange, badges, batch, evolve }
 
 /// Edición aplicable sobre un [SaveEditor]. Inmutable: guarda copias de los datos.
 sealed class SaveEditOp implements SaveEdit {
@@ -167,7 +168,7 @@ class SetBoxNameEdit extends SaveEditOp {
 }
 
 /// Acción masiva sobre la Pokédex.
-enum PokedexBulk { none, completeAll, completeAllShiny, clearAll }
+enum PokedexBulk { none, completeAll, completeAllShiny, clearAll, markAllSeen, markAllCaught }
 
 /// Cambia registros de la Pokédex (por especie o en bloque).
 class PokedexEdit extends SaveEditOp {
@@ -191,6 +192,10 @@ class PokedexEdit extends SaveEditOp {
         dex.completeAll(shiny: true);
       case PokedexBulk.clearAll:
         dex.clearAll();
+      case PokedexBulk.markAllSeen:
+        dex.markAllSeen();
+      case PokedexBulk.markAllCaught:
+        dex.markAllCaught();
       case PokedexBulk.none:
         entries.forEach(dex.apply);
     }
@@ -200,6 +205,8 @@ class PokedexEdit extends SaveEditOp {
   String get description => switch (bulk) {
         PokedexBulk.completeAll || PokedexBulk.completeAllShiny => 'Pokédex completada',
         PokedexBulk.clearAll => 'Pokédex limpiada',
+        PokedexBulk.markAllSeen => 'Pokédex: todo visto',
+        PokedexBulk.markAllCaught => 'Pokédex: todo capturado',
         PokedexBulk.none => 'Pokédex: ${entries.length} especie(s)',
       };
 }
@@ -258,6 +265,28 @@ class RearrangeSlotsEdit extends SaveEditOp {
 
   @override
   String get description => '$label (${layout.length} huecos)';
+}
+
+/// Pone o quita medallas de gimnasio (solo toca los flags de medalla).
+class SetBadgesEdit extends SaveEditOp {
+  SetBadgesEdit(Map<String, bool> badges) : badges = Map.unmodifiable(badges);
+
+  /// Medalla (`BadgeDef.key`) → estado final.
+  final Map<String, bool> badges;
+
+  @override
+  SaveEditKind get kind => SaveEditKind.badges;
+
+  @override
+  void applyTo(SaveEditor editor) {
+    final store = editor.badges;
+    if (store == null) throw const SaveEditException('Este juego no guarda medallas de forma conocida.');
+    editor.checkWritable();
+    badges.forEach(store.set);
+  }
+
+  @override
+  String get description => 'Medallas: ${badges.length} cambio(s)';
 }
 
 /// Implementación de [SaveWriter] basada en [SaveEditor].

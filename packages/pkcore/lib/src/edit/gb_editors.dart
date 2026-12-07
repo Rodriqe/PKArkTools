@@ -9,6 +9,7 @@ import '../pkm/pkm.dart';
 import '../strings/string_codec.dart';
 import '../util/bytes.dart';
 import '../util/checksums.dart';
+import 'badges.dart';
 import 'events.dart';
 import 'pokedex.dart';
 import 'save_editor.dart';
@@ -260,6 +261,12 @@ class Gen1Editor extends SaveEditor {
   EventStore get events => BitEventStore(_d, flagOffset: l.jp ? 0x29E9 : 0x29F3, flagCount: 0xA00);
 
   @override
+  BadgeStore get badges {
+    final o = l.jp ? 0x25F8 : 0x2602;
+    return BadgeStore([byteBadges(BadgeRegion.kanto, BadgeTables.kanto, () => _d[o], (v) => _d[o] = v)]);
+  }
+
+  @override
   Uint8List buildPayload() {
     // Checksums de banco (cajas): solo si el original ya los tenía válidos.
     for (final bank in const [0x4000, 0x6000]) {
@@ -496,6 +503,16 @@ class Gen2Editor extends SaveEditor {
       workCount: 0x100,
       workSize: 1,
       labelKey: l.crystal ? 'c' : 'gs');
+
+  /// Medallas (PKHeX `SAV2.Badges`): Johto en el byte tras el dinero + 9 y Kanto en el siguiente.
+  @override
+  BadgeStore get badges {
+    final o = x.money + 9;
+    return BadgeStore([
+      byteBadges(BadgeRegion.johto, BadgeTables.johto, () => _d[o], (v) => _d[o] = v, bits: gen2JohtoBits),
+      byteBadges(BadgeRegion.kanto, BadgeTables.kanto, () => _d[o + 1], (v) => _d[o + 1] = v),
+    ]);
+  }
 
   @override
   Uint8List buildPayload() {

@@ -171,6 +171,25 @@ abstract class Pokedex {
     }
   }
 
+  /// «Marcar todo como visto»: registra como vista cada especie del juego (con
+  /// todos sus géneros y formas donde el juego los guarda). No toca lo
+  /// capturado ni el variocolor: lo que ya estaba capturado sigue capturado.
+  void markAllSeen() {
+    for (final s in species) {
+      apply(DexEntry(s,
+          seen: true,
+          caught: isCaught(s),
+          shiny: hasShiny && isShinySeen(s),
+          genders: hasGender ? allGenders(s) | genderMask(s) : null,
+          forms: hasForms ? allForms(s) | formMask(s) : null));
+    }
+  }
+
+  /// «Marcar todo como capturado»: cada especie del juego pasa a capturada (y
+  /// vista, con todos sus géneros y formas donde el juego los guarda). No
+  /// marca variocolor: conserva el que ya hubiera.
+  void markAllCaught() => completeAll();
+
   /// Borra todos los registros.
   void clearAll() {
     for (final s in species) {
