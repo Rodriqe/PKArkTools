@@ -83,6 +83,7 @@ void main() {
         refs: const [SlotRef.box(0, 0)],
         dst: dst,
         toGame: GameVersion.scarletViolet,
+        requireLegal: false, // el Pokémon de ejemplo es sintético (no legal)
       );
       expect(plan.viaHome, isTrue);
       expect(plan.canStopAtAlola, isTrue);

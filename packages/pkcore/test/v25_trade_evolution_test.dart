@@ -27,7 +27,7 @@ void main() {
         for (final (from, to, modern) in _all) {
           final itemId = TradeEvolution.gameItemId(modern, g);
           final expected = switch (g) {
-            GameVersion.legendsArceus || GameVersion.legendsZA => false,
+            GameVersion.letsGo || GameVersion.legendsArceus || GameVersion.legendsZA => false,
             _ => table.hasSpecies(from) &&
                 table.hasSpecies(to) &&
                 itemId != null &&
@@ -78,7 +78,7 @@ void main() {
           // El original sigue siendo el original.
           expect(SaveEditor.open(fx.build([mon], const {})).get(const SlotRef.party(0))!.species, from);
         }
-        if (g == GameVersion.legendsArceus || g == GameVersion.legendsZA) {
+        if (g == GameVersion.letsGo || g == GameVersion.legendsArceus || g == GameVersion.legendsZA) {
           expect(offered, 0);
         } else {
           expect(offered, greaterThan(0), reason: 'cada juego principal ofrece alguna');

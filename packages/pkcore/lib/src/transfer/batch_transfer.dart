@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import '../data/game_data.dart';
 import '../edit/save_editor.dart';
+import '../edit/trade_evolution.dart';
 import '../legal/legality.dart';
 import '../model/game.dart';
 import '../pkm/pkm.dart';
@@ -135,12 +136,19 @@ abstract final class BatchTransfer {
     final skips = <SlotRef, TransferSkip>{};
     var partyLeft = src.partyCount;
     final bag = move ? _BagSim(src.readInventory(), fromGame) : null;
-    final sorted = [...refs]..sort((a, b) => a.isParty == b.isParty ? 0 : (a.isParty ? 1 : -1));
+    // Las cajas primero y el equipo después, conservando el orden elegido (List.sort no es estable).
+    final sorted = [...refs.where((r) => !r.isParty), ...refs.where((r) => r.isParty)];
     for (final ref in sorted) {
       final pk = src.get(ref);
       if (pk == null) continue;
-      final r = PkTransfer.convert(pk, fromGame, toGame,
+      var r = PkTransfer.convert(pk, fromGame, toGame,
           trainer: trainer, today: today, random: random, destJapanese: destJapanese);
+      // Gen 1/2: el intercambio (Cápsula del Tiempo o cable) evoluciona lo que evoluciona por
+      // intercambio, y PKHeX exige que un Pokémon llegado así ya esté evolucionado.
+      if (r.ok && r.pk!.format.isGameBoy) {
+        final evolved = TradeEvolution.evolveOnTrade(r.pk!, toGame, t);
+        if (evolved != null) r = r.withPk(evolved);
+      }
       final issues = r.pk == null ? const <LegalityIssue>[] : Legality.check(r.pk!, toGame, lang: dataLang);
       final item = TransferItem(from: ref, source: pk, result: r, issues: issues);
       SlotRef? target;

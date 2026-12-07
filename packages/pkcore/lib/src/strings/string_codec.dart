@@ -201,9 +201,11 @@ abstract final class StringCodec {
     return out;
   }
 
-  /// UTF-16LE de Gen 5: terminador 0xFFFF y relleno a cero.
+  /// UTF-16LE de Gen 5: terminador 0xFFFF y relleno a cero. Los símbolos ♂/♀ van
+  /// como U+2642/U+2640 (la fuente privada de Gen 6–7 no vale: PKHeX no reconoce
+  /// «Nidoran♀» escrito así en un PK5).
   static Uint8List encodeUtf16Gen5(String value, int length) {
-    final out = encodeUtf16(value, length);
+    final out = encodeUtf16(value, length, remapGender: false);
     final end = value.length * 2;
     if (end + 1 < length) {
       out[end] = 0xFF;

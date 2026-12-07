@@ -73,6 +73,9 @@ class TransferResult {
 
   bool get ok => pk != null;
 
+  /// El mismo resultado con otro Pokémon (p. ej. tras evolucionar al llegar).
+  TransferResult withPk(Pkm pk) => TransferResult._(pk, block, route);
+
   /// La ruta pasa por Pokémon HOME (destino de Switch desde otro formato):
   /// el rastreador de HOME lo genera la app, no los servidores de HOME.
   bool get viaHome => route.length > 1 && route.last.generation >= 8;

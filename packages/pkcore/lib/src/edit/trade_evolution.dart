@@ -49,14 +49,19 @@ class TradeEvolutionOption {
 /// * La Pokédex del save registra la especie nueva como vista y capturada.
 /// * **Excluidas**: Karrablast ↔ Shelmet (Escavalier y Accelgor se evolucionan
 ///   intercambiando *el par* a la vez: no se puede hacer con un solo Pokémon)
-///   y los juegos sin intercambio (Leyendas Arceus, Leyendas Z-A) o que no
-///   guardan Pokémon editables.
+///   y los juegos sin intercambio (Leyendas Arceus, Leyendas Z-A), Let's Go
+///   (ver [_noTrade]) o que no guardan Pokémon editables.
 abstract final class TradeEvolution {
   /// Compañero de intercambio por defecto (HT de Gen 6+ si el Pokémon es del dueño).
   static const String partnerName = 'PKArk';
 
   /// Juegos donde no hay intercambio o no es un save de juego principal.
+  ///
+  /// Let's Go también queda fuera: PB7 guarda altura, peso y PC (CP) según la
+  /// especie y PKHeX da por inválido el Pokémon evolucionado si no se recalculan
+  /// (`StatIncorrectHeight/Weight/CP`); pkcore no tiene esas tablas.
   static const _noTrade = {
+    GameVersion.letsGo,
     GameVersion.legendsArceus,
     GameVersion.legendsZA,
     GameVersion.colosseum,
@@ -66,6 +71,13 @@ abstract final class TradeEvolution {
     GameVersion.stadium2,
     GameVersion.ranch,
     GameVersion.battleRevolution,
+  };
+
+  /// Objetos que existen en los datos del juego pero que PKHeX da por «no
+  /// lanzados» (`ItemUnreleased`): la Escama Bella no salió en Diamante
+  /// Brillante/Perla Reluciente, así que Feebas no evoluciona allí por intercambio.
+  static const _unreleased = <GameVersion, Set<int>>{
+    GameVersion.brilliantDiamondShiningPearl: {537},
   };
 
   /// Evoluciones por intercambio de las que se excluyen los pares (método 7 de PKHeX).
@@ -90,10 +102,19 @@ abstract final class TradeEvolution {
         }
       }
     }
-    if (id == null) return null;
+    if (id == null || (_unreleased[game]?.contains(modernItem) ?? false)) return null;
     final legal = ItemTables.held(game);
     if (legal.isNotEmpty && !legal.contains(id)) return null;
     return id;
+  }
+
+  /// Evoluciona [pk] como lo haría el juego al recibirlo por intercambio con otro
+  /// save (Gen 1/2: la Cápsula del Tiempo y el cable evolucionan Kadabra, Machoke,
+  /// Graveler, Haunter y los que llevan objeto). null si no evoluciona. Si hay
+  /// varias opciones, la primera.
+  static Pkm? evolveOnTrade(Pkm pk, GameVersion game, TrainerData trainer) {
+    final o = options(pk, game);
+    return o.isEmpty ? null : evolve(pk, o.first, game, trainer: trainer);
   }
 
   /// Evoluciones por intercambio posibles para [pk] en [game].
