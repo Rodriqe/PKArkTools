@@ -11,6 +11,50 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+Uso diario: edición por lotes, atajos de la mochila, medallas, marcas de la Pokédex y evolución por intercambio.
+
+### Añadido
+
+- Selección múltiple en cajas y equipo: pulsación larga para empezar (Mayús/Cmd/Ctrl + clic en escritorio) y
+  tocar o arrastrar para añadir. Una barra inferior ofrece *Mover a caja*, *Duplicar*, *A otra partida*,
+  *Exportar Showdown*, *Ordenar* (los elegidos entre sus propios huecos), *Liberar* (pide confirmar; un solo
+  paso de deshacer hasta guardar) y *Evolucionar los que puedan*. Los huecos solo reciben un aro dorado y una
+  marca ✓; sus contornos, iconos e insignias no cambian. En táctil la pulsación larga ahora empieza la selección
+  en vez de arrastrar un Pokémon (usa *Mover a caja*).
+- Enviar varios Pokémon a otra partida (la pantalla de «HOME local», ahora alimentada por la selección): vista
+  previa por Pokémon con etiqueta **Legal**, mover o copiar y dos saves nuevos (los originales no se tocan). El
+  motor pasó a pkcore (`BatchTransfer`): valida cada resultado con el comprobador de legalidad y **rechaza los
+  ilegales**; al mover, el objeto que la conversión quita (p. ej. en HOME) vuelve a la **mochila del save de
+  origen** (si no cabe, ese Pokémon no se mueve); en Gen 1/2 el intercambio evoluciona lo que evoluciona por
+  intercambio, como en los juegos y como exige PKHeX.
+- Mochila: *Rellenar este bolsillo* (sube al máximo del bolsillo lo que ya tienes) y kits (*Kit de curación*,
+  *Poké Balls*, *Todas las MT*) que solo usan objetos que existen en ese juego y respetan los límites de cada
+  bolsillo; los objetos clave (y las MO, fósiles y similares en el bolsillo mixto de Gen 1) nunca se tocan.
+- Medallas: cada medalla de gimnasio se activa o quita en la pestaña Entrenador con los iconos reales — Kanto
+  (R/A/Am, RFVH), Johto (O/P/C, HGSS), Hoenn (R/Z/E, RO/ZA), Sinnoh (D/P/Pt, DBPR), Teselia (N/B, N2/B2) y Kalos
+  (X/Y); las de Kanto en Oro/Plata/Cristal y HeartGold/SoulSilver como segundo grupo plegado. Solo cambian los
+  flags de medalla. No disponible (el formato no tiene un campo de medallas conocido): Sol/Luna, Let's Go,
+  Espada/Escudo, Leyendas, Escarlata/Púrpura.
+- Pokédex de la partida: *Marcar todo como visto* y *Marcar todo como capturado* (especies de ese juego, con
+  géneros y formas donde el juego los guarda; se conservan lo capturado y el variocolor), en las pestañas
+  Entrenador y Pokédex.
+- Evolución por intercambio: Kadabra → Alakazam, Onix + Revestimiento Metálico → Steelix y las demás por
+  intercambio o intercambio con objeto (Slowpoke, Poliwhirl, Scyther, Seadra, Porygon/2, Electabuzz, Magmar,
+  Rhydon, Dusclops, Clamperl, Feebas + Escama Bella, Boldore, Gurdurr, Spritzee, Swirlix, Phantump,
+  Pumpkaboo…) desde el menú del editor, un botón de herramientas o la barra de selección. Solo se ofrece si el
+  juego tiene la especie evolucionada y el objeto existe en él; el objeto se consume, nivel, ataques y entrenador
+  original no cambian y la Pokédex registra la especie nueva. Karrablast/Shelmet (evolución por pareja) no se
+  ofrecen; tampoco en Let's Go, Leyendas Arceus ni Leyendas Z-A.
+- Los iconos de medallas vienen de PokeAPI/sprites (commit fijo, descarga bajo demanda como los demás iconos;
+  nada se empaqueta). `tool/check_v25_pkhex.sh` pasa por el oráculo PKHeX 448 evoluciones por intercambio y 1.782
+  Pokémon transferidos en lote entre saves de ejemplo de Gen 1–9: **0 inválidos**.
+
+### Corregido
+
+- Los nombres de Gen 5 con ♂/♀ (p. ej. Nidoran) que escribían las transferencias ahora los reconoce PKHeX.
+- Al transferir muchos Pokémon a la vez se respeta el orden elegido (la ordenación anterior no era estable) y el
+  campo de cantidad de la mochila ya no corta tres cifras.
+
 ## [2.4.0] — 2026-12-07
 
 PokéWalker para HeartGold/SoulSilver.

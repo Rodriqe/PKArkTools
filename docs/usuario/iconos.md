@@ -23,6 +23,7 @@ Es la única conexión a internet que hace la app y no envía ningún dato tuyo.
 | Pokémon (1025 especies, 330 formas, huevo) | Iconos de caja de **Pokémon HOME** del repositorio de sprites de Smogon / Pokémon Showdown ([smogon/sprites](https://github.com/smogon/sprites), `src/minisprites/pokemon/home`) |
 | Formas especiales que esa carpeta no tiene y su variocolor | El **mismo repositorio y commit**: volcado de los iconos de caja de HOME (`src/_uncategorized/canonical/home/small` y `small-shiny`), iconos de **Pokémon Champions** (`src/champions`) y renders de HOME (`src/previews/gen9`). Solo se descargan los archivos que usa la app (236). |
 | Objetos, Poké Balls, tipos y cintas | Recursos de [PKHeX](https://github.com/kwsch/PKHeX) |
+| Medallas de gimnasio (Kanto, Johto, Hoenn, Sinnoh, Teselia, Kalos: 50) | [PokeAPI/sprites](https://github.com/PokeAPI/sprites), carpeta `sprites/badges` (commit fijo; ver [Licencias](../licencias.md)) |
 
 **Ajustes › Acerca de** muestra ambas fuentes con su commit. Los sprites son
 © Nintendo / Game Freak / The Pokémon Company.

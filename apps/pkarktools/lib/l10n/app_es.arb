@@ -268,9 +268,9 @@
   "discardDraftTitle": "¿Descartar los cambios?",
   "discardPokemonBody": "Los cambios de este Pokémon no se aplicarán al borrador.",
   "discardPokemonTitle": "¿Salir sin aplicar?",
-  "dragHint": "Arrastra un Pokémon para moverlo o intercambiarlo; suéltalo en el nombre de una caja para enviarlo allí.",
+  "dragHint": "Arrastra un Pokémon para moverlo o intercambiarlo; suéltalo en el nombre de una caja para enviarlo allí. Pulsación larga o Mayús/Cmd + clic para elegir varios.",
   "dragHintGb": "En Game Boy las cajas son listas: al mover o borrar, los Pokémon se reordenan sin huecos.",
-  "dragHintTouch": "Mantén pulsado un Pokémon para arrastrarlo; suéltalo en otro hueco o en el nombre de una caja.",
+  "dragHintTouch": "Mantén pulsado un Pokémon para elegirlo y toca o arrastra para añadir más: la barra de abajo los mueve de caja, los duplica, los envía a otra partida y más.",
   "dvs": "DVs (valores determinantes)",
   "editBoxName": "Caja {box} renombrada a «{name}»",
   "@editBoxName": {

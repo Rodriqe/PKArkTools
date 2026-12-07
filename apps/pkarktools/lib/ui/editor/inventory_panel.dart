@@ -397,7 +397,7 @@ class _CountFieldState extends State<_CountField> {
         keyboardType: TextInputType.number,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
-        decoration: const InputDecoration(isDense: true),
+        decoration: const InputDecoration(isDense: true, contentPadding: EdgeInsets.symmetric(horizontal: 4, vertical: 12)),
         onSubmitted: (_) => _commit(),
       );
 }

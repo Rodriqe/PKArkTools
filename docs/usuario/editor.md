@@ -60,8 +60,70 @@ propio); una Ball traída de otro juego se conserva.
   <img src="../screenshots/v2/mac_04_cajas_iconos.png" width="420" alt="Cajas con iconos">
 </p>
 
+## Selección múltiple
+
+**Mantén pulsado** un Pokémon (en escritorio, **Mayús, Cmd o Ctrl + clic**) para
+empezar a elegir; después **toca** o **arrastra** sobre otros huecos del equipo y
+de las cajas para añadirlos o quitarlos. Solo cambia el hueco: un aro dorado y
+una marca ✓ (contornos, iconos e insignias son los de siempre). Abajo aparece la
+barra de acciones:
+
+| Acción | Qué hace |
+|---|---|
+| **Mover a caja** | Lleva todos a los primeros huecos libres de la caja que elijas (equipo o cajas). El equipo no puede quedarse vacío. |
+| **Duplicar** | Una copia de cada uno en el primer hueco libre de las cajas (como «Clonar»). |
+| **A otra partida** | Abre [Transferir](transferir.md) con la selección ya elegida. Solo desde la copia más reciente y sin cambios pendientes. |
+| **Exportar Showdown** | El texto de Showdown de todos los elegidos. |
+| **Ordenar** | Reparte los elegidos de las cajas entre los huecos que ocupan según número de Pokédex, tipo, generación, nivel o variocolor primero. |
+| **Liberar** | Pide confirmación y los quita. Es **un solo paso de deshacer** hasta que guardes; el archivo original no se toca. |
+| **Evolucionar los que puedan** | Evoluciona por intercambio los que cumplen lo que pide el juego (ver más abajo). |
+
+En táctil, la pulsación larga empieza la selección (ya no arrastra un Pokémon:
+usa **Mover a caja**); en escritorio se sigue arrastrando para mover. Mientras
+hay selección no se arrastra, para poder elegir arrastrando.
+
+<p>
+  <img src="../screenshots/v25/v25-1-seleccion.png" width="200" alt="Selección múltiple en el teléfono">
+  <img src="../screenshots/v25/v25-desktop-seleccion.png" width="520" alt="Selección múltiple en escritorio">
+</p>
+
 ## Entrenador
 
+Nombre, dinero, TID/SID, tiempo jugado y género donde el juego lo guarda.
+
+### Medallas
+
+Cada medalla de gimnasio se pone o quita tocándola, con su **icono real**.
+Solo cambia el flag de la medalla: no toca eventos, líderes vencidos ni nada más.
+
+| Juego | Medallas |
+|---|---|
+| Rojo/Azul, Amarillo | Kanto (byte de medallas) |
+| Oro/Plata/Cristal | Johto y, plegadas, Kanto (2 bytes; en Oro/Plata/Cristal Mineral va antes que Tormenta en el campo, la app lo respeta) |
+| Rubí/Zafiro/Esmeralda | Hoenn (flags de evento 0x807 / 0x867) |
+| Rojo Fuego/Verde Hoja | Kanto (flags de evento 0x820) |
+| Diamante/Perla/Platino | Sinnoh (byte del entrenador) |
+| HeartGold/SoulSilver | Johto y, plegadas, Kanto (dos bytes del entrenador) |
+| Negro/Blanco, Negro 2/Blanco 2 | Teselia (cada juego con sus ocho; Ponzoña y Ola solo en Negro 2/Blanco 2) |
+| X/Y | Kalos |
+| Rubí Omega/Zafiro Alfa | Hoenn |
+| Diamante Brillante/Perla Reluciente | Sinnoh (flags de sistema 124–131) |
+
+**No disponible:** Sol/Luna y Ultrasol/Ultraluna (pruebas, no medallas), Let's
+Go, Espada/Escudo (Galar), Leyendas Arceus y Z-A, Escarlata/Púrpura (Paldea):
+no se conoce un campo de medallas verificable en esos formatos y la app no se
+inventa uno. Los nombres en español son los de WikiDex / los textos de los
+juegos.
+
+### Pokédex de la partida
+
+Debajo de las medallas (y en la pestaña Pokédex): **Marcar todo como visto** y
+**Marcar todo como capturado** (con confirmación). Solo cambian las marcas de
+las especies que existen en ese juego, con sus géneros y formas donde el juego
+los guarda; lo capturado y el variocolor que ya hubiera se conservan, y no se
+agrega ningún Pokémon.
+
+<img src="../screenshots/v25/v25-4-medallas.png" width="200" alt="Medallas y Pokédex de la partida">
 Nombre, dinero, TID/SID, tiempo jugado y género donde el juego lo guarda.
 
 <img src="../screenshots/13_entrenador.png" width="420" alt="Entrenador">
@@ -72,6 +134,26 @@ Bolsillos del juego con cantidades y, en Gen 1, también el PC. Los objetos
 llevan su icono.
 
 <img src="../screenshots/14_inventario.png" width="420" alt="Inventario">
+
+### Atajos de la mochila
+
+Encima de la lista de cada bolsillo:
+
+* **Rellenar este bolsillo** sube al máximo del bolsillo la cantidad de los
+  objetos que ya tienes (no añade objetos nuevos).
+* **Kit de curación**, **Poké Balls** y **Todas las MT** añaden los objetos de
+  ese kit y suben los que ya tienes: Pociones, Revivir, curas de estado y Éter;
+  todas las Poké Balls corrientes (la Master Ball, de una en una); todas las MT
+  (no las MO). Solo usan objetos que **existen en ese juego** y respetan el
+  máximo por objeto y los huecos de cada bolsillo (lo que no cabe se avisa).
+  Los kits que no tienen sentido no aparecen (en Gen 1 las MT comparten los 20
+  huecos del bolsillo de objetos: no hay «Todas las MT»).
+* **Los objetos clave no se tocan**: ni su bolsillo ni, en Gen 1 (que los mezcla
+  con el resto), las MO, los fósiles, la Bici o las llaves.
+
+Los cambios se aplican con **Aplicar cambios**, como el resto de la mochila.
+
+<img src="../screenshots/v25/v25-3-mochila.png" width="200" alt="Atajos de la mochila">
 
 ## Pokédex
 
@@ -87,6 +169,42 @@ juego lo calcula de las tareas).
   <img src="../screenshots/24_pokedex_switch.png" width="420" alt="Pokédex de Espada/Escudo">
   <img src="../screenshots/25_pokedex_detalle.png" width="420" alt="Detalle de la Pokédex">
 </p>
+
+## Evolución por intercambio
+
+Evoluciona dentro de la partida los Pokémon que lo hacen por intercambio o por
+intercambio con objeto: Kadabra → Alakazam, Machoke, Graveler, Haunter, Onix +
+Revestimiento Metálico → Steelix, Slowpoke/Poliwhirl + Roca del Rey, Seadra +
+Escama Dragón, Scyther + Revestimiento Metálico, Porygon + Mejora, Porygon2 +
+Disco Extraño, Electabuzz + Electrizador, Magmar + Magmatizador, Rhydon +
+Protector, Dusclops + Tela Terrible, Clamperl + Diente/Escama Marina, Feebas +
+Escama Bella, Boldore, Gurdurr, Spritzee + Saquito, Swirlix + Nata Montada,
+Phantump y Pumpkaboo.
+
+* **Dónde**: en la ficha de un Pokémon (menú ⋮ → *Evolución por intercambio…*),
+  en el botón *Evolución por intercambio* de las herramientas (lista de todos los
+  que pueden) o con *Evolucionar los que puedan* en la selección múltiple.
+* **Cuándo se ofrece**: solo si el juego tiene la especie evolucionada (y su
+  forma) y, cuando hace falta objeto, ese objeto existe en el juego y el Pokémon
+  lo lleva (si no, la pantalla dice qué le falta). Feebas + Escama Bella no se
+  ofrece en Diamante Brillante/Perla Reluciente (el objeto no salió allí).
+* **Qué cambia, como en el juego**: especie y forma (con sus tipos y
+  estadísticas), la habilidad (misma ranura) y el apodo si era el de la especie
+  anterior; el **objeto se consume**; la Pokédex registra la especie nueva como
+  vista y capturada. **No cambian**: nivel, experiencia, ataques (no se añade
+  ninguno), PID, IVs/EVs, Ball, origen ni entrenador original. Desde Gen 6 el
+  Pokémon pasa a ser «de intercambio»: el último entrenador (HT) es quien lo
+  recibe; si el Pokémon es del propio dueño del save, el compañero de
+  intercambio se guarda como `PKArk`.
+* **Excluidos**: Karrablast ↔ Shelmet (Escavalier y Accelgor evolucionan
+  intercambiando *el par* a la vez; con un solo Pokémon no se puede hacer bien),
+  y los juegos sin intercambio (Leyendas Arceus, Leyendas Z-A) o donde PKHeX
+  exige datos que la app no tiene (Let's Go: altura, peso y PC por especie).
+* **Legalidad**: el resultado pasa por el validador antes de guardar y queda como
+  **copia nueva** en el Arca; comprobado con PKHeX (448 evoluciones, 0 inválidas,
+  ver [Desarrollo](../desarrollo.md)).
+
+<img src="../screenshots/v25/v25-5-evolucion.png" width="200" alt="Evolución por intercambio de Onix">
 
 ## Eventos
 

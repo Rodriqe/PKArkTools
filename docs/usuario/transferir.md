@@ -29,6 +29,31 @@ los demás y siguen siendo legales en el destino (comprobado con PKHeX). En
 Espada/Escudo, quien recibe el Pokémon pasa a ser su último entrenador con el
 recuerdo de intercambio, como en el juego.
 
+## Varios Pokémon a la vez (2.5)
+
+Elige varios en las cajas con la [selección múltiple](editor.md#selección-múltiple)
+y pulsa **A otra partida**: la pantalla se abre con ellos ya elegidos. Cada uno
+tiene su vista previa con la etiqueta **Legal** y estas reglas:
+
+* **Legalidad**: cada resultado pasa por el validador de legalidad en el juego
+  de destino. Un resultado **ilegal se rechaza** (se explica por qué) y no se
+  escribe; el resto sigue adelante. Al aplicar se vuelve a comprobar lo que
+  quedó escrito en el save de destino.
+* **Objetos**: si la conversión quita el objeto que llevaba (p. ej. HOME, o un
+  objeto que no existe en el destino), al **mover** ese objeto vuelve a la
+  **mochila del save de origen** («El objeto … se queda en la mochila de
+  origen»); si en su bolsillo no cabe, ese Pokémon no se mueve. Al **copiar**, el
+  original conserva su objeto y la mochila no cambia.
+* **Gen 1 y 2**: el intercambio (Cápsula del Tiempo o entre dos saves de Game
+  Boy) evoluciona lo que evoluciona por intercambio (Kadabra, Machoke,
+  Graveler, Haunter y, en Gen 2, los que llevan objeto), como en los juegos;
+  PKHeX da por ilegal el que llega sin evolucionar.
+* **Orden**: se respeta el orden en que los elegiste al colocarlos en el destino.
+* Siempre se escriben **dos copias nuevas** (origen solo al mover); los
+  originales no se tocan.
+
+<img src="../screenshots/v25/v25-2-enviar.png" width="200" alt="Vista previa de un envío en lote">
+
 ## Detector de clones de HOME
 
 **Ajustes → Clones de HOME → Buscar clones en el Arca** revisa la última copia

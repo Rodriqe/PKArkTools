@@ -48,6 +48,19 @@ real para desarrollar.
 
 Los temporales de los tests (`Directory.systemTemp`) van a `.scratch/tmp`.
 
+## Oráculo de la 2.5 (`tool/check_v25_pkhex.sh`)
+
+`tool/check_v25_pkhex.sh [--detail]` genera con la Living Dex Pokémon legales de
+cada juego principal de Gen 1–9, hace con ellos —dentro de saves de ejemplo— todas
+las evoluciones por intercambio posibles (con el Pokémon del dueño del save y con el
+de otro entrenador) y las transferencias en lote de todas las rutas reales (Gen 1↔2,
+3→4, 4→5, 5→6, 6→7, 7→Switch, Let's Go y Switch↔Switch; moviendo y copiando),
+relee los resultados del save y cuenta los que `LegalityAnalysis` de PKHeX da por
+inválidos (`packages/pkcore/test/v25_oracle_test.dart`, que solo escribe archivos con
+`V25_ORACLE_OUT`). La 2.5 pasó con 448 evoluciones y 1.782 Pokémon transferidos, 0
+inválidos. Sin `.ref/PKHeX` ni .NET no se puede ejecutar; el resto de pruebas de la
+2.5 (`v25_*_test.dart`) no los necesitan.
+
 ## Entorno Android dentro del proyecto
 
 ```bash

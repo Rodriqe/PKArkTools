@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// No description provided for @dragHint.
   ///
   /// In es, this message translates to:
-  /// **'Arrastra un Pokémon para moverlo o intercambiarlo; suéltalo en el nombre de una caja para enviarlo allí.'**
+  /// **'Arrastra un Pokémon para moverlo o intercambiarlo; suéltalo en el nombre de una caja para enviarlo allí. Pulsación larga o Mayús/Cmd + clic para elegir varios.'**
   String get dragHint;
 
   /// No description provided for @dragHintGb.
@@ -755,7 +755,7 @@ abstract class AppLocalizations {
   /// No description provided for @dragHintTouch.
   ///
   /// In es, this message translates to:
-  /// **'Mantén pulsado un Pokémon para arrastrarlo; suéltalo en otro hueco o en el nombre de una caja.'**
+  /// **'Mantén pulsado un Pokémon para elegirlo y toca o arrastra para añadir más: la barra de abajo los mueve de caja, los duplica, los envía a otra partida y más.'**
   String get dragHintTouch;
 
   /// No description provided for @dvs.

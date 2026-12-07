@@ -447,7 +447,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dragHint =>
-      'Drag a Pokémon to move or swap it; drop it on a box name to send it there.';
+      'Drag a Pokémon to move or swap it; drop it on a box name to send it there. Long-press or Shift/Cmd + click to pick several.';
 
   @override
   String get dragHintGb =>
@@ -455,7 +455,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dragHintTouch =>
-      'Long-press a Pokémon to drag it; drop it on another slot or a box name.';
+      'Long-press a Pokémon to pick it, then tap or drag to add more: the bar at the bottom moves them to a box, duplicates them, sends them to another save and more.';
 
   @override
   String get dvs => 'DVs (determinant values)';

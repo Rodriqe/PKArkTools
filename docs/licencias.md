@@ -65,6 +65,24 @@ los guarda en su caché:
   —HOME y Pokémon Champions—, no los sprites hechos por la comunidad).
 * **Objetos, Balls, tipos y cintas**: recursos de
   [PKHeX](https://github.com/kwsch/PKHeX) (`PKHeX.Drawing.*`).
+* **Medallas de gimnasio** (2.5): [PokeAPI/sprites](https://github.com/PokeAPI/sprites),
+  carpeta `sprites/badges`, commit `d7b009d97244ac1454f6ef44ed808ad5b9f8edab`. El
+  repositorio no declara licencia (GitHub: «NOASSERTION») y sus imágenes son ©
+  Nintendo / Game Freak / The Pokémon Company, como el resto: no se empaquetan, se
+  descargan bajo demanda y solo se usan los archivos 1–50. Los archivos no llevan
+  nombre, así que la correspondencia (`apps/pkarktools/lib/data/sprites/badge_icons.dart`)
+  se comprobó **a la vista, una por una**, contra el orden de gimnasios de cada región y
+  la vuelve a comprobar `test/badge_icons_test.dart`: Kanto 1–8 (Roca, Cascada, Trueno,
+  Arcoíris, Alma, Pantano, Volcán, Tierra), Johto 9–16 (Céfiro, Colmena, Planicie, Niebla,
+  Tormenta, Mineral, Glaciar, Dragón), Hoenn 17–24 (Piedra, Puño, Dinamo, Calor,
+  Equilibrio, Pluma, Mente, Lluvia), Sinnoh 25–32 (Lignito, Bosque, Adoquín, Ciénaga,
+  Reliquia, Mina, Carámbano, Faro), Teselia 33–42 (Trío, Base, Ponzoña, Élitro, Voltio,
+  Temblor, Jet, Candelizo, Leyenda, Ola) y Kalos 43–50 (Insecto, Muro, Lid, Hoja, Voltaje,
+  Hada, Psique, Iceberg). La carpeta tiene además otras imágenes (cristales Z de
+  Alola, 61–69 sin identificar con certeza, y las ocho de Paldea, 70–77) que **no** se
+  usan: Alola no tiene medallas, Galar no tiene archivos fiables y ni Galar ni Paldea
+  tienen un campo de medallas verificable en el save. Los nombres en español son los
+  de [WikiDex](https://www.wikidex.net/) y los textos de los juegos.
 
 Ver [Iconos](usuario/iconos.md).
 

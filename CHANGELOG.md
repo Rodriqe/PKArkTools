@@ -11,6 +11,47 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+Everyday use: batch editing, bag shortcuts, badges, Pokédex marks and trade evolution.
+
+### Added
+
+- Multi-select in the boxes and party: long-press a Pokémon to start (Shift/Cmd/Ctrl + click on desktop),
+  then tap or drag to add more. A bottom bar offers *Move to box*, *Duplicate*, *To another save*, *Export
+  Showdown*, *Sort* (the chosen ones among their own slots), *Release* (asks to confirm; one undo step until
+  you save) and *Evolve the ones that can*. Slots only get a gold ring and a ✓ mark; their outlines, icons and
+  badges are unchanged. On touch devices a long-press now starts the selection instead of dragging one Pokémon
+  (use *Move to box*).
+- Send several Pokémon to another save (the existing «local HOME» screen, now fed by the selection): per-Pokémon
+  preview of changes with a **Legal** tag, move or copy, and two new saves written (the originals are never
+  touched). The engine moved to pkcore (`BatchTransfer`) and now validates every result with the legality
+  checker and **refuses illegal results**; when moving, a held item the conversion removes (e.g. HOME) goes back
+  to the **origin save's bag** (if it does not fit, that Pokémon is not moved); Gen 1/2 trades evolve what
+  evolves by trade, as the games do and PKHeX requires.
+- Bag: *Fill this pouch* (raises the items you already have to the pouch maximum) and presets (*Healing kit*,
+  *Poké Balls*, *All TMs*) that only use items that exist in that game and respect each pouch's limits; key
+  items (and HMs, fossils and the like in Gen 1's mixed pouch) are never touched.
+- Badges: toggle each gym badge in the Trainer tab with the real badge icons — Kanto (R/B/Y, FR/LG), Johto (G/S/C,
+  HG/SS), Hoenn (R/S/E, OR/AS), Sinnoh (D/P/Pt, BD/SP), Unova (B/W, B2/W2) and Kalos (X/Y); Kanto badges in Gold/
+  Silver/Crystal and HeartGold/SoulSilver as a second, collapsed group. Only the badge flags change. Not
+  available (the format has no known badge field): Sun/Moon, Let's Go, Sword/Shield, Legends, Scarlet/Violet.
+- Pokédex of the save: *Mark all as seen* and *Mark all as caught* (species of that game, genders/forms where the
+  game stores them; caught and shiny marks are kept), in the Trainer and Pokédex tabs.
+- Trade evolution: Kadabra → Alakazam, Onix + Metal Coat → Steelix and every other trade or trade + held item
+  evolution (Slowpoke, Poliwhirl, Scyther, Seadra, Porygon/2, Electabuzz, Magmar, Rhydon, Dusclops, Clamperl,
+  Feebas + Prism Scale, Boldore, Gurdurr, Spritzee, Swirlix, Phantump, Pumpkaboo…) from the editor menu, a tool
+  button or the multi-select bar. Only offered when the game has the evolved species and the held item exists
+  in it; the item is consumed, level/moves/OT stay, the Pokédex registers the new species. Karrablast/Shelmet
+  (pair evolution) are not offered; neither are Let's Go, Legends: Arceus and Legends: Z-A.
+- Badge icons come from PokeAPI/sprites (pinned commit, downloaded on demand like the other icons; nothing is
+  bundled). `tool/check_v25_pkhex.sh` runs the PKHeX oracle on 448 trade evolutions and 1,782 batch-transferred
+  Pokémon across Gen 1–9 sample saves: **0 invalid**.
+
+### Fixed
+
+- Gen 5 names with ♂/♀ (e.g. Nidoran) written by transfers are now recognised by PKHeX.
+- Transferring many Pokémon at once kept their chosen order (the old sort was not stable) and the item count
+  field no longer cuts off three digits.
+
 ## [2.4.0] — 2026-12-07
 
 PokéWalker for HeartGold/SoulSilver.
