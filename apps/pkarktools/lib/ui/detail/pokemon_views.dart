@@ -146,6 +146,8 @@ class StorageActions {
     if (sel.active) {
       sel.toggle(slot);
     } else {
+      // El aviso de la acción anterior taparía la barra de acciones.
+      ScaffoldMessenger.of(context).removeCurrentSnackBar();
       sel.start(slot);
     }
     HapticFeedback.selectionClick();
@@ -195,7 +197,9 @@ class StorageActions {
     final l10n = context.l10n;
     final box = await showAdaptiveSheet<int>(
       context: context,
-      builder: (ctx) => SafeArea(
+      builder: (ctx) => Material(
+        type: MaterialType.transparency,
+        child: SafeArea(
         child: ConstrainedBox(
           constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.7),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -220,6 +224,7 @@ class StorageActions {
             ),
             const SizedBox(height: 8),
           ]),
+        ),
         ),
       ),
     );
@@ -262,13 +267,16 @@ class StorageActions {
     }
     final mode = await showAdaptiveSheet<BoxSortMode>(
       context: context,
-      builder: (ctx) => SafeArea(
+      builder: (ctx) => Material(
+        type: MaterialType.transparency,
+        child: SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 8), child: Text(l10n.selSortTitle, style: ctx.text.titleMedium)),
           for (final m in const [BoxSortMode.dex, BoxSortMode.type, BoxSortMode.generation, BoxSortMode.level, BoxSortMode.shinyFirst])
             ListTile(key: ValueKey('sort-${m.name}'), title: Text(boxSortModeLabel(ctx, m)), onTap: () => Navigator.pop(ctx, m)),
           const SizedBox(height: 8),
         ]),
+        ),
       ),
     );
     if (mode == null || !context.mounted) return;
