@@ -82,16 +82,16 @@ String lzWhy(
   final parts = <String>[];
   for (final b in blocks) {
     parts.add(switch (b) {
-      LzBlock.notInGame => l10n.lzWhyNotInGame(species, game0),
-      LzBlock.noEncounter => l10n.lzWhyNoEncounter(species, game0),
+      LzBlock.notInGame => l10n.lzWhyNotInGame(game0, species),
+      LzBlock.noEncounter => l10n.lzWhyNoEncounter(game0, species),
       LzBlock.moves => l10n.lzWhyMoves(
-        _moveNames(context, blockedMoves),
         game0,
+        _moveNames(context, blockedMoves),
       ),
-      LzBlock.shiny => l10n.lzWhyShiny(species, game0),
-      LzBlock.nature => l10n.lzWhyNature(species, game0),
-      LzBlock.ability => l10n.lzWhyAbility(species, game0),
-      LzBlock.gender => l10n.lzWhyGender(species, game0),
+      LzBlock.shiny => l10n.lzWhyShiny(game0, species),
+      LzBlock.nature => l10n.lzWhyNature(game0, species),
+      LzBlock.ability => l10n.lzWhyAbility(game0, species),
+      LzBlock.gender => l10n.lzWhyGender(game0, species),
       LzBlock.item => l10n.lzWhyItem(game0),
       LzBlock.level || LzBlock.species => l10n.lzWhyOther,
     });
@@ -126,7 +126,7 @@ String lzAltTitle(
         parts.add(
           a.movesIn.isEmpty
               ? l10n.lzAltMovesDrop(out)
-              : l10n.lzAltMoves(out, inn),
+              : l10n.lzAltMoves(inn, out),
         );
       case LzTrait.shiny:
         parts.add(l10n.lzAltShiny);
@@ -143,8 +143,9 @@ String lzAltTitle(
       default:
     }
   }
-  if (parts.isEmpty)
+  if (parts.isEmpty) {
     return a.source == LzSource.egg ? l10n.lzAltEgg : l10n.lzAltOther;
+  }
   final text = parts.length == 1
       ? parts.first
       : (parts.length == 2
@@ -169,11 +170,12 @@ String lzOriginText(
   );
   switch (enc.source) {
     case LzSource.egg:
-      return l10n.lzOriginEgg(place);
+      final egg = pk.eggLocation > 0 ? LzDiff.eggPlace(pk, context.dataLang) : place;
+      return l10n.lzOriginEgg(egg);
     case LzSource.event:
       return l10n.lzOriginEvent(enc.eventTitle ?? place);
     default:
       final sp = pokemonName(context, enc.species, 0, game);
-      return l10n.lzOriginWild(sp, place);
+      return l10n.lzOriginWild(place, sp);
   }
 }

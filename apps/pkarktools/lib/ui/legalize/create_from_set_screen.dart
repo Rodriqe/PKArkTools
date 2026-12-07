@@ -89,8 +89,9 @@ class _CreateFromSetScreenState extends ConsumerState<CreateFromSetScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialText.trim().isNotEmpty)
+    if (widget.initialText.trim().isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _build());
+    }
   }
 
   @override
@@ -195,7 +196,7 @@ class _CreateFromSetScreenState extends ConsumerState<CreateFromSetScreen> {
                   minLines: 7,
                   maxLines: 14,
                   style: const TextStyle(
-                    fontFamily: 'monospace',
+                    fontFamily: 'Manrope',
                     fontSize: 12.5,
                     height: 1.5,
                   ),
@@ -678,7 +679,7 @@ class _AltChoice extends StatelessWidget {
         ? l10n.lzAltSubGb
         : (alt.source == LzSource.egg
               ? l10n.lzAltSubEgg(place)
-              : l10n.lzAltSub(place, '${alt.encounterLevel}'));
+              : l10n.lzAltSub('${alt.encounterLevel}', place));
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Material(
@@ -787,6 +788,7 @@ Future<void> runCreateFromSet(
   } on SaveEditException catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(e.message)));
   }
-  if (placed > 0)
+  if (placed > 0) {
     messenger.showSnackBar(SnackBar(content: Text(l10n.csPlaced(placed))));
+  }
 }

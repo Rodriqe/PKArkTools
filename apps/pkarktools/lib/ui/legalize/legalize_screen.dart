@@ -688,7 +688,7 @@ class _AltTile extends StatelessWidget {
         ? l10n.lzAltSubGb
         : (alt.source == LzSource.egg
               ? l10n.lzAltSubEgg(place)
-              : l10n.lzAltSub(place, '${alt.encounterLevel}'));
+              : l10n.lzAltSub('${alt.encounterLevel}', place));
     return _OptionTile(
       leading: lead,
       title: lzAltTitle(context, alt, original, game),

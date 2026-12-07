@@ -10,6 +10,14 @@ import 'legalizer_model.dart';
 
 /// Diferencias entre dos Pokémon, ya como texto (pantalla «Cambia» del legalizador).
 abstract final class LzDiff {
+  /// Dónde se recogió el huevo («Guardería» cuando la tabla de lugares no trae el nombre).
+  static String eggPlace(Pkm p, DataLanguage lang) {
+    final n = EncounterTables.locationName(p.version, p.eggLocation, lang);
+    final unnamed = n.contains('sin nombre') || n.contains('unnamed') || n.contains('desconocido') || n.contains('unknown');
+    if (!unnamed) return n;
+    return lang == DataLanguage.es ? 'la Guardería' : 'the Day Care';
+  }
+
   static List<LzChange> between(Pkm a, Pkm b, GameVersion game, DataLanguage lang) {
     final es = lang == DataLanguage.es;
     final out = <LzChange>[];
@@ -19,13 +27,18 @@ abstract final class LzDiff {
     if (gen >= 3 && !f.isGameBoy) {
       String place(Pkm p) {
         if (p.isEgg) return es ? 'Huevo' : 'Egg';
+        // Eclosionado: lo que cuenta es dónde se recogió el huevo (la guardería), no dónde nació.
+        if (p.hatchedFromEgg && p.eggLocation > 0) {
+          final egg = eggPlace(p, lang);
+          return es ? 'Huevo ($egg)' : 'Egg ($egg)';
+        }
         return EncounterTables.locationName(p.version, p.metLocation, lang);
       }
 
-      if (a.metLocation != b.metLocation || a.version != b.version || a.isEgg != b.isEgg) {
+      if (a.metLocation != b.metLocation || a.version != b.version || a.isEgg != b.isEgg || a.eggLocation != b.eggLocation) {
         out.add(LzChange(LzField.location, place(a), place(b)));
       }
-      if (a.metLevel != b.metLevel) out.add(LzChange(LzField.metLevel, '${a.metLevel}', '${b.metLevel}'));
+      if (a.metLevel != b.metLevel) out.add(LzChange(LzField.metLevel, '${a.metLevel}', b.metLevel == 0 ? '—' : '${b.metLevel}'));
       if (a.version != b.version) {
         out.add(LzChange(LzField.origin, OriginGames.name(a.version, lang), OriginGames.name(b.version, lang)));
       }
