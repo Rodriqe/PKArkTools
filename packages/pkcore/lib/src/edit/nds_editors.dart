@@ -9,6 +9,7 @@ import '../pkm/pkm.dart';
 import '../strings/string_codec.dart';
 import '../util/bytes.dart';
 import '../util/checksums.dart';
+import '../pokewalker/walker_save.dart';
 import 'events.dart';
 import 'pokedex.dart';
 import 'save_editor.dart';
@@ -248,6 +249,9 @@ class Gen4Editor extends SaveEditor {
           _ => 'hgss',
         });
   }
+
+  @override
+  HgssWalkerBlock? get pokewalker => _hgss ? HgssWalkerBlock(_general, l.trainer1) : null;
 
   @override
   Uint8List buildPayload() {

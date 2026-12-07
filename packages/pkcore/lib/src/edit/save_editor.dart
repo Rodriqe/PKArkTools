@@ -14,6 +14,7 @@ import 'storage_editors.dart';
 import '../formats/stadium.dart';
 import '../formats/gc_container.dart';
 import 'events.dart';
+import '../pokewalker/walker_save.dart';
 import 'nds_editors.dart';
 import 'pokedex.dart';
 import 'save_verifier.dart';
@@ -372,6 +373,9 @@ abstract class SaveEditor {
 
   /// Flags y constantes de eventos, o null si no hay editor para este juego.
   EventStore? get events => null;
+
+  /// Pokéwalker del save (pasos, vatios y rutas): solo HeartGold/SoulSilver.
+  HgssWalkerBlock? get pokewalker => null;
 
   // ------------------------------------------------------------ salida
 
