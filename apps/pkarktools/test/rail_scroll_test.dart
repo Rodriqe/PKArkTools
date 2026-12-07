@@ -106,7 +106,7 @@ void main() {
       await tester.tap(inRail('Ajustes'));
       await settle(tester);
       expect(find.byType(SettingsScreen), findsOneWidget);
-      expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 5);
+      expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 6);
       expect(tester.takeException(), isNull);
     });
   }
@@ -123,7 +123,7 @@ void main() {
   testWidgets('teléfono 640×360 en horizontal: barra inferior con Ajustes', (tester) async {
     await pumpApp(tester, const Size(640, 360), 1.0);
     expect(find.byType(NavigationRail), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('nav-5')));
+    await tester.tap(find.byKey(const ValueKey('nav-6')));
     await settle(tester);
     expect(find.byType(SettingsScreen), findsOneWidget);
     expect(tester.takeException(), isNull);

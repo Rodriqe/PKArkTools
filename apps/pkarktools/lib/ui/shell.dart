@@ -16,11 +16,11 @@ class AppShell extends ConsumerWidget {
   static const double railBreakpoint = 720;
 
   /// Ramas del router (orden de `buildRouter`).
-  static const arca = 0, dex = 1, competitive = 2, ribbons = 3, activity = 4, settings = 5;
+  static const arca = 0, dex = 1, competitive = 2, ribbons = 3, paseo = 4, activity = 5, settings = 6;
 
   /// Entradas de la barra inferior del teléfono: seis no caben a 320 px con
-  /// las etiquetas en español, así que Actividad se abre desde la cabecera del
-  /// Arca (y en la barra se resalta el Arca mientras se ve).
+  /// las etiquetas en español, así que Actividad y Paseo se abren desde la
+  /// cabecera del Arca (y en la barra se resalta el Arca mientras se ven).
   static const phoneBranches = [arca, dex, competitive, ribbons, settings];
 
   void _go(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
@@ -36,6 +36,7 @@ class AppShell extends ConsumerWidget {
       (Icons.catching_pokemon_outlined, Icons.catching_pokemon_rounded, l10n.navDex),
       (Icons.emoji_events_outlined, Icons.emoji_events_rounded, l10n.navCompetitive),
       (Icons.military_tech_outlined, Icons.military_tech_rounded, l10n.navRibbonHunter),
+      (Icons.directions_walk_outlined, Icons.directions_walk_rounded, l10n.navPaseo),
       (Icons.history_rounded, Icons.history_rounded, l10n.navActivity),
       (Icons.tune_outlined, Icons.tune_rounded, l10n.navSettings),
     ];
@@ -75,7 +76,7 @@ class AppShell extends ConsumerWidget {
           ]),
         );
       }
-      final current = shell.currentIndex == activity ? arca : shell.currentIndex;
+      final current = shell.currentIndex == activity || shell.currentIndex == paseo ? arca : shell.currentIndex;
       String short(int i, String label) => switch (i) {
             ribbons => l10n.navRibbonsShort,
             competitive => l10n.navCompetitiveShort,

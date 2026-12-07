@@ -144,9 +144,13 @@ abstract final class ArcaMigration {
       }
       onProgress?.call(++done, pairs.length);
     }
-    // Los equipos de Competitivo viajan con el Arca (uno existente con el
+    // Los equipos de Competitivo (y el seguimiento y los paseos) viajan con el Arca (uno existente con el
     // mismo nombre en el destino no se pisa).
-    for (final rel in [...await from.listFiles(ArcaLayout.teamsDir), ...await from.listFiles(ArcaLayout.trackingDir)]) {
+    for (final rel in [
+      ...await from.listFiles(ArcaLayout.teamsDir),
+      ...await from.listFiles(ArcaLayout.trackingDir),
+      ...await from.listFiles(ArcaLayout.pokewalkerDir),
+    ]) {
       try {
         final bytes = await from.read(rel);
         if (!await to.exists(rel)) await to.writeNew(rel, bytes);

@@ -5841,4 +5841,457 @@ class AppLocalizationsEs extends AppLocalizations {
   String compAbilityMegaOnly(String mega) {
     return '$mega (Mega)';
   }
+
+  @override
+  String get navPaseo => 'Paseo';
+
+  @override
+  String get pwTitle => 'Paseo';
+
+  @override
+  String get pwSubtitle =>
+      'Lleva un Pokémon de tu HeartGold o SoulSilver de paseo, como con el Pokéwalker: caminas con el teléfono y al volver todo se guarda como una copia nueva.';
+
+  @override
+  String get pwNew => 'Nuevo paseo';
+
+  @override
+  String get pwActive => 'Paseos en curso';
+
+  @override
+  String get pwFinished => 'Paseos entregados';
+
+  @override
+  String get pwNoWalks =>
+      'Aún no hay paseos. Empieza uno con una partida de HeartGold o SoulSilver del Arca.';
+
+  @override
+  String get pwNoHgss =>
+      'No hay partidas de HeartGold ni SoulSilver en el Arca. Importa una para pasear.';
+
+  @override
+  String get pwDesktopNote =>
+      'Este dispositivo no cuenta pasos. Aquí puedes ver, seguir y entregar un paseo; para caminar, empieza el paseo en tu iPhone o Android (el Arca lo sincroniza).';
+
+  @override
+  String get pwNetworkNote =>
+      'El Arca está en una carpeta de red y es de solo lectura: no se puede empezar ni guardar un paseo.';
+
+  @override
+  String pwUnreadable(int n) {
+    return '$n archivos de Pokewalker/ no se pudieron leer (no se tocan).';
+  }
+
+  @override
+  String get pwSteps => 'PASOS';
+
+  @override
+  String get pwWatts => 'VATIOS';
+
+  @override
+  String pwNextWatt(int n) {
+    return 'Próximo vatio en $n pasos';
+  }
+
+  @override
+  String get pwRate => '20 pasos = 1 W';
+
+  @override
+  String get pwExp => 'EXP';
+
+  @override
+  String get pwCaptures => 'Capturas';
+
+  @override
+  String get pwItems => 'Objetos';
+
+  @override
+  String get pwRadar => 'Pokéradar · 10 W';
+
+  @override
+  String get pwDowse => 'Buscar objetos · 3 W';
+
+  @override
+  String get pwNeedWatts => 'Faltan vatios: camina un poco más.';
+
+  @override
+  String get pwCapturesFull => 'Ya llevas 3 capturas: es el máximo por paseo.';
+
+  @override
+  String get pwItemsFull => 'Ya llevas 3 objetos: es el máximo por paseo.';
+
+  @override
+  String pwStepsSource(String source) {
+    return 'Los pasos vienen del podómetro del teléfono ($source) desde que empezó el paseo.';
+  }
+
+  @override
+  String get pwSourceHealthKit => 'Salud en iPhone';
+
+  @override
+  String get pwSourceSensor => 'contador de pasos de Android';
+
+  @override
+  String get pwSourceNone => 'este dispositivo no cuenta pasos';
+
+  @override
+  String get pwBackground =>
+      'La app no necesita estar abierta: al volver a ella suma los pasos que contó el teléfono.';
+
+  @override
+  String get pwReturn => 'Volver a la partida';
+
+  @override
+  String get pwSave => 'Partida';
+
+  @override
+  String get pwPokemon => 'Pokémon que sale a pasear';
+
+  @override
+  String get pwRoute => 'Ruta';
+
+  @override
+  String get pwStart => 'Empezar el paseo';
+
+  @override
+  String get pwSetupNote =>
+      'Solo partidas de HGSS. El Pokémon sale de la copia del Arca; la partida original no se toca.';
+
+  @override
+  String get pwChoosePokemon => 'Elegir Pokémon';
+
+  @override
+  String get pwSearchPokemon => 'Buscar Pokémon';
+
+  @override
+  String get pwChangeCopy => 'Otra copia';
+
+  @override
+  String get pwChooseCopy => 'Elegir copia de la partida';
+
+  @override
+  String pwCopyOf(String date) {
+    return 'Copia del $date';
+  }
+
+  @override
+  String pwWattsSaved(int n) {
+    return '$n vatios guardados';
+  }
+
+  @override
+  String get pwRouteFree => 'Desde 0 W';
+
+  @override
+  String pwRouteWatts(String w) {
+    return '$w W';
+  }
+
+  @override
+  String pwRouteWattsDex(String w) {
+    return '$w W + Pokédex Nacional';
+  }
+
+  @override
+  String get pwRouteEvent => 'Solo por evento';
+
+  @override
+  String get pwRouteLocked => 'Bloqueada';
+
+  @override
+  String get pwWalkerBusy => 'Este Pokémon ya está de paseo.';
+
+  @override
+  String get pwNeedSave => 'Elige una partida.';
+
+  @override
+  String pwLoadFailed(String error) {
+    return 'No se pudo leer la copia: $error';
+  }
+
+  @override
+  String pwStartFailed(String error) {
+    return 'No se pudo empezar el paseo: $error';
+  }
+
+  @override
+  String get pwPermTitle => 'Contar tus pasos';
+
+  @override
+  String get pwPermBodyIos =>
+      'Para que el paseo avance, PKArkTools necesita LEER tus pasos de la app Salud. Solo lee los pasos: no escribe en Salud ni envía nada a ningún sitio.';
+
+  @override
+  String get pwPermBodyAndroid =>
+      'Para que el paseo avance, PKArkTools necesita LEER el contador de pasos del teléfono (permiso «Actividad física»). Solo lee los pasos: no necesita ninguna otra app ni envía nada a ningún sitio.';
+
+  @override
+  String get pwPermContinue => 'Continuar';
+
+  @override
+  String get pwPermNotNow => 'Ahora no';
+
+  @override
+  String get pwPermDenied =>
+      'Sin permiso para leer pasos no se puede caminar. El resto de PKArkTools sigue igual. Puedes darlo en los ajustes del sistema (Permisos → Actividad física, o Salud → Pasos) y reintentar.';
+
+  @override
+  String get pwPermDeniedShort =>
+      'Sin permiso para leer pasos: el paseo no avanza.';
+
+  @override
+  String get pwRetry => 'Reintentar';
+
+  @override
+  String get pwNoPedometer =>
+      'Este dispositivo no tiene podómetro: no puede contar pasos.';
+
+  @override
+  String get pwNoStepsHintIos =>
+      '¿No suben los pasos? Revisa Salud → Compartir → Apps → PKArkTools → Pasos.';
+
+  @override
+  String get pwNoStepsHintAndroid =>
+      '¿No suben los pasos? Comprueba que PKArkTools tiene el permiso «Actividad física».';
+
+  @override
+  String get pwRadarTitle => 'Pokéradar';
+
+  @override
+  String get pwRadarHint => 'Un arbusto se movió. Toca el correcto.';
+
+  @override
+  String get pwRadarMissed =>
+      'Tocaste otro arbusto: el Pokémon se asustó y huyó.';
+
+  @override
+  String pwWild(String name) {
+    return '¡Un $name salvaje!';
+  }
+
+  @override
+  String pwLevel(int n) {
+    return 'Nv. $n';
+  }
+
+  @override
+  String get pwActAttack => 'Atacar';
+
+  @override
+  String get pwActEvade => 'Esquivar';
+
+  @override
+  String get pwActCatch => 'Lanzar Poké Ball';
+
+  @override
+  String get pwHpWild => 'Salvaje';
+
+  @override
+  String get pwHpYou => 'Tu Pokémon';
+
+  @override
+  String pwCatchChance(String p) {
+    return 'Probabilidad de captura ahora: $p %';
+  }
+
+  @override
+  String pwEndCaught(String name) {
+    return '¡Capturaste a $name!';
+  }
+
+  @override
+  String get pwEndBrokeFree => 'El Pokémon salió de la Poké Ball y se fue.';
+
+  @override
+  String get pwEndFled => 'El Pokémon salvaje huyó.';
+
+  @override
+  String get pwEndWildFainted =>
+      'El Pokémon salvaje se debilitó y no se pudo capturar.';
+
+  @override
+  String get pwEndWalkerFainted =>
+      'Tu Pokémon se cansó y el combate terminó. Sigue de paseo.';
+
+  @override
+  String get pwRadarNote =>
+      'Mismas especies, niveles y ataques especiales que la ruta del Pokéwalker original. Máximo 3 capturas por paseo.';
+
+  @override
+  String get pwBackToWalk => 'Volver al paseo';
+
+  @override
+  String get pwDowseTitle => 'Buscar objetos';
+
+  @override
+  String get pwDowseHint =>
+      'Hay un objeto escondido en una de las 6 matas. Tienes 2 intentos.';
+
+  @override
+  String get pwNear => '¡Está cerca!';
+
+  @override
+  String get pwFar => 'Está lejos…';
+
+  @override
+  String pwFound(String name) {
+    return '¡Encontraste $name!';
+  }
+
+  @override
+  String get pwNotFound => 'No hubo suerte esta vez.';
+
+  @override
+  String get pwDowseNote =>
+      '6 arbustos, 2 intentos y pistas «cerca / lejos». Máximo 3 objetos por paseo.';
+
+  @override
+  String get pwReturnTitle => 'Resumen del paseo';
+
+  @override
+  String pwLevelUp(String a, String b) {
+    return 'Nv. $a → $b';
+  }
+
+  @override
+  String pwExpGain(int n) {
+    return '+$n EXP';
+  }
+
+  @override
+  String pwFriendshipGain(int n) {
+    return 'amistad +$n';
+  }
+
+  @override
+  String pwNoLevelUp(String a) {
+    return 'Nv. $a';
+  }
+
+  @override
+  String pwToPc(String boxes) {
+    return 'Al PC ($boxes)';
+  }
+
+  @override
+  String pwBox(int n) {
+    return 'Caja $n';
+  }
+
+  @override
+  String get pwToBag => 'A la mochila';
+
+  @override
+  String get pwWattsForSave => 'Vatios para la partida';
+
+  @override
+  String get pwStepsTotal => 'Pasos del paseo';
+
+  @override
+  String get pwLegal => 'Legal';
+
+  @override
+  String get pwNotLegal => 'Revisar';
+
+  @override
+  String pwOriginWalker(String route) {
+    return 'Origen: Pokéwalker · $route';
+  }
+
+  @override
+  String pwNewRoutes(String names) {
+    return 'Rutas nuevas desbloqueadas: $names';
+  }
+
+  @override
+  String get pwSaveCopy => 'Guardar copia nueva en el Arca';
+
+  @override
+  String get pwSaveNote =>
+      'Se crea una copia nueva de la partida con todo esto; la anterior queda en el historial. Luego la exportas a tu consola o emulador como siempre.';
+
+  @override
+  String get pwNewerCopy =>
+      'La partida tiene copias más nuevas que la del inicio del paseo: se aplica sobre la última.';
+
+  @override
+  String get pwSaved => 'Copia nueva guardada en el Arca.';
+
+  @override
+  String pwSaveFailed(String error) {
+    return 'No se pudo guardar la copia: $error';
+  }
+
+  @override
+  String get pwOpenSave => 'Ver la partida';
+
+  @override
+  String get pwSaveMissing => 'La partida de este paseo ya no está en el Arca.';
+
+  @override
+  String get pwAlreadyReturned => 'Este paseo ya se entregó.';
+
+  @override
+  String get pwProblemNotHgss => 'La copia no es de HeartGold ni SoulSilver.';
+
+  @override
+  String get pwProblemReadOnly =>
+      'La copia tiene datos dañados y está en solo lectura.';
+
+  @override
+  String get pwProblemOtherTrainer => 'La copia es de otro entrenador.';
+
+  @override
+  String get pwProblemWalkerMissing =>
+      'El Pokémon que salió a pasear ya no está en la copia.';
+
+  @override
+  String get pwProblemNoBoxSpace =>
+      'No hay huecos libres en las cajas del PC para las capturas. Haz sitio con el editor y vuelve a intentarlo.';
+
+  @override
+  String pwProblemNoPouch(String item) {
+    return 'Este juego no tiene bolsillo para $item.';
+  }
+
+  @override
+  String pwProblemPouchFull(String item, String pouch) {
+    return 'La mochila no tiene sitio para $item (bolsillo $pouch). Haz sitio en el editor (Inventario) y vuelve a intentarlo.';
+  }
+
+  @override
+  String get pwProblemAlreadyReturned => 'Este paseo ya se entregó.';
+
+  @override
+  String get pwInProgress => 'En curso';
+
+  @override
+  String get pwDelivered => 'Entregado';
+
+  @override
+  String pwWalkLine(String route, String steps, String watts) {
+    return '$route · $steps pasos · $watts W';
+  }
+
+  @override
+  String get pwOpenWalk => 'Abrir';
+
+  @override
+  String get pwWalkMissing => 'No se encontró este paseo.';
+
+  @override
+  String pwCaughtBy(String route) {
+    return 'Capturado en $route';
+  }
+
+  @override
+  String get pwFoundList => 'Objetos encontrados';
+
+  @override
+  String pwSaveError(String error) {
+    return 'No se pudo guardar el paseo: $error';
+  }
+
+  @override
+  String get pwOpenPaseo => 'Paseo';
 }

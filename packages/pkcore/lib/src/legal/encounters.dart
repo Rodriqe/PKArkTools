@@ -5,6 +5,7 @@ import '../data/generated/encounter_data.dart';
 import '../data/generated/gc_data.dart';
 import '../pkm/pk_format.dart';
 import '../pkm/pkm.dart';
+import '../pokewalker/walker_data.dart';
 import '../util/bytes.dart';
 import 'origin.dart';
 
@@ -84,8 +85,19 @@ abstract final class EncounterTables {
         return [
           for (var o = 0; o + 8 <= d.length; o += 8)
             EncounterSlot(d.u16le(o), d.u16le(o + 2), d[o + 4], d[o + 5], d[o + 6], EncounterKind.values[d[o + 7].clamp(0, 4)]),
+          // HeartGold/SoulSilver: los Pokémon que trae el Pokéwalker (lugar 233), `EncounterStatic4Pokewalker`.
+          if (version == 7 || version == 8) ..._walker(),
         ];
       });
+
+  static List<EncounterSlot> _walker() {
+    final seen = <(int, int)>{};
+    return [
+      for (final c in WalkerCourses.all)
+        for (final s in c.slots)
+          if (seen.add((s.species, s.level))) EncounterSlot(233, s.species, 0, s.level, s.level, EncounterKind.static),
+    ];
+  }
 
   /// La especie y sus preevoluciones (de la más evolucionada a la base).
   static List<int> evolutionChain(int species) {
@@ -124,6 +136,7 @@ abstract final class EncounterTables {
       final es = lang == DataLanguage.es;
       return location <= 0 ? (es ? 'un lugar desconocido' : 'an unknown place') : (es ? 'un lugar sin nombre (id $location)' : 'an unnamed place (id $location)');
     }
+    if ((version == 7 || version == 8) && location == 233) return 'Pokéwalker'; // PKHeX `Locations.PokeWalker4`
     final key = '${_locKey(version)}_${lang.name}';
     final map = _names.putIfAbsent(key, () {
       final raw = kLocationNames[key] ?? '';

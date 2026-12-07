@@ -108,7 +108,9 @@ class FileSources {
     return ArcaLayout.managedSave.hasMatch(segments.last) ||
         segments.contains(ArcaLayout.quarantineDir) ||
         (segments.length > 1 &&
-            (segments.contains(ArcaLayout.competitiveDir) || segments.contains(ArcaLayout.ribbonHunterDir)) &&
+            (segments.contains(ArcaLayout.competitiveDir) ||
+                segments.contains(ArcaLayout.ribbonHunterDir) ||
+                segments.contains(ArcaLayout.pokewalkerDir)) &&
             segments.last.endsWith('.json'));
   }
 

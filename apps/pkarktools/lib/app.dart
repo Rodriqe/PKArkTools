@@ -17,6 +17,10 @@ import 'ui/dex/dex_progress_screen.dart';
 import 'ui/dex/dex_screen.dart';
 import 'ui/dex/dex_species_screen.dart';
 import 'ui/onboarding/onboarding_screen.dart';
+import 'ui/paseo/paseo_screen.dart';
+import 'ui/paseo/walk_return_screen.dart';
+import 'ui/paseo/walk_screen.dart';
+import 'ui/paseo/walk_setup_screen.dart';
 import 'ui/ribbons/ribbon_hunter_screen.dart';
 import 'ui/ribbons/ribbon_tracking_screen.dart';
 import 'ui/settings/settings_screen.dart';
@@ -143,6 +147,32 @@ GoRouter buildRouter({String initialLocation = '/arca', ValueNotifier<ArcaSetup>
                       species: int.tryParse(state.pathParameters['species']!) ?? 1,
                       form: int.tryParse(state.uri.queryParameters['forma'] ?? '') ?? 0,
                     ),
+                  ),
+                ],
+              ),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(
+                path: '/paseo',
+                builder: (_, _) => const PaseoScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'nuevo',
+                    builder: (_, state) => WalkSetupScreen(
+                      key: ValueKey(state.uri.toString()),
+                      snapshotId: int.tryParse(state.uri.queryParameters['copia'] ?? ''),
+                      slotId: int.tryParse(state.uri.queryParameters['partida'] ?? ''),
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'ver/:id',
+                    builder: (_, state) => WalkScreen(key: ValueKey(state.uri.toString()), walkId: state.pathParameters['id']!),
+                    routes: [
+                      GoRoute(
+                        path: 'volver',
+                        builder: (_, state) => WalkReturnScreen(key: ValueKey(state.uri.toString()), walkId: state.pathParameters['id']!),
+                      ),
+                    ],
                   ),
                 ],
               ),

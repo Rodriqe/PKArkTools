@@ -323,6 +323,18 @@ void main() {
       expect(pk.ivs, [lo & 31, (lo >> 5) & 31, (lo >> 10) & 31, (hi >> 5) & 31, (hi >> 10) & 31, hi & 31]);
     });
 
+    test('la legalidad de pkcore también los da por buenos (lugar «Pokéwalker» y movimientos especiales)', () {
+      const t = WalkerTrainer(name: 'Rigo', tid: 7427, sid: 31337, gender: 0, language: 2, version: 7);
+      var n = 0;
+      for (final c in WalkerCourses.all) {
+        for (final s in c.slots) {
+          final pk = WalkerCapture.create(s, t, now: DateTime(2026, 12, 1, 10, n % 60, 5), random: Random(n++));
+          expect(Legality.check(pk, GameVersion.heartGoldSoulSilver), isEmpty, reason: '${c.nameEn} ${s.species}');
+        }
+      }
+      expect(EncounterTables.locationName(7, 233, DataLanguage.en), 'Pokéwalker');
+    });
+
     test('Pikachu nv. 10 y Geodude nv. 8 conservan 20 PP en el cuarto hueco vacío', () {
       const t = WalkerTrainer(name: 'A', tid: 1, sid: 2, gender: 0, language: 2, version: 7);
       final yellow = WalkerCourses.byId(22); // Yellow Forest: Pikachu

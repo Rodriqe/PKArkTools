@@ -6,6 +6,7 @@ import '../events/event_match.dart';
 import '../model/game.dart';
 import '../pkm/pk_format.dart';
 import '../pkm/pkm.dart';
+import '../pokewalker/walker_data.dart';
 import 'balls.dart';
 import 'encounters.dart';
 import 'gc_legality.dart';
@@ -437,6 +438,15 @@ abstract final class Legality {
     // Los eventos traen movimientos especiales que no están en los learnsets: no se avisa.
     final learnable = pk.fatefulEncounter ? <int>{} : {...learnableMoves(pk, game)};
     if (event != null && learnable.isNotEmpty) learnable.addAll(EventMatch.moves(event));
+    // Pokéwalker (HGSS, lugar 233): trae los movimientos especiales de su ruta.
+    if (learnable.isNotEmpty && (pk.version == 7 || pk.version == 8) && pk.metLocation == 233) {
+      final chain = EncounterTables.evolutionChain(pk.species);
+      for (final c in WalkerCourses.all) {
+        for (final s in c.slots) {
+          if (chain.contains(s.species)) learnable.addAll(s.moves.where((m) => m > 0));
+        }
+      }
+    }
     // Colosseum/XD: los movimientos con los que se captura un Pokémon oscuro (Smeargle de Colosseum: esquemas).
     if (learnable.isNotEmpty && pk.version == EncounterTables.cxd) {
       final chain = EncounterTables.evolutionChain(pk.species);

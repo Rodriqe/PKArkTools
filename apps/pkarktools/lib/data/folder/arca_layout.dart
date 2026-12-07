@@ -12,6 +12,7 @@ import 'folder_fs.dart' show SystemJunk;
 ///   README.txt
 ///   Competitive/Teams/<equipo>.json  ← equipos de Competitivo (no son partidas)
 ///   RibbonHunter/Tracking/tracking.json  ← cintas de tus Pokémon en seguimiento (no son partidas)
+///   Pokewalker/<paseo>.json  ← paseos del Pokéwalker de HGSS (en curso y entregados; no son partidas)
 ///   <Juego>/<Entrenador (TID)>/
 ///     main                      ← última versión (nombre según el juego, ver [mainFileName])
 ///     ultima.json               ← qué copia del historial es la última (derivado)
@@ -61,6 +62,9 @@ abstract final class ArcaLayout {
   /// Datos de Ribbon Hunter (no son partidas) y su seguimiento de cintas.
   static const ribbonHunterDir = 'RibbonHunter';
   static const trackingDir = 'RibbonHunter/Tracking';
+
+  /// Paseos del Pokéwalker (un JSON por paseo, ver `WalkSession`): no son partidas.
+  static const pokewalkerDir = 'Pokewalker';
 
   /// Subcarpeta con las copias inmutables de cada entrenador.
   static const historyDir = 'historial';
@@ -254,7 +258,7 @@ abstract final class ArcaLayout {
   static IgnoreReason? ignoreReason(String relPath) {
     final segments = relPath.split('/');
     if (segments.length > 1 && segments.first == quarantineDir) return IgnoreReason.quarantined;
-    if (segments.length > 1 && (segments.first == competitiveDir || segments.first == ribbonHunterDir)) return IgnoreReason.appData;
+    if (segments.length > 1 && (segments.first == competitiveDir || segments.first == ribbonHunterDir || segments.first == pokewalkerDir)) return IgnoreReason.appData;
     for (final s in segments.take(segments.length - 1)) {
       if (s.startsWith('.') || s.startsWith('~') || SystemJunk.isDir(s)) return IgnoreReason.hidden;
     }
@@ -302,6 +306,12 @@ Estructura
                                      los Pokémon cuyas cintas sigues en Ribbon
                                      Hunter → Mi seguimiento (un JSON legible).
                                      Tampoco es una partida: el Arca lo ignora.
+    Pokewalker/<paseo>.json          tus paseos del Pokéwalker (pestaña Paseo,
+                                     solo HeartGold/SoulSilver): Pokémon, ruta,
+                                     pasos, capturas y objetos de cada paseo, en
+                                     curso o ya entregado. Tampoco son partidas.
+                                     Viajan con el Arca, así que puedes seguir un
+                                     paseo desde otro dispositivo.
     <Juego>/<Entrenador (TID)>/
       main                           LA ÚLTIMA VERSIÓN, lista para copiar al
                                      juego o al emulador. Se llama como la
@@ -339,6 +349,8 @@ Reglas
   compartir tal cual; PKArkTools los lee al abrir Competitivo → Mis equipos.
 * RibbonHunter/Tracking/ también se puede copiar a otro Arca: el seguimiento
   se reconoce solo cuando vuelves a leer tus partidas.
+* Un paseo del Pokéwalker nunca modifica la partida: al volver se guarda una
+  copia nueva en el historial y la anterior queda como estaba.
 * La base de datos de la app es solo un índice local de cada dispositivo y
   nunca se guarda aquí: se puede reconstruir en cualquier momento desde
   Ajustes → Reindexar.
@@ -352,7 +364,7 @@ enum IgnoreReason {
   conflictCopy,
   quarantined,
 
-  /// Datos de la app en `Competitive/` y `RibbonHunter/`: no son partidas.
+  /// Datos de la app en `Competitive/`, `RibbonHunter/` y `Pokewalker/`: no son partidas.
   appData,
 }
 

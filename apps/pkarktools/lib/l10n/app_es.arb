@@ -4433,5 +4433,337 @@
         "type": "String"
       }
     }
-  }
+  },
+  "navPaseo": "Paseo",
+  "pwTitle": "Paseo",
+  "pwSubtitle": "Lleva un Pokémon de tu HeartGold o SoulSilver de paseo, como con el Pokéwalker: caminas con el teléfono y al volver todo se guarda como una copia nueva.",
+  "pwNew": "Nuevo paseo",
+  "pwActive": "Paseos en curso",
+  "pwFinished": "Paseos entregados",
+  "pwNoWalks": "Aún no hay paseos. Empieza uno con una partida de HeartGold o SoulSilver del Arca.",
+  "pwNoHgss": "No hay partidas de HeartGold ni SoulSilver en el Arca. Importa una para pasear.",
+  "pwDesktopNote": "Este dispositivo no cuenta pasos. Aquí puedes ver, seguir y entregar un paseo; para caminar, empieza el paseo en tu iPhone o Android (el Arca lo sincroniza).",
+  "pwNetworkNote": "El Arca está en una carpeta de red y es de solo lectura: no se puede empezar ni guardar un paseo.",
+  "pwUnreadable": "{n} archivos de Pokewalker/ no se pudieron leer (no se tocan).",
+  "@pwUnreadable": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pwSteps": "PASOS",
+  "pwWatts": "VATIOS",
+  "pwNextWatt": "Próximo vatio en {n} pasos",
+  "@pwNextWatt": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pwRate": "20 pasos = 1 W",
+  "pwExp": "EXP",
+  "pwCaptures": "Capturas",
+  "pwItems": "Objetos",
+  "pwRadar": "Pokéradar · 10 W",
+  "pwDowse": "Buscar objetos · 3 W",
+  "pwNeedWatts": "Faltan vatios: camina un poco más.",
+  "pwCapturesFull": "Ya llevas 3 capturas: es el máximo por paseo.",
+  "pwItemsFull": "Ya llevas 3 objetos: es el máximo por paseo.",
+  "pwStepsSource": "Los pasos vienen del podómetro del teléfono ({source}) desde que empezó el paseo.",
+  "@pwStepsSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "pwSourceHealthKit": "Salud en iPhone",
+  "pwSourceSensor": "contador de pasos de Android",
+  "pwSourceNone": "este dispositivo no cuenta pasos",
+  "pwBackground": "La app no necesita estar abierta: al volver a ella suma los pasos que contó el teléfono.",
+  "pwReturn": "Volver a la partida",
+  "pwSave": "Partida",
+  "pwPokemon": "Pokémon que sale a pasear",
+  "pwRoute": "Ruta",
+  "pwStart": "Empezar el paseo",
+  "pwSetupNote": "Solo partidas de HGSS. El Pokémon sale de la copia del Arca; la partida original no se toca.",
+  "pwChoosePokemon": "Elegir Pokémon",
+  "pwSearchPokemon": "Buscar Pokémon",
+  "pwChangeCopy": "Otra copia",
+  "pwChooseCopy": "Elegir copia de la partida",
+  "pwCopyOf": "Copia del {date}",
+  "@pwCopyOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pwWattsSaved": "{n} vatios guardados",
+  "@pwWattsSaved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pwRouteFree": "Desde 0 W",
+  "pwRouteWatts": "{w} W",
+  "@pwRouteWatts": {
+    "placeholders": {
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "pwRouteWattsDex": "{w} W + Pokédex Nacional",
+  "@pwRouteWattsDex": {
+    "placeholders": {
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "pwRouteEvent": "Solo por evento",
+  "pwRouteLocked": "Bloqueada",
+  "pwWalkerBusy": "Este Pokémon ya está de paseo.",
+  "pwNeedSave": "Elige una partida.",
+  "pwLoadFailed": "No se pudo leer la copia: {error}",
+  "@pwLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pwStartFailed": "No se pudo empezar el paseo: {error}",
+  "@pwStartFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pwPermTitle": "Contar tus pasos",
+  "pwPermBodyIos": "Para que el paseo avance, PKArkTools necesita LEER tus pasos de la app Salud. Solo lee los pasos: no escribe en Salud ni envía nada a ningún sitio.",
+  "pwPermBodyAndroid": "Para que el paseo avance, PKArkTools necesita LEER el contador de pasos del teléfono (permiso «Actividad física»). Solo lee los pasos: no necesita ninguna otra app ni envía nada a ningún sitio.",
+  "pwPermContinue": "Continuar",
+  "pwPermNotNow": "Ahora no",
+  "pwPermDenied": "Sin permiso para leer pasos no se puede caminar. El resto de PKArkTools sigue igual. Puedes darlo en los ajustes del sistema (Permisos → Actividad física, o Salud → Pasos) y reintentar.",
+  "pwPermDeniedShort": "Sin permiso para leer pasos: el paseo no avanza.",
+  "pwRetry": "Reintentar",
+  "pwNoPedometer": "Este dispositivo no tiene podómetro: no puede contar pasos.",
+  "pwNoStepsHintIos": "¿No suben los pasos? Revisa Salud → Compartir → Apps → PKArkTools → Pasos.",
+  "pwNoStepsHintAndroid": "¿No suben los pasos? Comprueba que PKArkTools tiene el permiso «Actividad física».",
+  "pwRadarTitle": "Pokéradar",
+  "pwRadarHint": "Un arbusto se movió. Toca el correcto.",
+  "pwRadarMissed": "Tocaste otro arbusto: el Pokémon se asustó y huyó.",
+  "pwWild": "¡Un {name} salvaje!",
+  "@pwWild": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pwLevel": "Nv. {n}",
+  "@pwLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pwActAttack": "Atacar",
+  "pwActEvade": "Esquivar",
+  "pwActCatch": "Lanzar Poké Ball",
+  "pwHpWild": "Salvaje",
+  "pwHpYou": "Tu Pokémon",
+  "pwCatchChance": "Probabilidad de captura ahora: {p} %",
+  "@pwCatchChance": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
+  "pwEndCaught": "¡Capturaste a {name}!",
+  "@pwEndCaught": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pwEndBrokeFree": "El Pokémon salió de la Poké Ball y se fue.",
+  "pwEndFled": "El Pokémon salvaje huyó.",
+  "pwEndWildFainted": "El Pokémon salvaje se debilitó y no se pudo capturar.",
+  "pwEndWalkerFainted": "Tu Pokémon se cansó y el combate terminó. Sigue de paseo.",
+  "pwRadarNote": "Mismas especies, niveles y ataques especiales que la ruta del Pokéwalker original. Máximo 3 capturas por paseo.",
+  "pwBackToWalk": "Volver al paseo",
+  "pwDowseTitle": "Buscar objetos",
+  "pwDowseHint": "Hay un objeto escondido en una de las 6 matas. Tienes 2 intentos.",
+  "pwNear": "¡Está cerca!",
+  "pwFar": "Está lejos…",
+  "pwFound": "¡Encontraste {name}!",
+  "@pwFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pwNotFound": "No hubo suerte esta vez.",
+  "pwDowseNote": "6 arbustos, 2 intentos y pistas «cerca / lejos». Máximo 3 objetos por paseo.",
+  "pwReturnTitle": "Resumen del paseo",
+  "pwLevelUp": "Nv. {a} → {b}",
+  "@pwLevelUp": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "pwExpGain": "+{n} EXP",
+  "@pwExpGain": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pwFriendshipGain": "amistad +{n}",
+  "@pwFriendshipGain": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pwNoLevelUp": "Nv. {a}",
+  "@pwNoLevelUp": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "pwToPc": "Al PC ({boxes})",
+  "@pwToPc": {
+    "placeholders": {
+      "boxes": {
+        "type": "String"
+      }
+    }
+  },
+  "pwBox": "Caja {n}",
+  "@pwBox": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pwToBag": "A la mochila",
+  "pwWattsForSave": "Vatios para la partida",
+  "pwStepsTotal": "Pasos del paseo",
+  "pwLegal": "Legal",
+  "pwNotLegal": "Revisar",
+  "pwOriginWalker": "Origen: Pokéwalker · {route}",
+  "@pwOriginWalker": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "pwNewRoutes": "Rutas nuevas desbloqueadas: {names}",
+  "@pwNewRoutes": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "pwSaveCopy": "Guardar copia nueva en el Arca",
+  "pwSaveNote": "Se crea una copia nueva de la partida con todo esto; la anterior queda en el historial. Luego la exportas a tu consola o emulador como siempre.",
+  "pwNewerCopy": "La partida tiene copias más nuevas que la del inicio del paseo: se aplica sobre la última.",
+  "pwSaved": "Copia nueva guardada en el Arca.",
+  "pwSaveFailed": "No se pudo guardar la copia: {error}",
+  "@pwSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pwOpenSave": "Ver la partida",
+  "pwSaveMissing": "La partida de este paseo ya no está en el Arca.",
+  "pwAlreadyReturned": "Este paseo ya se entregó.",
+  "pwProblemNotHgss": "La copia no es de HeartGold ni SoulSilver.",
+  "pwProblemReadOnly": "La copia tiene datos dañados y está en solo lectura.",
+  "pwProblemOtherTrainer": "La copia es de otro entrenador.",
+  "pwProblemWalkerMissing": "El Pokémon que salió a pasear ya no está en la copia.",
+  "pwProblemNoBoxSpace": "No hay huecos libres en las cajas del PC para las capturas. Haz sitio con el editor y vuelve a intentarlo.",
+  "pwProblemNoPouch": "Este juego no tiene bolsillo para {item}.",
+  "@pwProblemNoPouch": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "pwProblemPouchFull": "La mochila no tiene sitio para {item} (bolsillo {pouch}). Haz sitio en el editor (Inventario) y vuelve a intentarlo.",
+  "@pwProblemPouchFull": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "pouch": {
+        "type": "String"
+      }
+    }
+  },
+  "pwProblemAlreadyReturned": "Este paseo ya se entregó.",
+  "pwInProgress": "En curso",
+  "pwDelivered": "Entregado",
+  "pwWalkLine": "{route} · {steps} pasos · {watts} W",
+  "@pwWalkLine": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      },
+      "steps": {
+        "type": "String"
+      },
+      "watts": {
+        "type": "String"
+      }
+    }
+  },
+  "pwOpenWalk": "Abrir",
+  "pwWalkMissing": "No se encontró este paseo.",
+  "pwCaughtBy": "Capturado en {route}",
+  "@pwCaughtBy": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "pwFoundList": "Objetos encontrados",
+  "pwSaveError": "No se pudo guardar el paseo: {error}",
+  "@pwSaveError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "pwOpenPaseo": "Paseo"
 }

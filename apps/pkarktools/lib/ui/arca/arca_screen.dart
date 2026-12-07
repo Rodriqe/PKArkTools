@@ -250,8 +250,14 @@ class _Header extends StatelessWidget {
         onPressed: () => context.go('/arca/buscar'),
         icon: const Icon(Icons.manage_search_rounded),
       );
+      final paseo = IconButton(
+        key: const ValueKey('arca-paseo'),
+        tooltip: l10n.navPaseo,
+        onPressed: () => context.go('/paseo'),
+        icon: const Icon(Icons.directions_walk_rounded),
+      );
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), globalSearch, activity]),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), globalSearch, paseo, activity]),
         const SizedBox(height: 18),
         field,
       ]);

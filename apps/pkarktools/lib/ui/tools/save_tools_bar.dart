@@ -92,6 +92,14 @@ class SaveToolsBar extends ConsumerWidget {
             icon: const Icon(Icons.sort_rounded),
             label: Text(context.l10n.toolsSortBoxes),
           ),
+        // Pokéwalker (Paseo): solo en HeartGold/SoulSilver; el Pokémon sale de esta copia.
+        if (editor.game == GameVersion.heartGoldSoulSilver)
+          OutlinedButton.icon(
+            key: const ValueKey('tool-paseo'),
+            onPressed: () => context.go('/paseo/nuevo?copia=$snapshotId'),
+            icon: const Icon(Icons.directions_walk_rounded),
+            label: Text(context.l10n.navPaseo),
+          ),
         OutlinedButton.icon(
           key: const ValueKey('tool-official'),
           onPressed: () => context.go('/competitivo/formato'),

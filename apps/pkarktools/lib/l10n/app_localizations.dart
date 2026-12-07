@@ -9427,6 +9427,750 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{mega} (Mega)'**
   String compAbilityMegaOnly(String mega);
+
+  /// No description provided for @navPaseo.
+  ///
+  /// In es, this message translates to:
+  /// **'Paseo'**
+  String get navPaseo;
+
+  /// No description provided for @pwTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Paseo'**
+  String get pwTitle;
+
+  /// No description provided for @pwSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lleva un Pokémon de tu HeartGold o SoulSilver de paseo, como con el Pokéwalker: caminas con el teléfono y al volver todo se guarda como una copia nueva.'**
+  String get pwSubtitle;
+
+  /// No description provided for @pwNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo paseo'**
+  String get pwNew;
+
+  /// No description provided for @pwActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Paseos en curso'**
+  String get pwActive;
+
+  /// No description provided for @pwFinished.
+  ///
+  /// In es, this message translates to:
+  /// **'Paseos entregados'**
+  String get pwFinished;
+
+  /// No description provided for @pwNoWalks.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay paseos. Empieza uno con una partida de HeartGold o SoulSilver del Arca.'**
+  String get pwNoWalks;
+
+  /// No description provided for @pwNoHgss.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay partidas de HeartGold ni SoulSilver en el Arca. Importa una para pasear.'**
+  String get pwNoHgss;
+
+  /// No description provided for @pwDesktopNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Este dispositivo no cuenta pasos. Aquí puedes ver, seguir y entregar un paseo; para caminar, empieza el paseo en tu iPhone o Android (el Arca lo sincroniza).'**
+  String get pwDesktopNote;
+
+  /// No description provided for @pwNetworkNote.
+  ///
+  /// In es, this message translates to:
+  /// **'El Arca está en una carpeta de red y es de solo lectura: no se puede empezar ni guardar un paseo.'**
+  String get pwNetworkNote;
+
+  /// No description provided for @pwUnreadable.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} archivos de Pokewalker/ no se pudieron leer (no se tocan).'**
+  String pwUnreadable(int n);
+
+  /// No description provided for @pwSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'PASOS'**
+  String get pwSteps;
+
+  /// No description provided for @pwWatts.
+  ///
+  /// In es, this message translates to:
+  /// **'VATIOS'**
+  String get pwWatts;
+
+  /// No description provided for @pwNextWatt.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximo vatio en {n} pasos'**
+  String pwNextWatt(int n);
+
+  /// No description provided for @pwRate.
+  ///
+  /// In es, this message translates to:
+  /// **'20 pasos = 1 W'**
+  String get pwRate;
+
+  /// No description provided for @pwExp.
+  ///
+  /// In es, this message translates to:
+  /// **'EXP'**
+  String get pwExp;
+
+  /// No description provided for @pwCaptures.
+  ///
+  /// In es, this message translates to:
+  /// **'Capturas'**
+  String get pwCaptures;
+
+  /// No description provided for @pwItems.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetos'**
+  String get pwItems;
+
+  /// No description provided for @pwRadar.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokéradar · 10 W'**
+  String get pwRadar;
+
+  /// No description provided for @pwDowse.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar objetos · 3 W'**
+  String get pwDowse;
+
+  /// No description provided for @pwNeedWatts.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltan vatios: camina un poco más.'**
+  String get pwNeedWatts;
+
+  /// No description provided for @pwCapturesFull.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya llevas 3 capturas: es el máximo por paseo.'**
+  String get pwCapturesFull;
+
+  /// No description provided for @pwItemsFull.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya llevas 3 objetos: es el máximo por paseo.'**
+  String get pwItemsFull;
+
+  /// No description provided for @pwStepsSource.
+  ///
+  /// In es, this message translates to:
+  /// **'Los pasos vienen del podómetro del teléfono ({source}) desde que empezó el paseo.'**
+  String pwStepsSource(String source);
+
+  /// No description provided for @pwSourceHealthKit.
+  ///
+  /// In es, this message translates to:
+  /// **'Salud en iPhone'**
+  String get pwSourceHealthKit;
+
+  /// No description provided for @pwSourceSensor.
+  ///
+  /// In es, this message translates to:
+  /// **'contador de pasos de Android'**
+  String get pwSourceSensor;
+
+  /// No description provided for @pwSourceNone.
+  ///
+  /// In es, this message translates to:
+  /// **'este dispositivo no cuenta pasos'**
+  String get pwSourceNone;
+
+  /// No description provided for @pwBackground.
+  ///
+  /// In es, this message translates to:
+  /// **'La app no necesita estar abierta: al volver a ella suma los pasos que contó el teléfono.'**
+  String get pwBackground;
+
+  /// No description provided for @pwReturn.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a la partida'**
+  String get pwReturn;
+
+  /// No description provided for @pwSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Partida'**
+  String get pwSave;
+
+  /// No description provided for @pwPokemon.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokémon que sale a pasear'**
+  String get pwPokemon;
+
+  /// No description provided for @pwRoute.
+  ///
+  /// In es, this message translates to:
+  /// **'Ruta'**
+  String get pwRoute;
+
+  /// No description provided for @pwStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar el paseo'**
+  String get pwStart;
+
+  /// No description provided for @pwSetupNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo partidas de HGSS. El Pokémon sale de la copia del Arca; la partida original no se toca.'**
+  String get pwSetupNote;
+
+  /// No description provided for @pwChoosePokemon.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir Pokémon'**
+  String get pwChoosePokemon;
+
+  /// No description provided for @pwSearchPokemon.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar Pokémon'**
+  String get pwSearchPokemon;
+
+  /// No description provided for @pwChangeCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra copia'**
+  String get pwChangeCopy;
+
+  /// No description provided for @pwChooseCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir copia de la partida'**
+  String get pwChooseCopy;
+
+  /// No description provided for @pwCopyOf.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia del {date}'**
+  String pwCopyOf(String date);
+
+  /// No description provided for @pwWattsSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} vatios guardados'**
+  String pwWattsSaved(int n);
+
+  /// No description provided for @pwRouteFree.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde 0 W'**
+  String get pwRouteFree;
+
+  /// No description provided for @pwRouteWatts.
+  ///
+  /// In es, this message translates to:
+  /// **'{w} W'**
+  String pwRouteWatts(String w);
+
+  /// No description provided for @pwRouteWattsDex.
+  ///
+  /// In es, this message translates to:
+  /// **'{w} W + Pokédex Nacional'**
+  String pwRouteWattsDex(String w);
+
+  /// No description provided for @pwRouteEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo por evento'**
+  String get pwRouteEvent;
+
+  /// No description provided for @pwRouteLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloqueada'**
+  String get pwRouteLocked;
+
+  /// No description provided for @pwWalkerBusy.
+  ///
+  /// In es, this message translates to:
+  /// **'Este Pokémon ya está de paseo.'**
+  String get pwWalkerBusy;
+
+  /// No description provided for @pwNeedSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige una partida.'**
+  String get pwNeedSave;
+
+  /// No description provided for @pwLoadFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo leer la copia: {error}'**
+  String pwLoadFailed(String error);
+
+  /// No description provided for @pwStartFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo empezar el paseo: {error}'**
+  String pwStartFailed(String error);
+
+  /// No description provided for @pwPermTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Contar tus pasos'**
+  String get pwPermTitle;
+
+  /// No description provided for @pwPermBodyIos.
+  ///
+  /// In es, this message translates to:
+  /// **'Para que el paseo avance, PKArkTools necesita LEER tus pasos de la app Salud. Solo lee los pasos: no escribe en Salud ni envía nada a ningún sitio.'**
+  String get pwPermBodyIos;
+
+  /// No description provided for @pwPermBodyAndroid.
+  ///
+  /// In es, this message translates to:
+  /// **'Para que el paseo avance, PKArkTools necesita LEER el contador de pasos del teléfono (permiso «Actividad física»). Solo lee los pasos: no necesita ninguna otra app ni envía nada a ningún sitio.'**
+  String get pwPermBodyAndroid;
+
+  /// No description provided for @pwPermContinue.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar'**
+  String get pwPermContinue;
+
+  /// No description provided for @pwPermNotNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora no'**
+  String get pwPermNotNow;
+
+  /// No description provided for @pwPermDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin permiso para leer pasos no se puede caminar. El resto de PKArkTools sigue igual. Puedes darlo en los ajustes del sistema (Permisos → Actividad física, o Salud → Pasos) y reintentar.'**
+  String get pwPermDenied;
+
+  /// No description provided for @pwPermDeniedShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin permiso para leer pasos: el paseo no avanza.'**
+  String get pwPermDeniedShort;
+
+  /// No description provided for @pwRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get pwRetry;
+
+  /// No description provided for @pwNoPedometer.
+  ///
+  /// In es, this message translates to:
+  /// **'Este dispositivo no tiene podómetro: no puede contar pasos.'**
+  String get pwNoPedometer;
+
+  /// No description provided for @pwNoStepsHintIos.
+  ///
+  /// In es, this message translates to:
+  /// **'¿No suben los pasos? Revisa Salud → Compartir → Apps → PKArkTools → Pasos.'**
+  String get pwNoStepsHintIos;
+
+  /// No description provided for @pwNoStepsHintAndroid.
+  ///
+  /// In es, this message translates to:
+  /// **'¿No suben los pasos? Comprueba que PKArkTools tiene el permiso «Actividad física».'**
+  String get pwNoStepsHintAndroid;
+
+  /// No description provided for @pwRadarTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokéradar'**
+  String get pwRadarTitle;
+
+  /// No description provided for @pwRadarHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Un arbusto se movió. Toca el correcto.'**
+  String get pwRadarHint;
+
+  /// No description provided for @pwRadarMissed.
+  ///
+  /// In es, this message translates to:
+  /// **'Tocaste otro arbusto: el Pokémon se asustó y huyó.'**
+  String get pwRadarMissed;
+
+  /// No description provided for @pwWild.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Un {name} salvaje!'**
+  String pwWild(String name);
+
+  /// No description provided for @pwLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nv. {n}'**
+  String pwLevel(int n);
+
+  /// No description provided for @pwActAttack.
+  ///
+  /// In es, this message translates to:
+  /// **'Atacar'**
+  String get pwActAttack;
+
+  /// No description provided for @pwActEvade.
+  ///
+  /// In es, this message translates to:
+  /// **'Esquivar'**
+  String get pwActEvade;
+
+  /// No description provided for @pwActCatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Lanzar Poké Ball'**
+  String get pwActCatch;
+
+  /// No description provided for @pwHpWild.
+  ///
+  /// In es, this message translates to:
+  /// **'Salvaje'**
+  String get pwHpWild;
+
+  /// No description provided for @pwHpYou.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu Pokémon'**
+  String get pwHpYou;
+
+  /// No description provided for @pwCatchChance.
+  ///
+  /// In es, this message translates to:
+  /// **'Probabilidad de captura ahora: {p} %'**
+  String pwCatchChance(String p);
+
+  /// No description provided for @pwEndCaught.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Capturaste a {name}!'**
+  String pwEndCaught(String name);
+
+  /// No description provided for @pwEndBrokeFree.
+  ///
+  /// In es, this message translates to:
+  /// **'El Pokémon salió de la Poké Ball y se fue.'**
+  String get pwEndBrokeFree;
+
+  /// No description provided for @pwEndFled.
+  ///
+  /// In es, this message translates to:
+  /// **'El Pokémon salvaje huyó.'**
+  String get pwEndFled;
+
+  /// No description provided for @pwEndWildFainted.
+  ///
+  /// In es, this message translates to:
+  /// **'El Pokémon salvaje se debilitó y no se pudo capturar.'**
+  String get pwEndWildFainted;
+
+  /// No description provided for @pwEndWalkerFainted.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu Pokémon se cansó y el combate terminó. Sigue de paseo.'**
+  String get pwEndWalkerFainted;
+
+  /// No description provided for @pwRadarNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Mismas especies, niveles y ataques especiales que la ruta del Pokéwalker original. Máximo 3 capturas por paseo.'**
+  String get pwRadarNote;
+
+  /// No description provided for @pwBackToWalk.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver al paseo'**
+  String get pwBackToWalk;
+
+  /// No description provided for @pwDowseTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar objetos'**
+  String get pwDowseTitle;
+
+  /// No description provided for @pwDowseHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay un objeto escondido en una de las 6 matas. Tienes 2 intentos.'**
+  String get pwDowseHint;
+
+  /// No description provided for @pwNear.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Está cerca!'**
+  String get pwNear;
+
+  /// No description provided for @pwFar.
+  ///
+  /// In es, this message translates to:
+  /// **'Está lejos…'**
+  String get pwFar;
+
+  /// No description provided for @pwFound.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Encontraste {name}!'**
+  String pwFound(String name);
+
+  /// No description provided for @pwNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No hubo suerte esta vez.'**
+  String get pwNotFound;
+
+  /// No description provided for @pwDowseNote.
+  ///
+  /// In es, this message translates to:
+  /// **'6 arbustos, 2 intentos y pistas «cerca / lejos». Máximo 3 objetos por paseo.'**
+  String get pwDowseNote;
+
+  /// No description provided for @pwReturnTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen del paseo'**
+  String get pwReturnTitle;
+
+  /// No description provided for @pwLevelUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Nv. {a} → {b}'**
+  String pwLevelUp(String a, String b);
+
+  /// No description provided for @pwExpGain.
+  ///
+  /// In es, this message translates to:
+  /// **'+{n} EXP'**
+  String pwExpGain(int n);
+
+  /// No description provided for @pwFriendshipGain.
+  ///
+  /// In es, this message translates to:
+  /// **'amistad +{n}'**
+  String pwFriendshipGain(int n);
+
+  /// No description provided for @pwNoLevelUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Nv. {a}'**
+  String pwNoLevelUp(String a);
+
+  /// No description provided for @pwToPc.
+  ///
+  /// In es, this message translates to:
+  /// **'Al PC ({boxes})'**
+  String pwToPc(String boxes);
+
+  /// No description provided for @pwBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Caja {n}'**
+  String pwBox(int n);
+
+  /// No description provided for @pwToBag.
+  ///
+  /// In es, this message translates to:
+  /// **'A la mochila'**
+  String get pwToBag;
+
+  /// No description provided for @pwWattsForSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Vatios para la partida'**
+  String get pwWattsForSave;
+
+  /// No description provided for @pwStepsTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasos del paseo'**
+  String get pwStepsTotal;
+
+  /// No description provided for @pwLegal.
+  ///
+  /// In es, this message translates to:
+  /// **'Legal'**
+  String get pwLegal;
+
+  /// No description provided for @pwNotLegal.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar'**
+  String get pwNotLegal;
+
+  /// No description provided for @pwOriginWalker.
+  ///
+  /// In es, this message translates to:
+  /// **'Origen: Pokéwalker · {route}'**
+  String pwOriginWalker(String route);
+
+  /// No description provided for @pwNewRoutes.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutas nuevas desbloqueadas: {names}'**
+  String pwNewRoutes(String names);
+
+  /// No description provided for @pwSaveCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar copia nueva en el Arca'**
+  String get pwSaveCopy;
+
+  /// No description provided for @pwSaveNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Se crea una copia nueva de la partida con todo esto; la anterior queda en el historial. Luego la exportas a tu consola o emulador como siempre.'**
+  String get pwSaveNote;
+
+  /// No description provided for @pwNewerCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'La partida tiene copias más nuevas que la del inicio del paseo: se aplica sobre la última.'**
+  String get pwNewerCopy;
+
+  /// No description provided for @pwSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia nueva guardada en el Arca.'**
+  String get pwSaved;
+
+  /// No description provided for @pwSaveFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar la copia: {error}'**
+  String pwSaveFailed(String error);
+
+  /// No description provided for @pwOpenSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver la partida'**
+  String get pwOpenSave;
+
+  /// No description provided for @pwSaveMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'La partida de este paseo ya no está en el Arca.'**
+  String get pwSaveMissing;
+
+  /// No description provided for @pwAlreadyReturned.
+  ///
+  /// In es, this message translates to:
+  /// **'Este paseo ya se entregó.'**
+  String get pwAlreadyReturned;
+
+  /// No description provided for @pwProblemNotHgss.
+  ///
+  /// In es, this message translates to:
+  /// **'La copia no es de HeartGold ni SoulSilver.'**
+  String get pwProblemNotHgss;
+
+  /// No description provided for @pwProblemReadOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'La copia tiene datos dañados y está en solo lectura.'**
+  String get pwProblemReadOnly;
+
+  /// No description provided for @pwProblemOtherTrainer.
+  ///
+  /// In es, this message translates to:
+  /// **'La copia es de otro entrenador.'**
+  String get pwProblemOtherTrainer;
+
+  /// No description provided for @pwProblemWalkerMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'El Pokémon que salió a pasear ya no está en la copia.'**
+  String get pwProblemWalkerMissing;
+
+  /// No description provided for @pwProblemNoBoxSpace.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay huecos libres en las cajas del PC para las capturas. Haz sitio con el editor y vuelve a intentarlo.'**
+  String get pwProblemNoBoxSpace;
+
+  /// No description provided for @pwProblemNoPouch.
+  ///
+  /// In es, this message translates to:
+  /// **'Este juego no tiene bolsillo para {item}.'**
+  String pwProblemNoPouch(String item);
+
+  /// No description provided for @pwProblemPouchFull.
+  ///
+  /// In es, this message translates to:
+  /// **'La mochila no tiene sitio para {item} (bolsillo {pouch}). Haz sitio en el editor (Inventario) y vuelve a intentarlo.'**
+  String pwProblemPouchFull(String item, String pouch);
+
+  /// No description provided for @pwProblemAlreadyReturned.
+  ///
+  /// In es, this message translates to:
+  /// **'Este paseo ya se entregó.'**
+  String get pwProblemAlreadyReturned;
+
+  /// No description provided for @pwInProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'En curso'**
+  String get pwInProgress;
+
+  /// No description provided for @pwDelivered.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregado'**
+  String get pwDelivered;
+
+  /// No description provided for @pwWalkLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{route} · {steps} pasos · {watts} W'**
+  String pwWalkLine(String route, String steps, String watts);
+
+  /// No description provided for @pwOpenWalk.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir'**
+  String get pwOpenWalk;
+
+  /// No description provided for @pwWalkMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontró este paseo.'**
+  String get pwWalkMissing;
+
+  /// No description provided for @pwCaughtBy.
+  ///
+  /// In es, this message translates to:
+  /// **'Capturado en {route}'**
+  String pwCaughtBy(String route);
+
+  /// No description provided for @pwFoundList.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetos encontrados'**
+  String get pwFoundList;
+
+  /// No description provided for @pwSaveError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar el paseo: {error}'**
+  String pwSaveError(String error);
+
+  /// No description provided for @pwOpenPaseo.
+  ///
+  /// In es, this message translates to:
+  /// **'Paseo'**
+  String get pwOpenPaseo;
 }
 
 class _AppLocalizationsDelegate
