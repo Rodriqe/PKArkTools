@@ -13,7 +13,7 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ### Añadido
 
-- Paseo: el Pokéwalker de HeartGold/SoulSilver dentro de la app. Eliges una
+- PokéWalker (paseos): el Pokéwalker de HeartGold/SoulSilver dentro de la app. Eliges una
   partida de HGSS del Arca, un Pokémon y una ruta; caminas con el teléfono
   (`stepCount` de HealthKit en iPhone/iPad, el contador de pasos en Android; el
   escritorio puede ver, seguir y entregar un paseo pero no cuenta pasos); gastas
@@ -34,10 +34,11 @@ que es el que usan las notas de los Releases; se actualizan a la par.
   con semilla de la hora) y la prueba con el oráculo PKHeX da 0 inválidos (27
   rutas × 6 ranuras × 3 entrenadores y los Pokémon que vuelven del paseo). Los
   paseos se guardan en `Pokewalker/` del Arca (JSON legible, se sincroniza como
-  Competitive/; nunca se borra; solo lectura en carpetas de red). Entradas: la
-  nueva sección «Paseo» de la barra lateral, el botón 🚶 de la cabecera del
-  Arca en el teléfono y un botón «Paseo» en la sección Pokémon de las partidas
-  de HGSS. Los permisos son solo lectura de pasos, y se piden al empezar el
+  Competitive/; nunca se borra; solo lectura en carpetas de red). Entradas: un
+  botón «PokéWalker» con texto arriba a la derecha de la cabecera del Arca en
+  todas las plataformas (no es una sección de la barra lateral) y un botón
+  «PokéWalker» en las herramientas de las copias de HGSS; la sección avisa desde
+  arriba de que solo funciona con partidas de HeartGold y SoulSilver. Los permisos son solo lectura de pasos, y se piden al empezar el
   primer paseo; negarlos no afecta al resto de la app. Pendiente: avisos
   opcionales y los eventos aleatorios del aparato físico. Ver
   [docs/usuario/paseo.md](docs/usuario/paseo.md).

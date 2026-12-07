@@ -178,7 +178,7 @@ class _WalkSetupScreenState extends ConsumerState<WalkSetupScreen> {
       if (r?.total != null) session.applyTotal(r!.total!, DateTime.now());
       await store.save(session);
       ref.invalidate(walksProvider);
-      if (mounted) context.go('/paseo/ver/${session.id}');
+      if (mounted) context.go('/arca/paseo/ver/${session.id}');
     } catch (e) {
       if (mounted) setState(() => _error = l10n.pwStartFailed('$e'));
     } finally {
@@ -275,7 +275,7 @@ class _WalkSetupScreenState extends ConsumerState<WalkSetupScreen> {
     final pad = compact ? 16.0 : 32.0;
     return Scaffold(
       appBar: AppBar(
-        leading: BackButton(onPressed: () => context.go('/paseo')),
+        leading: BackButton(onPressed: () => context.go('/arca/paseo')),
         title: Text(l10n.pwNew),
       ),
       body: SafeArea(
@@ -294,6 +294,7 @@ class _WalkSetupScreenState extends ConsumerState<WalkSetupScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            const HgssNotice(key: ValueKey('pw-hgss-only')),
                             PaseoLabel(l10n.pwSave),
                             _saveCard(context, info),
                             if (snap.hasError)

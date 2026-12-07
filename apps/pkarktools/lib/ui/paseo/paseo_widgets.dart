@@ -32,6 +32,32 @@ class PaseoLabel extends StatelessWidget {
   );
 }
 
+/// Aviso fijo al entrar: solo vale para partidas de HeartGold y SoulSilver.
+class HgssNotice extends StatelessWidget {
+  const HgssNotice({super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: context.tokens.glow,
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: context.tokens.shiny.withValues(alpha: 0.5)),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.info_outline_rounded, size: 20, color: context.tokens.shiny),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(context.l10n.pwHgssOnly, style: context.text.bodyMedium!.copyWith(fontWeight: FontWeight.w700)),
+        ),
+      ],
+    ),
+  );
+}
+
 /// Tarjeta del Paseo.
 class PaseoCard extends StatelessWidget {
   const PaseoCard({super.key, required this.child, this.selected = false, this.onTap, this.padding = const EdgeInsets.all(12)});

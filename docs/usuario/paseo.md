@@ -1,18 +1,18 @@
-# Paseo (Pokéwalker de HeartGold y SoulSilver)
+# PokéWalker (Paseo): el Pokéwalker de HeartGold y SoulSilver
 
 *English version: [paseo.en.md](paseo.en.md).*
 
-**Paseo** es el Pokéwalker dentro de PKArkTools. Eliges una partida de
+**PokéWalker** (los paseos) es el Pokéwalker dentro de PKArkTools. **Solo funciona con partidas de Pokémon HeartGold y SoulSilver** (la pantalla lo recuerda arriba). Eliges una partida de
 **HeartGold o SoulSilver** del Arca, un Pokémon y una ruta; caminas con el
 teléfono; gastas los vatios en el **Pokéradar** y en la **búsqueda de objetos**;
 y al volver se guarda una **copia nueva** de la partida con el Pokémon
 actualizado, lo capturado y los objetos. Reglas, rutas, especies, niveles y
 ataques son los del Pokéwalker original.
 
-* En la barra lateral (escritorio) está **Paseo** (🚶). En el teléfono se abre
-  con el botón 🚶 de la cabecera del Arca (seis entradas no caben a 320 puntos
-  en la barra inferior) y con el botón **Paseo** de la sección Pokémon de una
-  partida de HGSS, que empieza el paseo con esa copia.
+* **Dónde está:** no es una sección de la barra lateral. Se abre con el botón
+  **🚶 PokéWalker**, arriba a la derecha de la cabecera del **Arca**, en todas
+  las plataformas (teléfono, tableta y escritorio); y con el botón **PokéWalker**
+  de las herramientas de una copia de HGSS, que empieza el paseo con esa copia.
 * **No se conecta a un Pokéwalker físico**: usa infrarrojos y los teléfonos
   actuales no los tienen. Es un paseo equivalente, no una conexión con el aparato.
 * En **Mac, Windows y Linux** no se cuentan pasos: allí puedes ver, seguir y

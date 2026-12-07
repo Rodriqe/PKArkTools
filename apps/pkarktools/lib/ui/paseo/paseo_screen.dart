@@ -38,6 +38,9 @@ class PaseoScreen extends ConsumerWidget {
         if (w.session.status != WalkStatus.walking) w,
     ];
     return Scaffold(
+      appBar: AppBar(
+        leading: BackButton(key: const ValueKey('pw-back'), onPressed: () => context.go('/arca')),
+      ),
       body: SafeArea(
         bottom: false,
         child: Center(
@@ -54,6 +57,7 @@ class PaseoScreen extends ConsumerWidget {
                   style: context.text.bodyLarge!.copyWith(color: context.tokens.muted),
                 ),
                 const SizedBox(height: 14),
+                const HgssNotice(key: ValueKey('pw-hgss-only')),
                 if (!source.canCount)
                   _Note(key: const ValueKey('pw-desktop-note'), icon: Icons.desktop_windows_outlined, text: l10n.pwDesktopNote),
                 if (readOnly && store != null)
@@ -64,7 +68,7 @@ class PaseoScreen extends ConsumerWidget {
                   alignment: Alignment.centerLeft,
                   child: FilledButton.icon(
                     key: const ValueKey('pw-new'),
-                    onPressed: canStart ? () => context.go('/paseo/nuevo') : null,
+                    onPressed: canStart ? () => context.go('/arca/paseo/nuevo') : null,
                     icon: const Icon(Icons.directions_walk_rounded),
                     label: Text(l10n.pwNew),
                   ),
@@ -133,7 +137,7 @@ class WalkTile extends StatelessWidget {
     final route = courseName(context, session.course);
     return PaseoCard(
       key: ValueKey('pw-walk-${session.id}'),
-      onTap: () => context.go('/paseo/ver/${session.id}'),
+      onTap: () => context.go('/arca/paseo/ver/${session.id}'),
       child: Row(
         children: [
           SpeciesAvatar(species: w.species, size: 46, game: GameVersion.heartGoldSoulSilver, female: w.gender == 1),

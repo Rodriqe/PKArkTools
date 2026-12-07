@@ -236,28 +236,32 @@ class _Header extends StatelessWidget {
         ),
       ],
     );
+    // Entrada al PokéWalker (Paseo): botón con texto arriba a la derecha, en todas las plataformas.
+    final walker = FilledButton.tonalIcon(
+      key: const ValueKey('arca-paseo'),
+      onPressed: () => context.go('/arca/paseo'),
+      style: FilledButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 10)),
+      icon: const Icon(Icons.directions_walk_rounded, size: 16),
+      label: Text(l10n.navPaseo, maxLines: 1, softWrap: false),
+    );
     if (compact) {
       // En el teléfono Actividad no cabe en la barra inferior: se abre desde aquí.
       final activity = IconButton(
         key: const ValueKey('arca-activity'),
         tooltip: l10n.navActivity,
         onPressed: () => context.go('/actividad'),
+        visualDensity: VisualDensity.compact,
         icon: const Icon(Icons.history_rounded),
       );
       final globalSearch = IconButton(
         key: const ValueKey('arca-global-search'),
         tooltip: l10n.gsTitle,
         onPressed: () => context.go('/arca/buscar'),
+        visualDensity: VisualDensity.compact,
         icon: const Icon(Icons.manage_search_rounded),
       );
-      final paseo = IconButton(
-        key: const ValueKey('arca-paseo'),
-        tooltip: l10n.navPaseo,
-        onPressed: () => context.go('/paseo'),
-        icon: const Icon(Icons.directions_walk_rounded),
-      );
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), globalSearch, paseo, activity]),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), walker, globalSearch, activity]),
         const SizedBox(height: 18),
         field,
       ]);
@@ -274,7 +278,9 @@ class _Header extends StatelessWidget {
           onPressed: () => context.go('/arca/buscar'),
           icon: const Icon(Icons.manage_search_rounded),
         ),
-        const SizedBox(width: 4),
+        const SizedBox(width: 8),
+        walker,
+        const SizedBox(width: 8),
         FilledButton.icon(onPressed: onImport, icon: const Icon(Icons.add_rounded), label: Text(l10n.importAction)),
       ],
     );

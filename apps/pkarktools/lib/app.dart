@@ -58,6 +58,30 @@ GoRouter buildRouter({String initialLocation = '/arca', ValueNotifier<ArcaSetup>
                 routes: [
                   GoRoute(path: 'buscar', builder: (_, _) => const GlobalSearchScreen()),
                   GoRoute(
+                    path: 'paseo',
+                    builder: (_, _) => const PaseoScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'nuevo',
+                        builder: (_, state) => WalkSetupScreen(
+                          key: ValueKey(state.uri.toString()),
+                          snapshotId: int.tryParse(state.uri.queryParameters['copia'] ?? ''),
+                          slotId: int.tryParse(state.uri.queryParameters['partida'] ?? ''),
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'ver/:id',
+                        builder: (_, state) => WalkScreen(key: ValueKey(state.uri.toString()), walkId: state.pathParameters['id']!),
+                        routes: [
+                          GoRoute(
+                            path: 'volver',
+                            builder: (_, state) => WalkReturnScreen(key: ValueKey(state.uri.toString()), walkId: state.pathParameters['id']!),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  GoRoute(
                     path: 'save/:id',
                     builder: (_, state) {
                       final q = state.uri.queryParameters;
@@ -147,32 +171,6 @@ GoRouter buildRouter({String initialLocation = '/arca', ValueNotifier<ArcaSetup>
                       species: int.tryParse(state.pathParameters['species']!) ?? 1,
                       form: int.tryParse(state.uri.queryParameters['forma'] ?? '') ?? 0,
                     ),
-                  ),
-                ],
-              ),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(
-                path: '/paseo',
-                builder: (_, _) => const PaseoScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'nuevo',
-                    builder: (_, state) => WalkSetupScreen(
-                      key: ValueKey(state.uri.toString()),
-                      snapshotId: int.tryParse(state.uri.queryParameters['copia'] ?? ''),
-                      slotId: int.tryParse(state.uri.queryParameters['partida'] ?? ''),
-                    ),
-                  ),
-                  GoRoute(
-                    path: 'ver/:id',
-                    builder: (_, state) => WalkScreen(key: ValueKey(state.uri.toString()), walkId: state.pathParameters['id']!),
-                    routes: [
-                      GoRoute(
-                        path: 'volver',
-                        builder: (_, state) => WalkReturnScreen(key: ValueKey(state.uri.toString()), walkId: state.pathParameters['id']!),
-                      ),
-                    ],
                   ),
                 ],
               ),

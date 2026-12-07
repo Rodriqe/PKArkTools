@@ -86,7 +86,7 @@ class _WalkScreenState extends ConsumerState<WalkScreen> with WidgetsBindingObse
     final r = _runner!;
     await r.refreshSteps(force: true);
     ref.invalidate(walksProvider);
-    if (mounted) context.go('/paseo/ver/${r.session.id}/volver');
+    if (mounted) context.go('/arca/paseo/ver/${r.session.id}/volver');
   }
 
   @override
@@ -98,7 +98,7 @@ class _WalkScreenState extends ConsumerState<WalkScreen> with WidgetsBindingObse
         leading: BackButton(
           onPressed: () {
             ref.invalidate(walksProvider);
-            context.go('/paseo');
+            context.go('/arca/paseo');
           },
         ),
         title: Text(r == null ? l10n.pwTitle : courseName(context, r.session.course)),

@@ -150,19 +150,23 @@ void main() {
     }
 
     const phone = Size(390, 844);
-    await open('/paseo/nuevo', phone);
+    await open('/arca', const Size(360, 740));
+    await write('paseo-0-arca-header-360');
+    await open('/arca', const Size(1280, 800), phone: false);
+    await write('paseo-0-arca-header-1280');
+    await open('/arca/paseo/nuevo', phone);
     await write('paseo-1-elegir');
     await tester.runAsync(() => store.save(s));
-    await open('/paseo/ver/${s.id}', phone);
+    await open('/arca/paseo/ver/${s.id}', phone);
     await write('paseo-2-caminar');
-    await open('/paseo/ver/${s.id}/volver', phone);
+    await open('/arca/paseo/ver/${s.id}/volver', phone);
     await write('paseo-4-volver');
     // Variantes: claro y escritorio.
-    await open('/paseo/ver/${s.id}', phone, mode: ThemeMode.light);
+    await open('/arca/paseo/ver/${s.id}', phone, mode: ThemeMode.light);
     await write('paseo-2-caminar-claro');
-    await open('/paseo/ver/${s.id}', const Size(1280, 800), phone: false);
+    await open('/arca/paseo/ver/${s.id}', const Size(1280, 800), phone: false);
     await write('paseo-2-caminar-escritorio');
-    await open('/paseo', const Size(1280, 800), phone: false);
+    await open('/arca/paseo', const Size(1280, 800), phone: false);
     await write('paseo-0-lista-escritorio');
 
     // Pokéradar y objetos: se muestran directamente con un runner sobre el mismo paseo.

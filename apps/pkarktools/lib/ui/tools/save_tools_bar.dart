@@ -96,7 +96,7 @@ class SaveToolsBar extends ConsumerWidget {
         if (editor.game == GameVersion.heartGoldSoulSilver)
           OutlinedButton.icon(
             key: const ValueKey('tool-paseo'),
-            onPressed: () => context.go('/paseo/nuevo?copia=$snapshotId'),
+            onPressed: () => context.go('/arca/paseo/nuevo?copia=$snapshotId'),
             icon: const Icon(Icons.directions_walk_rounded),
             label: Text(context.l10n.navPaseo),
           ),

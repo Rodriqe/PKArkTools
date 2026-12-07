@@ -62,7 +62,7 @@ void main() {
     await pumpApp(tester, const Size(1280, 860));
     final rail = find.byType(NavigationRail);
     expect(rail, findsOneWidget);
-    expect(tester.widget<NavigationRail>(rail).destinations, hasLength(7));
+    expect(tester.widget<NavigationRail>(rail).destinations, hasLength(6));
     await tester.tap(find.descendant(of: rail, matching: find.text('Competitivo')));
     await settle(tester);
     expect(find.byType(CompetitiveScreen), findsOneWidget);

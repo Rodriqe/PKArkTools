@@ -13,7 +13,7 @@ developer documentation in `docs/` is in Spanish.
 
 ### Added
 
-- Walk ("Paseo"): the HeartGold/SoulSilver Pokéwalker inside the app. Pick an
+- PokéWalker (walks): the HeartGold/SoulSilver Pokéwalker inside the app. Pick an
   HGSS save from the Ark, a Pokémon and a route; walk with your phone (HealthKit
   `stepCount` on iPhone/iPad, the step counter on Android; desktop can view,
   follow and deliver a walk but does not count steps); spend watts (1 W per 20
@@ -32,9 +32,11 @@ developer documentation in `docs/` is in Spanish.
   Pokéwalker PID, time-seeded IVs) and the PKHeX oracle test reports 0 invalid
   (27 routes × 6 slots × 3 trainers, plus the returned walkers). Walks are
   stored in `Pokewalker/` of the Ark (readable JSON, synced like Competitive/;
-  never deleted; read-only on network folders). Entry points: the new "Paseo"
-  section in the side menu, the 🚶 button of the Ark header on phones and a
-  "Paseo" button in the Pokémon section of HGSS saves. Permissions are read-only
+  never deleted; read-only on network folders). Entry points: a
+  labelled "PokéWalker" button at the top right of the Ark header on every
+  platform (not a side-menu section) and a "PokéWalker" button in the tools of
+  HGSS save copies; the section states up front that it only works with HeartGold
+  and SoulSilver saves. Permissions are read-only
   steps, asked only when the first walk starts; denying them leaves the rest of
   the app untouched. Not included yet: optional notifications and the physical
   device's random walking events. See

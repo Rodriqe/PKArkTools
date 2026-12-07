@@ -5843,10 +5843,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get navPaseo => 'Paseo';
+  String get navPaseo => 'PokéWalker';
 
   @override
-  String get pwTitle => 'Paseo';
+  String get pwTitle => 'PokéWalker';
 
   @override
   String get pwSubtitle =>
@@ -6293,5 +6293,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get pwOpenPaseo => 'Paseo';
+  String get pwOpenPaseo => 'PokéWalker';
+
+  @override
+  String get pwHgssOnly =>
+      'Solo funciona con partidas de Pokémon HeartGold y SoulSilver.';
 }

@@ -4434,8 +4434,8 @@
       }
     }
   },
-  "navPaseo": "Paseo",
-  "pwTitle": "Paseo",
+  "navPaseo": "PokéWalker",
+  "pwTitle": "PokéWalker",
   "pwSubtitle": "Lleva un Pokémon de tu HeartGold o SoulSilver de paseo, como con el Pokéwalker: caminas con el teléfono y al volver todo se guarda como una copia nueva.",
   "pwNew": "Nuevo paseo",
   "pwActive": "Paseos en curso",
@@ -4765,5 +4765,6 @@
       }
     }
   },
-  "pwOpenPaseo": "Paseo"
+  "pwOpenPaseo": "PokéWalker",
+  "pwHgssOnly": "Solo funciona con partidas de Pokémon HeartGold y SoulSilver."
 }

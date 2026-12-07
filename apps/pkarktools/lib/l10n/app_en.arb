@@ -1702,8 +1702,8 @@
   "compMegaAbility": "✦ On Mega Evolution: {name}",
   "compAbilityToMega": "{base} → {mega} (Mega)",
   "compAbilityMegaOnly": "{mega} (Mega)",
-  "navPaseo": "Walk",
-  "pwTitle": "Walk",
+  "navPaseo": "PokéWalker",
+  "pwTitle": "PokéWalker",
   "pwSubtitle": "Take a Pokémon from your HeartGold or SoulSilver out for a walk, like with the Pokéwalker: you walk with your phone and when you return everything is saved as a new copy.",
   "pwNew": "New walk",
   "pwActive": "Walks in progress",
@@ -1825,5 +1825,6 @@
   "pwCaughtBy": "Caught in {route}",
   "pwFoundList": "Items found",
   "pwSaveError": "The walk could not be saved: {error}",
-  "pwOpenPaseo": "Walk"
+  "pwOpenPaseo": "PokéWalker",
+  "pwHgssOnly": "It only works with Pokémon HeartGold and SoulSilver saves."
 }

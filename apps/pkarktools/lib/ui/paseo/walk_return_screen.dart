@@ -145,7 +145,7 @@ class _WalkReturnScreenState extends ConsumerState<WalkReturnScreen> {
     final pad = MediaQuery.sizeOf(context).width < 720 ? 16.0 : 32.0;
     return Scaffold(
       appBar: AppBar(
-        leading: BackButton(onPressed: () => context.go('/paseo/ver/${widget.walkId}')),
+        leading: BackButton(onPressed: () => context.go('/arca/paseo/ver/${widget.walkId}')),
         title: Text(l10n.pwReturnTitle),
       ),
       body: SafeArea(

@@ -1,18 +1,18 @@
-# Walk (Pokéwalker for HeartGold and SoulSilver)
+# PokéWalker (Walk): the Pokéwalker for HeartGold and SoulSilver
 
 *Versión en español: [paseo.md](paseo.md).*
 
-**Walk** (“Paseo”) is the Pokéwalker inside PKArkTools. You choose a
+**PokéWalker** (walks, “Paseo” in Spanish) is the Pokéwalker inside PKArkTools. **It only works with Pokémon HeartGold and SoulSilver saves** (the screen reminds you at the top). You choose a
 **HeartGold or SoulSilver** save from the Ark, a Pokémon and a route; you walk
 with your phone; you spend the watts on the **Poké Radar** and on the **item
 search**; and when you return, a **new copy** of the save is written with the
 updated Pokémon, what you caught and the items. Routes, species, levels and
 moves are those of the original Pokéwalker.
 
-* On desktop it is the **Paseo** (🚶) entry in the side menu. On a phone it opens
-  from the 🚶 button in the Ark header (six entries do not fit the bottom bar at
-  320 points) and from the **Paseo** button in the Pokémon section of an HGSS
-  save, which starts the walk with that copy.
+* **Where it is:** it is not a side-menu section. It opens from the
+  **🚶 PokéWalker** button at the top right of the **Ark** header, on every
+  platform (phone, tablet and desktop), and from the **PokéWalker** button in the
+  tools of an HGSS save copy, which starts the walk with that copy.
 * It **does not connect to a physical Pokéwalker** (it uses infrared, which
   current phones lack). It is an equivalent walk, not a link to the device.
 * On **Mac, Windows and Linux** steps are not counted: there you can view,

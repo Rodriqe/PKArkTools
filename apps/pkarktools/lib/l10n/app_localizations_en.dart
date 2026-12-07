@@ -5806,10 +5806,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get navPaseo => 'Walk';
+  String get navPaseo => 'PokéWalker';
 
   @override
-  String get pwTitle => 'Walk';
+  String get pwTitle => 'PokéWalker';
 
   @override
   String get pwSubtitle =>
@@ -6259,5 +6259,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pwOpenPaseo => 'Walk';
+  String get pwOpenPaseo => 'PokéWalker';
+
+  @override
+  String get pwHgssOnly =>
+      'It only works with Pokémon HeartGold and SoulSilver saves.';
 }

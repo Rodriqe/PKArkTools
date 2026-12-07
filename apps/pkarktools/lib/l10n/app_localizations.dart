@@ -9431,13 +9431,13 @@ abstract class AppLocalizations {
   /// No description provided for @navPaseo.
   ///
   /// In es, this message translates to:
-  /// **'Paseo'**
+  /// **'PokéWalker'**
   String get navPaseo;
 
   /// No description provided for @pwTitle.
   ///
   /// In es, this message translates to:
-  /// **'Paseo'**
+  /// **'PokéWalker'**
   String get pwTitle;
 
   /// No description provided for @pwSubtitle.
@@ -10169,8 +10169,14 @@ abstract class AppLocalizations {
   /// No description provided for @pwOpenPaseo.
   ///
   /// In es, this message translates to:
-  /// **'Paseo'**
+  /// **'PokéWalker'**
   String get pwOpenPaseo;
+
+  /// No description provided for @pwHgssOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo funciona con partidas de Pokémon HeartGold y SoulSilver.'**
+  String get pwHgssOnly;
 }
 
 class _AppLocalizationsDelegate

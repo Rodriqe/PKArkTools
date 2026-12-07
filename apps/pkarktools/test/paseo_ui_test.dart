@@ -83,7 +83,7 @@ void main() {
   Future<void> pumpApp(
     WidgetTester tester,
     StepSource steps, {
-    String at = '/paseo',
+    String at = '/arca/paseo',
     Size size = const Size(390, 844),
     Random? random,
   }) async {
@@ -137,6 +137,41 @@ void main() {
     expect(tester.widget<FilledButton>(find.byKey(const ValueKey('pw-new'))).onPressed, isNull);
     expect(added.save.game, GameVersion.heartGoldSoulSilver);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('el botón «PokéWalker» está arriba a la derecha de la cabecera del Arca (360 dp, sin desbordes) y abre la sección con el aviso', (tester) async {
+    await importSave(tester, hgssSave());
+    await pumpApp(tester, FakeSteps(), at: '/arca', size: const Size(360, 740));
+    final button = find.byKey(const ValueKey('arca-paseo'));
+    expect(button, findsOneWidget);
+    expect(find.descendant(of: button, matching: find.text('PokéWalker')), findsOneWidget);
+    expect(find.descendant(of: button, matching: find.byIcon(Icons.directions_walk_rounded)), findsOneWidget);
+    // Sigue la búsqueda global y Actividad; el título no se sale.
+    expect(find.byKey(const ValueKey('arca-global-search')), findsOneWidget);
+    expect(find.byKey(const ValueKey('arca-activity')), findsOneWidget);
+    expect(tester.getTopRight(button).dx, lessThanOrEqualTo(360));
+    expect(tester.getTopLeft(find.text('Arca').first).dx, greaterThanOrEqualTo(0));
+    expect(tester.takeException(), isNull);
+    await tester.tap(button);
+    await settle(tester, until: find.byKey(const ValueKey('pw-hgss-only')));
+    expect(find.text('Solo funciona con partidas de Pokémon HeartGold y SoulSilver.'), findsOneWidget);
+    expect(find.text('PokéWalker'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('escritorio: el botón está en la cabecera y la barra lateral no tiene Paseo', (tester) async {
+    await importSave(tester, hgssSave());
+    await pumpApp(tester, FakeSteps(), at: '/arca', size: const Size(1280, 800));
+    expect(find.byKey(const ValueKey('arca-paseo')), findsOneWidget);
+    expect(find.text('PokéWalker'), findsOneWidget);
+    final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
+    expect(rail.destinations, hasLength(6));
+    expect(find.descendant(of: find.byType(NavigationRail), matching: find.byIcon(Icons.directions_walk_rounded)), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const ValueKey('arca-paseo')));
+    await settle(tester, until: find.byKey(const ValueKey('pw-hgss-only')));
+    expect(find.byKey(const ValueKey('pw-hgss-only')), findsOneWidget);
+    expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 0, reason: 'sigue dentro de Arca');
   });
 
   testWidgets('sin partidas de HGSS: aviso y botón desactivado', (tester) async {
@@ -302,7 +337,7 @@ void main() {
       ),
     );
     await tester.runAsync(() => WalkerStore(repo.folder).save(s));
-    await pumpApp(tester, FakeSteps(state: StepAccess.granted), at: '/paseo/ver/${s.id}/volver');
+    await pumpApp(tester, FakeSteps(state: StepAccess.granted), at: '/arca/paseo/ver/${s.id}/volver');
     await settle(tester, until: find.byKey(const ValueKey('pw-problem-noBoxSpace')), max: 150);
     expect(find.byKey(const ValueKey('pw-problem-noBoxSpace')), findsOneWidget);
     expect(tester.widget<FilledButton>(find.byKey(const ValueKey('pw-save-copy'))).onPressed, isNull);
@@ -344,10 +379,10 @@ void main() {
         await tester.runAsync(() => WalkerStore(repo.folder).save(s));
         final steps = FakeSteps(state: StepAccess.granted)..raw = 5;
         final at = switch (page) {
-          'lista' => '/paseo',
-          'nuevo' => '/paseo/nuevo',
-          'entrega' => '/paseo/ver/${s.id}/volver',
-          _ => '/paseo/ver/${s.id}',
+          'lista' => '/arca/paseo',
+          'nuevo' => '/arca/paseo/nuevo',
+          'entrega' => '/arca/paseo/ver/${s.id}/volver',
+          _ => '/arca/paseo/ver/${s.id}',
         };
         await pumpApp(tester, steps, at: at, size: size, random: Random(3));
         await settle(tester, until: find.byKey(const ValueKey('pw-radar')), max: 80);
