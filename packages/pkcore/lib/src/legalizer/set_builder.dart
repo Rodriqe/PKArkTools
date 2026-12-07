@@ -30,6 +30,11 @@ class SetBuildResult {
 
   bool get ok => pokemon != null;
 
+  /// Por qué no sale tal cual (vacío si sale).
+  Set<LzBlock> get blocks =>
+      result?.blocks ??
+      (warnings.any((w) => w.code == ShowdownWarningCode.speciesNotInGame) ? {LzBlock.notInGame} : const <LzBlock>{});
+
   /// Opciones legales cuando el set, tal cual, no se puede (la primera es la más cercana).
   List<LzAlternative> get alternatives => result?.alternatives ?? const [];
 

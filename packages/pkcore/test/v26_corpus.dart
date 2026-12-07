@@ -23,9 +23,15 @@ List<(int, int)> corpusSpecies(GameVersion game, int count, Random rnd) {
     }
   }
   final list = all.toList()..sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
-  if (list.length <= count) return list;
+  // Especies que solo salen de un evento (el legalizador las crea con un Regalo Misterioso real).
+  final events = <(int, int)>{
+    for (final g in EventDb.creatableIn(game))
+      if (!g.isEgg && !all.contains((g.species, g.form))) (g.species, g.form),
+  }.toList()..sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
+  events.shuffle(rnd);
   list.shuffle(rnd);
-  return list.take(count).toList();
+  final out = list.take(count).toList()..addAll(events.take(max(2, count ~/ 5)));
+  return out;
 }
 
 /// Todos los defectos del corpus para una especie.

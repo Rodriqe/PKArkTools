@@ -53,7 +53,7 @@ class LegalMoves {
     if (species == 292) stages.add((291, 0));
     // Fase en la que se encontró (los movimientos de nivel de fases anteriores no se pueden aprender).
     var last = stages.length - 1;
-    if (!fromEgg && encounterSpecies != 0) {
+    if (encounterSpecies != 0) {
       final i = stages.indexWhere((s) => s.$1 == encounterSpecies);
       if (i >= 0) last = i;
     }
@@ -77,9 +77,12 @@ class LegalMoves {
     for (var i = 0; i < stages.length; i++) {
       final (sp, fo) = stages[i];
       if (i <= last) {
+        // Z-A: el comprobador espera los movimientos del encuentro y los de nivel posteriores; no admite más.
+        final zaOnly = game == GameVersion.legendsZA;
         for (final lm in table.levelUpMoves(sp, fo)) {
-          if (lm.level <= cap && lm.level >= lower[i]) add(lm.move, MoveSource.levelUp);
+          if (lm.level <= cap && lm.level >= lower[i] && (!zaOnly || lm.level > lower[i])) add(lm.move, MoveSource.levelUp);
         }
+        if (zaOnly) continue;
         // Leyendas Arceus: los de la tienda de movimientos exigen haberlos comprado (no se reproduce).
         if (game != GameVersion.legendsArceus) {
           for (final m in table.machineMoves(sp, fo)) {
@@ -90,7 +93,7 @@ class LegalMoves {
           add(m, MoveSource.tutor);
         }
       }
-      if (fromEgg) {
+      if (fromEgg && i <= last) {
         for (final m in table.eggMoves(sp, fo)) {
           add(m, MoveSource.egg);
         }
@@ -137,10 +140,27 @@ class LegalMoves {
   };
 
   /// Movimientos que dejaría un huevo al nacer (los de nivel 1 de la fase base, los 4 últimos).
-  static List<int> eggBaseMoves(GameVersion game, int species, int form) {
+  ///
+  /// El huevo es de la fase más baja que conoce todos los [eggMoves] (sin incienso, Chansey y no Happiny);
+  /// si no hay movimientos huevo, de [eggSpecies] (la del encuentro).
+  static List<int> eggBaseMoves(GameVersion game, int species, int form, [int eggSpecies = 0, List<int> eggMoves = const []]) {
     final table = GameDataTable.forGame(game);
     final chain = SpeciesForms.evolutionChain(species, form, game);
-    final (bs, bf) = chain.last;
+    var (bs, bf) = chain.last;
+    if (eggSpecies != 0) {
+      final i = chain.indexWhere((s) => s.$1 == eggSpecies);
+      if (i >= 0) (bs, bf) = chain[i];
+    }
+    if (eggMoves.isNotEmpty) {
+      for (var i = chain.length - 1; i >= 0; i--) {
+        final (sp, fo) = chain[i];
+        final have = table.eggMoves(sp, fo);
+        if (eggMoves.every(have.contains)) {
+          (bs, bf) = chain[i];
+          break;
+        }
+      }
+    }
     final base = [for (final lm in table.levelUpMoves(bs, bf)) if (lm.level <= 1) lm.move];
     return base.length <= 4 ? base : base.sublist(base.length - 4);
   }

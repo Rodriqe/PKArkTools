@@ -5,7 +5,7 @@ import '../data/forms.dart';
 import '../data/game_data.dart';
 import '../data/species.dart';
 import '../edit/save_editor.dart' show TrainerData;
-import '../events/event_db.dart' show EventGift;
+import '../events/event_db.dart' show EventDb, EventGift;
 import '../events/event_factory.dart';
 import '../legal/balls.dart';
 import '../legal/legality.dart';
@@ -112,11 +112,14 @@ class LzWanted {
 
 /// Un encuentro posible: una fila de la Living Dex en una versión concreta, o un evento real.
 class _Cand {
-  _Cand(this.entry, this.version, this.source);
-  final LivingDexEntry entry;
+  _Cand(LivingDexEntry this.entry, this.version, this.source) : gift = null;
+  _Cand.event(EventGift this.gift, this.version)
+      : entry = null,
+        source = LzSource.event;
+  final LivingDexEntry? entry;
   final int version;
   final LzSource source;
-  EventGift? get gift => null;
+  final EventGift? gift;
 }
 
 /// Un intento de construir el Pokémon con un encuentro y un plan.
@@ -174,6 +177,9 @@ class _Plan {
 /// (especie, variocolor, naturaleza, movimientos, objeto, EVs, mote, habilidad) se conserva siempre
 /// que el encuentro lo permita; si no, no se cambia nada en silencio: se ofrecen alternativas.
 abstract final class Legalizer {
+  /// Depuración: recibe una línea por intento de construcción (solo para pruebas).
+  static void Function(String)? trace;
+
   /// Juegos para los que el legalizador es fiable (el resto: ver docs/usuario/legalizar.md).
   static bool supports(GameVersion game) {
     if (game.isStorage || game.isColosseumOrXd) return false;
@@ -247,12 +253,18 @@ abstract final class Legalizer {
     final day0 = today ?? DateTime.now();
     final day = DateTime(day0.year, day0.month, day0.day);
     final cands = _candidates(w, game, versionId, pk);
-    if (cands.isEmpty) return LegalizeResult(original: pk, blocks: {LzBlock.noEncounter});
     final plan = _Plan(w);
     final attempts = <_Attempt>[];
     for (final c in cands) {
       final a = _build(c, plan, game, rnd, day);
       if (a != null) attempts.add(a);
+    }
+    // Eventos reales: el último recurso, cuando los encuentros normales no bastan.
+    if (!attempts.any((a) => a.perfect)) {
+      for (final c in _eventCandidates(w, game, versionId)) {
+        final a = _build(c, plan, game, rnd, day);
+        if (a != null) attempts.add(a);
+      }
     }
     if (attempts.isEmpty) return LegalizeResult(original: pk, blocks: {LzBlock.noEncounter});
     final perfect = [for (final a in attempts) if (a.perfect) a];
@@ -267,7 +279,7 @@ abstract final class Legalizer {
     var c = 0;
     final gen = a.pk.format.generation;
     // Gen 3–4 salvajes: PKHeX comprueba que el PID salga de un fotograma real del RNG (método H/J/K).
-    if ((gen == 3 || gen == 4) && a.cand.source == LzSource.wild && a.cand.entry.mode == LivingDexMode.method1) c += 20;
+    if ((gen == 3 || gen == 4) && a.cand.source == LzSource.wild && a.cand.entry?.mode == LivingDexMode.method1) c += 20;
     if (a.cand.gift != null) c += 30; // los eventos, el último recurso
     if (original != null && original.format.generation >= 3) {
       final wasEgg = original.metLevel <= 1;
@@ -316,15 +328,134 @@ abstract final class Legalizer {
         _ => LzSource.wild,
       };
 
+  /// Eventos reales (Regalo Misterioso) de la especie que se pueden crear en [game].
+  static List<_Cand> _eventCandidates(LzWanted w, GameVersion game, int? versionId) {
+    final versions = LivingDexDb.versionsOf(game);
+    final out = <_Cand>[];
+    for (final g in EventDb.forSpecies(w.species)) {
+      if (g.form != w.form || g.isEgg || !EventFactory.canCreateIn(g, game)) continue;
+      final v = versionId != null && g.versions.contains(versionId)
+          ? versionId
+          : (g.versions.firstWhere(versions.contains, orElse: () => g.versions.isEmpty ? (versions.isEmpty ? 0 : versions.first) : g.versions.first));
+      out.add(_Cand.event(g, v));
+      if (out.length >= 12) break;
+    }
+    return out;
+  }
+
+  /// Construye el Pokémon con un evento real: lo fijo del evento (entrenador, mote, Ball…) se queda como está.
+  static _Attempt? _buildEvent(_Cand c, _Plan plan, GameVersion game, Random rnd, DateTime today) {
+    final g = c.gift!;
+    final w = plan.w;
+    final trainer = TrainerData(name: w.otName, tid: w.tid, sid: w.sid, gender: w.otGender);
+    final Pkm pk;
+    try {
+      pk = EventFactory.create(g, game, trainer,
+          language: w.language, versionId: c.version, shiny: EventFactory.canBeShiny(g) ? plan.shiny : null, today: today, random: rnd);
+    } on ArgumentError {
+      return null;
+    }
+    final f = pk.format;
+    final gen = f.generation;
+    final table = GameDataTable.forGame(game);
+    final lost = <LzTrait>{};
+    // El evento no admite cambiar variocolor, naturaleza, habilidad ni género.
+    if (plan.shiny && !pk.isShiny) lost.add(LzTrait.shiny);
+    if (!plan.shiny && pk.isShiny) return null;
+    if (gen >= 3 && !f.isGameBoy) {
+      if (pk.nature != plan.nature) lost.add(LzTrait.nature);
+      final personal = table.entry(pk.species, pk.form);
+      final abil = personal?.abilities ?? const <int>[];
+      final wantAb = plan.abilitySlot == null || abil.isEmpty ? 0 : abil[plan.abilitySlot!.clamp(0, abil.length - 1)];
+      if (plan.abilitySlot != null && wantAb != pk.ability) lost.add(LzTrait.ability);
+      final gd = plan.gender;
+      if (gd != null && personal != null && !personal.genderless && !personal.onlyMale && !personal.onlyFemale && pk.gender != gd) {
+        lost.add(LzTrait.gender);
+      }
+    }
+    // Nivel y experiencia.
+    final level = max(w.level, pk.level).clamp(1, 100);
+    if (level != pk.level) pk.level = level;
+    // EVs.
+    if (f.hasAwakeningValues) {
+      _awakening(pk, w, level);
+    } else if (f.isGameBoy) {
+      pk.setEvs(w.evs);
+    } else if (!f.hasGanbaruValues) {
+      pk.setEvs(_normalizeEvs(w.evs, gen >= 6 ? 252 : 255));
+    }
+    _effortExp(pk, pk.species, gen);
+    // Movimientos: los que pidió si valen; si no, se queda con los del evento.
+    final evMoves = [for (final m in pk.moves) if (m != 0) m];
+    final relearn = pk.hasRelearnMoves ? [for (final m in pk.relearnMoves) if (m != 0) m] : <int>[];
+    final legal = LegalMoves.build(
+        game: game, species: pk.species, form: pk.form, level: level, fromEgg: false,
+        metLevel: f.isGameBoy ? 1 : max(1, pk.metLevel), encounterSpecies: pk.species, encounterMoves: [...evMoves, ...relearn]);
+    final chosen = <int>[];
+    final lostMoves = <int>[];
+    for (final m in plan.moves) {
+      final mm = plan.replaced[m] ?? m;
+      if (chosen.contains(mm)) continue;
+      if (legal.contains(mm)) {
+        chosen.add(mm);
+      } else {
+        lostMoves.add(m);
+      }
+    }
+    if (lostMoves.isNotEmpty) lost.add(LzTrait.moves);
+    if (chosen.isEmpty) chosen.addAll(evMoves);
+    for (final m in evMoves) {
+      if (chosen.length >= 4) break;
+      if (!chosen.contains(m) && chosen.length < 4 && plan.moves.isEmpty) chosen.add(m);
+    }
+    for (var i = 0; i < 4; i++) {
+      final m = i < chosen.length ? chosen[i] : 0;
+      pk.setMove(i, m, context: table.context);
+      pk.setPpUps(i, 0);
+      if (m != 0) pk.setPp(i, MoveData.maxPp(m, table.context, 0));
+      if (m == 0 && game == GameVersion.legendsZA) pk.setPp(i, 35);
+    }
+    if (gen >= 8) {
+      pk.clearMoveRecordFlags();
+      for (final m in chosen) {
+        final src = legal.sources[m];
+        if (src != null && src.contains(MoveSource.machine) && !src.contains(MoveSource.levelUp) && !src.contains(MoveSource.encounter)) {
+          pk.setMoveRecordFlag(table.recordFlagIndex(m));
+        }
+      }
+    }
+    // Objeto.
+    if (f != PkFormat.pk1 && _formItemLocked(pk.species, pk.form) && pk.heldItem != 0) {
+      if (plan.item != 0 && plan.item != pk.heldItem) lost.add(LzTrait.item);
+    } else if (f != PkFormat.pk1 && plan.item != pk.heldItem) {
+      if (plan.item == 0) {
+        pk.heldItem = 0;
+      } else if (ItemTables.releasedHeld(game).contains(plan.item) && !(f == PkFormat.pk3 && plan.item == 175)) {
+        pk.heldItem = plan.item;
+      } else {
+        lost.add(LzTrait.item);
+      }
+    }
+    if (game == GameVersion.legendsZA) _zaPlus(pk, game);
+    if (!f.isGameBoy) pk.refreshPartyStats();
+    if (f == PkFormat.pb7) EventFactory.resetCp(pk);
+    pk.dataGame = game;
+    pk.refreshChecksum();
+    final warnings = Legality.check(pk, game).where((i) => i.severity == LegalitySeverity.warning).toList();
+    trace?.call('evento ${g.title} lost=$lost warnings=${warnings.map((i) => i.code.name).toList()}');
+    return _Attempt(pk, c, lost, lostMoves, plan, warnings.isEmpty, legal);
+  }
+
   // ------------------------------------------------------------ construcción
 
   /// Construye el Pokémon con el encuentro [c] y el plan [plan]; null si la plantilla no existe.
   static _Attempt? _build(_Cand c, _Plan plan, GameVersion game, Random rnd, DateTime today) {
+    if (c.gift != null) return _buildEvent(c, plan, game, rnd, today);
     final f = PkFormat.forGame(game);
-    final bytes = c.entry.templateBytes;
+    final bytes = c.entry!.templateBytes;
     if (bytes == null) return null;
     final w = plan.w;
-    final e = c.entry;
+    final e = c.entry!;
     final trainer = TrainerData(name: w.otName, tid: w.tid, sid: w.sid, gender: w.otGender);
     final lang = f.isGameBoy ? 2 : w.language;
     final pk = LivingDexFactory.decodeTemplate(bytes, f, game, trainer, lang);
@@ -371,7 +502,7 @@ abstract final class Legalizer {
     final ivsWanted = [...w.ivs];
     var natureOk = true;
     if (f.isGameBoy) {
-      _gbDvs(pk, c, plan, ivsWanted, rnd, lost);
+      _gbDvs(pk, e, plan, ivsWanted, rnd, lost);
     } else {
       final goal = PidGoal(nature: plan.nature, shiny: plan.shiny, gender: plan.gender, abilitySlot: gen <= 5 ? slot : null);
       final out = PidSolver.solve(pk, e, game, goal, ivsWanted, rnd, templatePid: tplPid);
@@ -442,13 +573,7 @@ abstract final class Legalizer {
       pk.setEvs(_normalizeEvs(w.evs, f.generation >= 6 ? 252 : 255));
     }
 
-    // Gen 3–4: los EVs que no son de vitaminas exigen experiencia ganada desde el nivel de encuentro (PKHeX `EffortExpLegality`).
-    if ((gen == 3 || gen == 4) && !pk.isEgg && !EffortRules.vitaminsOnly(pk.evs)) {
-      final encSpecies = e.encounterSpecies == 0 ? pk.species : e.encounterSpecies;
-      final base = Species.expForLevel(encSpecies, max(1, pk.metLevel));
-      final need = EffortRules.requiredExp(pk.evs, OriginGames.generation(pk.version) ?? gen, gen);
-      if (pk.exp - base < need) pk.exp = base + need;
-    }
+    _effortExp(pk, e.encounterSpecies == 0 ? pk.species : e.encounterSpecies, gen);
 
     // ---- Movimientos.
     final legal = LegalMoves.build(
@@ -475,9 +600,21 @@ abstract final class Legalizer {
     }
     if (lostMoves.isNotEmpty) lost.add(LzTrait.moves);
     if (chosen.isEmpty) chosen.addAll(tplMoves.take(4));
-    // Gen 1–2 y Leyendas Arceus: no se pueden borrar movimientos; un salvaje de ese nivel llevaría cuatro si hay.
-    if ((f.isGameBoy || game == GameVersion.legendsArceus) && chosen.length < 4) {
+    // Gen 1–2, Leyendas Arceus y Z-A: no se pueden borrar movimientos; un salvaje de ese nivel llevaría cuatro si hay.
+    if ((f.isGameBoy || game == GameVersion.legendsArceus || game == GameVersion.legendsZA) && chosen.length < 4) {
       final fill = <int>[...tplMoves, ..._latestLevelMoves(table, pk.species, pk.form, level, game)];
+      if (game == GameVersion.legendsZA) {
+        // Z-A: primero los del encuentro y después los de nivel que llegaron tras él, de menor a mayor.
+        fill.clear();
+        fill.addAll(tplMoves);
+        final ups = <int>[];
+        for (final (sp, fo) in SpeciesForms.evolutionChain(pk.species, pk.form, game).reversed) {
+          for (final lm in table.levelUpMoves(sp, fo)) {
+            if (lm.level > pk.metLevel && lm.level <= level && !ups.contains(lm.move)) ups.add(lm.move);
+          }
+        }
+        fill.addAll(ups);
+      }
       for (final m in fill) {
         if (chosen.length >= 4) break;
         if (!chosen.contains(m) && legal.contains(m)) chosen.add(m);
@@ -488,8 +625,10 @@ abstract final class Legalizer {
       pk.setMove(i, m, context: table.context);
       pk.setPpUps(i, m == 0 ? 0 : (w.ppUps[m] ?? 0));
       if (m != 0) pk.setPp(i, MoveData.maxPp(m, table.context, pk.ppUps(i)));
+      // PKHeX da por «curado» un hueco vacío de Z-A con 35 PP (la base del movimiento 0 en su tabla).
+      if (m == 0 && game == GameVersion.legendsZA) pk.setPp(i, 35);
     }
-    if (pk.hasRelearnMoves && c.source == LzSource.egg) _setEggRelearn(pk, game, legal, chosen);
+    if (pk.hasRelearnMoves && c.source == LzSource.egg) _setEggRelearn(pk, game, legal, chosen, e.encounterSpecies);
     // Gen 8+: las MT/TR aprendidas llevan su marca de uso.
     if (gen >= 8) {
       pk.clearMoveRecordFlags();
@@ -501,8 +640,14 @@ abstract final class Legalizer {
       }
     }
 
+    // Z-A: las marcas de movimiento «plus» que toca por nivel (la corrección segura del comprobador).
+    if (game == GameVersion.legendsZA) _zaPlus(pk, game);
+
     // ---- Objeto (solo los que PKHeX deja llevar en ese juego).
-    if (f != PkFormat.pk1) {
+    if (f != PkFormat.pk1 && _formItemLocked(pk.species, pk.form) && pk.heldItem != 0) {
+      // La forma depende del objeto de la plantilla: se queda; solo cuenta como pérdida si pedía otro.
+      if (plan.item != 0 && plan.item != pk.heldItem) lost.add(LzTrait.item);
+    } else if (f != PkFormat.pk1) {
       final want = plan.item;
       if (want == 0) {
         pk.heldItem = 0;
@@ -539,9 +684,45 @@ abstract final class Legalizer {
     if (f == PkFormat.pb7) EventFactory.resetCp(pk);
     pk.dataGame = game;
     pk.refreshChecksum();
-    final warnings = Legality.check(pk, game).where((i) => i.severity == LegalitySeverity.warning).length;
-    return _Attempt(pk, c, lost, lostMoves, plan, warnings == 0, legal);
+    final warnings = Legality.check(pk, game).where((i) => i.severity == LegalitySeverity.warning).toList();
+    trace?.call('${c.entry} ${c.source.name} lost=$lost warnings=${warnings.map((i) => i.code.name).toList()}');
+    return _Attempt(pk, c, lost, lostMoves, plan, warnings.isEmpty, legal);
   }
+
+
+  /// Gen 3–4: los EVs que no son de vitaminas exigen experiencia ganada desde el nivel de encuentro
+  /// (PKHeX `EffortExpLegality`). Si esa experiencia no cabe en el nivel (nivel 100…), los EVs se
+  /// quedan en lo que dan las vitaminas.
+  static void _effortExp(Pkm pk, int encSpecies, int gen) {
+    if ((gen != 3 && gen != 4) || pk.isEgg || EffortRules.vitaminsOnly(pk.evs)) return;
+    final base = Species.expForLevel(encSpecies, max(1, pk.metLevel));
+    final need = EffortRules.requiredExp(pk.evs, OriginGames.generation(pk.version) ?? gen, gen);
+    if (pk.exp - base >= need) return;
+    final level = pk.level;
+    final maxExp = level >= 100 ? Species.expForLevel(pk.species, 100) : Species.expForLevel(pk.species, level + 1) - 1;
+    if (base + need <= maxExp) {
+      pk.exp = base + need;
+    } else {
+      pk.setEvs([for (final v in pk.evs) min(100, (v ~/ 10) * 10)]);
+    }
+  }
+
+  static void _zaPlus(Pkm pk, GameVersion game) {
+    for (var round = 0; round < 2; round++) {
+      for (final i in Legality.check(pk, game)) {
+        if (i.fix != null && (i.code == LegalityCode.plusMoveMissing || i.code == LegalityCode.plusMoveInvalid)) {
+          final fixed = Legality.applyFix(pk, i, game);
+          if (fixed != null) pk.data.setAll(0, fixed.data);
+        }
+      }
+    }
+  }
+
+  /// Especies cuya forma la fija el objeto equipado (Placas de Arceus, Módulos de Genesect, Memorias de
+  /// Silvally, Orbe Platino…): PKHeX exige ese objeto, no se puede cambiar.
+  static bool _formItemLocked(int species, int form) =>
+      species == 493 || species == 649 || species == 773 || ((species == 487 || species == 483 || species == 484) && form == 1) ||
+      ((species == 888 || species == 889) && form == 1) || species == 1017;
 
   /// Los movimientos de nivel más recientes que un salvaje de [level] habría aprendido (los últimos primero).
   static List<int> _latestLevelMoves(GameDataTable table, int species, int form, int level, GameVersion game) {
@@ -558,9 +739,9 @@ abstract final class Legalizer {
   /// IV del modo libre: los del usuario, con los 31 que exige el encuentro (IV perfectos mínimos medidos con PKHeX).
   static List<int> _freeIvs(_Cand c, List<int> want, List<int> tplIvs, PkFormat f) {
     final ivs = [for (final v in want) v.clamp(0, f.maxIv)];
-    // Sin medida de PKHeX, un estático de Gen 6+ exige al menos los IV perfectos de su plantilla (hasta tres).
-    final fallback = c.source != LzSource.egg && f.generation >= 6 ? tplIvs.where((v) => v == f.maxIv).length.clamp(0, 3) : 0;
-    final need = (c.entry.minPerfectIvs ?? fallback).clamp(0, 6);
+    // Sin medida de PKHeX para un estático de Gen 6+ (sus IV los fija el juego): los de la plantilla.
+    if (c.entry!.minPerfectIvs == null && c.source != LzSource.egg && f.generation >= 6) return [...tplIvs];
+    final need = (c.entry!.minPerfectIvs ?? 0).clamp(0, 6);
     final have = ivs.where((v) => v == f.maxIv).length;
     if (have < need) {
       final idx = [for (var i = 0; i < 6; i++) i]..sort((a, b) => ivs[b].compareTo(ivs[a]));
@@ -603,8 +784,8 @@ abstract final class Legalizer {
   }
 
   /// Gen 1–2: DV (el variocolor y el género de Gen 2 salen de ellos).
-  static void _gbDvs(Pkm pk, _Cand c, _Plan plan, List<int> ivsWanted, Random rnd, Set<LzTrait> lost) {
-    final wantShiny = plan.shiny && c.entry.shinyMode != null;
+  static void _gbDvs(Pkm pk, LivingDexEntry e, _Plan plan, List<int> ivsWanted, Random rnd, Set<LzTrait> lost) {
+    final wantShiny = plan.shiny && e.shinyMode != null;
     if (plan.shiny && !wantShiny) lost.add(LzTrait.shiny);
     pk.setIvs([for (final v in ivsWanted) v.clamp(0, 15)]);
     if (wantShiny && !pk.isShiny) {
@@ -638,9 +819,9 @@ abstract final class Legalizer {
 
   /// Gen 6+: movimientos recordables de un huevo (PKHeX `MoveBreed`): primero los del nivel 1 que deja
   /// al nacer (los últimos que quepan), después los heredados; si sobra sitio, entran todos los del nivel 1.
-  static void _setEggRelearn(Pkm pk, GameVersion game, LegalMoves legal, List<int> chosen) {
+  static void _setEggRelearn(Pkm pk, GameVersion game, LegalMoves legal, List<int> chosen, int eggSpecies) {
     final eggMoves = [for (final m in chosen) if (legal.eggOnly(m)) m];
-    final base = LegalMoves.eggBaseMoves(game, pk.species, pk.form);
+    final base = LegalMoves.eggBaseMoves(game, pk.species, pk.form, eggSpecies, eggMoves);
     final keep = min(base.length, 4 - eggMoves.length);
     final rel = [...base.sublist(base.length - keep), ...eggMoves];
     for (var i = 0; i < 4; i++) {
@@ -666,7 +847,7 @@ abstract final class Legalizer {
 
   static LzEncounter _encounterOf(_Attempt a, Pkm pk) => LzEncounter(
         source: a.cand.source,
-        species: a.cand.entry.encounterSpecies == 0 ? pk.species : a.cand.entry.encounterSpecies,
+        species: (a.cand.entry?.encounterSpecies ?? 0) == 0 ? pk.species : a.cand.entry!.encounterSpecies,
         location: pk.format.isGameBoy ? 0 : (pk.isEgg ? pk.metLocation : pk.metLocation),
         level: pk.format.isGameBoy ? 0 : pk.metLevel,
         version: pk.format.isGameBoy ? 0 : pk.version,
