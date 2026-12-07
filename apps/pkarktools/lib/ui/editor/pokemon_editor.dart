@@ -41,6 +41,13 @@ class EditorTransfer extends EditorResult {
   const EditorTransfer();
 }
 
+/// «Evolución por intercambio…»: el Pokémon tal y como está en el editor (con
+/// sus cambios sin aplicar); el borrador los aplica y abre la pantalla de evolución.
+class EditorEvolve extends EditorResult {
+  const EditorEvolve(this.pk);
+  final Pkm pk;
+}
+
 class EditorClone extends EditorResult {
   const EditorClone(this.pk);
   final Pkm pk;
@@ -58,10 +65,14 @@ class PokemonEditorScreen extends StatefulWidget {
     this.onExport,
     this.canDelete = true,
     this.canTransfer = false,
+    this.canEvolve = false,
   });
 
   final GameVersion game;
   final bool canTransfer;
+
+  /// Ofrece «Evolución por intercambio…» (el Pokémon está en un hueco de la partida abierta).
+  final bool canEvolve;
   final Pkm initial;
   final String slotLabel;
   final bool isNew;
@@ -76,6 +87,7 @@ class PokemonEditorScreen extends StatefulWidget {
     bool isNew = false,
     bool canDelete = true,
     bool canTransfer = false,
+    bool canEvolve = false,
     Future<void> Function(Pkm pk)? onExport,
   }) =>
       // Navegador raíz: el editor ocupa toda la pantalla (sin la barra inferior).
@@ -88,6 +100,7 @@ class PokemonEditorScreen extends StatefulWidget {
           isNew: isNew,
           canDelete: canDelete,
           canTransfer: canTransfer,
+          canEvolve: canEvolve,
           onExport: onExport,
         ),
       ));
@@ -232,6 +245,8 @@ class _PokemonEditorScreenState extends State<PokemonEditorScreen> {
                       nav.pop(EditorClone(pk));
                     case 'transfer':
                       nav.pop(const EditorTransfer());
+                    case 'evolve':
+                      nav.pop(EditorEvolve(pk));
                     case 'delete':
                       nav.pop(const EditorDelete());
                   }
@@ -240,6 +255,9 @@ class _PokemonEditorScreenState extends State<PokemonEditorScreen> {
                   if (widget.onExport != null)
                     PopupMenuItem(value: 'export', child: Text(l10n.exportPokemon(f.extension))),
                   if (widget.canTransfer) PopupMenuItem(value: 'transfer', child: Text(l10n.transferTo)),
+                  if (widget.canEvolve &&
+                      (TradeEvolution.options(pk, widget.game).isNotEmpty || TradeEvolution.needingItem(pk, widget.game).isNotEmpty))
+                    PopupMenuItem(key: const ValueKey('editor-evolve'), value: 'evolve', child: Text(l10n.tradeEvoMenu)),
                   PopupMenuItem(value: 'showdown', child: Text(l10n.toolsShowdownText)),
                   if (ChampionsDex.byKey(pk.species, pk.form) != null || ChampionsDex.byKey(pk.species, 0) != null)
                     PopupMenuItem(

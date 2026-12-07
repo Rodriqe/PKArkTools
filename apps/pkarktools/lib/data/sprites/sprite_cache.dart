@@ -150,7 +150,14 @@ class SpriteCache {
   static const String mirrorUrl = 'https://cdn.jsdelivr.net/gh/{repo}@{commit}/';
 
   /// Versión de la caché en disco: cambia si cambia cualquiera de los commits.
-  static final String cacheVersion = [for (final c in kSpriteCommits.values) c.substring(0, 7)].join('-');
+  ///
+  /// Las medallas (PokeAPI/sprites) no entran en la versión: añadirlas en la 2.5 no
+  /// debe borrar los ~23 MB de iconos que ya tenga el usuario. Si cambiara su
+  /// commit, los archivos con otro tamaño que el del índice se vuelven a descargar solos.
+  static final String cacheVersion = [
+    for (final e in kSpriteCommits.entries)
+      if (e.key != 'PokeAPI/sprites') e.value.substring(0, 7),
+  ].join('-');
 
   /// Descargas simultáneas por defecto (todas por el mismo [HttpClient]).
   static const int defaultConcurrency = 32;

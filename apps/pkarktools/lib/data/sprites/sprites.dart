@@ -1,5 +1,6 @@
 import 'package:pkcore/pkcore.dart';
 
+import 'badge_icons.dart';
 import 'sprite_manifest.g.dart';
 
 /// Referencia a un icono del índice (grupo + nombre de archivo sin «.png»).
@@ -104,6 +105,12 @@ abstract final class Sprites {
       return SpriteRef('pokemon', '$base-f');
     }
     return exists('pokemon', base) ? SpriteRef('pokemon', base) : null;
+  }
+
+  /// Icono de una medalla de gimnasio ([BadgeDef.key] de pkcore), o null si no hay.
+  static SpriteRef? badge(String key) {
+    final n = kBadgeIconFile[key];
+    return n != null && exists('badge', '$n') ? SpriteRef('badge', '$n') : null;
   }
 
   static SpriteRef? _ref((String, String)? e) => e != null && exists(e.$1, e.$2) ? SpriteRef(e.$1, e.$2) : null;

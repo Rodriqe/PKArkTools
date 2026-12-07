@@ -513,6 +513,8 @@ class _PreviewCard extends StatelessWidget {
         TransferSkip.noSpace => context.l10n.transferSkipNoSpace,
         TransferSkip.lockedSlot => context.l10n.transferSkipLocked,
         TransferSkip.lastInParty => context.l10n.transferSkipLastInParty,
+        TransferSkip.illegal => context.l10n.transferSkipIllegal,
+        TransferSkip.bagFull => context.l10n.transferSkipBagFull,
       };
 
   @override
@@ -530,7 +532,10 @@ class _PreviewCard extends StatelessWidget {
       if (diff != null) ...[
         if (diff.movesChanged) l10n.transferChangeMoves(moves(diff.movesBefore), moves(diff.movesAfter)),
         if (diff.ballChanged) l10n.transferChangeBall(ballName(context, diff.ballBefore), ballName(context, diff.ballAfter)),
-        if (diff.itemRemoved) l10n.transferChangeItemRemoved(itemName(diff.itemBefore, src.generation)),
+        if (diff.itemRemoved)
+          plan.move
+              ? l10n.transferChangeItemStays(itemName(diff.itemBefore, src.generation))
+              : l10n.transferChangeItemRemoved(itemName(diff.itemBefore, src.generation)),
         if (diff.itemChanged)
           l10n.transferChangeItem(itemName(diff.itemBefore, src.generation), itemName(diff.itemAfter, out!.generation)),
         if (diff.ribbonsKept > 0) l10n.transferChangeRibbonsKept(diff.ribbonsKept),
@@ -560,15 +565,24 @@ class _PreviewCard extends StatelessWidget {
                 Text(l10n.transferRoute(route), style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
               ]),
             ),
+            Text(bad ? (skip == TransferSkip.illegal ? l10n.transferIllegalTag : '') : l10n.transferLegalTag,
+                key: ValueKey('transfer-tag-${item.from}'),
+                style: context.text.labelMedium!.copyWith(
+                    color: bad ? context.colors.error : const Color(0xFF52C98A), fontWeight: FontWeight.w800)),
+            const SizedBox(width: 6),
             Icon(bad ? Icons.block_rounded : Icons.check_circle_rounded,
                 color: bad ? context.colors.error : const Color(0xFF52C98A)),
           ]),
           const SizedBox(height: 10),
           if (block != null)
             Text(_block(context, block), style: TextStyle(color: context.colors.error))
-          else if (skip != null)
-            Text(_skip(context, skip), style: TextStyle(color: context.colors.error))
-          else ...[
+          else if (skip != null) ...[
+            Text(_skip(context, skip), style: TextStyle(color: context.colors.error)),
+            if (skip == TransferSkip.illegal) ...[
+              const SizedBox(height: 8),
+              LegalityPanel(issues: item.issues),
+            ],
+          ] else ...[
             Text(
               l10n.transferGoesTo(item.target!.isParty
                   ? l10n.slotParty(item.target!.slot + 1)

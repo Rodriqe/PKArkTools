@@ -7,6 +7,7 @@ import '../../editing/draft.dart';
 import '../../theme/app_theme.dart';
 import '../common/adaptive.dart';
 import '../common/format.dart';
+import 'badges_section.dart';
 
 /// Edición del entrenador: nombre, IDs, dinero, tiempo jugado y género.
 class TrainerPanel extends ConsumerStatefulWidget {
@@ -158,6 +159,14 @@ class _TrainerPanelState extends ConsumerState<TrainerPanel> {
                 }
               : null,
         ),
+        if (widget.editor.badges != null) ...[
+          const SizedBox(height: 32),
+          BadgesSection(snapshotId: widget.snapshotId, editor: widget.editor),
+        ],
+        if (widget.editor.pokedex != null) ...[
+          const SizedBox(height: 28),
+          DexMarksCard(snapshotId: widget.snapshotId, editor: widget.editor),
+        ],
       ]),
     );
   }

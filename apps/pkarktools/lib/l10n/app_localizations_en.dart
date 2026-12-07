@@ -6264,4 +6264,375 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pwHgssOnly =>
       'It only works with Pokémon HeartGold and SoulSilver saves.';
+
+  @override
+  String selCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n selected',
+      one: '1 selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selClear => 'Clear selection';
+
+  @override
+  String get selAddHint => 'Tap or drag to add more';
+
+  @override
+  String get selMoveToBox => 'Move to box';
+
+  @override
+  String get selDuplicate => 'Duplicate';
+
+  @override
+  String get selSendToSave => 'To another save';
+
+  @override
+  String get selShowdown => 'Export Showdown';
+
+  @override
+  String get selSort => 'Sort';
+
+  @override
+  String get selRelease => 'Release';
+
+  @override
+  String selEvolve(int n) {
+    return 'Evolve the ones that can ($n)';
+  }
+
+  @override
+  String get selMoveTitle => 'Move to box…';
+
+  @override
+  String selBoxFree(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n free',
+      one: '1 free',
+      zero: '0 free',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String selMoved(String box, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Pokémon moved to $box',
+      one: '1 Pokémon moved to $box',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String selDuplicated(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Pokémon duplicated',
+      one: '1 Pokémon duplicated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String selReleaseTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Release $n Pokémon?',
+      one: 'Release 1 Pokémon?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selReleaseBody =>
+      'They are removed from the save. You can undo it until you save your changes; the original file is never touched.';
+
+  @override
+  String selReleased(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Pokémon released',
+      one: '1 Pokémon released',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selSortTitle => 'Sort the selected ones by…';
+
+  @override
+  String get selSortBoxOnly => 'Only Pokémon in the boxes can be sorted.';
+
+  @override
+  String selSorted(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Pokémon sorted',
+      one: '1 Pokémon sorted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selNoneEvolve => 'None of the selected Pokémon can trade-evolve.';
+
+  @override
+  String selEvolved(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Pokémon evolved',
+      one: '1 Pokémon evolved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selHintStart =>
+      'Press and hold to pick several (on desktop, Shift/Cmd + click)';
+
+  @override
+  String get editBadges => 'Badges updated';
+
+  @override
+  String editRelease(int n) {
+    return 'Released: $n Pokémon';
+  }
+
+  @override
+  String editMoveToBox(String box, int n) {
+    return 'Moved to $box: $n Pokémon';
+  }
+
+  @override
+  String editDuplicate(int n) {
+    return 'Duplicated: $n Pokémon';
+  }
+
+  @override
+  String editSortSelection(int n) {
+    return 'Sorted: $n Pokémon';
+  }
+
+  @override
+  String editEvolve(int n) {
+    return 'Trade evolution: $n Pokémon';
+  }
+
+  @override
+  String get transferSkipIllegal =>
+      'The result does not pass the legality checker: it is not transferred.';
+
+  @override
+  String get transferSkipBagFull =>
+      'Its held item has to go back to the origin bag and there is no room.';
+
+  @override
+  String get transferLegalTag => 'Legal';
+
+  @override
+  String get transferIllegalTag => 'Illegal';
+
+  @override
+  String transferChangeItemStays(String item) {
+    return 'The $item stays in the origin bag';
+  }
+
+  @override
+  String get bagShortcuts => 'Shortcuts';
+
+  @override
+  String get bagFill => 'Fill this pouch';
+
+  @override
+  String get bagKitHealing => 'Healing kit';
+
+  @override
+  String get bagKitBalls => 'Poké Balls';
+
+  @override
+  String get bagKitTms => 'All TMs';
+
+  @override
+  String get bagShortcutsNote =>
+      'Only offers items that exist in this game and respects each pouch\'s limits. Key items are never touched. Changes are applied with “Apply”.';
+
+  @override
+  String get bagNothingToFill =>
+      'Nothing to raise: already at the maximum or the item is missing.';
+
+  @override
+  String bagFilled(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items raised to the maximum',
+      one: '1 item raised to the maximum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bagKitDone(int added, int raised) {
+    return '$added added, $raised raised.';
+  }
+
+  @override
+  String bagKitNoRoom(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n do not fit in the pouch.',
+      one: '1 does not fit in the pouch.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get regionKanto => 'Kanto';
+
+  @override
+  String get regionJohto => 'Johto';
+
+  @override
+  String get regionHoenn => 'Hoenn';
+
+  @override
+  String get regionSinnoh => 'Sinnoh';
+
+  @override
+  String get regionUnova => 'Unova';
+
+  @override
+  String get regionKalos => 'Kalos';
+
+  @override
+  String badgesRegion(int n, String region, int total) {
+    return '$region badges · $n/$total';
+  }
+
+  @override
+  String get badgesShow => 'Show';
+
+  @override
+  String get badgesHide => 'Hide';
+
+  @override
+  String get badgesAll => 'All';
+
+  @override
+  String get badgesNone => 'None';
+
+  @override
+  String get badgesNote =>
+      'Tap a badge to set or clear it. Only the badge flags change: the rest of the story (events, defeated leaders) is untouched.';
+
+  @override
+  String get dexOfSave => 'This save\'s Pokédex';
+
+  @override
+  String get dexMarkSeen => 'Mark all as seen';
+
+  @override
+  String get dexMarkCaught => 'Mark all as caught';
+
+  @override
+  String get dexMarkSeenTitle => 'Mark everything as seen?';
+
+  @override
+  String get dexMarkCaughtTitle => 'Mark everything as caught?';
+
+  @override
+  String dexMarkSeenBody(int n) {
+    return 'All $n species in this game become seen (with their genders and forms where the game stores them). What is caught and shiny marks do not change.';
+  }
+
+  @override
+  String dexMarkCaughtBody(int n) {
+    return 'All $n species in this game become caught and seen (with their genders and forms where the game stores them). It adds no Pokémon and marks no shinies.';
+  }
+
+  @override
+  String get dexMarkNote =>
+      'Only the Pokédex marks change; it does not add Pokémon.';
+
+  @override
+  String get tradeEvoTitle => 'Trade evolution';
+
+  @override
+  String get tradeEvoMenu => 'Trade evolution…';
+
+  @override
+  String tradeEvoHolds(String item) {
+    return 'Holds $item';
+  }
+
+  @override
+  String get tradeEvoNoItem => 'No held item';
+
+  @override
+  String get tradeEvoNoItemShort => 'no item';
+
+  @override
+  String get tradeEvoInParty => 'Party';
+
+  @override
+  String get tradeEvoPlain => 'When traded';
+
+  @override
+  String tradeEvoWithItem(String item) {
+    return 'When traded holding $item';
+  }
+
+  @override
+  String tradeEvoConsumes(String item) {
+    return 'The held item ($item) is consumed, as in the game. Level, moves and original trainer do not change.';
+  }
+
+  @override
+  String get tradeEvoKeeps =>
+      'Level, moves and original trainer do not change.';
+
+  @override
+  String tradeEvoNeedsItem(String item, String species) {
+    return 'To evolve into $species it has to hold $item.';
+  }
+
+  @override
+  String get tradeEvoCannot => 'This Pokémon cannot trade-evolve in this game.';
+
+  @override
+  String get tradeEvoOthers => 'Others that can evolve';
+
+  @override
+  String get tradeEvoAction => 'Evolve';
+
+  @override
+  String tradeEvoButton(String species) {
+    return 'Evolve into $species';
+  }
+
+  @override
+  String tradeEvoDone(String species) {
+    return 'Evolved into $species.';
+  }
+
+  @override
+  String get tradeEvoNone => 'No Pokémon can trade-evolve right now.';
+
+  @override
+  String get tradeEvoFoot =>
+      'The button only appears when the Pokémon meets what the game asks (held item, and the game having the species). It goes through the checker before saving and becomes a new copy in the Ark. Karrablast and Shelmet evolve by trading with each other and are not offered.';
 }

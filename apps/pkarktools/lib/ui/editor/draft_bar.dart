@@ -29,6 +29,12 @@ String describeEdits(BuildContext context, List<SaveEditOp> edits, SaveEditor ed
       ReceiveGiftCardEdit(:final title) => l10n.editGiftCard(title),
       FillBoxesEdit(:final label, :final pokemon) => label ?? l10n.livingDexNote(l10n.livingDexKindNormal, pokemon.length),
       RearrangeSlotsEdit(:final layout) => l10n.toolsBoxesSortedNote(layout.length),
+      SetBadgesEdit() => l10n.editBadges,
+      ReleaseSlotsEdit(:final refs) => l10n.editRelease(refs.length),
+      MoveSlotsToBoxEdit(:final refs, :final box) => l10n.editMoveToBox(editor.boxName(box), refs.length),
+      DuplicateSlotsEdit(:final refs) => l10n.editDuplicate(refs.length),
+      SortSlotsEdit(:final refs) => l10n.editSortSelection(refs.length),
+      EvolveSlotsEdit(:final refs) => l10n.editEvolve(refs.length),
     });
   }
   final unique = <String>[];

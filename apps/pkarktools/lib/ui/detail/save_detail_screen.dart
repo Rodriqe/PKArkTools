@@ -22,6 +22,7 @@ import '../editor/trainer_panel.dart';
 import '../livingdex/living_dex_flow.dart';
 import '../tools/save_tools_bar.dart';
 import 'pokemon_views.dart';
+import 'selection_bar.dart';
 import 'compare_screen.dart';
 import 'damage_notice.dart';
 import 'snapshot_history.dart';
@@ -40,6 +41,15 @@ class SaveDetailScreen extends ConsumerStatefulWidget {
 
 class _SaveDetailScreenState extends ConsumerState<SaveDetailScreen> {
   int? _selectedSnapshot;
+
+  /// Selección múltiple de Pokémon (2.5); se vacía al cambiar de copia.
+  final _selection = SlotSelection();
+
+  @override
+  void dispose() {
+    _selection.dispose();
+    super.dispose();
+  }
 
   /// Fija la versión a mano. Si el save ya la guarda, solo se informa.
   Future<void> _pickVersion(BuildContext context, GameVersion game, SaveSlot slot, Snapshot? current) async {
@@ -92,6 +102,7 @@ class _SaveDetailScreenState extends ConsumerState<SaveDetailScreen> {
           )),
       onSelect: (id) async {
         if (current != null && id != current.id && !await _confirmLeave(context, current.id)) return;
+        _selection.clear();
         setState(() => _selectedSnapshot = id);
       },
     );
@@ -105,7 +116,11 @@ class _SaveDetailScreenState extends ConsumerState<SaveDetailScreen> {
             slot: slot,
             isLatest: current.id == snaps.first.id,
             focus: current.id == snaps.first.id ? widget.focus : null,
-            onSaved: (id) => setState(() => _selectedSnapshot = id),
+            selection: _selection,
+            onSaved: (id) {
+              _selection.clear();
+              setState(() => _selectedSnapshot = id);
+            },
           );
 
     final dirty = current != null && ref.watch(draftProvider(current.id).select((d) => d.dirty));
@@ -117,6 +132,15 @@ class _SaveDetailScreenState extends ConsumerState<SaveDetailScreen> {
         if (await _confirmLeave(context, current.id) && context.mounted) context.go('/arca');
       },
       child: Scaffold(
+      bottomNavigationBar: current == null
+          ? null
+          : SelectionDock(
+              selection: _selection,
+              snapshotId: current.id,
+              game: game,
+              slotId: slot.id,
+              isLatest: current.id == snaps.first.id,
+            ),
       body: SafeArea(
         bottom: false,
         child: CustomScrollView(
@@ -243,9 +267,11 @@ class _SnapshotContent extends ConsumerStatefulWidget {
     required this.slot,
     required this.isLatest,
     required this.onSaved,
+    required this.selection,
     this.focus,
   });
   final SlotFocus? focus;
+  final SlotSelection selection;
   final Snapshot snapshot;
   final GameVersion game;
   final SaveSlot slot;
@@ -289,7 +315,9 @@ class _SnapshotContentState extends ConsumerState<_SnapshotContent> {
       if (hasEvents) _Section.events,
     };
     final section = available.contains(_section) ? _section : _Section.pokemon;
-    final actions = StorageActions(context, ref, snapshot.id, game, slotId: widget.slot.id, isLatest: widget.isLatest);
+    widget.selection.prune(editor);
+    final actions = StorageActions(context, ref, snapshot.id, game,
+        slotId: widget.slot.id, isLatest: widget.isLatest, selection: widget.selection);
     final note = snapshot.note;
 
     return Column(

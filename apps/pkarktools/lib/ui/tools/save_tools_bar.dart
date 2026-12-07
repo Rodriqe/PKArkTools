@@ -7,6 +7,7 @@ import '../../editing/draft.dart';
 import '../common/format.dart';
 import 'box_sort_ui.dart';
 import 'showdown_ui.dart';
+import 'trade_evolution_screen.dart';
 
 /// Herramientas de la sección Pokémon de una partida: Showdown (importar y
 /// exportar), ordenar cajas y formato oficial.
@@ -84,6 +85,13 @@ class SaveToolsBar extends ConsumerWidget {
             onPressed: () => showShowdownExport(context, editor.party, editor.game),
             icon: const Icon(Icons.ios_share_rounded),
             label: Text(context.l10n.toolsTeamToShowdown),
+          ),
+        if (writable && TradeEvolution.inSave(editor).isNotEmpty)
+          OutlinedButton.icon(
+            key: const ValueKey('tool-trade-evolution'),
+            onPressed: () => TradeEvolutionScreen.open(context, snapshotId: snapshotId, game: editor.game),
+            icon: const Icon(Icons.auto_awesome_rounded),
+            label: Text(context.l10n.tradeEvoTitle),
           ),
         if (writable && hasBoxes)
           OutlinedButton.icon(

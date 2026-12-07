@@ -1,4 +1,5 @@
 import 'package:pkcore/pkcore.dart';
+import 'package:pkcore/src/transfer/transfer_fields.dart';
 import 'package:pkcore/testing.dart';
 import 'package:test/test.dart';
 
@@ -77,8 +78,11 @@ void main() {
           // El original sigue siendo el original.
           expect(SaveEditor.open(fx.build([mon], const {})).get(const SlotRef.party(0))!.species, from);
         }
-        if (g == GameVersion.legendsArceus || g == GameVersion.legendsZA) expect(offered, 0);
-        else expect(offered, greaterThan(0), reason: 'cada juego principal ofrece alguna');
+        if (g == GameVersion.legendsArceus || g == GameVersion.legendsZA) {
+          expect(offered, 0);
+        } else {
+          expect(offered, greaterThan(0), reason: 'cada juego principal ofrece alguna');
+        }
       });
     }
 

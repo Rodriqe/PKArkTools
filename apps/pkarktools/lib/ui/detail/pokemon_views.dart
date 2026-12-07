@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show HapticFeedback, HardwareKeyboard;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
@@ -17,6 +18,9 @@ import '../common/shadow_mark.dart';
 import '../editor/shadow_panel.dart';
 import '../events/event_explorer.dart';
 import '../transfer/transfer_screen.dart';
+import '../tools/box_sort_ui.dart';
+import '../tools/showdown_ui.dart';
+import '../tools/trade_evolution_screen.dart';
 
 /// Lo que viaja al arrastrar un Pokémon.
 class SlotDrag {
@@ -25,12 +29,91 @@ class SlotDrag {
   final Pkm pk;
 }
 
+/// Color de la marca de selección (el dorado de la maqueta de la 2.5).
+const Color kSelectionGold = Color(0xFFF3C24F);
+
+/// Selección múltiple de huecos (equipo y cajas). Se activa con una pulsación
+/// larga (o Mayús/Cmd/Ctrl + clic en escritorio); estando activa, tocar o
+/// arrastrar añade o quita huecos. Vacía = no hay selección.
+class SlotSelection extends ChangeNotifier {
+  final Set<SlotRef> _refs = {};
+
+  Set<SlotRef> get refs => Set.unmodifiable(_refs);
+  int get count => _refs.length;
+  bool get active => _refs.isNotEmpty;
+  bool contains(SlotRef r) => _refs.contains(r);
+
+  void start(SlotRef r) {
+    _refs
+      ..clear()
+      ..add(r);
+    notifyListeners();
+  }
+
+  void toggle(SlotRef r) {
+    if (!_refs.remove(r)) _refs.add(r);
+    notifyListeners();
+  }
+
+  void add(SlotRef r) {
+    if (_refs.add(r)) notifyListeners();
+  }
+
+  void addAll(Iterable<SlotRef> rs) {
+    final n = _refs.length;
+    _refs.addAll(rs);
+    if (_refs.length != n) notifyListeners();
+  }
+
+  void clear() {
+    if (_refs.isEmpty) return;
+    _refs.clear();
+    notifyListeners();
+  }
+
+  /// Quita de la selección los huecos que ya no tienen Pokémon (tras una edición).
+  void prune(SaveEditor editor) {
+    final gone = [for (final r in _refs) if (editor.get(r) == null) r];
+    if (gone.isEmpty) return;
+    _refs.removeAll(gone);
+    // Se avisa tras el frame: prune se llama desde build.
+    WidgetsBinding.instance.addPostFrameCallback((_) => notifyListeners());
+  }
+
+  /// Selecciones en orden estable: equipo primero y luego cajas.
+  List<SlotRef> get ordered => [..._refs]..sort((a, b) {
+      if (a.isParty != b.isParty) return a.isParty ? -1 : 1;
+      return a.box != b.box ? a.box.compareTo(b.box) : a.slot.compareTo(b.slot);
+    });
+}
+
+/// Mayús, Cmd o Ctrl pulsados (clic para elegir varios en escritorio).
+bool get _selectModifier =>
+    HardwareKeyboard.instance.isShiftPressed ||
+    HardwareKeyboard.instance.isMetaPressed ||
+    HardwareKeyboard.instance.isControlPressed;
+
+/// Marca de «elegido»: círculo dorado con ✓ en la esquina superior derecha.
+class SelectionCheck extends StatelessWidget {
+  const SelectionCheck({super.key, this.size = 15});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(color: kSelectionGold, shape: BoxShape.circle),
+        child: Icon(Icons.check_rounded, size: size * 0.8, color: const Color(0xFF1B1F31)),
+      );
+}
+
 bool get _touchFirst =>
     defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS;
 
 /// Acciones sobre los huecos del borrador (abrir editor, mover, importar…).
 class StorageActions {
-  StorageActions(this.context, this.ref, this.snapshotId, this.game, {this.slotId, this.isLatest = false});
+  StorageActions(this.context, this.ref, this.snapshotId, this.game, {this.slotId, this.isLatest = false, this.selection});
   final BuildContext context;
   final WidgetRef ref;
   final int snapshotId;
@@ -41,6 +124,32 @@ class StorageActions {
 
   /// El snapshot es la copia más reciente (solo se transfiere desde ella).
   final bool isLatest;
+
+  /// Selección múltiple de la vista (null = sin selección, p. ej. en tests antiguos).
+  final SlotSelection? selection;
+
+  /// Toque en un hueco con Pokémon: con selección activa (o Mayús/Cmd/Ctrl) la
+  /// alterna; si no, abre el editor.
+  void tapSlot(SlotRef slot, Pkm pk) {
+    final sel = selection;
+    if (sel != null && (sel.active || _selectModifier)) {
+      sel.toggle(slot);
+      return;
+    }
+    edit(slot, pk);
+  }
+
+  /// Pulsación larga: empieza la selección con este hueco (o lo alterna si ya hay).
+  void longPressSlot(SlotRef slot) {
+    final sel = selection;
+    if (sel == null) return;
+    if (sel.active) {
+      sel.toggle(slot);
+    } else {
+      sel.start(slot);
+    }
+    HapticFeedback.selectionClick();
+  }
 
   /// Abre la transferencia a otra partida con [refs] elegidos.
   Future<void> transfer([List<SlotRef> refs = const []]) async {
@@ -59,12 +168,145 @@ class StorageActions {
       ? context.l10n.slotParty(r.slot + 1)
       : context.l10n.slotBox(_editor.boxName(r.box), r.slot + 1);
 
-  void _apply(SaveEditOp op) {
+  bool _apply(SaveEditOp op) {
     try {
       _draft.apply(op);
+      return true;
     } on SaveEditException catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      return false;
     }
+  }
+
+  // ------------------------------------------------------------ acciones sobre la selección (2.5)
+
+  List<SlotRef> get _picked => selection?.ordered ?? const [];
+
+  void _done(String message) {
+    selection?.clear();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  /// «Mover a caja»: elige la caja de destino y mueve toda la selección.
+  Future<void> moveSelectionToBox() async {
+    final refs = _picked;
+    if (refs.isEmpty) return;
+    final e = _editor;
+    final l10n = context.l10n;
+    final box = await showAdaptiveSheet<int>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * 0.7),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 8), child: Text(l10n.selMoveTitle, style: ctx.text.titleMedium)),
+            Flexible(
+              child: ListView(shrinkWrap: true, children: [
+                for (var b = 0; b < e.boxCount; b++)
+                  Builder(builder: (ctx) {
+                    var free = 0;
+                    for (var sl = 0; sl < e.boxSlotCount; sl++) {
+                      if (e.readBoxSlot(b, sl) == null && !e.isSlotLocked(SlotRef.box(b, sl))) free++;
+                    }
+                    return ListTile(
+                      key: ValueKey('move-box-$b'),
+                      title: Text(e.boxName(b)),
+                      trailing: Text(l10n.selBoxFree(free), style: ctx.text.labelLarge!.copyWith(color: ctx.tokens.muted)),
+                      enabled: free > 0,
+                      onTap: () => Navigator.pop(ctx, b),
+                    );
+                  }),
+              ]),
+            ),
+            const SizedBox(height: 8),
+          ]),
+        ),
+      ),
+    );
+    if (box == null || !context.mounted) return;
+    if (_apply(MoveSlotsToBoxEdit(refs, box))) _done(l10n.selMoved(_editor.boxName(box), refs.length));
+  }
+
+  /// «Duplicar»: una copia de cada Pokémon en el primer hueco libre de las cajas.
+  void duplicateSelection() {
+    final refs = _picked;
+    if (refs.isEmpty) return;
+    if (_apply(DuplicateSlotsEdit(refs))) _done(context.l10n.selDuplicated(refs.length));
+  }
+
+  /// «Liberar»: pide confirmar; se puede deshacer hasta guardar.
+  Future<void> releaseSelection() async {
+    final refs = _picked;
+    if (refs.isEmpty) return;
+    final l10n = context.l10n;
+    final ok = await confirmAdaptive(
+      context,
+      title: l10n.selReleaseTitle(refs.length),
+      body: l10n.selReleaseBody,
+      confirm: l10n.selRelease,
+      cancel: l10n.cancel,
+      icon: Icons.delete_outline_rounded,
+      destructive: true,
+    );
+    if (!ok || !context.mounted) return;
+    if (_apply(ReleaseSlotsEdit(refs))) _done(l10n.selReleased(refs.length));
+  }
+
+  /// «Ordenar»: reparte los Pokémon elegidos de las cajas entre sus huecos según el criterio.
+  Future<void> sortSelection() async {
+    final refs = _picked;
+    final l10n = context.l10n;
+    if (refs.every((r) => r.isParty)) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.selSortBoxOnly)));
+      return;
+    }
+    final mode = await showAdaptiveSheet<BoxSortMode>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 8), child: Text(l10n.selSortTitle, style: ctx.text.titleMedium)),
+          for (final m in const [BoxSortMode.dex, BoxSortMode.type, BoxSortMode.generation, BoxSortMode.level, BoxSortMode.shinyFirst])
+            ListTile(key: ValueKey('sort-${m.name}'), title: Text(boxSortModeLabel(ctx, m)), onTap: () => Navigator.pop(ctx, m)),
+          const SizedBox(height: 8),
+        ]),
+      ),
+    );
+    if (mode == null || !context.mounted) return;
+    if (_apply(SortSlotsEdit(refs, BoxSorter.comparator(mode)))) _done(l10n.selSorted(refs.where((r) => !r.isParty).length));
+  }
+
+  /// «Exportar Showdown»: el texto de toda la selección.
+  Future<void> showdownSelection() {
+    final e = _editor;
+    final team = [for (final r in _picked) ?e.get(r)];
+    return showShowdownExport(context, team, game);
+  }
+
+  /// «A otra partida»: abre la transferencia con la selección ya elegida.
+  Future<void> sendSelection() async {
+    final refs = _picked;
+    if (refs.isEmpty) return;
+    await transfer(refs);
+    if (context.mounted) selection?.clear();
+  }
+
+  /// Pokémon de la selección que pueden evolucionar por intercambio.
+  List<SlotRef> evolvableInSelection() {
+    final e = _editor;
+    return [
+      for (final r in _picked)
+        if (e.get(r) case final pk? when TradeEvolution.options(pk, game).isNotEmpty) r,
+    ];
+  }
+
+  /// «Evolucionar los que puedan».
+  void evolveSelection() {
+    final refs = evolvableInSelection();
+    if (refs.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.selNoneEvolve)));
+      return;
+    }
+    if (_apply(EvolveSlotsEdit(refs))) _done(context.l10n.selEvolved(refs.length));
   }
 
   Future<void> exportPokemon(Pkm pk) async {
@@ -102,6 +344,7 @@ class StorageActions {
       slotLabel: slotLabel(slot),
       canDelete: !_editor.isSlotLocked(slot),
       canTransfer: slotId != null && isLatest,
+      canEvolve: !_editor.readOnly,
       onExport: exportPokemon,
     );
     if (!context.mounted || res == null) return;
@@ -110,6 +353,13 @@ class StorageActions {
         _apply(SetSlotEdit(slot, pk));
       case EditorTransfer():
         await transfer([slot]);
+      case EditorEvolve(:final pk):
+        // Los cambios sin aplicar del editor pasan al borrador antes de abrir la evolución.
+        if (!_samePkm(pk, _editor.get(slot))) {
+          if (!_apply(SetSlotEdit(slot, pk))) return;
+        }
+        if (!context.mounted) return;
+        await TradeEvolutionScreen.open(context, snapshotId: snapshotId, game: game, focus: slot);
       case EditorDelete():
         _apply(ClearSlotEdit(slot, species: pk.species));
       case EditorClone(:final pk):
@@ -121,6 +371,14 @@ class StorageActions {
         _apply(SetSlotEdit(target, pk, label: 'Clonado'));
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.clonedTo(slotLabel(target)))));
     }
+  }
+
+  static bool _samePkm(Pkm a, Pkm? b) {
+    if (b == null || a.data.length != b.data.length) return false;
+    for (var i = 0; i < a.data.length; i++) {
+      if (a.data[i] != b.data[i]) return false;
+    }
+    return true;
   }
 
   Future<void> emptySlot(SlotRef slot) async {
@@ -314,6 +572,10 @@ class StorageActions {
 }
 
 /// Envuelve un hueco con arrastrar (si tiene Pokémon) y soltar.
+///
+/// Con la selección múltiple de la 2.5, en táctil la pulsación larga empieza la
+/// selección (ya no arrastra: mover varios es «Mover a caja»); en escritorio se
+/// sigue arrastrando, salvo mientras hay una selección activa.
 class _SlotDnD extends StatelessWidget {
   const _SlotDnD({required this.slot, required this.pk, required this.actions, required this.locked, required this.builder});
   final SlotRef slot;
@@ -324,13 +586,15 @@ class _SlotDnD extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sel = actions.selection;
+    final selecting = sel != null && sel.active;
     final target = DragTarget<SlotDrag>(
-      onWillAcceptWithDetails: (d) => d.data.ref != slot && !locked,
+      onWillAcceptWithDetails: (d) => !selecting && d.data.ref != slot && !locked,
       onAcceptWithDetails: (d) => actions.move(d.data.ref, slot),
       builder: (context, candidates, _) => builder(context, candidates.isNotEmpty),
     );
     final pk = this.pk;
-    if (pk == null || locked) return target;
+    if (pk == null || locked || selecting) return target;
     final feedback = Material(
       color: Colors.transparent,
       child: Transform.scale(
@@ -340,9 +604,13 @@ class _SlotDnD extends StatelessWidget {
     );
     final data = SlotDrag(slot, pk);
     final dim = Opacity(opacity: 0.25, child: builder(context, false));
-    return _touchFirst
-        ? LongPressDraggable<SlotDrag>(data: data, feedback: feedback, childWhenDragging: dim, child: target)
-        : Draggable<SlotDrag>(data: data, feedback: feedback, childWhenDragging: dim, child: target);
+    if (_touchFirst) {
+      // Sin selección disponible se conserva el arrastre con pulsación larga.
+      return sel == null
+          ? LongPressDraggable<SlotDrag>(data: data, feedback: feedback, childWhenDragging: dim, child: target)
+          : target;
+    }
+    return Draggable<SlotDrag>(data: data, feedback: feedback, childWhenDragging: dim, child: target);
   }
 }
 
@@ -407,12 +675,14 @@ class _PartyGridState extends State<PartyGrid> {
                     actions: actions,
                     locked: false,
                     builder: (context, hover) => _PartyTile(
+                      selected: actions.selection?.contains(SlotRef.party(i)) ?? false,
+                      onLongPress: actions.selection == null ? null : () => actions.longPressSlot(SlotRef.party(i)),
                       p: party[i],
                       shadow: ShadowMark.applies(party[i], actions.game),
                       event: party[i].isEgg ? null : EventMark.nameOf(party[i]),
                       hover: hover || widget.focusSlot == i,
                       warnings: _warnings(party[i], actions.game),
-                      onTap: () => actions.edit(SlotRef.party(i), party[i]),
+                      onTap: () => actions.tapSlot(SlotRef.party(i), party[i]),
                     ),
                   ),
                 ),
@@ -439,7 +709,9 @@ class _PartyTile extends StatelessWidget {
   /// Lo que sobresalen las insignias de la tesela.
   static final _out = SlotMarkBadges.outsetOf(_avatar);
 
-  const _PartyTile({required this.p, required this.hover, required this.warnings, required this.onTap, this.shadow = false, this.event});
+  const _PartyTile({required this.p, required this.hover, required this.warnings, required this.onTap, this.shadow = false, this.event, this.selected = false, this.onLongPress});
+  final bool selected;
+  final VoidCallback? onLongPress;
   final Pkm p;
 
   /// Carta de evento reconocida (halo dorado e insignia de regalo).
@@ -457,15 +729,17 @@ class _PartyTile extends StatelessWidget {
     final l10n = context.l10n;
     final name = p.isEgg ? l10n.egg : pokemonName(context, p.species, p.form, p.dataGame);
     final nick = p.isNicknamed && !p.isEgg ? p.nickname : null;
-    return Material(
-      color: hover ? context.colors.primary.withValues(alpha: 0.12) : tokens.raised,
+    final tile = Material(
+      color: hover ? context.colors.primary.withValues(alpha: 0.12) : (selected ? kSelectionGold.withValues(alpha: 0.10) : tokens.raised),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: hover ? context.colors.primary : tokens.hairline, width: hover ? 2 : 1),
+        side: BorderSide(
+            color: hover ? context.colors.primary : (selected ? kSelectionGold : tokens.hairline), width: hover || selected ? 2 : 1),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: onTap,
+        onLongPress: onLongPress,
         // La zona del avatar incluye lo que sobresalen las insignias (centradas en las
         // esquinas de la tesela, que se pueden pulsar enteras); el relleno y el hueco se
         // reducen en lo mismo, así la tesela y el texto quedan donde estaban.
@@ -501,6 +775,8 @@ class _PartyTile extends StatelessWidget {
         ),
       ),
     );
+    if (!selected) return tile;
+    return Stack(clipBehavior: Clip.none, children: [tile, const Positioned(top: -4, right: -4, child: SelectionCheck())]);
   }
 }
 
@@ -563,6 +839,25 @@ class BoxBrowser extends StatefulWidget {
 class _BoxBrowserState extends State<BoxBrowser> {
   late int _index = widget.focus != null && widget.focus!.box >= 0 ? widget.focus!.box : 0;
   bool _forward = true;
+  final _gridKey = GlobalKey();
+
+  /// Arrastrar con la selección activa añade los huecos que se atraviesan.
+  void _paint(Offset global, int box, int cols, int count) {
+    final sel = widget.actions.selection;
+    final rb = _gridKey.currentContext?.findRenderObject() as RenderBox?;
+    if (sel == null || rb == null || !rb.hasSize) return;
+    const pad = 14.0, gap = 8.0;
+    final local = rb.globalToLocal(global) - const Offset(pad, pad);
+    final w = rb.size.width - pad * 2;
+    if (local.dx < 0 || local.dy < 0 || local.dx >= w) return;
+    final cell = (w - gap * (cols - 1)) / cols;
+    final col = (local.dx / (cell + gap)).floor(), row = (local.dy / (cell + gap)).floor();
+    if (col >= cols) return;
+    final i = row * cols + col;
+    if (i < 0 || i >= count) return;
+    final ref = SlotRef.box(box, i);
+    if (widget.editor.get(ref) != null) sel.add(ref);
+  }
 
   @override
   void initState() {
@@ -580,7 +875,15 @@ class _BoxBrowserState extends State<BoxBrowser> {
 
   @override
   Widget build(BuildContext context) {
+    final sel = widget.actions.selection;
+    if (sel == null) return _build(context);
+    // La selección cambia sin que cambie el editor: se reconstruye con ella.
+    return ListenableBuilder(listenable: sel, builder: (context, _) => _build(context));
+  }
+
+  Widget _build(BuildContext context) {
     final e = widget.editor;
+    final selecting = widget.actions.selection?.active ?? false;
     if (e.boxCount == 0) return Text(context.l10n.boxEmpty);
     if (_index >= e.boxCount) _index = 0;
     final tokens = context.tokens;
@@ -634,12 +937,17 @@ class _BoxBrowserState extends State<BoxBrowser> {
         constraints: const BoxConstraints(maxWidth: 640),
         child: GestureDetector(
           // Deslizar en horizontal cambia de caja (táctil; en escritorio se arrastra).
-          onHorizontalDragEnd: _touchFirst
+          onHorizontalDragEnd: _touchFirst && !selecting
               ? (d) {
                   final v = d.primaryVelocity ?? 0;
                   if (v.abs() >= 250) _go(v < 0 ? box + 1 : box - 1);
                 }
               : null,
+          child: GestureDetector(
+          key: _gridKey,
+          behavior: HitTestBehavior.deferToChild,
+          onPanStart: selecting ? (d) => _paint(d.globalPosition, box, cols, slots.length) : null,
+          onPanUpdate: selecting ? (d) => _paint(d.globalPosition, box, cols, slots.length) : null,
           child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(color: tokens.sunken, borderRadius: BorderRadius.circular(22)),
@@ -679,12 +987,18 @@ class _BoxBrowserState extends State<BoxBrowser> {
                   hover: hover || (widget.focus?.box == box && widget.focus?.slot == i && pk != null),
                   locked: locked,
                   warnings: pk == null ? 0 : _warnings(pk, widget.actions.game),
-                  onTap: () => pk == null ? widget.actions.emptySlot(ref) : widget.actions.edit(ref, pk),
+                  selected: widget.actions.selection?.contains(ref) ?? false,
+                  onLongPress: pk == null || widget.actions.selection == null ? null : () => widget.actions.longPressSlot(ref),
+                  onTap: () {
+                    if (pk != null) return widget.actions.tapSlot(ref, pk);
+                    if (!selecting) widget.actions.emptySlot(ref);
+                  },
                 ),
               );
             },
           ),
           ),
+        ),
         ),
         ),
       ),
@@ -699,7 +1013,11 @@ class _BoxBrowserState extends State<BoxBrowser> {
 
 /// Hueco de caja (público para las pruebas de geometría).
 class BoxSlot extends StatelessWidget {
-  const BoxSlot({super.key, required this.p, required this.hover, required this.locked, required this.warnings, required this.onTap, this.shadow = false, this.event});
+  const BoxSlot({super.key, required this.p, required this.hover, required this.locked, required this.warnings, required this.onTap, this.shadow = false, this.event, this.selected = false, this.onLongPress});
+
+  /// Elegido en la selección múltiple: aro dorado y ✓ (lo único que se añade al hueco).
+  final bool selected;
+  final VoidCallback? onLongPress;
   final Pkm? p;
 
   /// Carta de evento reconocida (halo dorado e insignia de regalo).
@@ -736,12 +1054,14 @@ class BoxSlot extends StatelessWidget {
           '${shadow ? '\n${context.l10n.shadowMarkTooltip}' : ''}'
           '${event != null ? '\n${context.l10n.eventMarkTooltip(event!)}' : ''}',
       child: Material(
-        color: hover ? context.colors.primary.withValues(alpha: 0.14) : Colors.transparent,
+        color: hover ? context.colors.primary.withValues(alpha: 0.14) : (selected ? kSelectionGold.withValues(alpha: 0.12) : Colors.transparent),
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14), side: hover ? BorderSide(color: border, width: 2) : BorderSide.none),
+            borderRadius: BorderRadius.circular(14),
+            side: hover ? BorderSide(color: border, width: 2) : (selected ? const BorderSide(color: kSelectionGold, width: 2) : BorderSide.none)),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
+          onLongPress: onLongPress,
           child: LayoutBuilder(
             builder: (context, c) => Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: [
               SpeciesAvatar(
@@ -760,6 +1080,7 @@ class BoxSlot extends StatelessWidget {
               SlotMarkBadges(avatar: SlotMarkBadges.avatarFor(c.maxWidth), shiny: p.isShiny, shadow: shadow, event: event),
               if (warnings > 0) Positioned(left: 0, bottom: 0, child: LegalityDot(count: warnings, size: 14)),
               if (locked) Positioned(left: 0, child: Icon(Icons.lock_rounded, size: 14, color: tokens.muted)),
+              if (selected) const Positioned(top: -3, right: -3, child: SelectionCheck()),
             ]),
           ),
         ),

@@ -10177,6 +10177,498 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Solo funciona con partidas de Pokémon HeartGold y SoulSilver.'**
   String get pwHgssOnly;
+
+  /// No description provided for @selCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 seleccionado} other{{n} seleccionados}}'**
+  String selCount(int n);
+
+  /// No description provided for @selClear.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar la selección'**
+  String get selClear;
+
+  /// No description provided for @selAddHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca o arrastra para añadir más'**
+  String get selAddHint;
+
+  /// No description provided for @selMoveToBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Mover a caja'**
+  String get selMoveToBox;
+
+  /// No description provided for @selDuplicate.
+  ///
+  /// In es, this message translates to:
+  /// **'Duplicar'**
+  String get selDuplicate;
+
+  /// No description provided for @selSendToSave.
+  ///
+  /// In es, this message translates to:
+  /// **'A otra partida'**
+  String get selSendToSave;
+
+  /// No description provided for @selShowdown.
+  ///
+  /// In es, this message translates to:
+  /// **'Exportar Showdown'**
+  String get selShowdown;
+
+  /// No description provided for @selSort.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordenar'**
+  String get selSort;
+
+  /// No description provided for @selRelease.
+  ///
+  /// In es, this message translates to:
+  /// **'Liberar'**
+  String get selRelease;
+
+  /// No description provided for @selEvolve.
+  ///
+  /// In es, this message translates to:
+  /// **'Evolucionar los que puedan ({n})'**
+  String selEvolve(int n);
+
+  /// No description provided for @selMoveTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mover a la caja…'**
+  String get selMoveTitle;
+
+  /// No description provided for @selBoxFree.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =0{0 libres} =1{1 libre} other{{n} libres}}'**
+  String selBoxFree(int n);
+
+  /// No description provided for @selMoved.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 Pokémon movido a {box}} other{{n} Pokémon movidos a {box}}}'**
+  String selMoved(String box, int n);
+
+  /// No description provided for @selDuplicated.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 Pokémon duplicado} other{{n} Pokémon duplicados}}'**
+  String selDuplicated(int n);
+
+  /// No description provided for @selReleaseTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{¿Liberar 1 Pokémon?} other{¿Liberar {n} Pokémon?}}'**
+  String selReleaseTitle(int n);
+
+  /// No description provided for @selReleaseBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se quitan de la partida. Puedes deshacerlo hasta que guardes los cambios; el archivo original no se toca.'**
+  String get selReleaseBody;
+
+  /// No description provided for @selReleased.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 Pokémon liberado} other{{n} Pokémon liberados}}'**
+  String selReleased(int n);
+
+  /// No description provided for @selSortTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordenar los elegidos por…'**
+  String get selSortTitle;
+
+  /// No description provided for @selSortBoxOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se pueden ordenar los Pokémon de las cajas.'**
+  String get selSortBoxOnly;
+
+  /// No description provided for @selSorted.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 Pokémon ordenado} other{{n} Pokémon ordenados}}'**
+  String selSorted(int n);
+
+  /// No description provided for @selNoneEvolve.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguno de los elegidos puede evolucionar por intercambio.'**
+  String get selNoneEvolve;
+
+  /// No description provided for @selEvolved.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 Pokémon evolucionado} other{{n} Pokémon evolucionados}}'**
+  String selEvolved(int n);
+
+  /// No description provided for @selHintStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantén pulsado para elegir varios (en escritorio, Mayús/Cmd + clic)'**
+  String get selHintStart;
+
+  /// No description provided for @editBadges.
+  ///
+  /// In es, this message translates to:
+  /// **'Medallas actualizadas'**
+  String get editBadges;
+
+  /// No description provided for @editRelease.
+  ///
+  /// In es, this message translates to:
+  /// **'Liberados: {n} Pokémon'**
+  String editRelease(int n);
+
+  /// No description provided for @editMoveToBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Movidos a {box}: {n} Pokémon'**
+  String editMoveToBox(String box, int n);
+
+  /// No description provided for @editDuplicate.
+  ///
+  /// In es, this message translates to:
+  /// **'Duplicados: {n} Pokémon'**
+  String editDuplicate(int n);
+
+  /// No description provided for @editSortSelection.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordenados: {n} Pokémon'**
+  String editSortSelection(int n);
+
+  /// No description provided for @editEvolve.
+  ///
+  /// In es, this message translates to:
+  /// **'Evolución por intercambio: {n} Pokémon'**
+  String editEvolve(int n);
+
+  /// No description provided for @transferSkipIllegal.
+  ///
+  /// In es, this message translates to:
+  /// **'El resultado no pasa el validador de legalidad: no se transfiere.'**
+  String get transferSkipIllegal;
+
+  /// No description provided for @transferSkipBagFull.
+  ///
+  /// In es, this message translates to:
+  /// **'Su objeto tiene que volver a la mochila de origen y no cabe.'**
+  String get transferSkipBagFull;
+
+  /// No description provided for @transferLegalTag.
+  ///
+  /// In es, this message translates to:
+  /// **'Legal'**
+  String get transferLegalTag;
+
+  /// No description provided for @transferIllegalTag.
+  ///
+  /// In es, this message translates to:
+  /// **'Ilegal'**
+  String get transferIllegalTag;
+
+  /// No description provided for @transferChangeItemStays.
+  ///
+  /// In es, this message translates to:
+  /// **'El objeto {item} se queda en la mochila de origen'**
+  String transferChangeItemStays(String item);
+
+  /// No description provided for @bagShortcuts.
+  ///
+  /// In es, this message translates to:
+  /// **'Atajos'**
+  String get bagShortcuts;
+
+  /// No description provided for @bagFill.
+  ///
+  /// In es, this message translates to:
+  /// **'Rellenar este bolsillo'**
+  String get bagFill;
+
+  /// No description provided for @bagKitHealing.
+  ///
+  /// In es, this message translates to:
+  /// **'Kit de curación'**
+  String get bagKitHealing;
+
+  /// No description provided for @bagKitBalls.
+  ///
+  /// In es, this message translates to:
+  /// **'Poké Balls'**
+  String get bagKitBalls;
+
+  /// No description provided for @bagKitTms.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las MT'**
+  String get bagKitTms;
+
+  /// No description provided for @bagShortcutsNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo ofrece objetos que existen en este juego y respeta el máximo de cada bolsillo. Los objetos clave no se tocan. Los cambios se aplican con «Aplicar».'**
+  String get bagShortcutsNote;
+
+  /// No description provided for @bagNothingToFill.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay nada que subir: ya está al máximo o falta el objeto.'**
+  String get bagNothingToFill;
+
+  /// No description provided for @bagFilled.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 objeto subido al máximo} other{{n} objetos subidos al máximo}}'**
+  String bagFilled(int n);
+
+  /// No description provided for @bagKitDone.
+  ///
+  /// In es, this message translates to:
+  /// **'{added} añadidos, {raised} subidos.'**
+  String bagKitDone(int added, int raised);
+
+  /// No description provided for @bagKitNoRoom.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 no cabe en el bolsillo.} other{{n} no caben en el bolsillo.}}'**
+  String bagKitNoRoom(int n);
+
+  /// No description provided for @regionKanto.
+  ///
+  /// In es, this message translates to:
+  /// **'Kanto'**
+  String get regionKanto;
+
+  /// No description provided for @regionJohto.
+  ///
+  /// In es, this message translates to:
+  /// **'Johto'**
+  String get regionJohto;
+
+  /// No description provided for @regionHoenn.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoenn'**
+  String get regionHoenn;
+
+  /// No description provided for @regionSinnoh.
+  ///
+  /// In es, this message translates to:
+  /// **'Sinnoh'**
+  String get regionSinnoh;
+
+  /// No description provided for @regionUnova.
+  ///
+  /// In es, this message translates to:
+  /// **'Teselia'**
+  String get regionUnova;
+
+  /// No description provided for @regionKalos.
+  ///
+  /// In es, this message translates to:
+  /// **'Kalos'**
+  String get regionKalos;
+
+  /// No description provided for @badgesRegion.
+  ///
+  /// In es, this message translates to:
+  /// **'Medallas de {region} · {n}/{total}'**
+  String badgesRegion(int n, String region, int total);
+
+  /// No description provided for @badgesShow.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar'**
+  String get badgesShow;
+
+  /// No description provided for @badgesHide.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar'**
+  String get badgesHide;
+
+  /// No description provided for @badgesAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas'**
+  String get badgesAll;
+
+  /// No description provided for @badgesNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna'**
+  String get badgesNone;
+
+  /// No description provided for @badgesNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Tocar una medalla la pone o la quita. Solo cambia los flags de medalla: no cambia el resto de la historia (eventos, líderes vencidos).'**
+  String get badgesNote;
+
+  /// No description provided for @dexOfSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokédex de esta partida'**
+  String get dexOfSave;
+
+  /// No description provided for @dexMarkSeen.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar todo como visto'**
+  String get dexMarkSeen;
+
+  /// No description provided for @dexMarkCaught.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar todo como capturado'**
+  String get dexMarkCaught;
+
+  /// No description provided for @dexMarkSeenTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Marcar todo como visto?'**
+  String get dexMarkSeenTitle;
+
+  /// No description provided for @dexMarkCaughtTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Marcar todo como capturado?'**
+  String get dexMarkCaughtTitle;
+
+  /// No description provided for @dexMarkSeenBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Las {n} especies de este juego pasan a vistas (con sus géneros y formas donde el juego los guarda). Lo capturado y el variocolor no cambian.'**
+  String dexMarkSeenBody(int n);
+
+  /// No description provided for @dexMarkCaughtBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Las {n} especies de este juego pasan a capturadas y vistas (con sus géneros y formas donde el juego los guarda). No agrega Pokémon ni marca variocolor.'**
+  String dexMarkCaughtBody(int n);
+
+  /// No description provided for @dexMarkNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo cambia las marcas de la Pokédex, no agrega Pokémon.'**
+  String get dexMarkNote;
+
+  /// No description provided for @tradeEvoTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Evolución por intercambio'**
+  String get tradeEvoTitle;
+
+  /// No description provided for @tradeEvoMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Evolución por intercambio…'**
+  String get tradeEvoMenu;
+
+  /// No description provided for @tradeEvoHolds.
+  ///
+  /// In es, this message translates to:
+  /// **'Lleva {item}'**
+  String tradeEvoHolds(String item);
+
+  /// No description provided for @tradeEvoNoItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin objeto'**
+  String get tradeEvoNoItem;
+
+  /// No description provided for @tradeEvoNoItemShort.
+  ///
+  /// In es, this message translates to:
+  /// **'sin objeto'**
+  String get tradeEvoNoItemShort;
+
+  /// No description provided for @tradeEvoInParty.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo'**
+  String get tradeEvoInParty;
+
+  /// No description provided for @tradeEvoPlain.
+  ///
+  /// In es, this message translates to:
+  /// **'Al intercambiarlo'**
+  String get tradeEvoPlain;
+
+  /// No description provided for @tradeEvoWithItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Al intercambiarlo con {item}'**
+  String tradeEvoWithItem(String item);
+
+  /// No description provided for @tradeEvoConsumes.
+  ///
+  /// In es, this message translates to:
+  /// **'Se consume el objeto ({item}), como en el juego. Nivel, ataques y entrenador original no cambian.'**
+  String tradeEvoConsumes(String item);
+
+  /// No description provided for @tradeEvoKeeps.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel, ataques y entrenador original no cambian.'**
+  String get tradeEvoKeeps;
+
+  /// No description provided for @tradeEvoNeedsItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Para evolucionar a {species} tiene que llevar {item}.'**
+  String tradeEvoNeedsItem(String item, String species);
+
+  /// No description provided for @tradeEvoCannot.
+  ///
+  /// In es, this message translates to:
+  /// **'Este Pokémon no puede evolucionar por intercambio en este juego.'**
+  String get tradeEvoCannot;
+
+  /// No description provided for @tradeEvoOthers.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros que pueden evolucionar'**
+  String get tradeEvoOthers;
+
+  /// No description provided for @tradeEvoAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Evolucionar'**
+  String get tradeEvoAction;
+
+  /// No description provided for @tradeEvoButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Evolucionar a {species}'**
+  String tradeEvoButton(String species);
+
+  /// No description provided for @tradeEvoDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Evoluciona a {species}.'**
+  String tradeEvoDone(String species);
+
+  /// No description provided for @tradeEvoNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay ningún Pokémon que pueda evolucionar por intercambio ahora mismo.'**
+  String get tradeEvoNone;
+
+  /// No description provided for @tradeEvoFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'El botón aparece solo cuando el Pokémon cumple lo que pide el juego (objeto y que el juego tenga la especie). Pasa por el validador antes de guardar y queda como copia nueva en el Arca. Karrablast y Shelmet evolucionan intercambiándose entre sí y no se ofrecen.'**
+  String get tradeEvoFoot;
 }
 
 class _AppLocalizationsDelegate

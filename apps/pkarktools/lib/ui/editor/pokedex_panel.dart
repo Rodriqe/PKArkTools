@@ -58,12 +58,23 @@ class _PokedexPanelState extends ConsumerState<PokedexPanel> {
   Future<void> _bulk(PokedexBulk bulk, int max) async {
     final l10n = context.l10n;
     final clear = bulk == PokedexBulk.clearAll;
+    final mark = bulk == PokedexBulk.markAllSeen || bulk == PokedexBulk.markAllCaught;
     final ok = await confirmAdaptive(
       context,
       icon: clear ? Icons.layers_clear_rounded : Icons.auto_stories_rounded,
-      title: clear ? l10n.dexConfirmClearTitle : l10n.dexConfirmCompleteTitle,
-      body: clear ? l10n.dexConfirmClearBody : l10n.dexConfirmCompleteBody(max),
-      confirm: clear ? l10n.dexClear : (bulk == PokedexBulk.completeAllShiny ? l10n.dexCompleteShiny : l10n.dexComplete),
+      title: clear
+          ? l10n.dexConfirmClearTitle
+          : (mark ? (bulk == PokedexBulk.markAllSeen ? l10n.dexMarkSeenTitle : l10n.dexMarkCaughtTitle) : l10n.dexConfirmCompleteTitle),
+      body: clear
+          ? l10n.dexConfirmClearBody
+          : (mark
+              ? (bulk == PokedexBulk.markAllSeen ? l10n.dexMarkSeenBody(max) : l10n.dexMarkCaughtBody(max))
+              : l10n.dexConfirmCompleteBody(max)),
+      confirm: clear
+          ? l10n.dexClear
+          : (mark
+              ? (bulk == PokedexBulk.markAllSeen ? l10n.dexMarkSeen : l10n.dexMarkCaught)
+              : (bulk == PokedexBulk.completeAllShiny ? l10n.dexCompleteShiny : l10n.dexComplete)),
       cancel: l10n.cancel,
       destructive: clear,
     );
@@ -109,6 +120,18 @@ class _PokedexPanelState extends ConsumerState<PokedexPanel> {
       const SizedBox(height: 20),
       Builder(builder: (context) {
         final bulk = [
+          FilledButton.tonalIcon(
+            key: const ValueKey('dex-panel-mark-seen'),
+            onPressed: () => _bulk(PokedexBulk.markAllSeen, total),
+            icon: const Icon(Icons.visibility_outlined, size: 18),
+            label: Text(l10n.dexMarkSeen),
+          ),
+          FilledButton.tonalIcon(
+            key: const ValueKey('dex-panel-mark-caught'),
+            onPressed: () => _bulk(PokedexBulk.markAllCaught, total),
+            icon: const Icon(Icons.catching_pokemon_rounded, size: 18),
+            label: Text(l10n.dexMarkCaught),
+          ),
           FilledButton.tonalIcon(
             onPressed: () => _bulk(PokedexBulk.completeAll, total),
             icon: const Icon(Icons.auto_stories_rounded, size: 18),

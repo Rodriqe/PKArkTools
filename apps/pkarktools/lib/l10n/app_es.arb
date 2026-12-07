@@ -4766,5 +4766,294 @@
     }
   },
   "pwOpenPaseo": "PokéWalker",
-  "pwHgssOnly": "Solo funciona con partidas de Pokémon HeartGold y SoulSilver."
+  "pwHgssOnly": "Solo funciona con partidas de Pokémon HeartGold y SoulSilver.",
+  "selCount": "{n, plural, =1{1 seleccionado} other{{n} seleccionados}}",
+  "@selCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "selClear": "Cancelar la selección",
+  "selAddHint": "Toca o arrastra para añadir más",
+  "selMoveToBox": "Mover a caja",
+  "selDuplicate": "Duplicar",
+  "selSendToSave": "A otra partida",
+  "selShowdown": "Exportar Showdown",
+  "selSort": "Ordenar",
+  "selRelease": "Liberar",
+  "selEvolve": "Evolucionar los que puedan ({n})",
+  "@selEvolve": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "selMoveTitle": "Mover a la caja…",
+  "selBoxFree": "{n, plural, =0{0 libres} =1{1 libre} other{{n} libres}}",
+  "@selBoxFree": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "selMoved": "{n, plural, =1{1 Pokémon movido a {box}} other{{n} Pokémon movidos a {box}}}",
+  "@selMoved": {
+    "placeholders": {
+      "box": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "selDuplicated": "{n, plural, =1{1 Pokémon duplicado} other{{n} Pokémon duplicados}}",
+  "@selDuplicated": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "selReleaseTitle": "{n, plural, =1{¿Liberar 1 Pokémon?} other{¿Liberar {n} Pokémon?}}",
+  "@selReleaseTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "selReleaseBody": "Se quitan de la partida. Puedes deshacerlo hasta que guardes los cambios; el archivo original no se toca.",
+  "selReleased": "{n, plural, =1{1 Pokémon liberado} other{{n} Pokémon liberados}}",
+  "@selReleased": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "selSortTitle": "Ordenar los elegidos por…",
+  "selSortBoxOnly": "Solo se pueden ordenar los Pokémon de las cajas.",
+  "selSorted": "{n, plural, =1{1 Pokémon ordenado} other{{n} Pokémon ordenados}}",
+  "@selSorted": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "selNoneEvolve": "Ninguno de los elegidos puede evolucionar por intercambio.",
+  "selEvolved": "{n, plural, =1{1 Pokémon evolucionado} other{{n} Pokémon evolucionados}}",
+  "@selEvolved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "selHintStart": "Mantén pulsado para elegir varios (en escritorio, Mayús/Cmd + clic)",
+  "editBadges": "Medallas actualizadas",
+  "editRelease": "Liberados: {n} Pokémon",
+  "@editRelease": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "editMoveToBox": "Movidos a {box}: {n} Pokémon",
+  "@editMoveToBox": {
+    "placeholders": {
+      "box": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "editDuplicate": "Duplicados: {n} Pokémon",
+  "@editDuplicate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "editSortSelection": "Ordenados: {n} Pokémon",
+  "@editSortSelection": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "editEvolve": "Evolución por intercambio: {n} Pokémon",
+  "@editEvolve": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "transferSkipIllegal": "El resultado no pasa el validador de legalidad: no se transfiere.",
+  "transferSkipBagFull": "Su objeto tiene que volver a la mochila de origen y no cabe.",
+  "transferLegalTag": "Legal",
+  "transferIllegalTag": "Ilegal",
+  "transferChangeItemStays": "El objeto {item} se queda en la mochila de origen",
+  "@transferChangeItemStays": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "bagShortcuts": "Atajos",
+  "bagFill": "Rellenar este bolsillo",
+  "bagKitHealing": "Kit de curación",
+  "bagKitBalls": "Poké Balls",
+  "bagKitTms": "Todas las MT",
+  "bagShortcutsNote": "Solo ofrece objetos que existen en este juego y respeta el máximo de cada bolsillo. Los objetos clave no se tocan. Los cambios se aplican con «Aplicar».",
+  "bagNothingToFill": "No hay nada que subir: ya está al máximo o falta el objeto.",
+  "bagFilled": "{n, plural, =1{1 objeto subido al máximo} other{{n} objetos subidos al máximo}}",
+  "@bagFilled": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bagKitDone": "{added} añadidos, {raised} subidos.",
+  "@bagKitDone": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "raised": {
+        "type": "int"
+      }
+    }
+  },
+  "bagKitNoRoom": "{n, plural, =1{1 no cabe en el bolsillo.} other{{n} no caben en el bolsillo.}}",
+  "@bagKitNoRoom": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "regionKanto": "Kanto",
+  "regionJohto": "Johto",
+  "regionHoenn": "Hoenn",
+  "regionSinnoh": "Sinnoh",
+  "regionUnova": "Teselia",
+  "regionKalos": "Kalos",
+  "badgesRegion": "Medallas de {region} · {n}/{total}",
+  "@badgesRegion": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "region": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "badgesShow": "Mostrar",
+  "badgesHide": "Ocultar",
+  "badgesAll": "Todas",
+  "badgesNone": "Ninguna",
+  "badgesNote": "Tocar una medalla la pone o la quita. Solo cambia los flags de medalla: no cambia el resto de la historia (eventos, líderes vencidos).",
+  "dexOfSave": "Pokédex de esta partida",
+  "dexMarkSeen": "Marcar todo como visto",
+  "dexMarkCaught": "Marcar todo como capturado",
+  "dexMarkSeenTitle": "¿Marcar todo como visto?",
+  "dexMarkCaughtTitle": "¿Marcar todo como capturado?",
+  "dexMarkSeenBody": "Las {n} especies de este juego pasan a vistas (con sus géneros y formas donde el juego los guarda). Lo capturado y el variocolor no cambian.",
+  "@dexMarkSeenBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dexMarkCaughtBody": "Las {n} especies de este juego pasan a capturadas y vistas (con sus géneros y formas donde el juego los guarda). No agrega Pokémon ni marca variocolor.",
+  "@dexMarkCaughtBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dexMarkNote": "Solo cambia las marcas de la Pokédex, no agrega Pokémon.",
+  "tradeEvoTitle": "Evolución por intercambio",
+  "tradeEvoMenu": "Evolución por intercambio…",
+  "tradeEvoHolds": "Lleva {item}",
+  "@tradeEvoHolds": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeEvoNoItem": "Sin objeto",
+  "tradeEvoNoItemShort": "sin objeto",
+  "tradeEvoInParty": "Equipo",
+  "tradeEvoPlain": "Al intercambiarlo",
+  "tradeEvoWithItem": "Al intercambiarlo con {item}",
+  "@tradeEvoWithItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeEvoConsumes": "Se consume el objeto ({item}), como en el juego. Nivel, ataques y entrenador original no cambian.",
+  "@tradeEvoConsumes": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeEvoKeeps": "Nivel, ataques y entrenador original no cambian.",
+  "tradeEvoNeedsItem": "Para evolucionar a {species} tiene que llevar {item}.",
+  "@tradeEvoNeedsItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeEvoCannot": "Este Pokémon no puede evolucionar por intercambio en este juego.",
+  "tradeEvoOthers": "Otros que pueden evolucionar",
+  "tradeEvoAction": "Evolucionar",
+  "tradeEvoButton": "Evolucionar a {species}",
+  "@tradeEvoButton": {
+    "placeholders": {
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeEvoDone": "Evoluciona a {species}.",
+  "@tradeEvoDone": {
+    "placeholders": {
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeEvoNone": "No hay ningún Pokémon que pueda evolucionar por intercambio ahora mismo.",
+  "tradeEvoFoot": "El botón aparece solo cuando el Pokémon cumple lo que pide el juego (objeto y que el juego tenga la especie). Pasa por el validador antes de guardar y queda como copia nueva en el Arca. Karrablast y Shelmet evolucionan intercambiándose entre sí y no se ofrecen."
 }

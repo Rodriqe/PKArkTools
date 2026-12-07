@@ -3,7 +3,7 @@
 
 Uso:
     python3 tool/gen_sprite_manifest.py <clon de PKHeX> <clon de smogon/sprites> \
-        apps/pkarktools/lib/data/sprites/sprite_manifest.g.dart
+        <clon de PokeAPI/sprites> apps/pkarktools/lib/data/sprites/sprite_manifest.g.dart
 
 Cada clon debe estar en el commit fijado y con los PNG de sus carpetas
 descargados (basta un clon parcial con «sparse-checkout» de esas carpetas):
@@ -11,6 +11,11 @@ descargados (basta un clon parcial con «sparse-checkout» de esas carpetas):
 * PKHeX (kwsch/PKHeX): objetos, Balls, cintas y tipos, y la tabla de objetos
   de Gen 2/3 → Gen 4 de `ItemConverter`. También aporta los nombres de especie
   en inglés (`text_Species_en.txt`) para el mapeo especie → archivo.
+* PokeAPI/sprites (carpeta `sprites/badges`): medallas de gimnasio de Kanto, Johto,
+  Hoenn, Sinnoh, Teselia y Kalos. Los archivos se llaman `<n>.png` (1–8 Kanto, 9–16
+  Johto, 17–24 Hoenn, 25–32 Sinnoh, 33–42 Teselia, 43–50 Kalos); la correspondencia
+  con cada medalla está en `apps/pkarktools/lib/data/sprites/badge_icons.dart` y la
+  prueba `badge_icons_test.dart` la comprueba.
 * smogon/sprites: iconos de Pokémon de HOME (`src/minisprites/pokemon/home`),
   que cubren las especies 1–1025 y sus formas. Las formas especiales que esa
   carpeta no tiene (Gigamax, Megas de Leyendas Z-A, tipos de Silvally,
@@ -43,7 +48,7 @@ import unicodedata
 
 from PIL import Image
 
-PKHEX, SMOGON, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+PKHEX, SMOGON, POKEAPI, OUT = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 
 # Grupo → (repositorio de GitHub, clon local, carpeta dentro del repositorio).
 SETS = {
@@ -52,6 +57,7 @@ SETS = {
     'ball': ('kwsch/PKHeX', PKHEX, 'PKHeX.Drawing.PokeSprite/Resources/img/ball'),
     'ribbon': ('kwsch/PKHeX', PKHEX, 'PKHeX.Drawing.Misc/Resources/img/ribbons'),
     'type': ('kwsch/PKHeX', PKHEX, 'PKHeX.Drawing.Misc/Resources/img/types/square'),
+    'badge': ('PokeAPI/sprites', POKEAPI, 'sprites/badges'),
 }
 
 # Grupos de formas especiales: carpetas del mismo repositorio y commit de las
@@ -306,7 +312,12 @@ def main():
 
     for group, (repo, clone, d) in SETS.items():
         commits[repo] = git(clone, 'rev-parse', 'HEAD')
-        measure(group, clone, d, sorted(f for f in os.listdir(os.path.join(clone, d)) if f.endswith('.png')))
+        names = sorted(f for f in os.listdir(os.path.join(clone, d)) if f.endswith('.png'))
+        if group == 'badge':
+            # Solo las medallas de gimnasio que usa la app (1–50); el resto de la carpeta
+            # (cristales Z, Galar, Paldea, Pokémon Gym Challenge…) no se mapea ni se descarga.
+            names = [f for f in names if 1 <= int(f[:-4]) <= 50]
+        measure(group, clone, d, names)
     base, forms, female = pokemon_tables({n for n, _ in files['pokemon']})
     extra, shiny, gmax, gmax_shiny, used = special_tables(base, forms, {n for n, _ in files['pokemon']})
     item_extra = champions_item_extras({n for n, _ in files['item']})
@@ -318,7 +329,8 @@ def main():
     out = [
         '// GENERADO por tool/gen_sprite_manifest.py. No editar a mano.',
         '// Índice de los iconos que se descargan bajo demanda (Pokémon: iconos de HOME del',
-        '// repositorio smogon/sprites; objetos, Balls, cintas y tipos: recursos de PKHeX).',
+        '// repositorio smogon/sprites; objetos, Balls, cintas y tipos: recursos de PKHeX; medallas:',
+        '// PokeAPI/sprites).',
         '// Los sprites son © Nintendo/Game Freak/The Pokémon Company y no se distribuyen con la app.',
         '// ignore_for_file: lines_longer_than_80_chars',
         '',

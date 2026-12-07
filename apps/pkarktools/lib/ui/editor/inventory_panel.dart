@@ -56,6 +56,25 @@ class _InventoryPanelState extends ConsumerState<InventoryPanel> {
     return false;
   }
 
+  void _snack(String text) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
+  /// «Rellenar este bolsillo»: sube al máximo lo que ya hay.
+  void _fill() {
+    final r = BagTools.fillPouch(_work, _pouch, widget.editor.game);
+    if (!r.changed) return _snack(context.l10n.bagNothingToFill);
+    setState(() => _work = [...r.pouches]);
+    _snack(context.l10n.bagFilled(r.raised));
+  }
+
+  /// Kits: sube y añade lo que existe en este juego y cabe en el bolsillo.
+  void _preset(BagPreset preset) {
+    final r = BagTools.applyPreset(preset, _work, widget.editor.game);
+    if (!r.changed && r.noRoom.isEmpty) return _snack(context.l10n.bagNothingToFill);
+    setState(() => _work = [...r.pouches]);
+    final l10n = context.l10n;
+    _snack(r.noRoom.isEmpty ? l10n.bagKitDone(r.added, r.raised) : '${l10n.bagKitDone(r.added, r.raised)} ${l10n.bagKitNoRoom(r.noRoom.length)}');
+  }
+
   void _update(List<InventoryItem> items) => setState(() => _work[_pouch] = _work[_pouch].withItems(items));
 
   String _pouchName(BuildContext context, String type) {
@@ -114,6 +133,13 @@ class _InventoryPanelState extends ConsumerState<InventoryPanel> {
                 onSelected: (_) => setState(() => _pouch = i),
               ),
           ],
+        ),
+        const SizedBox(height: 16),
+        _Shortcuts(
+          canFill: BagTools.canFill(pouch),
+          presets: [for (final p in BagPreset.values) if (BagTools.presetAvailable(p, _work, widget.editor.game)) p],
+          onFill: _fill,
+          onPreset: _preset,
         ),
         const SizedBox(height: 16),
         Row(children: [
@@ -190,6 +216,43 @@ class _InventoryPanelState extends ConsumerState<InventoryPanel> {
         ),
       ]),
     );
+  }
+}
+
+/// Atajos de la mochila (2.5): rellenar el bolsillo y los kits.
+class _Shortcuts extends StatelessWidget {
+  const _Shortcuts({required this.canFill, required this.presets, required this.onFill, required this.onPreset});
+  final bool canFill;
+  final List<BagPreset> presets;
+  final VoidCallback onFill;
+  final ValueChanged<BagPreset> onPreset;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    String label(BagPreset p) => switch (p) {
+          BagPreset.healingKit => l10n.bagKitHealing,
+          BagPreset.pokeBalls => l10n.bagKitBalls,
+          BagPreset.allTms => l10n.bagKitTms,
+        };
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(l10n.bagShortcuts.toUpperCase(),
+          style: context.text.labelMedium!.copyWith(color: context.colors.primary, fontWeight: FontWeight.w800, letterSpacing: 0.8)),
+      const SizedBox(height: 8),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        ActionChip(
+          key: const ValueKey('bag-fill'),
+          avatar: const Icon(Icons.vertical_align_top_rounded, size: 18),
+          label: Text(l10n.bagFill),
+          onPressed: canFill ? onFill : null,
+        ),
+        for (final p in presets)
+          ActionChip(key: ValueKey('bag-preset-${p.name}'), label: Text(label(p)), onPressed: () => onPreset(p)),
+      ]),
+      const SizedBox(height: 6),
+      Text(l10n.bagShortcutsNote, style: context.text.bodySmall!.copyWith(color: tokens.muted)),
+    ]);
   }
 }
 

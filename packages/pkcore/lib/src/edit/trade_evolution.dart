@@ -121,6 +121,29 @@ abstract final class TradeEvolution {
     return out;
   }
 
+  /// Todos los Pokémon del save (equipo y cajas) que pueden evolucionar ahora
+  /// por intercambio, con sus opciones.
+  static List<(SlotRef, Pkm, List<TradeEvolutionOption>)> inSave(SaveEditor editor) {
+    if (_noTrade.contains(editor.game)) return const [];
+    final out = <(SlotRef, Pkm, List<TradeEvolutionOption>)>[];
+    void visit(SlotRef r) {
+      final pk = editor.get(r);
+      if (pk == null) return;
+      final o = options(pk, editor.game);
+      if (o.isNotEmpty) out.add((r, pk, o));
+    }
+
+    for (var i = 0; i < editor.partyCount; i++) {
+      visit(SlotRef.party(i));
+    }
+    for (var b = 0; b < editor.boxCount; b++) {
+      for (var s = 0; s < editor.boxSlotCount; s++) {
+        visit(SlotRef.box(b, s));
+      }
+    }
+    return out;
+  }
+
   /// Evoluciones de [pk] que se podrían hacer si llevara el objeto adecuado
   /// (para explicar por qué no hay botón): (evolución, objeto con el id del juego).
   static List<TradeEvolutionOption> needingItem(Pkm pk, GameVersion game) {

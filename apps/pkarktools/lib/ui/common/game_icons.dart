@@ -4,6 +4,7 @@ import 'package:pkcore/pkcore.dart';
 import '../../data/sprites/sprites.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/game_palette.dart';
+import 'format.dart';
 import 'sprite_image.dart';
 
 /// Icono de Poké Ball (sprite o, sin conexión, una bola de dos colores).
@@ -79,6 +80,28 @@ class ItemIcon extends StatelessWidget {
       );
 }
 
+/// Icono de una medalla de gimnasio (PokeAPI/sprites). Con [earned] = false se
+/// ve apagada (gris y translúcida). Mientras carga o sin conexión muestra una
+/// medalla genérica del tema, no iniciales.
+class BadgeIcon extends StatelessWidget {
+  const BadgeIcon({super.key, required this.badge, this.size = 48, this.earned = true});
+  final BadgeDef badge;
+  final double size;
+  final bool earned;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = SpriteImage(
+      sprite: Sprites.badge(badge.key),
+      size: size,
+      pixelated: false,
+      semanticLabel: badge.name(context.isSpanish),
+      fallback: Icon(Icons.workspace_premium_rounded, size: size * 0.8, color: context.tokens.muted),
+    );
+    return earned ? w : Opacity(opacity: 0.3, child: ColorFiltered(colorFilter: const ColorFilter.matrix(RibbonIcon.grey), child: w));
+  }
+}
+
 /// Icono de tipo elemental (sprite o un círculo de su color).
 class TypeIcon extends StatelessWidget {
   const TypeIcon({super.key, required this.type, this.size = 16});
@@ -122,10 +145,10 @@ class RibbonIcon extends StatelessWidget {
       fallback: Icon(ribbon.category == RibbonCategory.mark ? Icons.verified_outlined : Icons.military_tech_rounded,
           size: size * 0.85, color: colorOf(ribbon.category)),
     );
-    return dim ? Opacity(opacity: 0.28, child: ColorFiltered(colorFilter: const ColorFilter.matrix(_grey), child: w)) : w;
+    return dim ? Opacity(opacity: 0.28, child: ColorFiltered(colorFilter: const ColorFilter.matrix(grey), child: w)) : w;
   }
 
-  static const List<double> _grey = [
+  static const List<double> grey = [
     0.33, 0.33, 0.33, 0, 0, //
     0.33, 0.33, 0.33, 0, 0,
     0.33, 0.33, 0.33, 0, 0,
