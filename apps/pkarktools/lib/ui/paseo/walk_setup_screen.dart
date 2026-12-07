@@ -200,7 +200,7 @@ class _WalkSetupScreenState extends ConsumerState<WalkSetupScreen> {
           ListTile(
             key: ValueKey('pw-save-${e.slot.id}'),
             leading: _GameBadge(versionId: e.slot.versionId),
-            title: Text('${gameTitle(ctx, e.game, e.slot.versionId)} · ${e.slot.trainerName}'),
+            title: Text('${_gameName(e.slot.versionId)} · ${e.slot.trainerName}'),
             subtitle: Text(l10n.pwCopyOf(formatDate(ctx, e.latest.importedAt))),
             selected: e.slot.id == _slot?.id,
             onTap: () => Navigator.pop(ctx, e),
@@ -368,7 +368,7 @@ class _WalkSetupScreenState extends ConsumerState<WalkSetupScreen> {
     if (slot == null || snap == null) {
       return PaseoCard(child: Text(l10n.pwNoHgss, style: context.text.bodyMedium));
     }
-    final title = '${gameTitle(context, GameVersion.heartGoldSoulSilver, slot.versionId)} · ${slot.trainerName} (${slot.displayTid})';
+    final title = '${_gameName(slot.versionId)} · ${slot.trainerName} (${slot.displayTid})';
     return PaseoCard(
       key: const ValueKey('pw-save-card'),
       onTap: _pickSave,
@@ -383,7 +383,10 @@ class _WalkSetupScreenState extends ConsumerState<WalkSetupScreen> {
                 Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
                 const SizedBox(height: 2),
                 Text(
-                  [l10n.pwCopyOf(formatDate(context, snap.importedAt)), if (info != null) l10n.pwWattsSaved(info.watts)].join(' · '),
+                  [
+                    l10n.pwCopyOf(formatDate(context, snap.importedAt)),
+                    if (info != null) l10n.pwWattsSaved(formatMoney(context, info.watts)),
+                  ].join(' · '),
                   style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
                 ),
               ],
@@ -468,6 +471,13 @@ class _WalkSetupScreenState extends ConsumerState<WalkSetupScreen> {
     return (c.needsNationalDex ? l10n.pwRouteWattsDex(w) : l10n.pwRouteWatts(w)) as String;
   }
 }
+
+/// «HeartGold», «SoulSilver» o, si la partida no dice cuál es, los dos.
+String _gameName(int? versionId) => switch (versionId) {
+  7 => 'HeartGold',
+  8 => 'SoulSilver',
+  _ => 'HeartGold / SoulSilver',
+};
 
 class _RouteTile extends StatelessWidget {
   const _RouteTile({required this.course, required this.unlocked, required this.selected, required this.label, required this.onTap});

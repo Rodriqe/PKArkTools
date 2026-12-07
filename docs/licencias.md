@@ -32,6 +32,7 @@ distribuirse también bajo GPL-3.0 (con su código fuente).
 | Cadenas | `StringConverter*` (Gen 1–4 y coreano), `SpeciesConverter`, `ItemConverter` | `packages/pkcore/lib/src/strings/`, `data/` |
 | Tablas generadas | `PKHeX.Core/Resources` (movimientos, objetos, habilidades, datos personales, learnsets, encuentros, lugares, cintas, etiquetas de eventos) | `packages/pkcore/lib/src/data/generated/` (con los scripts de `tool/`) |
 | Nombres de iconos de objetos, Balls, tipos y cintas | `SpriteName` | `apps/pkarktools/lib/data/sprites/` |
+| Pokéwalker (Paseo) | `PokewalkerCourse4`, `EncounterStatic4Pokewalker`, `PokewalkerRNG` (PID, semillas), `encounter_walker4.pkl`, `SAV4HGSS` (vatios, pasos y rutas) | `packages/pkcore/lib/src/pokewalker/`, `data/generated/pokewalker_data.dart` (con `tool/gen_pokewalker_data.py`) |
 
 Además, `tools/pkhex_oracle/` es un pequeño programa .NET que **enlaza**
 PKHeX.Core (clonado aparte en `.ref/PKHeX`, no incluido en el repositorio) solo
@@ -66,6 +67,17 @@ los guarda en su caché:
   [PKHeX](https://github.com/kwsch/PKHeX) (`PKHeX.Drawing.*`).
 
 Ver [Iconos](usuario/iconos.md).
+
+## Datos del Pokéwalker
+
+Las rutas del Paseo (vatios para desbloquearlas, tipos ventajosos, pasos y pesos
+de cada Pokémon y objeto) vienen de «Pokéwalker Information» de Altissimo1
+([altissimo1.github.io](https://altissimo1.github.io/Main-Series/HGSS/pokewalker.html),
+repositorio [Altissimo1/altissimo1.github.io](https://github.com/Altissimo1/altissimo1.github.io),
+GPL-3.0, commit 2203b855), cruzadas con PKHeX (especies, niveles, género y
+movimientos). Las reglas del combate del Pokéradar y de la captura se
+documentan según «Pokéwalker Battle Mechanics» de The Cave of Dragonflies y
+Bulbapedia; no se copia código ni texto. Ver [Paseo](usuario/paseo.md).
 
 ## Marcas
 

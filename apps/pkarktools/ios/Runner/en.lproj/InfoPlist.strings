@@ -1,0 +1,2 @@
+/* Paseo (Pokéwalker): only reads steps from Health. */
+"NSHealthShareUsageDescription" = "PKArkTools only reads your step count (Health) so your Pokéwalker-style walk advances. It never writes to Health and sends nothing anywhere.";

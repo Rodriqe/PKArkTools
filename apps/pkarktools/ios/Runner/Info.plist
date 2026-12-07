@@ -35,6 +35,8 @@
 	<true/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSHealthShareUsageDescription</key>
+	<string>PKArkTools only reads your step count (Health) so your Pokéwalker-style walk advances. It never writes to Health and sends nothing anywhere.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>PKArkTools only opens save files you choose and never reads your photo library. This text is required because the system file picker it uses can also show photos.</string>
 	<key>UIApplicationSceneManifest</key>

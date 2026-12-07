@@ -20,8 +20,9 @@ editarla y exportarla lista para el juego o el emulador.
 13. [Herramientas](herramientas.md): importar y exportar texto de Showdown, ordenar cajas y tarjeta para compartir.
 14. [Formato oficial](formato-oficial.md): la regulación vigente de Pokémon Champions y qué Pokémon de tus partidas valen.
 15. [Competitivo](competitivo.md): calculadoras de estadísticas y de daño de Champions, equipos guardados en el Arca y Showdown.
-16. [Instalar](instalar.md): todas las plataformas, y iPhone/iPad con AltStore.
-17. [Preguntas frecuentes y solución de problemas](faq.md).
+16. [Paseo](paseo.md) ([English](paseo.en.md)): el Pokéwalker de HeartGold y SoulSilver con tu teléfono.
+17. [Instalar](instalar.md): todas las plataformas, y iPhone/iPad con AltStore.
+18. [Preguntas frecuentes y solución de problemas](faq.md).
 
 Consulta también [Formatos soportados](../formatos.md) y
 [Seguridad de datos y privacidad](../seguridad-datos.md).

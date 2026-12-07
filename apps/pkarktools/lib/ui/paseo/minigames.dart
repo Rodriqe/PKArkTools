@@ -55,6 +55,35 @@ class RadarPage extends StatelessWidget {
                       Text(l10n.pwRadarMissed, key: const ValueKey('pw-radar-missed'), style: context.text.titleSmall),
                     ],
                     if (b != null) _battle(context, b),
+                    if (runner.session.captures.isNotEmpty) ...[
+                      PaseoLabel(l10n.pwCaptures),
+                      for (final c in runner.session.captures)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: PaseoCard(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                            child: Row(
+                              children: [
+                                SpeciesAvatar(
+                                  species: c.pk.species,
+                                  size: 32,
+                                  game: GameVersion.heartGoldSoulSilver,
+                                  female: c.pk.gender == 1,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    '${speciesName(context, c.pk.species)} · ${l10n.pwLevel(c.pk.level)}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: context.text.titleSmall,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
                     const SizedBox(height: 18),
                     Text(l10n.pwRadarNote, style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
                     if (round.over) ...[

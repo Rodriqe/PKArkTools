@@ -52,6 +52,7 @@ flowchart LR
 | `edit/` | `SaveEditor.open(bytes)` elige el editor de la familia (GB, GBA, NDS, 3DS, Let's Go, BDSP, Switch). `SaveEdit` es una lista de ediciones serializables; `buildVerified()` recalcula checksums, recifra, relee y compara. `SaveVerifier` diagnostica daños (`SaveDamage.minor/major`). También Pokédex, eventos, `save_diff` (comparación) e inferencia de versión. |
 | `write/save_writer.dart` | `EditorSaveWriter`: aplica ediciones y reconstruye el contenedor. |
 | `legal/` | Legalidad: básica, orígenes, Balls por juego, encuentros (tablas de PKHeX), origen del Pokémon y cintas. Devuelve avisos con área, explicación y corrección segura opcional. |
+| `pokewalker/` | Paseo (Pokéwalker de HGSS): rutas (`WalkerCourses`), reglas (`WalkerRules`: vatios, EXP, Pokéradar, objetos), capturas legales (`WalkerCapture`), sesión JSON (`WalkSession`) y entrega a una copia (`WalkStart`/`WalkReturn`). |
 | `data/generated/` | Tablas generadas por `tool/gen_*.py` desde PKHeX.Core y PokeAPI (especies, movimientos, objetos, learnsets, Pokédex, eventos, encuentros, cintas, charsets). **No se editan a mano.** |
 | `testing/synthetic.dart` | Generador de saves sintéticos válidos para tests, capturas y «partidas de ejemplo». |
 

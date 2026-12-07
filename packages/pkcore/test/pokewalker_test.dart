@@ -480,6 +480,8 @@ void main() {
       expect(wb.steps, 100000 + 6412);
       // 100 000 pasos = 5 000 W acumulados: todas las rutas de vatios previas a la Pokédex Nacional.
       expect(r.plan.newCourses, [0, 1, 2, 3, 4, 5, 6, 7]);
+      // Antes del paseo (1 240 W y 100 000 pasos = 5 000 W acumulados) ya se podían usar todas esas: nada que anunciar.
+      expect(r.plan.announcedCourses, isEmpty);
       for (final id in r.plan.newCourses) {
         expect(wb.courseUnlocked(id), isTrue);
       }
@@ -488,6 +490,14 @@ void main() {
       expect(SaveEditor.open(raw).get(const SlotRef.party(0))!.exp, w0.exp);
       expect(after.readTrainer().name, 'Rigo');
       expect(after.get(const SlotRef.party(1))!.toFile(), before.get(const SlotRef.party(1))!.toFile());
+    });
+
+    test('rutas nuevas: solo se anuncian las que antes no estaban disponibles', () {
+      final raw = _save();
+      final s = _begin(raw)..steps = 6412; // 320 W de golpe
+      final plan = WalkReturn.plan(raw, s);
+      expect(plan.newCourses, [0, 1, 2, 3], reason: 'las de 0, 50 y 200 W (el save no tiene ninguna bandera)');
+      expect(plan.announcedCourses, [2, 3], reason: 'las de 0 W ya se podían elegir');
     });
 
     test('la EXP de caja y de equipo coincide con el nivel y las estadísticas de equipo se actualizan', () {

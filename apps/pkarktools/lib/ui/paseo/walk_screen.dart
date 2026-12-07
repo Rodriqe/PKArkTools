@@ -221,25 +221,20 @@ class _LcdColumn extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         _StatsRow(session: s),
-        const SizedBox(height: 10),
-        Text(
-          _stepNote(context, runner),
-          key: const ValueKey('pw-source-note'),
-          style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
-        ),
       ],
     );
   }
+}
 
-  String _stepNote(BuildContext context, WalkRunner r) {
-    final l10n = context.l10n;
-    final src = switch (r.session.source) {
-      WalkStepSource.healthKit => l10n.pwSourceHealthKit,
-      WalkStepSource.sensor => l10n.pwSourceSensor,
-      WalkStepSource.none => l10n.pwSourceNone,
-    };
-    return '${l10n.pwStepsSource(src)} ${l10n.pwBackground}';
-  }
+/// Texto al pie: de dónde salen los pasos y que la app no necesita estar abierta.
+String _stepNote(BuildContext context, WalkRunner r) {
+  final l10n = context.l10n;
+  final src = switch (r.session.source) {
+    WalkStepSource.healthKit => l10n.pwSourceHealthKit,
+    WalkStepSource.sensor => l10n.pwSourceSensor,
+    WalkStepSource.none => l10n.pwSourceNone,
+  };
+  return '${l10n.pwStepsSource(src)} ${l10n.pwBackground}';
 }
 
 class _StatsRow extends StatelessWidget {
@@ -385,6 +380,12 @@ class _ControlsColumn extends StatelessWidget {
           onPressed: delivered ? null : onReturn,
           icon: const Icon(Icons.keyboard_return_rounded),
           label: Text(l10n.pwReturn),
+        ),
+        const SizedBox(height: 14),
+        Text(
+          _stepNote(context, runner),
+          key: const ValueKey('pw-source-note'),
+          style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
         ),
       ],
     );

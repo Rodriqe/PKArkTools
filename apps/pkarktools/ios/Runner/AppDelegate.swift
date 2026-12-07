@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import HealthKit
 import UniformTypeIdentifiers
 
 @main
@@ -15,6 +16,59 @@ import UniformTypeIdentifiers
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ArcaFolderPlugin") {
       ArcaFolderPlugin.register(with: registrar)
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "StepsPlugin") {
+      StepsPlugin.register(with: registrar)
+    }
+  }
+}
+
+/// Pasos para el Paseo (Pokéwalker de HGSS): SOLO LEE `stepCount` de Salud (HealthKit). Nunca escribe en
+/// Salud ni envía nada: Dart solo recibe un número.
+///
+/// Canal `dev.pkarktools/steps`:
+///  - `access`  → "unsupported" (sin Salud) | "granted" (ya se pidió) | "notAsked"
+///  - `request` → pide el permiso de lectura (solo al empezar el primer paseo) y devuelve el estado
+///  - `read`    → pasos totales desde `since` (milisegundos UTC) o null si no se pudo leer
+///
+/// HealthKit no dice si el usuario negó una lectura (por privacidad): una lectura denegada devuelve 0.
+class StepsPlugin: NSObject, FlutterPlugin {
+  private let store = HKHealthStore()
+  private let stepType = HKQuantityType.quantityType(forIdentifier: .stepCount)
+
+  static func register(with registrar: FlutterPluginRegistrar) {
+    let channel = FlutterMethodChannel(name: "dev.pkarktools/steps", binaryMessenger: registrar.messenger())
+    registrar.addMethodCallDelegate(StepsPlugin(), channel: channel)
+  }
+
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    let args = call.arguments as? [String: Any] ?? [:]
+    guard HKHealthStore.isHealthDataAvailable(), let type = stepType else {
+      result(call.method == "read" ? nil : "unsupported")
+      return
+    }
+    switch call.method {
+    case "access":
+      store.getRequestStatusForAuthorization(toShare: [], read: [type]) { status, _ in
+        DispatchQueue.main.async { result(status == .unnecessary ? "granted" : "notAsked") }
+      }
+    case "request":
+      store.requestAuthorization(toShare: [], read: [type]) { ok, _ in
+        DispatchQueue.main.async { result(ok ? "granted" : "denied") }
+      }
+    case "read":
+      let ms = (args["since"] as? NSNumber)?.doubleValue ?? 0
+      let predicate = HKQuery.predicateForSamples(withStart: Date(timeIntervalSince1970: ms / 1000), end: Date(), options: [])
+      let query = HKStatisticsQuery(quantityType: type, quantitySamplePredicate: predicate, options: .cumulativeSum) { _, stats, error in
+        DispatchQueue.main.async {
+          if error != nil { result(nil); return }
+          let n = stats?.sumQuantity()?.doubleValue(for: HKUnit.count()) ?? 0
+          result(Int(n))
+        }
+      }
+      store.execute(query)
+    default:
+      result(FlutterMethodNotImplemented)
     }
   }
 }

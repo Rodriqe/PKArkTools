@@ -4501,11 +4501,11 @@
       }
     }
   },
-  "pwWattsSaved": "{n} vatios guardados",
+  "pwWattsSaved": "{w} vatios guardados",
   "@pwWattsSaved": {
     "placeholders": {
-      "n": {
-        "type": "int"
+      "w": {
+        "type": "String"
       }
     }
   },
@@ -4629,11 +4629,11 @@
       }
     }
   },
-  "pwExpGain": "+{n} EXP",
+  "pwExpGain": "+{x} EXP",
   "@pwExpGain": {
     "placeholders": {
-      "n": {
-        "type": "int"
+      "x": {
+        "type": "String"
       }
     }
   },

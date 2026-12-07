@@ -8,6 +8,8 @@
   y SQLite del índice drift): marcas de tiempo de archivos.
     C617.1  archivos dentro del contenedor de la app (índice, caché de iconos).
     3B52.1  archivos y carpetas que el usuario eligió (carpeta del Arca, saves).
+  Paseo (Pokéwalker): lee los pasos de Salud (HealthKit, solo lectura) en el
+  dispositivo; no se recoge ni se envía ningún dato.
   Flutter.framework y file_picker_darwin traen su propio manifiesto.
 -->
 <plist version="1.0">

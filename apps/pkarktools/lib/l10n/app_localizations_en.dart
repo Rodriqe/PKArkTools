@@ -5940,8 +5940,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String pwWattsSaved(int n) {
-    return '$n watts saved';
+  String pwWattsSaved(String w) {
+    return '$w watts saved';
   }
 
   @override
@@ -6120,8 +6120,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String pwExpGain(int n) {
-    return '+$n EXP';
+  String pwExpGain(String x) {
+    return '+$x EXP';
   }
 
   @override

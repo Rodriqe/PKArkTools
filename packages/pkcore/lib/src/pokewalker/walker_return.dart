@@ -85,8 +85,11 @@ class WalkReturnPlan {
   int wattsBefore = 0, wattsAfter = 0;
   int stepsBefore = 0, stepsAfter = 0;
 
-  /// Rutas que se desbloquean con los vatios nuevos.
+  /// Rutas cuyo bit se enciende en el save con los vatios acumulados nuevos.
   final List<int> newCourses = [];
+
+  /// De ellas, las que antes del paseo no estaban disponibles (las que se anuncian al usuario).
+  final List<int> announcedCourses = [];
 
   bool get leveledUp => levelAfter > levelBefore;
   Set<int> get boxesUsed => {for (final c in captures) c.boxNumber};
@@ -218,8 +221,11 @@ abstract final class WalkReturn {
     plan.stepsBefore = block.steps;
     plan.stepsAfter = (block.steps + s.steps).clamp(0, 0xFFFFFFFF);
     final lifetime = effectiveWatts(plan.wattsAfter, plan.stepsAfter);
+    final lifetimeBefore = effectiveWatts(block.watts, block.steps);
     for (final c in WalkerCourses.all) {
-      if (!block.courseUnlocked(c.id) && courseUnlockedBy(c, lifetime, block.nationalDex)) plan.newCourses.add(c.id);
+      if (block.courseUnlocked(c.id) || !courseUnlockedBy(c, lifetime, block.nationalDex)) continue;
+      plan.newCourses.add(c.id);
+      if (!courseUnlockedBy(c, lifetimeBefore, block.nationalDex)) plan.announcedCourses.add(c.id);
     }
 
     if (write == null || !plan.ok) return (plan, null);

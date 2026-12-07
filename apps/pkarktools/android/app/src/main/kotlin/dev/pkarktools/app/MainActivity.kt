@@ -28,6 +28,12 @@ class MainActivity : FlutterActivity() {
     private val io = Executors.newSingleThreadExecutor()
 
     private var updater: AppUpdateInstaller? = null
+    private var steps: StepsChannel? = null
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        if (steps?.onResult(requestCode, grantResults) == true) return
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
 
     override fun onNewIntent(intent: Intent) {
         if (updater?.onIntent(intent) == true) return
@@ -37,6 +43,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         updater = AppUpdateInstaller(this, flutterEngine.dartExecutor.binaryMessenger)
+        steps = StepsChannel(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName).setMethodCallHandler { call, result ->
             when (call.method) {
                 "pickTree" -> pickTree(result)

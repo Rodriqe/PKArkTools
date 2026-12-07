@@ -51,6 +51,11 @@
   publicidad ni telemetría. Ningún dato de tus partidas sale del dispositivo
   salvo que tú pongas la carpeta del Arca en un servicio de nube (en cuyo caso
   lo sincroniza ese servicio, no la app).
+* **Pasos (Paseo).** Solo si empiezas un paseo, la app *lee* los pasos de tu
+  teléfono (HealthKit en iPhone, el contador de pasos con el permiso «Actividad
+  física» en Android) y pide el permiso en ese momento, no antes. Nunca escribe
+  en Salud, el dato no sale del dispositivo y negar el permiso no afecta al
+  resto de la app. Ver [Paseo](usuario/paseo.md#permisos-y-privacidad).
 * **Conexiones a internet: los iconos y la búsqueda de actualizaciones.**
   * **Iconos.** La app descarga sprites de
     `https://raw.githubusercontent.com/kwsch/PKHeX/<commit fijo>/…` por HTTPS.

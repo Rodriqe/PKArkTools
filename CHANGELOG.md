@@ -11,6 +11,37 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+### Added
+
+- Walk ("Paseo"): the HeartGold/SoulSilver Pokéwalker inside the app. Pick an
+  HGSS save from the Ark, a Pokémon and a route; walk with your phone (HealthKit
+  `stepCount` on iPhone/iPad, the step counter on Android; desktop can view,
+  follow and deliver a walk but does not count steps); spend watts (1 W per 20
+  steps) on the Poké Radar (10 W, 4 bushes and the 4-HP battle) and on the item
+  search (3 W, 6 bushes, 2 tries, near/far hints); on return a **new copy** is
+  saved in the Ark (the original and its copies are never touched) with the
+  walking Pokémon's EXP/level/friendship updated (1 EXP per step up to the next
+  level, no moves learned), up to 3 captures placed in the first free PC slots
+  (the box is shown) and up to 3 items in their bag pockets, plus the watts and
+  total steps in the fields HGSS uses, and newly unlocked routes. If boxes or a
+  pocket are full nothing is written and the reason is shown. Routes, species,
+  levels, genders, special moves, step thresholds, item tables and weights are
+  the original Pokéwalker's (PKHeX `encounter_walker4` and Altissimo1's data;
+  `tool/gen_pokewalker_data.py`). Captured Pokémon are generated like the
+  game's (Poké Ball, met location Pokéwalker, the save's OT/TID/SID, never-shiny
+  Pokéwalker PID, time-seeded IVs) and the PKHeX oracle test reports 0 invalid
+  (27 routes × 6 slots × 3 trainers, plus the returned walkers). Walks are
+  stored in `Pokewalker/` of the Ark (readable JSON, synced like Competitive/;
+  never deleted; read-only on network folders). Entry points: the new "Paseo"
+  section in the side menu, the 🚶 button of the Ark header on phones and a
+  "Paseo" button in the Pokémon section of HGSS saves. Permissions are read-only
+  steps, asked only when the first walk starts; denying them leaves the rest of
+  the app untouched. Not included yet: optional notifications and the physical
+  device's random walking events. See
+  [docs/usuario/paseo.en.md](docs/usuario/paseo.en.md).
+- pkcore legality now knows the Pokéwalker (met location 233 and the route
+  moves), so captured Pokémon no longer show encounter notices.
+
 ## [2.3.7] — 2026-12-04
 
 ### Added

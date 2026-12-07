@@ -9665,8 +9665,8 @@ abstract class AppLocalizations {
   /// No description provided for @pwWattsSaved.
   ///
   /// In es, this message translates to:
-  /// **'{n} vatios guardados'**
-  String pwWattsSaved(int n);
+  /// **'{w} vatios guardados'**
+  String pwWattsSaved(String w);
 
   /// No description provided for @pwRouteFree.
   ///
@@ -9953,8 +9953,8 @@ abstract class AppLocalizations {
   /// No description provided for @pwExpGain.
   ///
   /// In es, this message translates to:
-  /// **'+{n} EXP'**
-  String pwExpGain(int n);
+  /// **'+{x} EXP'**
+  String pwExpGain(String x);
 
   /// No description provided for @pwFriendshipGain.
   ///

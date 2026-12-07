@@ -11,6 +11,39 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+### Añadido
+
+- Paseo: el Pokéwalker de HeartGold/SoulSilver dentro de la app. Eliges una
+  partida de HGSS del Arca, un Pokémon y una ruta; caminas con el teléfono
+  (`stepCount` de HealthKit en iPhone/iPad, el contador de pasos en Android; el
+  escritorio puede ver, seguir y entregar un paseo pero no cuenta pasos); gastas
+  vatios (1 W cada 20 pasos) en el Pokéradar (10 W, 4 matas y el combate de 4
+  PS) y en la búsqueda de objetos (3 W, 6 matas, 2 intentos, pistas
+  cerca/lejos); al volver se guarda una **copia nueva** en el Arca (la original
+  y sus copias no se tocan) con la EXP, el nivel y la amistad del Pokémon que
+  paseó actualizados (1 EXP por paso hasta el siguiente nivel, sin aprender
+  movimientos), hasta 3 capturas en los primeros huecos libres del PC (se ve la
+  caja) y hasta 3 objetos en su bolsillo, más los vatios y los pasos totales en
+  los campos que usa HGSS y las rutas recién desbloqueadas. Si las cajas o un
+  bolsillo están llenos no se escribe nada y se explica el motivo. Rutas,
+  especies, niveles, géneros, movimientos especiales, pasos de desbloqueo,
+  tablas de objetos y pesos son los del Pokéwalker original (`encounter_walker4`
+  de PKHeX y los datos de Altissimo1; `tool/gen_pokewalker_data.py`). Los
+  Pokémon capturados se generan como los del juego (Poké Ball, lugar
+  Pokéwalker, OT/TID/SID de la partida, PID de Pokéwalker nunca variocolor, PS
+  con semilla de la hora) y la prueba con el oráculo PKHeX da 0 inválidos (27
+  rutas × 6 ranuras × 3 entrenadores y los Pokémon que vuelven del paseo). Los
+  paseos se guardan en `Pokewalker/` del Arca (JSON legible, se sincroniza como
+  Competitive/; nunca se borra; solo lectura en carpetas de red). Entradas: la
+  nueva sección «Paseo» de la barra lateral, el botón 🚶 de la cabecera del
+  Arca en el teléfono y un botón «Paseo» en la sección Pokémon de las partidas
+  de HGSS. Los permisos son solo lectura de pasos, y se piden al empezar el
+  primer paseo; negarlos no afecta al resto de la app. Pendiente: avisos
+  opcionales y los eventos aleatorios del aparato físico. Ver
+  [docs/usuario/paseo.md](docs/usuario/paseo.md).
+- La legalidad de pkcore conoce ahora el Pokéwalker (lugar 233 y movimientos de
+  la ruta): lo capturado ya no muestra avisos de encuentro.
+
 ## [2.3.7] — 2026-12-04
 
 ### Añadido

@@ -6,6 +6,10 @@
     <!-- «Buscar actualizaciones» en Ajustes: entregar el APK nuevo al
          instalador del sistema (el usuario confirma siempre). -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <!-- Paseo (Pokéwalker): SOLO LEE el contador de pasos del teléfono. Se pide al empezar el primer
+         paseo, nunca al abrir la app; sin él el resto de la app funciona igual. No usa Health Connect. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
+    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false"/>
     <application
         android:label="PKArkTools"
         android:name="${applicationName}"

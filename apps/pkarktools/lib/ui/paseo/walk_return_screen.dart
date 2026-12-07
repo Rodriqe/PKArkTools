@@ -211,7 +211,7 @@ class _WalkReturnScreenState extends ConsumerState<WalkReturnScreen> {
                       const SizedBox(height: 2),
                       Text(
                         [
-                          l10n.pwExpGain(plan.expGained),
+                          l10n.pwExpGain(formatMoney(context, plan.expGained)),
                           if (plan.friendshipAfter > plan.friendshipBefore)
                             l10n.pwFriendshipGain(plan.friendshipAfter - plan.friendshipBefore),
                         ].join(' · '),
@@ -295,11 +295,11 @@ class _WalkReturnScreenState extends ConsumerState<WalkReturnScreen> {
               Text(formatMoney(context, s.steps), style: context.text.titleSmall),
             ],
           ),
-          if (plan.newCourses.isNotEmpty)
+          if (plan.announcedCourses.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                l10n.pwNewRoutes(plan.newCourses.map((id) => courseName(context, WalkerCourses.byId(id))).join(', ')),
+                l10n.pwNewRoutes(plan.announcedCourses.map((id) => courseName(context, WalkerCourses.byId(id))).join(', ')),
                 key: const ValueKey('pw-new-routes'),
                 style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
               ),
