@@ -47,7 +47,9 @@ for r in rows:
         m = {'free': 'f', 'm1': '1', 'keep': 'k', 'cxd': 'c'}[r['mode']]
         sm = {'free': 'f', 'm1': '1', 'cxd': 'c'}.get(r.get('smode'), '-')
         fl = ('L' if r.get('locked') else '') + ('S' if r.get('shinyFixed') else '') + ('F' if r.get('fateful') else '')
-        st = f"{k},{m},{sm},{fl},{r['encSpecies']},{r['level']}"
+        fl += 'M' if r.get('maxlair') else ''
+        ex = ','.join(str(x) for x in [r.get('ab', '-'), r.get('gd', '-'), format(r['nt'], 'x') if 'nt' in r else '-', r.get('ba', '-'), r.get('iv', '-')])
+        st = f"{k},{m},{sm},{fl},{r['encSpecies']},{r['level']},{ex}"
         tpl.append(rle(base64.b64decode(r['tpl'])))
         alt.append(rle(base64.b64decode(r['alt'])) if r.get('alt') else '')
     else:

@@ -8,6 +8,7 @@ import 'generated/form_names.dart';
 import 'generated/game_text.dart';
 import 'generated/gc_data.dart';
 import 'generated/learn_extra.dart';
+import 'generated/released_held_data.dart';
 import 'species.dart';
 
 /// Idioma de los nombres de datos de juego.
@@ -181,6 +182,23 @@ class GameDataTable {
       if ((e.tmBits[i >> 3] & (1 << (i & 7))) != 0) result.add(_tm.u16le(i * 2));
     }
     return result;
+  }
+
+  /// Índice de la marca de MT/TR que PKHeX exige para [move] (`GetMoveRecordFlag`); -1 si no hace falta
+  /// marca (MT de Espada/Escudo de las 100 primeras, juegos anteriores, Leyendas Arceus).
+  int recordFlagIndex(int move) {
+    switch (key) {
+      case 'swsh':
+        final list = machineList;
+        for (var i = 104; i < list.length; i++) {
+          if (list[i] == move) return i - 104;
+        }
+        return -1;
+      case 'sv' || 'za':
+        return machineList.indexOf(move);
+      default:
+        return -1;
+    }
   }
 
   /// Todos los movimientos de MT/MO del juego (por índice de MT).
@@ -482,6 +500,34 @@ abstract final class ItemTables {
 
   /// Objetos que pueden equiparse en el juego (vacío = sin datos).
   static Set<int> held(GameVersion game) => (_game(game)?['held'] ?? const <int>[]).toSet();
+
+  static final Map<String, Set<int>> _released = {};
+
+  /// Objetos que PKHeX deja llevar equipados en [game] (`ItemRestrictions`): más estricto que [held]
+  /// (sin los «no publicados»). Vacío en los juegos donde los Pokémon no llevan objeto
+  /// (Gen 1, Let's Go, Leyendas Arceus).
+  static Set<int> releasedHeld(GameVersion game) {
+    final ctx = switch (game) {
+      GameVersion.goldSilver || GameVersion.crystal || GameVersion.stadium2 => 'Gen2',
+      GameVersion.rubySapphire || GameVersion.emerald || GameVersion.fireRedLeafGreen ||
+      GameVersion.colosseum || GameVersion.xd || GameVersion.boxRS => 'Gen3',
+      GameVersion.diamondPearl || GameVersion.platinum || GameVersion.heartGoldSoulSilver ||
+      GameVersion.battleRevolution || GameVersion.ranch => 'Gen4',
+      GameVersion.blackWhite || GameVersion.black2White2 => 'Gen5',
+      GameVersion.xy || GameVersion.omegaRubyAlphaSapphire => 'Gen6',
+      GameVersion.sunMoon || GameVersion.ultraSunUltraMoon => 'Gen7',
+      GameVersion.swordShield => 'Gen8',
+      GameVersion.brilliantDiamondShiningPearl => 'Gen8b',
+      GameVersion.scarletViolet => 'Gen9',
+      GameVersion.legendsZA => 'Gen9a',
+      _ => null,
+    };
+    if (ctx == null) return const {};
+    return _released.putIfAbsent(ctx, () {
+      final b = base64Decode(kReleasedHeld[ctx]!);
+      return {for (var i = 0; i + 1 < b.length; i += 2) b[i] | (b[i + 1] << 8)};
+    });
+  }
 
   /// Todos los objetos conocidos del juego (unión de bolsillos).
   static Set<int> all(GameVersion game) => {

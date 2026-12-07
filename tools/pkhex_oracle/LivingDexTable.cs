@@ -54,11 +54,15 @@ static class LivingDexTable
 
     static readonly Random Rng = new(20261125);
 
+    /// `LDEX_NOEGG=1`: la misma tabla pero sin huevos (salvaje antes que estático): la segunda
+    /// plantilla que usa el legalizador cuando el Pokémon no puede venir de un huevo.
+    static readonly bool NoEgg = Environment.GetEnvironmentVariable("LDEX_NOEGG") == "1";
+
     public static int Run(string outDir, string? only)
     {
         Directory.CreateDirectory(outDir);
         EncounterMovesetGenerator.PriorityList = [EncounterTypeGroup.Egg, EncounterTypeGroup.Static, EncounterTypeGroup.Slot];
-        var path = Path.Combine(outDir, only == null ? "livingdex.jsonl" : $"livingdex_{only}.jsonl");
+        var path = Path.Combine(outDir, (NoEgg ? "livingdex_noegg" : "livingdex") + (only == null ? "" : "_" + only) + ".jsonl");
         using var w = new StreamWriter(path);
         foreach (var game in Games)
         {
@@ -187,7 +191,8 @@ static class LivingDexTable
             .Where(e => !e.GetType().Name.StartsWith("EncounterTrade") && e is not MysteryGift && e.Version != GameVersion.GO
                 // Entree Forest (Dream World, en línea): fuera. Max Lair: el último recurso.
                 && !e.GetType().Name.Contains("Entree"))
-            .OrderBy(Kind)
+            .Where(e => !NoEgg || e is not IEncounterEgg)
+            .OrderBy(e => NoEgg ? (Kind(e) == 2 ? 0 : 1) : Kind(e))
             .Take(s == (int)Species.Unown ? 4000 : 24).ToList();
         if (encs.Count == 0) { row["err"] = "noenc"; return row; }
         row["nenc"] = encs.Count;
@@ -206,6 +211,8 @@ static class LivingDexTable
             row["encSpecies"] = enc.Species;
             row["shinyFixed"] = enc.Shiny is PKHeX.Core.Shiny.Always or PKHeX.Core.Shiny.AlwaysSquare or PKHeX.Core.Shiny.AlwaysStar;
             row["level"] = pk.CurrentLevel;
+            row["maxlair"] = enc.GetType().Name == "EncounterStatic8U";
+            Probes(pk, row);
             // Encuentro que exige un objeto de evento (Isla Lejana, Ticket Libertad…): «encuentro del destino».
             if (pk.FatefulEncounter && !IsCxd(v)) row["fateful"] = true; // en XD todo encuentro lo es
             row["fmt"] = pk.GetType().Name.ToLowerInvariant();
@@ -232,6 +239,81 @@ static class LivingDexTable
         }
         row["err"] = firstErr ?? "?";
         return row;
+    }
+
+    /// Qué campos admite el encuentro (lo usa el legalizador para conservar lo que el usuario eligió):
+    /// ranuras de habilidad, género, naturaleza, Balls y mínimo de IV perfectos.
+    static void Probes(PKM tpl, JsonObject row)
+    {
+        var fmt = tpl.Format;
+        if (fmt >= 5)
+        {
+            var mask = 0;
+            for (var slot = 0; slot < 3; slot++)
+            {
+                var c = tpl.Clone();
+                if (fmt == 5 && slot < 2)
+                {
+                    // Gen 5: la ranura 0/1 sale del bit 16 del PID (se vuelve a elegir); se prueba quitando la oculta.
+                    if ((mask & 3) != 0) continue;
+                    if (c is PK5 p5) { p5.HiddenAbility = false; c.RefreshAbility((int)((c.PID >> 16) & 1)); c.RefreshChecksum(); if (Valid(c)) mask |= 3; }
+                    else mask |= 3;
+                    continue;
+                }
+                if (slot == 2 && fmt == 5 || fmt >= 6) c.RefreshAbility(slot); else { mask |= 1 << slot; continue; }
+                c.RefreshChecksum();
+                if (c.Ability == tpl.Ability && c.AbilityNumber == tpl.AbilityNumber) { if (slot == tpl.AbilityNumber >> 1 || Valid(c)) mask |= 1 << slot; continue; }
+                if (Valid(c)) mask |= 1 << slot;
+            }
+            row["ab"] = mask;
+            var nat = 0;
+            for (var n = 0; n < 25; n++)
+            {
+                var c = tpl.Clone();
+                c.Nature = (Nature)n;
+                c.StatAlignment = (Nature)n;
+                c.RefreshChecksum();
+                if (Valid(c)) nat |= 1 << n;
+            }
+            row["nt"] = nat;
+        }
+        if (fmt >= 6)
+        {
+            var pi = tpl.PersonalInfo;
+            if (!pi.Genderless && !pi.OnlyMale && !pi.OnlyFemale)
+            {
+                var gm = 0;
+                for (byte g = 0; g < 2; g++)
+                {
+                    var c = tpl.Clone();
+                    c.Gender = g;
+                    c.RefreshChecksum();
+                    if (Valid(c)) gm |= 1 << g;
+                }
+                row["gd"] = gm;
+            }
+            for (var k = 0; k <= 6; k++)
+            {
+                var c = tpl.Clone();
+                var iv = new[] { 31, 31, 31, 31, 31, 31 };
+                for (var i = k; i < 6; i++) iv[i] = 5 + i;
+                c.SetIVs(iv);
+                c.RefreshChecksum();
+                if (Valid(c)) { row["iv"] = k; break; }
+            }
+        }
+        if (fmt >= 3)
+        {
+            ulong balls = 0;
+            for (byte b = 1; b <= 37; b++)
+            {
+                var c = tpl.Clone();
+                c.Ball = b;
+                c.RefreshChecksum();
+                if (Valid(c)) balls |= 1UL << b;
+            }
+            row["ba"] = balls.ToString("x");
+        }
     }
 
     static string Bytes(PKM pk)
@@ -275,7 +357,21 @@ static class LivingDexTable
             if (!Valid(pk)) FixUp(pk, pk.CurrentLevel);
         }
         if (!Valid(pk)) { err = Report(pk); return null; }
+        PinDate(pk);
+        if (!Valid(pk)) { err = "fecha fija: " + Report(pk); return null; }
         return pk;
+    }
+
+    /// Fecha de encuentro fija (no «hoy»): la tabla sale igual cada vez que se regenera y el
+    /// cliente solo la sustituye por la fecha real al crear el Pokémon.
+    static void PinDate(PKM pk)
+    {
+        if (pk.Format < 4) return;
+        var d = new DateOnly(2026, 11, 20);
+        if (pk.MetDate is not null) pk.MetDate = d;
+        if (pk is PB7 pb7) pb7.ReceivedDate = d; // Let's Go: la fecha de recepción coincide con la de encuentro
+        if (pk.EggMetDate is { } e && e > d.AddDays(-1)) pk.EggMetDate = d.AddDays(-1);
+        pk.RefreshChecksum();
     }
 
     static PKM? Evolve(PKM src, IEncounterable enc, ushort s, byte f, ITrainerInfo? traded)

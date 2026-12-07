@@ -1255,6 +1255,36 @@ class Pkm {
   /// Alfa (PA9, offset 0x23). Fuera de PA9 siempre `false`.
   bool get isAlpha => format == PkFormat.pa9 && data[0x23] != 0;
 
+  /// Marca de MT/TR usada (Gen 8+: PKHeX `SetMoveRecordFlag`): sin ella, un movimiento de MT/TR no se da por aprendido.
+  void setMoveRecordFlag(int index, [bool value = true]) {
+    if (index < 0) return;
+    int ofs;
+    switch (format) {
+      case PkFormat.pk8 || PkFormat.pb8:
+        if (index >= 14 * 8) return;
+        ofs = 0x127 + (index >> 3);
+      case PkFormat.pk9 || PkFormat.pa9:
+        if (index >= 304) return;
+        ofs = index < 200 ? 0x12F + (index >> 3) : 0x4B + ((index - 200) >> 3);
+      default:
+        return;
+    }
+    final bit = 1 << (index & 7);
+    data[ofs] = value ? data[ofs] | bit : data[ofs] & ~bit;
+  }
+
+  /// Quita todas las marcas de MT/TR (Gen 8+).
+  void clearMoveRecordFlags() {
+    switch (format) {
+      case PkFormat.pk8 || PkFormat.pb8:
+        data.fillRange(0x127, 0x127 + 14, 0);
+      case PkFormat.pk9 || PkFormat.pa9:
+        data.fillRange(0x12F, 0x12F + 25, 0);
+        data.fillRange(0x4B, 0x4B + 13, 0);
+      default:
+    }
+  }
+
   /// Número de flags «plus» que existen en el formato (PKHeX `PlusCountTotal`).
   static const int plusFlagCount = 360;
 

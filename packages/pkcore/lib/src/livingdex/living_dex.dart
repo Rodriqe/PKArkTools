@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import '../data/generated/living_dex_data.dart';
+import '../data/generated/living_dex_noegg_data.dart';
 import '../data/game_data.dart';
 import '../data/species.dart';
 import '../edit/gc_editor.dart';
@@ -72,7 +73,36 @@ enum LivingDexMode {
 /// Una fila de la tabla: especie/forma de una o varias versiones (ids de PKHeX).
 class LivingDexEntry {
   LivingDexEntry._(this._index, this.versions, this.species, this.form,
-      {this.source, this.mode, this.shinyMode, this.shinyLocked = false, this.fateful = false, this.encounterSpecies = 0, this.level = 0, this.exclusion});
+      {this.source,
+      this.mode,
+      this.shinyMode,
+      this.shinyLocked = false,
+      this.fateful = false,
+      this.encounterSpecies = 0,
+      this.level = 0,
+      this.exclusion,
+      this.noEgg = false,
+      this.maxLair = false,
+      this.abilityMask,
+      this.genderMask,
+      this.natureMask,
+      this.ballMask,
+      this.minPerfectIvs});
+
+  /// Guarida Dinamax de Espada/Escudo (Max Lair): sus datos los fija el juego.
+  final bool maxLair;
+
+  /// Qué admite el encuentro, medido con PKHeX (null = no se midió): ranuras de habilidad (bits 0–2),
+  /// géneros (bit 0 macho, bit 1 hembra), naturalezas (bit n), Poké Balls (bit = id de Ball) e IV perfectos mínimos.
+  final int? abilityMask, genderMask, natureMask, ballMask, minPerfectIvs;
+
+  bool allowsAbilitySlot(int slot) => abilityMask == null || (abilityMask! & (1 << slot)) != 0;
+  bool allowsGender(int g) => genderMask == null || (genderMask! & (1 << g)) != 0;
+  bool allowsNature(int n) => natureMask == null || (natureMask! & (1 << n)) != 0;
+  bool allowsBall(int b) => ballMask == null || (ballMask! & (1 << b)) != 0;
+
+  /// Fila de la segunda tabla (encuentro salvaje o estático para una especie que también sale de un huevo).
+  final bool noEgg;
 
   final int _index;
   final List<int> versions;
@@ -110,8 +140,15 @@ class LivingDexEntry {
   }
 
   /// Plantilla (Pokémon de PKHeX con el entrenador de prueba ARKA 12345/54321).
-  Uint8List? get templateBytes => kLivingDexTpl[_index].isEmpty ? null : _unrle(kLivingDexTpl[_index]);
-  Uint8List? get alternateBytes => kLivingDexAlt[_index].isEmpty ? null : _unrle(kLivingDexAlt[_index]);
+  Uint8List? get templateBytes {
+    final t = noEgg ? kLivingDexNoEggTpl[_index] : kLivingDexTpl[_index];
+    return t.isEmpty ? null : _unrle(t);
+  }
+
+  Uint8List? get alternateBytes {
+    final t = noEgg ? kLivingDexNoEggAlt[_index] : kLivingDexAlt[_index];
+    return t.isEmpty ? null : _unrle(t);
+  }
 
   @override
   String toString() => '#$species-$form ${versions.join('/')} ${source?.name ?? exclusion?.name}';
@@ -125,7 +162,41 @@ abstract final class LivingDexDb {
         for (var i = 0; i < kLivingDexMeta.length; i++) _parse(i, kLivingDexMeta[i]),
       ];
 
-  static LivingDexEntry _parse(int i, String m) {
+  static Map<(int, int, int), LivingDexEntry>? _noEgg;
+
+  /// Plantilla sin huevo (salvaje o estática) de [species]/[form] en [version]; null si no hay o la normal ya no es un huevo.
+  static LivingDexEntry? noEggFor(int version, int species, int form) {
+    final map = _noEgg ??= () {
+      final m = <(int, int, int), LivingDexEntry>{};
+      for (var i = 0; i < kLivingDexNoEggMeta.length; i++) {
+        final e = _parse(i, kLivingDexNoEggMeta[i], noEgg: true);
+        for (final v in e.versions) {
+          m[(v, e.species, e.form)] = e;
+        }
+      }
+      return m;
+    }();
+    return map[(version, species, form)];
+  }
+
+  /// Plantilla normal de [species]/[form] en [version] (null si no hay fila o no se puede crear).
+  static LivingDexEntry? entryFor(int version, int species, int form) {
+    final map = _byKey ??= () {
+      final m = <(int, int, int), LivingDexEntry>{};
+      for (final e in all) {
+        for (final v in e.versions) {
+          m[(v, e.species, e.form)] = e;
+        }
+      }
+      return m;
+    }();
+    final e = map[(version, species, form)];
+    return e != null && e.creatable ? e : null;
+  }
+
+  static Map<(int, int, int), LivingDexEntry>? _byKey;
+
+  static LivingDexEntry _parse(int i, String m, {bool noEgg = false}) {
     final p = m.split('|');
     final vs = [for (final v in p[0].split('.')) int.parse(v)];
     final s = int.parse(p[1]), f = int.parse(p[2]);
@@ -140,7 +211,7 @@ abstract final class LivingDexDb {
         'region' => LivingDexExclusion.needsRegion,
         _ => LivingDexExclusion.notObtainable,
       };
-      return LivingDexEntry._(i, vs, s, f, exclusion: why);
+      return LivingDexEntry._(i, vs, s, f, exclusion: why, noEgg: noEgg);
     }
     final q = st.split(',');
     LivingDexMode? mode(String c) => switch (c) { 'f' => LivingDexMode.free, '1' => LivingDexMode.method1, 'k' => LivingDexMode.keep, 'c' => LivingDexMode.cxd, _ => null };
@@ -151,7 +222,14 @@ abstract final class LivingDexDb {
         shinyLocked: q[3].contains('L'),
         fateful: q[3].contains('F'),
         encounterSpecies: int.parse(q[4]),
-        level: int.parse(q[5]));
+        level: int.parse(q[5]),
+        noEgg: noEgg,
+        maxLair: q[3].contains('M'),
+        abilityMask: q.length > 6 ? int.tryParse(q[6]) : null,
+        genderMask: q.length > 7 ? int.tryParse(q[7]) : null,
+        natureMask: q.length > 8 ? int.tryParse(q[8], radix: 16) : null,
+        ballMask: q.length > 9 ? int.tryParse(q[9], radix: 16) : null,
+        minPerfectIvs: q.length > 10 ? int.tryParse(q[10]) : null);
   }
 
   /// Versiones de origen (ids de PKHeX) de cada juego, la primera por defecto.
@@ -492,6 +570,13 @@ abstract final class LivingDex {
 /// Re-ID de las plantillas de PKHeX con el entrenador del save.
 abstract final class LivingDexFactory {
   static const _tid0 = 12345, _sid0 = 54321;
+
+  /// Plantilla de PKHeX como Pokémon de [game] (el legalizador la usa como base).
+  static Pkm decodeTemplate(Uint8List bytes, PkFormat f, GameVersion game, TrainerData trainer, int language) =>
+      _decode(bytes, f, game, trainer, language);
+
+  /// Pone a [pk] el entrenador, idioma y versión de origen dados (como la Living Dex).
+  static void applyTrainer(Pkm pk, TrainerData trainer, int language, int version) => _reId(pk, trainer, language, version);
 
   static Pkm _decode(Uint8List bytes, PkFormat f, GameVersion game, TrainerData trainer, int language) {
     if (f.isGameBoy) {
