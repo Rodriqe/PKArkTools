@@ -10669,6 +10669,684 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'El botón aparece solo cuando el Pokémon cumple lo que pide el juego (objeto y que el juego tenga la especie). Pasa por el validador antes de guardar y queda como copia nueva en el Arca. Karrablast y Shelmet evolucionan intercambiándose entre sí y no se ofrecen.'**
   String get tradeEvoFoot;
+
+  /// No description provided for @lzButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Legalizar'**
+  String get lzButton;
+
+  /// No description provided for @lzDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver detalles'**
+  String get lzDetails;
+
+  /// No description provided for @lzButtonHint.
+  ///
+  /// In es, this message translates to:
+  /// **'El botón solo aparece cuando hay problemas. Nada se guarda todavía.'**
+  String get lzButtonHint;
+
+  /// No description provided for @lzTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Legalizar'**
+  String get lzTitle;
+
+  /// No description provided for @lzWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando un encuentro real de {game}…'**
+  String lzWorking(String game);
+
+  /// No description provided for @lzKept.
+  ///
+  /// In es, this message translates to:
+  /// **'Se mantiene'**
+  String get lzKept;
+
+  /// No description provided for @lzChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia'**
+  String get lzChanges;
+
+  /// No description provided for @lzValid.
+  ///
+  /// In es, this message translates to:
+  /// **'Legal según el validador'**
+  String get lzValid;
+
+  /// No description provided for @lzValidAlt.
+  ///
+  /// In es, this message translates to:
+  /// **'Legal según el validador · ya comprobada'**
+  String get lzValidAlt;
+
+  /// No description provided for @lzApply.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplicar y guardar copia'**
+  String get lzApply;
+
+  /// No description provided for @lzApplyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Se guarda una copia nueva en el Arca; la partida original no se toca.'**
+  String get lzApplyHint;
+
+  /// No description provided for @lzSavedCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia legalizada guardada en el Arca.'**
+  String get lzSavedCopy;
+
+  /// No description provided for @lzKeepAsIs.
+  ///
+  /// In es, this message translates to:
+  /// **'Dejarlo como está'**
+  String get lzKeepAsIs;
+
+  /// No description provided for @lzKeepAsIsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Sigue marcado como ilegal'**
+  String get lzKeepAsIsDesc;
+
+  /// No description provided for @lzCantTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay forma legal con todo lo que elegiste'**
+  String get lzCantTitle;
+
+  /// No description provided for @lzOptions.
+  ///
+  /// In es, this message translates to:
+  /// **'Opciones'**
+  String get lzOptions;
+
+  /// No description provided for @lzNever.
+  ///
+  /// In es, this message translates to:
+  /// **'Nunca cambia ataques, variocolor ni especie sin preguntarte.'**
+  String get lzNever;
+
+  /// No description provided for @lzAlready.
+  ///
+  /// In es, this message translates to:
+  /// **'Para el validador ya es legal: no hay nada que cambiar.'**
+  String get lzAlready;
+
+  /// No description provided for @lzUnsupported.
+  ///
+  /// In es, this message translates to:
+  /// **'Este juego aún no se puede legalizar de forma fiable.'**
+  String get lzUnsupported;
+
+  /// No description provided for @lzNoDifferences.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin cambios visibles'**
+  String get lzNoDifferences;
+
+  /// No description provided for @lzBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a las opciones'**
+  String get lzBack;
+
+  /// No description provided for @lzSpecies.
+  ///
+  /// In es, this message translates to:
+  /// **'Especie'**
+  String get lzSpecies;
+
+  /// No description provided for @lzShiny.
+  ///
+  /// In es, this message translates to:
+  /// **'Variocolor'**
+  String get lzShiny;
+
+  /// No description provided for @lzNature.
+  ///
+  /// In es, this message translates to:
+  /// **'Naturaleza'**
+  String get lzNature;
+
+  /// No description provided for @lzMoves.
+  ///
+  /// In es, this message translates to:
+  /// **'Ataques'**
+  String get lzMoves;
+
+  /// No description provided for @lzItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Objeto'**
+  String get lzItem;
+
+  /// No description provided for @lzEvs.
+  ///
+  /// In es, this message translates to:
+  /// **'EVs'**
+  String get lzEvs;
+
+  /// No description provided for @lzIvs.
+  ///
+  /// In es, this message translates to:
+  /// **'IVs'**
+  String get lzIvs;
+
+  /// No description provided for @lzNickname.
+  ///
+  /// In es, this message translates to:
+  /// **'Mote'**
+  String get lzNickname;
+
+  /// No description provided for @lzAbility.
+  ///
+  /// In es, this message translates to:
+  /// **'Habilidad'**
+  String get lzAbility;
+
+  /// No description provided for @lzGender.
+  ///
+  /// In es, this message translates to:
+  /// **'Género'**
+  String get lzGender;
+
+  /// No description provided for @lzFLocation.
+  ///
+  /// In es, this message translates to:
+  /// **'Lugar'**
+  String get lzFLocation;
+
+  /// No description provided for @lzFMetLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel enc.'**
+  String get lzFMetLevel;
+
+  /// No description provided for @lzFLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel'**
+  String get lzFLevel;
+
+  /// No description provided for @lzFBall.
+  ///
+  /// In es, this message translates to:
+  /// **'Poké Ball'**
+  String get lzFBall;
+
+  /// No description provided for @lzFOrigin.
+  ///
+  /// In es, this message translates to:
+  /// **'Juego de origen'**
+  String get lzFOrigin;
+
+  /// No description provided for @lzFPid.
+  ///
+  /// In es, this message translates to:
+  /// **'PID'**
+  String get lzFPid;
+
+  /// No description provided for @lzFIvs.
+  ///
+  /// In es, this message translates to:
+  /// **'IVs'**
+  String get lzFIvs;
+
+  /// No description provided for @lzFEvs.
+  ///
+  /// In es, this message translates to:
+  /// **'EVs'**
+  String get lzFEvs;
+
+  /// No description provided for @lzFDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get lzFDate;
+
+  /// No description provided for @lzFRelearn.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordables'**
+  String get lzFRelearn;
+
+  /// No description provided for @lzFAbility.
+  ///
+  /// In es, this message translates to:
+  /// **'Habilidad'**
+  String get lzFAbility;
+
+  /// No description provided for @lzFNature.
+  ///
+  /// In es, this message translates to:
+  /// **'Naturaleza'**
+  String get lzFNature;
+
+  /// No description provided for @lzFGender.
+  ///
+  /// In es, this message translates to:
+  /// **'Género'**
+  String get lzFGender;
+
+  /// No description provided for @lzFShiny.
+  ///
+  /// In es, this message translates to:
+  /// **'Variocolor'**
+  String get lzFShiny;
+
+  /// No description provided for @lzFItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Objeto'**
+  String get lzFItem;
+
+  /// No description provided for @lzFMoves.
+  ///
+  /// In es, this message translates to:
+  /// **'Ataques'**
+  String get lzFMoves;
+
+  /// No description provided for @lzFOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros'**
+  String get lzFOther;
+
+  /// No description provided for @lzPidNewSame.
+  ///
+  /// In es, this message translates to:
+  /// **'nuevo, mismo variocolor y naturaleza'**
+  String get lzPidNewSame;
+
+  /// No description provided for @lzPidNewShiny.
+  ///
+  /// In es, this message translates to:
+  /// **'nuevo, mismo variocolor'**
+  String get lzPidNewShiny;
+
+  /// No description provided for @lzPidNewNature.
+  ///
+  /// In es, this message translates to:
+  /// **'nuevo, misma naturaleza'**
+  String get lzPidNewNature;
+
+  /// No description provided for @lzPidNew.
+  ///
+  /// In es, this message translates to:
+  /// **'nuevo'**
+  String get lzPidNew;
+
+  /// No description provided for @lzIvsSame.
+  ///
+  /// In es, this message translates to:
+  /// **'{ivs} (sin cambios)'**
+  String lzIvsSame(String ivs);
+
+  /// No description provided for @lzRelearnAdjusted.
+  ///
+  /// In es, this message translates to:
+  /// **'ajustados al huevo'**
+  String get lzRelearnAdjusted;
+
+  /// No description provided for @lzWhyNotInGame.
+  ///
+  /// In es, this message translates to:
+  /// **'{species} no existe en {game}.'**
+  String lzWhyNotInGame(String game, String species);
+
+  /// No description provided for @lzWhyNoEncounter.
+  ///
+  /// In es, this message translates to:
+  /// **'{species} no tiene ningún encuentro real en {game} que lo permita (solo llegó por eventos o traspasos que no se pueden reproducir).'**
+  String lzWhyNoEncounter(String game, String species);
+
+  /// No description provided for @lzWhyMoves.
+  ///
+  /// In es, this message translates to:
+  /// **'{moves} no se pueden tener en {game} con lo demás que elegiste: ningún encuentro real de ese juego los permite a la vez.'**
+  String lzWhyMoves(String game, String moves);
+
+  /// No description provided for @lzWhyShiny.
+  ///
+  /// In es, this message translates to:
+  /// **'{species} no puede ser variocolor en ningún encuentro de {game} con lo demás que elegiste.'**
+  String lzWhyShiny(String game, String species);
+
+  /// No description provided for @lzWhyNature.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún encuentro de {game} permite esa naturaleza en {species} con lo demás que elegiste.'**
+  String lzWhyNature(String game, String species);
+
+  /// No description provided for @lzWhyAbility.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún encuentro de {game} da esa habilidad a {species}.'**
+  String lzWhyAbility(String game, String species);
+
+  /// No description provided for @lzWhyGender.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún encuentro de {game} da {species} de ese género.'**
+  String lzWhyGender(String game, String species);
+
+  /// No description provided for @lzWhyItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese objeto no se puede llevar equipado en {game}.'**
+  String lzWhyItem(String game);
+
+  /// No description provided for @lzWhyOther.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontró un encuentro real que lo deje legal sin cambiar lo que elegiste.'**
+  String get lzWhyOther;
+
+  /// No description provided for @lzAltEgg.
+  ///
+  /// In es, this message translates to:
+  /// **'Que venga de un huevo'**
+  String get lzAltEgg;
+
+  /// No description provided for @lzAltOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar otro encuentro'**
+  String get lzAltOther;
+
+  /// No description provided for @lzAltMoves.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar {out} por {inn}'**
+  String lzAltMoves(String inn, String out);
+
+  /// No description provided for @lzAltMovesDrop.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar {out}'**
+  String lzAltMovesDrop(String out);
+
+  /// No description provided for @lzAltShiny.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar el variocolor'**
+  String get lzAltShiny;
+
+  /// No description provided for @lzAltNature.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar la naturaleza a {nature}'**
+  String lzAltNature(String nature);
+
+  /// No description provided for @lzAltAbility.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar la habilidad a {ability}'**
+  String lzAltAbility(String ability);
+
+  /// No description provided for @lzAltGender.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar el género'**
+  String get lzAltGender;
+
+  /// No description provided for @lzAltItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar el objeto'**
+  String get lzAltItem;
+
+  /// No description provided for @lzAltCombo.
+  ///
+  /// In es, this message translates to:
+  /// **'{a} y {b}'**
+  String lzAltCombo(String a, String b);
+
+  /// No description provided for @lzAltSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Legal · lugar «{place}», nivel {level}'**
+  String lzAltSub(String level, String place);
+
+  /// No description provided for @lzAltSubEgg.
+  ///
+  /// In es, this message translates to:
+  /// **'Legal · huevo («{place}»)'**
+  String lzAltSubEgg(String place);
+
+  /// No description provided for @lzAltSubGb.
+  ///
+  /// In es, this message translates to:
+  /// **'Legal · se mantiene lo demás'**
+  String get lzAltSubGb;
+
+  /// No description provided for @lzOriginEgg.
+  ///
+  /// In es, this message translates to:
+  /// **'Huevo · {place}'**
+  String lzOriginEgg(String place);
+
+  /// No description provided for @lzOriginEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento · {place}'**
+  String lzOriginEvent(String place);
+
+  /// No description provided for @lzOriginWild.
+  ///
+  /// In es, this message translates to:
+  /// **'{species} en {place}'**
+  String lzOriginWild(String place, String species);
+
+  /// No description provided for @lzSrcEgg.
+  ///
+  /// In es, this message translates to:
+  /// **'Huevo'**
+  String get lzSrcEgg;
+
+  /// No description provided for @lzSrcWild.
+  ///
+  /// In es, this message translates to:
+  /// **'Salvaje'**
+  String get lzSrcWild;
+
+  /// No description provided for @lzSrcStatic.
+  ///
+  /// In es, this message translates to:
+  /// **'Encuentro fijo'**
+  String get lzSrcStatic;
+
+  /// No description provided for @lzSrcEvent.
+  ///
+  /// In es, this message translates to:
+  /// **'Evento'**
+  String get lzSrcEvent;
+
+  /// No description provided for @lzSrcGift.
+  ///
+  /// In es, this message translates to:
+  /// **'Regalo'**
+  String get lzSrcGift;
+
+  /// No description provided for @lzSrcTrade.
+  ///
+  /// In es, this message translates to:
+  /// **'Intercambio'**
+  String get lzSrcTrade;
+
+  /// No description provided for @lzNoteSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Legalizado: {name}'**
+  String lzNoteSaved(String name);
+
+  /// No description provided for @lzDetailsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué falla ahora'**
+  String get lzDetailsTitle;
+
+  /// No description provided for @csEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear desde un set de Showdown'**
+  String get csEntry;
+
+  /// No description provided for @csEntryDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Un Pokémon legal para este juego, con tu entrenador'**
+  String get csEntryDesc;
+
+  /// No description provided for @csTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo desde set'**
+  String get csTitle;
+
+  /// No description provided for @csPaste.
+  ///
+  /// In es, this message translates to:
+  /// **'Pegar'**
+  String get csPaste;
+
+  /// No description provided for @csTeams.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis equipos'**
+  String get csTeams;
+
+  /// No description provided for @csHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pega un set de Showdown (o varios)…'**
+  String get csHint;
+
+  /// No description provided for @csHintBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Arma un Pokémon legal para el juego de esta partida (nivel del set, entrenador de la partida) con un encuentro real. Nada se pone en la caja hasta que lo pidas.'**
+  String get csHintBody;
+
+  /// No description provided for @csBuild.
+  ///
+  /// In es, this message translates to:
+  /// **'Construir'**
+  String get csBuild;
+
+  /// No description provided for @csPlace.
+  ///
+  /// In es, this message translates to:
+  /// **'Poner en {box}'**
+  String csPlace(String box);
+
+  /// No description provided for @csPlaceMany.
+  ///
+  /// In es, this message translates to:
+  /// **'Poner {n} Pokémon desde {box}'**
+  String csPlaceMany(String box, int n);
+
+  /// No description provided for @csNoRoom.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay huecos libres en las cajas.'**
+  String get csNoRoom;
+
+  /// No description provided for @csLegalIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Legal en {game}'**
+  String csLegalIn(String game);
+
+  /// No description provided for @csNotLegal.
+  ///
+  /// In es, this message translates to:
+  /// **'No es posible tal cual en {game}'**
+  String csNotLegal(String game);
+
+  /// No description provided for @csClosest.
+  ///
+  /// In es, this message translates to:
+  /// **'La opción legal más cercana'**
+  String get csClosest;
+
+  /// No description provided for @csPick.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige cómo hacerlo legal'**
+  String get csPick;
+
+  /// No description provided for @csSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'No crear este'**
+  String get csSkip;
+
+  /// No description provided for @csNoTeams.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes equipos. Créalos en Competitivo → Equipos.'**
+  String get csNoTeams;
+
+  /// No description provided for @csTeamEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo vacío'**
+  String get csTeamEmpty;
+
+  /// No description provided for @csTeamMembers.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 miembro} other{{n} miembros}}'**
+  String csTeamMembers(int n);
+
+  /// No description provided for @csPlaced.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 Pokémon creado y puesto en la caja.} other{{n} Pokémon creados y puestos en las cajas.}}'**
+  String csPlaced(int n);
+
+  /// No description provided for @csNothing.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe o pega un set para empezar.'**
+  String get csNothing;
+
+  /// No description provided for @csLevelOrigin.
+  ///
+  /// In es, this message translates to:
+  /// **'Nv. {level} · {origin}'**
+  String csLevelOrigin(String level, String origin);
+
+  /// No description provided for @csReadOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta copia es de solo lectura.'**
+  String get csReadOnly;
+
+  /// No description provided for @csSource.
+  ///
+  /// In es, this message translates to:
+  /// **'Origen'**
+  String get csSource;
+
+  /// No description provided for @editCreatedFromSet.
+  ///
+  /// In es, this message translates to:
+  /// **'Creado desde un set de Showdown'**
+  String get editCreatedFromSet;
+
+  /// No description provided for @editLegalized.
+  ///
+  /// In es, this message translates to:
+  /// **'Legalizado'**
+  String get editLegalized;
 }
 
 class _AppLocalizationsDelegate

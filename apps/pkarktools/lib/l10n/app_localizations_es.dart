@@ -6673,4 +6673,420 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tradeEvoFoot =>
       'El botón aparece solo cuando el Pokémon cumple lo que pide el juego (objeto y que el juego tenga la especie). Pasa por el validador antes de guardar y queda como copia nueva en el Arca. Karrablast y Shelmet evolucionan intercambiándose entre sí y no se ofrecen.';
+
+  @override
+  String get lzButton => 'Legalizar';
+
+  @override
+  String get lzDetails => 'Ver detalles';
+
+  @override
+  String get lzButtonHint =>
+      'El botón solo aparece cuando hay problemas. Nada se guarda todavía.';
+
+  @override
+  String get lzTitle => 'Legalizar';
+
+  @override
+  String lzWorking(String game) {
+    return 'Buscando un encuentro real de $game…';
+  }
+
+  @override
+  String get lzKept => 'Se mantiene';
+
+  @override
+  String get lzChanges => 'Cambia';
+
+  @override
+  String get lzValid => 'Legal según el validador';
+
+  @override
+  String get lzValidAlt => 'Legal según el validador · ya comprobada';
+
+  @override
+  String get lzApply => 'Aplicar y guardar copia';
+
+  @override
+  String get lzApplyHint =>
+      'Se guarda una copia nueva en el Arca; la partida original no se toca.';
+
+  @override
+  String get lzSavedCopy => 'Copia legalizada guardada en el Arca.';
+
+  @override
+  String get lzKeepAsIs => 'Dejarlo como está';
+
+  @override
+  String get lzKeepAsIsDesc => 'Sigue marcado como ilegal';
+
+  @override
+  String get lzCantTitle => 'No hay forma legal con todo lo que elegiste';
+
+  @override
+  String get lzOptions => 'Opciones';
+
+  @override
+  String get lzNever =>
+      'Nunca cambia ataques, variocolor ni especie sin preguntarte.';
+
+  @override
+  String get lzAlready =>
+      'Para el validador ya es legal: no hay nada que cambiar.';
+
+  @override
+  String get lzUnsupported =>
+      'Este juego aún no se puede legalizar de forma fiable.';
+
+  @override
+  String get lzNoDifferences => 'Sin cambios visibles';
+
+  @override
+  String get lzBack => 'Volver a las opciones';
+
+  @override
+  String get lzSpecies => 'Especie';
+
+  @override
+  String get lzShiny => 'Variocolor';
+
+  @override
+  String get lzNature => 'Naturaleza';
+
+  @override
+  String get lzMoves => 'Ataques';
+
+  @override
+  String get lzItem => 'Objeto';
+
+  @override
+  String get lzEvs => 'EVs';
+
+  @override
+  String get lzIvs => 'IVs';
+
+  @override
+  String get lzNickname => 'Mote';
+
+  @override
+  String get lzAbility => 'Habilidad';
+
+  @override
+  String get lzGender => 'Género';
+
+  @override
+  String get lzFLocation => 'Lugar';
+
+  @override
+  String get lzFMetLevel => 'Nivel enc.';
+
+  @override
+  String get lzFLevel => 'Nivel';
+
+  @override
+  String get lzFBall => 'Poké Ball';
+
+  @override
+  String get lzFOrigin => 'Juego de origen';
+
+  @override
+  String get lzFPid => 'PID';
+
+  @override
+  String get lzFIvs => 'IVs';
+
+  @override
+  String get lzFEvs => 'EVs';
+
+  @override
+  String get lzFDate => 'Fecha';
+
+  @override
+  String get lzFRelearn => 'Recordables';
+
+  @override
+  String get lzFAbility => 'Habilidad';
+
+  @override
+  String get lzFNature => 'Naturaleza';
+
+  @override
+  String get lzFGender => 'Género';
+
+  @override
+  String get lzFShiny => 'Variocolor';
+
+  @override
+  String get lzFItem => 'Objeto';
+
+  @override
+  String get lzFMoves => 'Ataques';
+
+  @override
+  String get lzFOther => 'Otros';
+
+  @override
+  String get lzPidNewSame => 'nuevo, mismo variocolor y naturaleza';
+
+  @override
+  String get lzPidNewShiny => 'nuevo, mismo variocolor';
+
+  @override
+  String get lzPidNewNature => 'nuevo, misma naturaleza';
+
+  @override
+  String get lzPidNew => 'nuevo';
+
+  @override
+  String lzIvsSame(String ivs) {
+    return '$ivs (sin cambios)';
+  }
+
+  @override
+  String get lzRelearnAdjusted => 'ajustados al huevo';
+
+  @override
+  String lzWhyNotInGame(String game, String species) {
+    return '$species no existe en $game.';
+  }
+
+  @override
+  String lzWhyNoEncounter(String game, String species) {
+    return '$species no tiene ningún encuentro real en $game que lo permita (solo llegó por eventos o traspasos que no se pueden reproducir).';
+  }
+
+  @override
+  String lzWhyMoves(String game, String moves) {
+    return '$moves no se pueden tener en $game con lo demás que elegiste: ningún encuentro real de ese juego los permite a la vez.';
+  }
+
+  @override
+  String lzWhyShiny(String game, String species) {
+    return '$species no puede ser variocolor en ningún encuentro de $game con lo demás que elegiste.';
+  }
+
+  @override
+  String lzWhyNature(String game, String species) {
+    return 'Ningún encuentro de $game permite esa naturaleza en $species con lo demás que elegiste.';
+  }
+
+  @override
+  String lzWhyAbility(String game, String species) {
+    return 'Ningún encuentro de $game da esa habilidad a $species.';
+  }
+
+  @override
+  String lzWhyGender(String game, String species) {
+    return 'Ningún encuentro de $game da $species de ese género.';
+  }
+
+  @override
+  String lzWhyItem(String game) {
+    return 'Ese objeto no se puede llevar equipado en $game.';
+  }
+
+  @override
+  String get lzWhyOther =>
+      'No se encontró un encuentro real que lo deje legal sin cambiar lo que elegiste.';
+
+  @override
+  String get lzAltEgg => 'Que venga de un huevo';
+
+  @override
+  String get lzAltOther => 'Usar otro encuentro';
+
+  @override
+  String lzAltMoves(String inn, String out) {
+    return 'Cambiar $out por $inn';
+  }
+
+  @override
+  String lzAltMovesDrop(String out) {
+    return 'Quitar $out';
+  }
+
+  @override
+  String get lzAltShiny => 'Quitar el variocolor';
+
+  @override
+  String lzAltNature(String nature) {
+    return 'Cambiar la naturaleza a $nature';
+  }
+
+  @override
+  String lzAltAbility(String ability) {
+    return 'Cambiar la habilidad a $ability';
+  }
+
+  @override
+  String get lzAltGender => 'Cambiar el género';
+
+  @override
+  String get lzAltItem => 'Quitar el objeto';
+
+  @override
+  String lzAltCombo(String a, String b) {
+    return '$a y $b';
+  }
+
+  @override
+  String lzAltSub(String level, String place) {
+    return 'Legal · lugar «$place», nivel $level';
+  }
+
+  @override
+  String lzAltSubEgg(String place) {
+    return 'Legal · huevo («$place»)';
+  }
+
+  @override
+  String get lzAltSubGb => 'Legal · se mantiene lo demás';
+
+  @override
+  String lzOriginEgg(String place) {
+    return 'Huevo · $place';
+  }
+
+  @override
+  String lzOriginEvent(String place) {
+    return 'Evento · $place';
+  }
+
+  @override
+  String lzOriginWild(String place, String species) {
+    return '$species en $place';
+  }
+
+  @override
+  String get lzSrcEgg => 'Huevo';
+
+  @override
+  String get lzSrcWild => 'Salvaje';
+
+  @override
+  String get lzSrcStatic => 'Encuentro fijo';
+
+  @override
+  String get lzSrcEvent => 'Evento';
+
+  @override
+  String get lzSrcGift => 'Regalo';
+
+  @override
+  String get lzSrcTrade => 'Intercambio';
+
+  @override
+  String lzNoteSaved(String name) {
+    return 'Legalizado: $name';
+  }
+
+  @override
+  String get lzDetailsTitle => 'Qué falla ahora';
+
+  @override
+  String get csEntry => 'Crear desde un set de Showdown';
+
+  @override
+  String get csEntryDesc =>
+      'Un Pokémon legal para este juego, con tu entrenador';
+
+  @override
+  String get csTitle => 'Nuevo desde set';
+
+  @override
+  String get csPaste => 'Pegar';
+
+  @override
+  String get csTeams => 'Mis equipos';
+
+  @override
+  String get csHint => 'Pega un set de Showdown (o varios)…';
+
+  @override
+  String get csHintBody =>
+      'Arma un Pokémon legal para el juego de esta partida (nivel del set, entrenador de la partida) con un encuentro real. Nada se pone en la caja hasta que lo pidas.';
+
+  @override
+  String get csBuild => 'Construir';
+
+  @override
+  String csPlace(String box) {
+    return 'Poner en $box';
+  }
+
+  @override
+  String csPlaceMany(String box, int n) {
+    return 'Poner $n Pokémon desde $box';
+  }
+
+  @override
+  String get csNoRoom => 'No hay huecos libres en las cajas.';
+
+  @override
+  String csLegalIn(String game) {
+    return 'Legal en $game';
+  }
+
+  @override
+  String csNotLegal(String game) {
+    return 'No es posible tal cual en $game';
+  }
+
+  @override
+  String get csClosest => 'La opción legal más cercana';
+
+  @override
+  String get csPick => 'Elige cómo hacerlo legal';
+
+  @override
+  String get csSkip => 'No crear este';
+
+  @override
+  String get csNoTeams =>
+      'Aún no tienes equipos. Créalos en Competitivo → Equipos.';
+
+  @override
+  String get csTeamEmpty => 'Equipo vacío';
+
+  @override
+  String csTeamMembers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n miembros',
+      one: '1 miembro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csPlaced(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Pokémon creados y puestos en las cajas.',
+      one: '1 Pokémon creado y puesto en la caja.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csNothing => 'Escribe o pega un set para empezar.';
+
+  @override
+  String csLevelOrigin(String level, String origin) {
+    return 'Nv. $level · $origin';
+  }
+
+  @override
+  String get csReadOnly => 'Esta copia es de solo lectura.';
+
+  @override
+  String get csSource => 'Origen';
+
+  @override
+  String get editCreatedFromSet => 'Creado desde un set de Showdown';
+
+  @override
+  String get editLegalized => 'Legalizado';
 }

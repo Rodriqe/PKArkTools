@@ -851,7 +851,12 @@ abstract final class Legalizer {
         location: pk.format.isGameBoy ? 0 : (pk.isEgg ? pk.metLocation : pk.metLocation),
         level: pk.format.isGameBoy ? 0 : pk.metLevel,
         version: pk.format.isGameBoy ? 0 : pk.version,
+        eventTitle: a.cand.gift?.title,
       );
+
+  /// Lo que de [original] se conserva en [result] (para el «Se mantiene» de una alternativa).
+  static Set<LzTrait> keptTraits(Pkm original, Pkm result, GameVersion game, {Set<LzTrait> sacrificed = const {}}) =>
+      _keptTraits(LzWanted.fromPkm(original), result, game)..removeAll(sacrificed);
 
   static Set<LzTrait> _keptTraits(LzWanted w, Pkm pk, GameVersion game) {
     final kept = <LzTrait>{LzTrait.species};

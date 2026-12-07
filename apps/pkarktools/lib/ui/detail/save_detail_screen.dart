@@ -317,7 +317,7 @@ class _SnapshotContentState extends ConsumerState<_SnapshotContent> {
     final section = available.contains(_section) ? _section : _Section.pokemon;
     widget.selection.prune(editor);
     final actions = StorageActions(context, ref, snapshot.id, game,
-        slotId: widget.slot.id, isLatest: widget.isLatest, selection: widget.selection);
+        slotId: widget.slot.id, isLatest: widget.isLatest, selection: widget.selection, onSaved: widget.onSaved);
     final note = snapshot.note;
 
     return Column(

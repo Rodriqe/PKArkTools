@@ -13,6 +13,7 @@ import '../common/format.dart';
 import '../common/species_avatar.dart';
 import '../editor/legality_view.dart';
 import '../editor/pokemon_editor.dart';
+import '../legalize/create_from_set_screen.dart';
 import '../common/event_mark.dart';
 import '../common/shadow_mark.dart';
 import '../editor/shadow_panel.dart';
@@ -113,7 +114,7 @@ bool get _touchFirst =>
 
 /// Acciones sobre los huecos del borrador (abrir editor, mover, importar…).
 class StorageActions {
-  StorageActions(this.context, this.ref, this.snapshotId, this.game, {this.slotId, this.isLatest = false, this.selection});
+  StorageActions(this.context, this.ref, this.snapshotId, this.game, {this.slotId, this.isLatest = false, this.selection, this.onSaved});
   final BuildContext context;
   final WidgetRef ref;
   final int snapshotId;
@@ -127,6 +128,9 @@ class StorageActions {
 
   /// Selección múltiple de la vista (null = sin selección, p. ej. en tests antiguos).
   final SlotSelection? selection;
+
+  /// Se llama con el id de la copia nueva cuando se guarda una en el Arca (p. ej. al legalizar).
+  final ValueChanged<int>? onSaved;
 
   /// Toque en un hueco con Pokémon: con selección activa (o Mayús/Cmd/Ctrl) la
   /// alterna; si no, abre el editor.
@@ -353,12 +357,17 @@ class StorageActions {
       canDelete: !_editor.isSlotLocked(slot),
       canTransfer: slotId != null && isLatest,
       canEvolve: !_editor.readOnly,
+      versionId: _editor.versionId,
+      canLegalize: !_editor.readOnly,
       onExport: exportPokemon,
     );
     if (!context.mounted || res == null) return;
     switch (res) {
       case EditorApply(:final pk):
         _apply(SetSlotEdit(slot, pk));
+      case EditorLegalized(:final pk, :final note):
+        // Se aplica y se guarda una copia nueva en el Arca; el archivo original no se toca.
+        if (_apply(SetSlotEdit(slot, pk, label: 'Legalizado'))) await saveCopy(note);
       case EditorTransfer():
         await transfer([slot]);
       case EditorEvolve(:final pk):
@@ -378,6 +387,19 @@ class StorageActions {
         }
         _apply(SetSlotEdit(target, pk, label: 'Clonado'));
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.clonedTo(slotLabel(target)))));
+    }
+  }
+
+  /// Guarda el borrador como una copia nueva del Arca (con los demás cambios pendientes, si los hay).
+  Future<void> saveCopy(String note) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final id = await ref.read(draftProvider(snapshotId).notifier).saveToArca(note);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.lzSavedCopy)));
+      if (id != null) onSaved?.call(id);
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.saveFailed('$e'))));
     }
   }
 
@@ -425,6 +447,14 @@ class StorageActions {
               onTap: () => Navigator.pop(ctx, 'card'),
             ),
           ],
+          if (Legalizer.supports(game))
+            ListTile(
+              key: const ValueKey('create-set'),
+              leading: const Icon(Icons.content_paste_go_rounded),
+              title: Text(l10n.csEntry),
+              subtitle: Text(l10n.csEntryDesc),
+              onTap: () => Navigator.pop(ctx, 'set'),
+            ),
           ListTile(
             leading: const Icon(Icons.file_open_outlined),
             title: Text(l10n.importPokemon(_importExts)),
@@ -441,6 +471,8 @@ class StorageActions {
       final pk = PkmFactory.create(game, t, language: context.isSpanish ? 7 : 2, versionId: _editor.versionId);
       final res = await PokemonEditorScreen.open(context, game: game, pk: pk, slotLabel: slotLabel(slot), isNew: true);
       if (res is EditorApply && context.mounted) _apply(SetSlotEdit(slot, res.pk, label: 'Creado'));
+    } else if (choice == 'set') {
+      await runCreateFromSet(context, ref, snapshotId, _editor);
     } else if (choice == 'shadow') {
       final pick = await ShadowPicker.show(context, game);
       if (pick == null || !context.mounted) return;

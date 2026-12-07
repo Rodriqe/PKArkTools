@@ -21,6 +21,8 @@ import '../ribbons/ribbon_tracking_screen.dart';
 import '../tools/share_card.dart';
 import '../competitive/damage_screen.dart';
 import '../tools/showdown_ui.dart';
+import '../legalize/legalize_bar.dart';
+import '../legalize/legalize_screen.dart';
 
 /// Qué decidió el usuario al cerrar el editor.
 sealed class EditorResult {
@@ -48,6 +50,13 @@ class EditorEvolve extends EditorResult {
   final Pkm pk;
 }
 
+/// «Legalizar»: el Pokémon ya legalizado y la nota para la copia del Arca (se aplica y se guarda una copia).
+class EditorLegalized extends EditorResult {
+  const EditorLegalized(this.pk, this.note);
+  final Pkm pk;
+  final String note;
+}
+
 class EditorClone extends EditorResult {
   const EditorClone(this.pk);
   final Pkm pk;
@@ -66,10 +75,18 @@ class PokemonEditorScreen extends StatefulWidget {
     this.canDelete = true,
     this.canTransfer = false,
     this.canEvolve = false,
+    this.versionId,
+    this.canLegalize = true,
   });
 
   final GameVersion game;
   final bool canTransfer;
+
+  /// Versión del save (para elegir el encuentro de la versión correcta al legalizar).
+  final int? versionId;
+
+  /// Ofrece «Legalizar» (con avisos y en un juego que se pueda legalizar).
+  final bool canLegalize;
 
   /// Ofrece «Evolución por intercambio…» (el Pokémon está en un hueco de la partida abierta).
   final bool canEvolve;
@@ -88,6 +105,8 @@ class PokemonEditorScreen extends StatefulWidget {
     bool canDelete = true,
     bool canTransfer = false,
     bool canEvolve = false,
+    int? versionId,
+    bool canLegalize = true,
     Future<void> Function(Pkm pk)? onExport,
   }) =>
       // Navegador raíz: el editor ocupa toda la pantalla (sin la barra inferior).
@@ -101,6 +120,8 @@ class PokemonEditorScreen extends StatefulWidget {
           canDelete: canDelete,
           canTransfer: canTransfer,
           canEvolve: canEvolve,
+          versionId: versionId,
+          canLegalize: canLegalize,
           onExport: onExport,
         ),
       ));
@@ -154,6 +175,14 @@ class _PokemonEditorScreenState extends State<PokemonEditorScreen> {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(context.l10n.legalityFixedSnack)));
   }
 
+  /// «Legalizar»: busca un encuentro real y enseña el antes y el después; al aceptar, cierra el editor
+  /// con el Pokémon legalizado (el que lo recibe lo aplica y guarda la copia en el Arca).
+  Future<void> _legalize() async {
+    final res = await LegalizeScreen.open(context, game: widget.game, pk: pk, versionId: widget.versionId);
+    if (res == null || !mounted) return;
+    Navigator.of(context).pop(EditorLegalized(res.pk, res.note));
+  }
+
   void mutate(void Function(Pkm p) change) {
     setState(() {
       final before = (pk.species, pk.form, pk.level, pk.moves.join(','));
@@ -192,7 +221,14 @@ class _PokemonEditorScreenState extends State<PokemonEditorScreen> {
     final pad = phone ? 16.0 : 28.0;
     final issues = Legality.check(pk, widget.game, lang: context.dataLang);
 
-    final specimen = _Specimen(pk: pk, game: widget.game, issues: issues, onFix: _fix, onFixAll: () => _fixAll(issues));
+    final specimen = _Specimen(
+      pk: pk,
+      game: widget.game,
+      issues: issues,
+      onFix: _fix,
+      onFixAll: () => _fixAll(issues),
+      onLegalize: widget.canLegalize && !widget.isNew && Legalizer.supports(widget.game) ? _legalize : null,
+    );
     final form = _EditorForm(state: this);
 
     return PopScope(
@@ -311,12 +347,15 @@ class _PokemonEditorScreenState extends State<PokemonEditorScreen> {
 // =================================================================== ficha
 
 class _Specimen extends StatelessWidget {
-  const _Specimen({required this.pk, required this.game, required this.issues, this.onFix, this.onFixAll});
+  const _Specimen({required this.pk, required this.game, required this.issues, this.onFix, this.onFixAll, this.onLegalize});
   final Pkm pk;
   final GameVersion game;
   final List<LegalityIssue> issues;
   final ValueChanged<LegalityIssue>? onFix;
   final VoidCallback? onFixAll;
+
+  /// «Legalizar» (null = sin botón); solo se muestra si hay avisos graves.
+  final VoidCallback? onLegalize;
 
   @override
   Widget build(BuildContext context) {
@@ -375,6 +414,8 @@ class _Specimen extends StatelessWidget {
       StatComposition(pk: pk),
       const SizedBox(height: 26),
       LegalityPanel(issues: issues, onFix: onFix, onFixAll: onFixAll),
+      if (onLegalize != null && issues.any((i) => i.severity == LegalitySeverity.warning))
+        LegalizeBar(issues: issues, onLegalize: onLegalize!),
     ]);
   }
 }

@@ -5,6 +5,7 @@ import 'package:pkcore/pkcore.dart';
 
 import '../../editing/draft.dart';
 import '../common/format.dart';
+import '../legalize/create_from_set_screen.dart';
 import 'box_sort_ui.dart';
 import 'showdown_ui.dart';
 import 'trade_evolution_screen.dart';
@@ -78,6 +79,13 @@ class SaveToolsBar extends ConsumerWidget {
             onPressed: () => _import(context, ref),
             icon: const Icon(Icons.content_paste_go_rounded),
             label: Text(context.l10n.toolsImportFromShowdown),
+          ),
+        if (writable && Legalizer.supports(editor.game))
+          OutlinedButton.icon(
+            key: const ValueKey('tool-create-set'),
+            onPressed: () => runCreateFromSet(context, ref, snapshotId, editor),
+            icon: const Icon(Icons.verified_user_rounded),
+            label: Text(context.l10n.csEntry),
           ),
         if (editor.partyCapacity > 0)
           OutlinedButton.icon(

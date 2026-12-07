@@ -5055,5 +5055,353 @@
     }
   },
   "tradeEvoNone": "No hay ningún Pokémon que pueda evolucionar por intercambio ahora mismo.",
-  "tradeEvoFoot": "El botón aparece solo cuando el Pokémon cumple lo que pide el juego (objeto y que el juego tenga la especie). Pasa por el validador antes de guardar y queda como copia nueva en el Arca. Karrablast y Shelmet evolucionan intercambiándose entre sí y no se ofrecen."
+  "tradeEvoFoot": "El botón aparece solo cuando el Pokémon cumple lo que pide el juego (objeto y que el juego tenga la especie). Pasa por el validador antes de guardar y queda como copia nueva en el Arca. Karrablast y Shelmet evolucionan intercambiándose entre sí y no se ofrecen.",
+  "lzButton": "Legalizar",
+  "lzDetails": "Ver detalles",
+  "lzButtonHint": "El botón solo aparece cuando hay problemas. Nada se guarda todavía.",
+  "lzTitle": "Legalizar",
+  "lzWorking": "Buscando un encuentro real de {game}…",
+  "@lzWorking": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "lzKept": "Se mantiene",
+  "lzChanges": "Cambia",
+  "lzValid": "Legal según el validador",
+  "lzValidAlt": "Legal según el validador · ya comprobada",
+  "lzApply": "Aplicar y guardar copia",
+  "lzApplyHint": "Se guarda una copia nueva en el Arca; la partida original no se toca.",
+  "lzSavedCopy": "Copia legalizada guardada en el Arca.",
+  "lzKeepAsIs": "Dejarlo como está",
+  "lzKeepAsIsDesc": "Sigue marcado como ilegal",
+  "lzCantTitle": "No hay forma legal con todo lo que elegiste",
+  "lzOptions": "Opciones",
+  "lzNever": "Nunca cambia ataques, variocolor ni especie sin preguntarte.",
+  "lzAlready": "Para el validador ya es legal: no hay nada que cambiar.",
+  "lzUnsupported": "Este juego aún no se puede legalizar de forma fiable.",
+  "lzNoDifferences": "Sin cambios visibles",
+  "lzBack": "Volver a las opciones",
+  "lzSpecies": "Especie",
+  "lzShiny": "Variocolor",
+  "lzNature": "Naturaleza",
+  "lzMoves": "Ataques",
+  "lzItem": "Objeto",
+  "lzEvs": "EVs",
+  "lzIvs": "IVs",
+  "lzNickname": "Mote",
+  "lzAbility": "Habilidad",
+  "lzGender": "Género",
+  "lzFLocation": "Lugar",
+  "lzFMetLevel": "Nivel enc.",
+  "lzFLevel": "Nivel",
+  "lzFBall": "Poké Ball",
+  "lzFOrigin": "Juego de origen",
+  "lzFPid": "PID",
+  "lzFIvs": "IVs",
+  "lzFEvs": "EVs",
+  "lzFDate": "Fecha",
+  "lzFRelearn": "Recordables",
+  "lzFAbility": "Habilidad",
+  "lzFNature": "Naturaleza",
+  "lzFGender": "Género",
+  "lzFShiny": "Variocolor",
+  "lzFItem": "Objeto",
+  "lzFMoves": "Ataques",
+  "lzFOther": "Otros",
+  "lzPidNewSame": "nuevo, mismo variocolor y naturaleza",
+  "lzPidNewShiny": "nuevo, mismo variocolor",
+  "lzPidNewNature": "nuevo, misma naturaleza",
+  "lzPidNew": "nuevo",
+  "lzIvsSame": "{ivs} (sin cambios)",
+  "@lzIvsSame": {
+    "placeholders": {
+      "ivs": {
+        "type": "String"
+      }
+    }
+  },
+  "lzRelearnAdjusted": "ajustados al huevo",
+  "lzWhyNotInGame": "{species} no existe en {game}.",
+  "@lzWhyNotInGame": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "lzWhyNoEncounter": "{species} no tiene ningún encuentro real en {game} que lo permita (solo llegó por eventos o traspasos que no se pueden reproducir).",
+  "@lzWhyNoEncounter": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "lzWhyMoves": "{moves} no se pueden tener en {game} con lo demás que elegiste: ningún encuentro real de ese juego los permite a la vez.",
+  "@lzWhyMoves": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "moves": {
+        "type": "String"
+      }
+    }
+  },
+  "lzWhyShiny": "{species} no puede ser variocolor en ningún encuentro de {game} con lo demás que elegiste.",
+  "@lzWhyShiny": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "lzWhyNature": "Ningún encuentro de {game} permite esa naturaleza en {species} con lo demás que elegiste.",
+  "@lzWhyNature": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "lzWhyAbility": "Ningún encuentro de {game} da esa habilidad a {species}.",
+  "@lzWhyAbility": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "lzWhyGender": "Ningún encuentro de {game} da {species} de ese género.",
+  "@lzWhyGender": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "lzWhyItem": "Ese objeto no se puede llevar equipado en {game}.",
+  "@lzWhyItem": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "lzWhyOther": "No se encontró un encuentro real que lo deje legal sin cambiar lo que elegiste.",
+  "lzAltEgg": "Que venga de un huevo",
+  "lzAltOther": "Usar otro encuentro",
+  "lzAltMoves": "Cambiar {out} por {inn}",
+  "@lzAltMoves": {
+    "placeholders": {
+      "inn": {
+        "type": "String"
+      },
+      "out": {
+        "type": "String"
+      }
+    }
+  },
+  "lzAltMovesDrop": "Quitar {out}",
+  "@lzAltMovesDrop": {
+    "placeholders": {
+      "out": {
+        "type": "String"
+      }
+    }
+  },
+  "lzAltShiny": "Quitar el variocolor",
+  "lzAltNature": "Cambiar la naturaleza a {nature}",
+  "@lzAltNature": {
+    "placeholders": {
+      "nature": {
+        "type": "String"
+      }
+    }
+  },
+  "lzAltAbility": "Cambiar la habilidad a {ability}",
+  "@lzAltAbility": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "lzAltGender": "Cambiar el género",
+  "lzAltItem": "Quitar el objeto",
+  "lzAltCombo": "{a} y {b}",
+  "@lzAltCombo": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "lzAltSub": "Legal · lugar «{place}», nivel {level}",
+  "@lzAltSub": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "lzAltSubEgg": "Legal · huevo («{place}»)",
+  "@lzAltSubEgg": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "lzAltSubGb": "Legal · se mantiene lo demás",
+  "lzOriginEgg": "Huevo · {place}",
+  "@lzOriginEgg": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "lzOriginEvent": "Evento · {place}",
+  "@lzOriginEvent": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "lzOriginWild": "{species} en {place}",
+  "@lzOriginWild": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "lzSrcEgg": "Huevo",
+  "lzSrcWild": "Salvaje",
+  "lzSrcStatic": "Encuentro fijo",
+  "lzSrcEvent": "Evento",
+  "lzSrcGift": "Regalo",
+  "lzSrcTrade": "Intercambio",
+  "lzNoteSaved": "Legalizado: {name}",
+  "@lzNoteSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lzDetailsTitle": "Qué falla ahora",
+  "csEntry": "Crear desde un set de Showdown",
+  "csEntryDesc": "Un Pokémon legal para este juego, con tu entrenador",
+  "csTitle": "Nuevo desde set",
+  "csPaste": "Pegar",
+  "csTeams": "Mis equipos",
+  "csHint": "Pega un set de Showdown (o varios)…",
+  "csHintBody": "Arma un Pokémon legal para el juego de esta partida (nivel del set, entrenador de la partida) con un encuentro real. Nada se pone en la caja hasta que lo pidas.",
+  "csBuild": "Construir",
+  "csPlace": "Poner en {box}",
+  "@csPlace": {
+    "placeholders": {
+      "box": {
+        "type": "String"
+      }
+    }
+  },
+  "csPlaceMany": "Poner {n} Pokémon desde {box}",
+  "@csPlaceMany": {
+    "placeholders": {
+      "box": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "csNoRoom": "No hay huecos libres en las cajas.",
+  "csLegalIn": "Legal en {game}",
+  "@csLegalIn": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "csNotLegal": "No es posible tal cual en {game}",
+  "@csNotLegal": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "csClosest": "La opción legal más cercana",
+  "csPick": "Elige cómo hacerlo legal",
+  "csSkip": "No crear este",
+  "csNoTeams": "Aún no tienes equipos. Créalos en Competitivo → Equipos.",
+  "csTeamEmpty": "Equipo vacío",
+  "csTeamMembers": "{n, plural, =1{1 miembro} other{{n} miembros}}",
+  "@csTeamMembers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "csPlaced": "{n, plural, =1{1 Pokémon creado y puesto en la caja.} other{{n} Pokémon creados y puestos en las cajas.}}",
+  "@csPlaced": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "csNothing": "Escribe o pega un set para empezar.",
+  "csLevelOrigin": "Nv. {level} · {origin}",
+  "@csLevelOrigin": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "origin": {
+        "type": "String"
+      }
+    }
+  },
+  "csReadOnly": "Esta copia es de solo lectura.",
+  "csSource": "Origen",
+  "editCreatedFromSet": "Creado desde un set de Showdown",
+  "editLegalized": "Legalizado"
 }
