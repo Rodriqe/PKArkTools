@@ -5,9 +5,15 @@ hasta que pulsas **Guardar en el Arca**, y cualquier cambio se puede deshacer.
 
 En el detalle de una partida, sección **Pokémon**, hay una fila de botones:
 **Transferir Pokémon…**, **Importar de Showdown**, **Equipo a Showdown**,
-**Ordenar cajas** y **Formato oficial** (este último abre la pestaña
+**Evolución por intercambio** (solo si hay algún Pokémon que pueda evolucionar;
+ver [Editor](editor.md#evolución-por-intercambio)), **Ordenar cajas** y
+**Formato oficial** (este último abre la pestaña
 [Competitivo](competitivo.md), donde están también las calculadoras de
 estadísticas y de daño de Pokémon Champions y los equipos).
+
+Para actuar sobre varios Pokémon a la vez (mover, duplicar, enviar a otra
+partida, exportar a Showdown, ordenar, liberar o evolucionar) usa la
+[selección múltiple](editor.md#selección-múltiple).
 
 ## Pokémon Showdown
 
