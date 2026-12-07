@@ -11,6 +11,10 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+## [2.4.0] — 2026-12-07
+
+PokéWalker para HeartGold/SoulSilver.
+
 ### Añadido
 
 - PokéWalker (paseos): el Pokéwalker de HeartGold/SoulSilver dentro de la app. Eliges una

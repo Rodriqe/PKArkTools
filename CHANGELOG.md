@@ -11,6 +11,10 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+## [2.4.0] — 2026-12-07
+
+PokéWalker for HeartGold/SoulSilver.
+
 ### Added
 
 - PokéWalker (walks): the HeartGold/SoulSilver Pokéwalker inside the app. Pick an
