@@ -4,6 +4,11 @@
 /// Dart puro, sin dependencias de Flutter.
 library;
 
+export 'src/collection/bank.dart';
+export 'src/collection/bank_transfer.dart';
+export 'src/collection/hall_of_fame.dart';
+export 'src/collection/living_dex_owned.dart';
+export 'src/collection/variants.dart';
 export 'src/crypto/pk_crypto.dart' show PkCrypto;
 export 'src/crypto/sc_block.dart' show SCBlock, SCBlockSet, SCTypeCode, SCXorShift32;
 export 'src/crypto/gc_crypto.dart' show ColoCrypto, XdCrypto, GeniusCrypto;

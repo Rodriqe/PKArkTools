@@ -178,7 +178,7 @@ abstract final class PkTransfer {
     }
     cur.dataGame = to;
     // En Switch también al pasar entre dos partidas del mismo juego (intercambio).
-    if (dest.generation >= 8 && !cur.isEgg) _updateHandler(cur, ctx);
+    if (dest.generation >= 8 && !cur.isEgg) _updateHandler(cur, ctx, convertedFrom: pk.gc != null ? PkFormat.pk3 : pk.format);
     if (!cur.format.isGameBoy) {
       cur.refreshPartyStats();
       cur.refreshChecksum();
@@ -646,10 +646,12 @@ abstract final class PkTransfer {
   /// Si viene de otro juego (contexto distinto del de su origen), el último
   /// entrenador es obligatorio aunque sea el mismo que el original
   /// (PKHeX `TransferHandlerFlagRequired`).
-  static void _updateHandler(Pkm pk, _Ctx ctx) {
+  static void _updateHandler(Pkm pk, _Ctx ctx, {required PkFormat convertedFrom}) {
     final t = ctx.trainer;
     final isOt = pk.otName == t.name && pk.tid == t.tid && pk.sid == t.sid && pk.otGender == t.gender;
-    if (isOt && _nativeFormat(pk.version) == pk.format) {
+    // Un Pokémon que cambia de formato (aunque el entrenador sea el mismo) ya no está donde se encontró:
+    // PKHeX exige entonces el último entrenador. Solo un traslado en el mismo formato conserva al entrenador original.
+    if (isOt && convertedFrom == pk.format && _nativeFormat(pk.version) == pk.format) {
       pk.currentHandler = 0;
       return;
     }

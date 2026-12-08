@@ -66,6 +66,16 @@ class Gen3Editor extends SaveEditor {
     return first[0x12] == 1;
   }
 
+  /// Salón de la Fama (hojas 28 y 29 del archivo completo de 128 KB): 50 equipos de 6 Pokémon.
+  @override
+  HallOfFameBlock? get hallOfFameBlock {
+    if (_d.length < 0x1E000) return null;
+    final out = Uint8List(Gen3.sectorUsed * 2)
+      ..setRange(0, Gen3.sectorUsed, _d, 0x1C000)
+      ..setRange(Gen3.sectorUsed, Gen3.sectorUsed * 2, _d, 0x1D000);
+    return HallOfFameBlock(out, japanese: _japanese);
+  }
+
   @override
   int get boxCount => Gen3.boxCount;
   @override

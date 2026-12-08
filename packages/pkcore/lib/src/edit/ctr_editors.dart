@@ -69,6 +69,19 @@ class CtrEditor extends SaveEditor {
         _ => 0x0,
       };
 
+  /// Salón de la Fama de X/Y (0x19400) y Rubí Omega/Zafiro Alfa (0x19E00): 16 equipos de 0x1B4 bytes.
+  @override
+  HallOfFameBlock? get hallOfFameBlock {
+    final ofs = switch (game) {
+      GameVersion.xy => 0x19400,
+      GameVersion.omegaRubyAlphaSapphire => 0x19E00,
+      _ => -1,
+    };
+    const size = 16 * 0x1B4;
+    if (ofs < 0 || _d.length < ofs + size) return null;
+    return HallOfFameBlock(_d.copyRange(ofs, size));
+  }
+
   @override
   int get boxCount => l.boxCount;
   @override

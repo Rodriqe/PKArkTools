@@ -381,6 +381,10 @@ abstract class SaveEditor {
   /// Pokéwalker del save (pasos, vatios y rutas): solo HeartGold/SoulSilver.
   HgssWalkerBlock? get pokewalker => null;
 
+  /// Bytes del Salón de la Fama tal como los guarda el juego (solo lectura), o null si el juego no lo guarda en un
+  /// formato conocido. Ver `HallOfFame.read`.
+  HallOfFameBlock? get hallOfFameBlock => null;
+
   // ------------------------------------------------------------ salida
 
   /// Bytes del save sin contenedor, con checksums corregidos.
@@ -514,4 +518,12 @@ enum SaveDamage {
 
   /// Hay datos que no se pueden leer.
   major,
+}
+
+
+/// Bytes crudos del Salón de la Fama de un save (Gen 3: las dos hojas unidas; Gen 6: el bloque).
+class HallOfFameBlock {
+  const HallOfFameBlock(this.data, {this.japanese = false});
+  final Uint8List data;
+  final bool japanese;
 }

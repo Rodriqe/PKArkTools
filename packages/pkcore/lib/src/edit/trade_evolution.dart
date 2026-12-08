@@ -214,7 +214,8 @@ abstract final class TradeEvolution {
       d.htLanguage = d.language;
       d.htFriendship = baseFriendship(d.species);
     }
-    d.currentHandler = isOt ? 0 : 1;
+    // Un Pokémon que ya llegó de otro juego (último entrenador obligatorio) lo conserva aunque sea del dueño.
+    d.currentHandler = (isOt && d.currentHandler == 0) ? 0 : 1;
     if (d.format == PkFormat.pk8 && d.htMemory.$2 == 0 && d.htName.isNotEmpty) {
       // Espada/Escudo: PKHeX pide un recuerdo del último entrenador (el de intercambio).
       d.htMemory = (1, 4, 3, 9);

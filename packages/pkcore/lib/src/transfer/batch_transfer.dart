@@ -162,7 +162,7 @@ abstract final class BatchTransfer {
         } else if (move && item.droppedItem != 0 && !(bag?.add(item.droppedItem) ?? true)) {
           skips[ref] = TransferSkip.bagFull;
         } else {
-          target = _nextFree(dst, taken, startBox, startSlot);
+          target = nextFree(dst, taken, startBox, startSlot);
           if (target == null) {
             skips[ref] = TransferSkip.noSpace;
           } else {
@@ -177,7 +177,8 @@ abstract final class BatchTransfer {
     return TransferPlan(items, fromGame: fromGame, toGame: toGame, skips: skips, move: move);
   }
 
-  static SlotRef? _nextFree(SaveEditor dst, Set<SlotRef> taken, int startBox, SlotRef? startSlot) {
+  /// Primer hueco libre del save de destino (a partir de [startBox]), o null si no hay.
+  static SlotRef? nextFree(SaveEditor dst, Set<SlotRef> taken, int startBox, SlotRef? startSlot) {
     if (startSlot != null && !taken.contains(startSlot) && dst.get(startSlot) == null && !dst.isSlotLocked(startSlot)) {
       return startSlot;
     }
@@ -227,13 +228,14 @@ abstract final class BatchTransfer {
         final d = i.droppedItem;
         if (d != 0) returned[d] = (returned[d] ?? 0) + 1;
       }
-      if (returned.isNotEmpty) _returnToBag(src, plan.fromGame, returned);
+      if (returned.isNotEmpty) returnToBag(src, plan.fromGame, returned);
       srcOut = src.buildVerified();
     }
     return TransferOutput(destination: dstOut, source: srcOut, count: ready.length, returnedItems: returned);
   }
 
-  static void _returnToBag(SaveEditor src, GameVersion game, Map<int, int> items) {
+  /// Devuelve a la mochila de [src] los objetos (id → cantidad); lanza si no caben.
+  static void returnToBag(SaveEditor src, GameVersion game, Map<int, int> items) {
     final pouches = src.readInventory();
     if (pouches == null) throw const SaveEditException('La mochila de origen no se puede editar.');
     final sim = _BagSim(pouches, game);
