@@ -11347,6 +11347,750 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Legalizado'**
   String get editLegalized;
+
+  /// No description provided for @colTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu colección'**
+  String get colTitle;
+
+  /// No description provided for @colSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco, variantes, Living Dex y Salón de la Fama con todas tus partidas.'**
+  String get colSubtitle;
+
+  /// No description provided for @colEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Colección'**
+  String get colEntry;
+
+  /// No description provided for @colBank.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco de Pokémon'**
+  String get colBank;
+
+  /// No description provided for @colBankDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Cajas sin límite y con nombre, guardadas en el Arca.'**
+  String get colBankDesc;
+
+  /// No description provided for @colVariants.
+  ///
+  /// In es, this message translates to:
+  /// **'Variantes vinculadas'**
+  String get colVariants;
+
+  /// No description provided for @colVariantsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'El mismo Pokémon en varias partidas, sincronizado cuando tú lo pides.'**
+  String get colVariantsDesc;
+
+  /// No description provided for @colLivingDex.
+  ///
+  /// In es, this message translates to:
+  /// **'Living Dex con lo que tienes'**
+  String get colLivingDex;
+
+  /// No description provided for @colLivingDexDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordena una caja por Pokédex con tus Pokémon reales.'**
+  String get colLivingDexDesc;
+
+  /// No description provided for @colHof.
+  ///
+  /// In es, this message translates to:
+  /// **'Salón de la Fama'**
+  String get colHof;
+
+  /// No description provided for @colHofDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos tus equipos campeones, en una línea de tiempo.'**
+  String get colHofDesc;
+
+  /// No description provided for @bankTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco'**
+  String get bankTitle;
+
+  /// No description provided for @bankSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} Pokémon en {boxes} cajas'**
+  String bankSubtitle(String boxes, int n);
+
+  /// No description provided for @bankNoFolder.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige una carpeta del Arca para usar el Banco.'**
+  String get bankNoFolder;
+
+  /// No description provided for @bankNetworkNote.
+  ///
+  /// In es, this message translates to:
+  /// **'El Arca está en una carpeta de red de solo lectura: el Banco no se puede cambiar.'**
+  String get bankNetworkNote;
+
+  /// No description provided for @bankNewBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Caja nueva'**
+  String get bankNewBox;
+
+  /// No description provided for @bankBoxName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la caja'**
+  String get bankBoxName;
+
+  /// No description provided for @bankDefaultBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Caja {n}'**
+  String bankDefaultBox(int n);
+
+  /// No description provided for @bankRename.
+  ///
+  /// In es, this message translates to:
+  /// **'Renombrar'**
+  String get bankRename;
+
+  /// No description provided for @bankDeleteBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar caja vacía'**
+  String get bankDeleteBox;
+
+  /// No description provided for @bankDeleteOnlyEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se puede eliminar una caja vacía.'**
+  String get bankDeleteOnlyEmpty;
+
+  /// No description provided for @bankBoxDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Caja eliminada (apartada en la cuarentena del Arca).'**
+  String get bankBoxDeleted;
+
+  /// No description provided for @bankEmptyBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Caja vacía. Trae Pokémon de una partida.'**
+  String get bankEmptyBox;
+
+  /// No description provided for @bankBringTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevar a / traer de'**
+  String get bankBringTitle;
+
+  /// No description provided for @bankBring.
+  ///
+  /// In es, this message translates to:
+  /// **'Traer de una partida'**
+  String get bankBring;
+
+  /// No description provided for @bankSend.
+  ///
+  /// In es, this message translates to:
+  /// **'Sacar a una partida'**
+  String get bankSend;
+
+  /// No description provided for @bankSelected.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} seleccionados'**
+  String bankSelected(int n);
+
+  /// No description provided for @bankFootnote.
+  ///
+  /// In es, this message translates to:
+  /// **'Cajas sin límite y con nombre, guardadas en Arca/Bank/. Al sacar un Pokémon a una partida se usan las mismas reglas de transferencia y legalidad que ya tiene la app. Las partidas solo cambian con una copia nueva.'**
+  String get bankFootnote;
+
+  /// No description provided for @bankUnreadable.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} archivos del Banco no se pudieron leer y no se tocan.'**
+  String bankUnreadable(int n);
+
+  /// No description provided for @bankNewer.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} cajas son de una versión más nueva de la app: no se muestran ni se tocan.'**
+  String bankNewer(int n);
+
+  /// No description provided for @bankPickSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige la partida'**
+  String get bankPickSave;
+
+  /// No description provided for @bankPickPokemon.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige los Pokémon'**
+  String get bankPickPokemon;
+
+  /// No description provided for @bankMoveMode.
+  ///
+  /// In es, this message translates to:
+  /// **'Mover (se quitan de la partida)'**
+  String get bankMoveMode;
+
+  /// No description provided for @bankCopyMode.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar'**
+  String get bankCopyMode;
+
+  /// No description provided for @bankPreview.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa'**
+  String get bankPreview;
+
+  /// No description provided for @bankReady.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} listos'**
+  String bankReady(int n);
+
+  /// No description provided for @bankSkipped.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} no se pueden mover'**
+  String bankSkipped(int n);
+
+  /// No description provided for @bankToBank.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} Pokémon al Banco'**
+  String bankToBank(int n);
+
+  /// No description provided for @bankFromBank.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} Pokémon del Banco'**
+  String bankFromBank(int n);
+
+  /// No description provided for @bankConfirmIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevar al Banco'**
+  String get bankConfirmIn;
+
+  /// No description provided for @bankConfirmOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Sacar a la partida'**
+  String get bankConfirmOut;
+
+  /// No description provided for @bankDoneIn.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} Pokémon en el Banco.'**
+  String bankDoneIn(int n);
+
+  /// No description provided for @bankDoneOut.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} Pokémon en {game}.'**
+  String bankDoneOut(String game, int n);
+
+  /// No description provided for @bankFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo completar: {error}'**
+  String bankFailed(String error);
+
+  /// No description provided for @bankNoteIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokémon llevados al Banco: {n}'**
+  String bankNoteIn(int n);
+
+  /// No description provided for @bankNoteOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokémon sacados del Banco: {n}'**
+  String bankNoteOut(int n);
+
+  /// No description provided for @bankSkipLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'hueco bloqueado'**
+  String get bankSkipLocked;
+
+  /// No description provided for @bankSkipLastParty.
+  ///
+  /// In es, this message translates to:
+  /// **'el último del equipo'**
+  String get bankSkipLastParty;
+
+  /// No description provided for @bankSkipUnsupported.
+  ///
+  /// In es, this message translates to:
+  /// **'el Banco no lo guarda'**
+  String get bankSkipUnsupported;
+
+  /// No description provided for @bankSkipBlocked.
+  ///
+  /// In es, this message translates to:
+  /// **'no se puede llevar a este juego'**
+  String get bankSkipBlocked;
+
+  /// No description provided for @bankSkipIllegal.
+  ///
+  /// In es, this message translates to:
+  /// **'no pasaría el validador de legalidad'**
+  String get bankSkipIllegal;
+
+  /// No description provided for @bankSkipNoSpace.
+  ///
+  /// In es, this message translates to:
+  /// **'sin hueco en la partida'**
+  String get bankSkipNoSpace;
+
+  /// No description provided for @bankSkipItemLoss.
+  ///
+  /// In es, this message translates to:
+  /// **'perdería el objeto que lleva'**
+  String get bankSkipItemLoss;
+
+  /// No description provided for @bankAllowItemLoss.
+  ///
+  /// In es, this message translates to:
+  /// **'Permitir que pierdan su objeto'**
+  String get bankAllowItemLoss;
+
+  /// No description provided for @bankCloneWarn.
+  ///
+  /// In es, this message translates to:
+  /// **'Algunos ya tienen rastreador de HOME: copiarlos crea clones.'**
+  String get bankCloneWarn;
+
+  /// No description provided for @bankHomeWarn.
+  ///
+  /// In es, this message translates to:
+  /// **'La ruta pasa por HOME: el rastreador lo genera la app, no HOME.'**
+  String get bankHomeWarn;
+
+  /// No description provided for @bankSelectionAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco'**
+  String get bankSelectionAction;
+
+  /// No description provided for @bankDestPickFirst.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige la partida de destino'**
+  String get bankDestPickFirst;
+
+  /// No description provided for @bankNoSaves.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay partidas en el Arca.'**
+  String get bankNoSaves;
+
+  /// No description provided for @bankReadOnlySave.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta partida no admite cambios en sus cajas.'**
+  String get bankReadOnlySave;
+
+  /// No description provided for @varTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Variantes vinculadas'**
+  String get varTitle;
+
+  /// No description provided for @varSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'El mismo Pokémon (mismo PID/EC y entrenador original) en varias partidas o en el Banco.'**
+  String get varSubtitle;
+
+  /// No description provided for @varEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay Pokémon repetidos entre tus partidas y el Banco.'**
+  String get varEmpty;
+
+  /// No description provided for @varScanning.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando el mismo Pokémon en todas tus partidas…'**
+  String get varScanning;
+
+  /// No description provided for @varSameIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Mismo Pokémon en {n} lugares'**
+  String varSameIn(int n);
+
+  /// No description provided for @varVersions.
+  ///
+  /// In es, this message translates to:
+  /// **'Versiones'**
+  String get varVersions;
+
+  /// No description provided for @varOrigin.
+  ///
+  /// In es, this message translates to:
+  /// **'Nv. {level}'**
+  String varOrigin(String level);
+
+  /// No description provided for @varUpToDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Al día'**
+  String get varUpToDate;
+
+  /// No description provided for @varMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Le falta: {what}'**
+  String varMissing(String what);
+
+  /// No description provided for @varUpdateAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar las demás versiones'**
+  String get varUpdateAll;
+
+  /// No description provided for @varPreview.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa de los cambios'**
+  String get varPreview;
+
+  /// No description provided for @varNothing.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay nada que pasar: todas las versiones están al día.'**
+  String get varNothing;
+
+  /// No description provided for @varApply.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplicar los cambios'**
+  String get varApply;
+
+  /// No description provided for @varFieldLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nivel'**
+  String get varFieldLevel;
+
+  /// No description provided for @varFieldEvs.
+  ///
+  /// In es, this message translates to:
+  /// **'EVs'**
+  String get varFieldEvs;
+
+  /// No description provided for @varFieldRibbons.
+  ///
+  /// In es, this message translates to:
+  /// **'Cintas'**
+  String get varFieldRibbons;
+
+  /// No description provided for @varFieldContest.
+  ///
+  /// In es, this message translates to:
+  /// **'Concurso'**
+  String get varFieldContest;
+
+  /// No description provided for @varSkipLegality.
+  ///
+  /// In es, this message translates to:
+  /// **'no se pasa: lo dejaría ilegal'**
+  String get varSkipLegality;
+
+  /// No description provided for @varSkipFormat.
+  ///
+  /// In es, this message translates to:
+  /// **'no se pasa: este formato no lo guarda'**
+  String get varSkipFormat;
+
+  /// No description provided for @varFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que gana en una partida (experiencia, EVs, cintas, concursos de Gen 3/4) se pasa a sus otras versiones con vista previa. Solo si el resultado sigue siendo legal; nunca hacia una generación anterior si lo dejaría ilegal. Gen 1 y 2 no tienen PID y no se vinculan.'**
+  String get varFoot;
+
+  /// No description provided for @varDone.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} versiones actualizadas.'**
+  String varDone(int n);
+
+  /// No description provided for @varNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Variantes vinculadas: {n} Pokémon actualizados'**
+  String varNote(int n);
+
+  /// No description provided for @varInBank.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco · {box}'**
+  String varInBank(String box);
+
+  /// No description provided for @varLatestOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Se usa la última copia de cada partida.'**
+  String get varLatestOnly;
+
+  /// No description provided for @oldTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Living Dex con lo que tienes'**
+  String get oldTitle;
+
+  /// No description provided for @oldIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordena una caja por número de Pokédex con tus Pokémon reales del Banco y de otras partidas. No crea ninguno y no escribe nada hasta que confirmes.'**
+  String get oldIntro;
+
+  /// No description provided for @oldPickTarget.
+  ///
+  /// In es, this message translates to:
+  /// **'Partida de destino'**
+  String get oldPickTarget;
+
+  /// No description provided for @oldStartBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar en la caja'**
+  String get oldStartBox;
+
+  /// No description provided for @oldWorking.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando entre tus Pokémon…'**
+  String get oldWorking;
+
+  /// No description provided for @oldDexOf.
+  ///
+  /// In es, this message translates to:
+  /// **'/ {total} · Pokédex de {game}'**
+  String oldDexOf(String game, String total);
+
+  /// No description provided for @oldPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan propuesto'**
+  String get oldPlan;
+
+  /// No description provided for @oldFetch.
+  ///
+  /// In es, this message translates to:
+  /// **'Traer {n} Pokémon'**
+  String oldFetch(int n);
+
+  /// No description provided for @oldFetchFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{desde el Banco y 1 partida} other{desde el Banco y {n} partidas}}'**
+  String oldFetchFrom(int n);
+
+  /// No description provided for @oldFetchFromSaves.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{desde 1 partida} other{desde {n} partidas}}'**
+  String oldFetchFromSaves(int n);
+
+  /// No description provided for @oldFetchFromBank.
+  ///
+  /// In es, this message translates to:
+  /// **'desde el Banco'**
+  String get oldFetchFromBank;
+
+  /// No description provided for @oldEvolve.
+  ///
+  /// In es, this message translates to:
+  /// **'Evolucionar {n} por intercambio'**
+  String oldEvolve(int n);
+
+  /// No description provided for @oldEvolveDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'con la función de la 2.5'**
+  String get oldEvolveDesc;
+
+  /// No description provided for @oldMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltan {n}'**
+  String oldMissing(int n);
+
+  /// No description provided for @oldMissingDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'no los tienes en ninguna partida'**
+  String get oldMissingDesc;
+
+  /// No description provided for @oldKept.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} ya están en su sitio'**
+  String oldKept(int n);
+
+  /// No description provided for @oldRelocated.
+  ///
+  /// In es, this message translates to:
+  /// **'Se apartan {n} que estorban'**
+  String oldRelocated(int n);
+
+  /// No description provided for @oldReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar y aplicar'**
+  String get oldReview;
+
+  /// No description provided for @oldFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo usa Pokémon reales tuyos; no genera ninguno. No escribe nada hasta que confirmes.'**
+  String get oldFoot;
+
+  /// No description provided for @oldNothing.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay nada que mover: no tienes más Pokémon de este Pokédex fuera del destino.'**
+  String get oldNothing;
+
+  /// No description provided for @oldConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Aplicar el plan?'**
+  String get oldConfirmTitle;
+
+  /// No description provided for @oldConfirmBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se escribirá una copia nueva de {saves} partidas y del Banco. Los originales siguen en el historial.'**
+  String oldConfirmBody(String saves);
+
+  /// No description provided for @oldDone.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} Pokémon colocados en {game}.'**
+  String oldDone(String game, int n);
+
+  /// No description provided for @oldNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Living Dex con lo que tienes: {n} Pokémon'**
+  String oldNote(int n);
+
+  /// No description provided for @oldNoRoom.
+  ///
+  /// In es, this message translates to:
+  /// **'sin sitio en las cajas'**
+  String get oldNoRoom;
+
+  /// No description provided for @oldCannotMove.
+  ///
+  /// In es, this message translates to:
+  /// **'lo tienes, pero no se puede llevar (generación o legalidad)'**
+  String get oldCannotMove;
+
+  /// No description provided for @oldNotOwned.
+  ///
+  /// In es, this message translates to:
+  /// **'no lo tienes'**
+  String get oldNotOwned;
+
+  /// No description provided for @oldLosesItem.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} perderían su objeto al salir del Banco'**
+  String oldLosesItem(int n);
+
+  /// No description provided for @oldUnsupported.
+  ///
+  /// In es, this message translates to:
+  /// **'Este juego no tiene Living Dex.'**
+  String get oldUnsupported;
+
+  /// No description provided for @oldCompact.
+  ///
+  /// In es, this message translates to:
+  /// **'Las cajas de Gen 1/2 no tienen huecos: se añaden en orden de Pokédex.'**
+  String get oldCompact;
+
+  /// No description provided for @hofTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Salón de la Fama'**
+  String get hofTitle;
+
+  /// No description provided for @hofSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Los equipos campeones de todas tus partidas. Solo lectura.'**
+  String get hofSubtitle;
+
+  /// No description provided for @hofEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna de tus partidas guarda un Salón de la Fama (todavía).'**
+  String get hofEmpty;
+
+  /// No description provided for @hofScanning.
+  ///
+  /// In es, this message translates to:
+  /// **'Leyendo el Salón de la Fama de tus partidas…'**
+  String get hofScanning;
+
+  /// No description provided for @hofTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Campeonato {n}'**
+  String hofTeam(int n);
+
+  /// No description provided for @hofClears.
+  ///
+  /// In es, this message translates to:
+  /// **'{n}.ª vez'**
+  String hofClears(int n);
+
+  /// No description provided for @hofNoDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Gen 3 no guarda la fecha'**
+  String get hofNoDate;
+
+  /// No description provided for @hofOt.
+  ///
+  /// In es, this message translates to:
+  /// **'OT {name}'**
+  String hofOt(String name);
+
+  /// No description provided for @hofSupported.
+  ///
+  /// In es, this message translates to:
+  /// **'Se lee de Gen 3 (Rubí/Zafiro/Esmeralda, Rojo Fuego/Verde Hoja) y Gen 6 (X/Y, Rubí Omega/Zafiro Alfa). Gen 4, 5, 7, 8 y 9 no se leen: no hay una fuente fiable del formato.'**
+  String get hofSupported;
+
+  /// No description provided for @hofMember.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} · Nv. {level}'**
+  String hofMember(String level, String name);
 }
 
 class _AppLocalizationsDelegate

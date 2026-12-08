@@ -22,8 +22,9 @@ editarla y exportarla lista para el juego o el emulador.
 14. [Formato oficial](formato-oficial.md): la regulación vigente de Pokémon Champions y qué Pokémon de tus partidas valen.
 15. [Competitivo](competitivo.md): calculadoras de estadísticas y de daño de Champions, equipos guardados en el Arca y Showdown.
 16. [PokéWalker](paseo.md) ([English](paseo.en.md)): el Pokéwalker de HeartGold y SoulSilver con tu teléfono.
-17. [Instalar](instalar.md): todas las plataformas, y iPhone/iPad con AltStore.
-18. [Preguntas frecuentes y solución de problemas](faq.md).
+17. [Tu colección](coleccion.md) ([English](coleccion.en.md)): Banco de Pokémon, variantes vinculadas, Living Dex con lo que tienes y Salón de la Fama.
+18. [Instalar](instalar.md): todas las plataformas, y iPhone/iPad con AltStore.
+19. [Preguntas frecuentes y solución de problemas](faq.md).
 
 Consulta también [Formatos soportados](../formatos.md) y
 [Seguridad de datos y privacidad](../seguridad-datos.md).

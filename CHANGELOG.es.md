@@ -33,6 +33,19 @@ Uso diario: edición por lotes, atajos de la mochila, medallas, marcas de la Pok
   naturalezas, Balls, IV perfectos). Juegos principales de Gen 1–9; Colosseum/XD y los de solo cajas quedan fuera.
   Verificado con PKHeX en saves de ejemplo de todas las generaciones: 0 inválidos de más de 40 000 Pokémon legalizados,
   alternativas y creados (`tool/check_v26_pkhex.sh`).
+- **Tu colección** (2.7), un «HOME» propio dentro del Arca, desde el botón *Tu colección* de la cabecera del Arca:
+  **Banco de Pokémon** (cajas sin límite y con nombre en `Arca/Bank/<id>.json`, un archivo por caja para que los
+  conflictos de la nube sean pequeños, formato versionado y documentado en `docs/formatos.md`; mover o copiar entre el
+  Banco y cualquier partida con la selección múltiple de la 2.5, sus reglas de transferencia y el validador de legalidad,
+  añadiendo antes de quitar para no perder nada); **variantes vinculadas** (el mismo Pokémon, por PID/EC + OT/TID, en
+  varias partidas y en el Banco se muestra una vez con sus versiones; *Actualizar las demás versiones* da vista previa y
+  pasa nivel/EXP, EVs, cintas y estadísticas de concurso de Gen 3/4, solo donde el resultado sigue siendo legal y nunca
+  hacia una generación anterior si lo dejaría ilegal); **Living Dex con lo que tienes** (un plan que mueve solo tus
+  Pokémon reales del Banco y de otras partidas a una partida de destino, con la evolución por intercambio de la 2.5 donde
+  hace falta y los que faltan en una lista; nada se escribe hasta que confirmes); y una línea de tiempo de **Salón de la
+  Fama** de solo lectura (partidas de Gen 3 y Gen 6) con sprites, fecha y entrenador. Las partidas solo cambian como un
+  snapshot nuevo del Arca. Verificado con PKHeX: 0 inválidos de 3 500 Pokémon en idas y vueltas del Banco, sincronizaciones de variantes
+  y movimientos de la Living Dex (`tool/check_v27_pkhex.sh`).
 
 - Selección múltiple en cajas y equipo: pulsación larga para empezar (Mayús/Cmd/Ctrl + clic en escritorio) y
   tocar o arrastrar para añadir. Una barra inferior ofrece *Mover a caja*, *Duplicar*, *A otra partida*,

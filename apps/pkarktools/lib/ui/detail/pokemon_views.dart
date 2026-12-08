@@ -17,6 +17,7 @@ import '../legalize/create_from_set_screen.dart';
 import '../common/event_mark.dart';
 import '../common/shadow_mark.dart';
 import '../editor/shadow_panel.dart';
+import '../collection/bank_flows.dart';
 import '../events/event_explorer.dart';
 import '../transfer/transfer_screen.dart';
 import '../tools/box_sort_ui.dart';
@@ -299,6 +300,18 @@ class StorageActions {
     final refs = _picked;
     if (refs.isEmpty) return;
     await transfer(refs);
+    if (context.mounted) selection?.clear();
+  }
+
+  /// «Banco»: lleva la selección al Banco de Pokémon (2.7).
+  Future<void> bankSelection() async {
+    final refs = _picked;
+    if (refs.isEmpty || slotId == null) return;
+    if (ref.read(draftProvider(snapshotId)).dirty) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.transferDirty)));
+      return;
+    }
+    await BankInScreen.open(context, slotId: slotId, initial: refs);
     if (context.mounted) selection?.clear();
   }
 

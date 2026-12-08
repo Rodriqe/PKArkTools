@@ -110,7 +110,8 @@ class FileSources {
         (segments.length > 1 &&
             (segments.contains(ArcaLayout.competitiveDir) ||
                 segments.contains(ArcaLayout.ribbonHunterDir) ||
-                segments.contains(ArcaLayout.pokewalkerDir)) &&
+                segments.contains(ArcaLayout.pokewalkerDir) ||
+                segments.contains(ArcaLayout.bankDir)) &&
             segments.last.endsWith('.json'));
   }
 

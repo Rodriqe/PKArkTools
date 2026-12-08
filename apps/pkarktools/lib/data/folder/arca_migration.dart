@@ -150,6 +150,7 @@ abstract final class ArcaMigration {
       ...await from.listFiles(ArcaLayout.teamsDir),
       ...await from.listFiles(ArcaLayout.trackingDir),
       ...await from.listFiles(ArcaLayout.pokewalkerDir),
+      ...await from.listFiles(ArcaLayout.bankDir),
     ]) {
       try {
         final bytes = await from.read(rel);

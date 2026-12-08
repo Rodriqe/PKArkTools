@@ -32,6 +32,17 @@ Everyday use: batch editing, bag shortcuts, badges, Pokédex marks and trade evo
   measures (abilities, genders, natures, balls, perfect IVs). Gen 1–9 main games; Colosseum/XD and box-only games are
   left out. Verified with PKHeX on sample saves of every generation: 0 invalid out of 40,000+ legalized, alternative and
   created Pokémon (`tool/check_v26_pkhex.sh`).
+- **Your collection** (2.7), a HOME of your own inside the Ark, from the *Your collection* button in the Ark header:
+  **Pokémon Bank** (unlimited named boxes in `Ark/Bank/<id>.json`, one file per box so cloud sync conflicts stay small,
+  versioned format documented in `docs/formatos.md`; move or copy between the Bank and any save with the 2.5 batch
+  selection, the transfer rules and the legality validator, adding before removing so nothing is ever lost);
+  **linked variants** (the same Pokémon, by PID/EC + OT/TID, across saves and the Bank shown once with its versions;
+  *Update the other versions* previews and copies level/EXP, EVs, ribbons and Gen 3/4 contest stats, only where the
+  result stays legal and never toward an older generation if it would make it illegal); **Living Dex with what you
+  have** (a plan that moves only your real Pokémon from the Bank and other saves into a target save, with 2.5 trade
+  evolution where needed and the missing ones listed; nothing is written until you confirm); and a read-only **Hall of
+  Fame** timeline (Gen 3 and Gen 6 saves) with sprites, date and trainer. Saves only change as a new Ark snapshot.
+  Verified with PKHeX: 0 invalid out of 3,500 Pokémon from bank round-trips, variant syncs and Living Dex moves (`tool/check_v27_pkhex.sh`).
 
 - Multi-select in the boxes and party: long-press a Pokémon to start (Shift/Cmd/Ctrl + click on desktop),
   then tap or drag to add more. A bottom bar offers *Move to box*, *Duplicate*, *To another save*, *Export

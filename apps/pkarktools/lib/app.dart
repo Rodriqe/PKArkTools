@@ -13,6 +13,11 @@ import 'ui/activity/activity_screen.dart';
 import 'ui/arca/arca_screen.dart';
 import 'ui/arca/global_search_screen.dart';
 import 'ui/detail/save_detail_screen.dart';
+import 'ui/collection/bank_screen.dart';
+import 'ui/collection/collection_screen.dart';
+import 'ui/collection/hof_screen.dart';
+import 'ui/collection/owned_dex_screen.dart';
+import 'ui/collection/variants_screen.dart';
 import 'ui/dex/dex_progress_screen.dart';
 import 'ui/dex/dex_screen.dart';
 import 'ui/dex/dex_species_screen.dart';
@@ -57,6 +62,16 @@ GoRouter buildRouter({String initialLocation = '/arca', ValueNotifier<ArcaSetup>
                 builder: (_, _) => const ArcaScreen(),
                 routes: [
                   GoRoute(path: 'buscar', builder: (_, _) => const GlobalSearchScreen()),
+                  GoRoute(
+                    path: 'coleccion',
+                    builder: (_, _) => const CollectionScreen(),
+                    routes: [
+                      GoRoute(path: 'banco', builder: (_, _) => const BankScreen()),
+                      GoRoute(path: 'variantes', builder: (_, _) => const VariantsScreen()),
+                      GoRoute(path: 'livingdex', builder: (_, _) => const OwnedDexScreen()),
+                      GoRoute(path: 'salon', builder: (_, _) => const HofScreen()),
+                    ],
+                  ),
                   GoRoute(
                     path: 'paseo',
                     builder: (_, _) => const PaseoScreen(),

@@ -21,6 +21,7 @@ macOS, Windows y Linux, sin cuentas ni telemetría.
 | [Competitivo](usuario/competitivo.md) | Pokémon Champions: formato oficial, calculadoras de estadísticas y de daño, equipos en el Arca |
 | [Legalidad y avisos](usuario/legalidad.md) | Qué se comprueba, «Intentar corregir», límites |
 | [Legalizar y crear desde un set](usuario/legalizar.md) | Arreglar un Pokémon con un encuentro real y crear Pokémon legales desde Showdown |
+| [Tu colección](usuario/coleccion.md) | Banco de Pokémon, variantes vinculadas, Living Dex con lo que tienes y Salón de la Fama |
 | [Saves dañados y reparar checksums](usuario/reparar-checksums.md) | Solo lectura, avisos leves y graves, reparar y exportar |
 | [Iconos](usuario/iconos.md) | Descarga bajo demanda, caché, sin conexión |
 | [Preguntas frecuentes y problemas](usuario/faq.md) | FAQ y solución de problemas |

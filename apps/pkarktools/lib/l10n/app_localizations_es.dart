@@ -7101,4 +7101,482 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get editLegalized => 'Legalizado';
+
+  @override
+  String get colTitle => 'Tu colección';
+
+  @override
+  String get colSubtitle =>
+      'Banco, variantes, Living Dex y Salón de la Fama con todas tus partidas.';
+
+  @override
+  String get colEntry => 'Colección';
+
+  @override
+  String get colBank => 'Banco de Pokémon';
+
+  @override
+  String get colBankDesc =>
+      'Cajas sin límite y con nombre, guardadas en el Arca.';
+
+  @override
+  String get colVariants => 'Variantes vinculadas';
+
+  @override
+  String get colVariantsDesc =>
+      'El mismo Pokémon en varias partidas, sincronizado cuando tú lo pides.';
+
+  @override
+  String get colLivingDex => 'Living Dex con lo que tienes';
+
+  @override
+  String get colLivingDexDesc =>
+      'Ordena una caja por Pokédex con tus Pokémon reales.';
+
+  @override
+  String get colHof => 'Salón de la Fama';
+
+  @override
+  String get colHofDesc =>
+      'Todos tus equipos campeones, en una línea de tiempo.';
+
+  @override
+  String get bankTitle => 'Banco';
+
+  @override
+  String bankSubtitle(String boxes, int n) {
+    return '$n Pokémon en $boxes cajas';
+  }
+
+  @override
+  String get bankNoFolder => 'Elige una carpeta del Arca para usar el Banco.';
+
+  @override
+  String get bankNetworkNote =>
+      'El Arca está en una carpeta de red de solo lectura: el Banco no se puede cambiar.';
+
+  @override
+  String get bankNewBox => 'Caja nueva';
+
+  @override
+  String get bankBoxName => 'Nombre de la caja';
+
+  @override
+  String bankDefaultBox(int n) {
+    return 'Caja $n';
+  }
+
+  @override
+  String get bankRename => 'Renombrar';
+
+  @override
+  String get bankDeleteBox => 'Eliminar caja vacía';
+
+  @override
+  String get bankDeleteOnlyEmpty => 'Solo se puede eliminar una caja vacía.';
+
+  @override
+  String get bankBoxDeleted =>
+      'Caja eliminada (apartada en la cuarentena del Arca).';
+
+  @override
+  String get bankEmptyBox => 'Caja vacía. Trae Pokémon de una partida.';
+
+  @override
+  String get bankBringTitle => 'Llevar a / traer de';
+
+  @override
+  String get bankBring => 'Traer de una partida';
+
+  @override
+  String get bankSend => 'Sacar a una partida';
+
+  @override
+  String bankSelected(int n) {
+    return '$n seleccionados';
+  }
+
+  @override
+  String get bankFootnote =>
+      'Cajas sin límite y con nombre, guardadas en Arca/Bank/. Al sacar un Pokémon a una partida se usan las mismas reglas de transferencia y legalidad que ya tiene la app. Las partidas solo cambian con una copia nueva.';
+
+  @override
+  String bankUnreadable(int n) {
+    return '$n archivos del Banco no se pudieron leer y no se tocan.';
+  }
+
+  @override
+  String bankNewer(int n) {
+    return '$n cajas son de una versión más nueva de la app: no se muestran ni se tocan.';
+  }
+
+  @override
+  String get bankPickSave => 'Elige la partida';
+
+  @override
+  String get bankPickPokemon => 'Elige los Pokémon';
+
+  @override
+  String get bankMoveMode => 'Mover (se quitan de la partida)';
+
+  @override
+  String get bankCopyMode => 'Copiar';
+
+  @override
+  String get bankPreview => 'Vista previa';
+
+  @override
+  String bankReady(int n) {
+    return '$n listos';
+  }
+
+  @override
+  String bankSkipped(int n) {
+    return '$n no se pueden mover';
+  }
+
+  @override
+  String bankToBank(int n) {
+    return '$n Pokémon al Banco';
+  }
+
+  @override
+  String bankFromBank(int n) {
+    return '$n Pokémon del Banco';
+  }
+
+  @override
+  String get bankConfirmIn => 'Llevar al Banco';
+
+  @override
+  String get bankConfirmOut => 'Sacar a la partida';
+
+  @override
+  String bankDoneIn(int n) {
+    return '$n Pokémon en el Banco.';
+  }
+
+  @override
+  String bankDoneOut(String game, int n) {
+    return '$n Pokémon en $game.';
+  }
+
+  @override
+  String bankFailed(String error) {
+    return 'No se pudo completar: $error';
+  }
+
+  @override
+  String bankNoteIn(int n) {
+    return 'Pokémon llevados al Banco: $n';
+  }
+
+  @override
+  String bankNoteOut(int n) {
+    return 'Pokémon sacados del Banco: $n';
+  }
+
+  @override
+  String get bankSkipLocked => 'hueco bloqueado';
+
+  @override
+  String get bankSkipLastParty => 'el último del equipo';
+
+  @override
+  String get bankSkipUnsupported => 'el Banco no lo guarda';
+
+  @override
+  String get bankSkipBlocked => 'no se puede llevar a este juego';
+
+  @override
+  String get bankSkipIllegal => 'no pasaría el validador de legalidad';
+
+  @override
+  String get bankSkipNoSpace => 'sin hueco en la partida';
+
+  @override
+  String get bankSkipItemLoss => 'perdería el objeto que lleva';
+
+  @override
+  String get bankAllowItemLoss => 'Permitir que pierdan su objeto';
+
+  @override
+  String get bankCloneWarn =>
+      'Algunos ya tienen rastreador de HOME: copiarlos crea clones.';
+
+  @override
+  String get bankHomeWarn =>
+      'La ruta pasa por HOME: el rastreador lo genera la app, no HOME.';
+
+  @override
+  String get bankSelectionAction => 'Banco';
+
+  @override
+  String get bankDestPickFirst => 'Elige la partida de destino';
+
+  @override
+  String get bankNoSaves => 'No hay partidas en el Arca.';
+
+  @override
+  String get bankReadOnlySave => 'Esta partida no admite cambios en sus cajas.';
+
+  @override
+  String get varTitle => 'Variantes vinculadas';
+
+  @override
+  String get varSubtitle =>
+      'El mismo Pokémon (mismo PID/EC y entrenador original) en varias partidas o en el Banco.';
+
+  @override
+  String get varEmpty =>
+      'No hay Pokémon repetidos entre tus partidas y el Banco.';
+
+  @override
+  String get varScanning => 'Buscando el mismo Pokémon en todas tus partidas…';
+
+  @override
+  String varSameIn(int n) {
+    return 'Mismo Pokémon en $n lugares';
+  }
+
+  @override
+  String get varVersions => 'Versiones';
+
+  @override
+  String varOrigin(String level) {
+    return 'Nv. $level';
+  }
+
+  @override
+  String get varUpToDate => 'Al día';
+
+  @override
+  String varMissing(String what) {
+    return 'Le falta: $what';
+  }
+
+  @override
+  String get varUpdateAll => 'Actualizar las demás versiones';
+
+  @override
+  String get varPreview => 'Vista previa de los cambios';
+
+  @override
+  String get varNothing =>
+      'No hay nada que pasar: todas las versiones están al día.';
+
+  @override
+  String get varApply => 'Aplicar los cambios';
+
+  @override
+  String get varFieldLevel => 'Nivel';
+
+  @override
+  String get varFieldEvs => 'EVs';
+
+  @override
+  String get varFieldRibbons => 'Cintas';
+
+  @override
+  String get varFieldContest => 'Concurso';
+
+  @override
+  String get varSkipLegality => 'no se pasa: lo dejaría ilegal';
+
+  @override
+  String get varSkipFormat => 'no se pasa: este formato no lo guarda';
+
+  @override
+  String get varFoot =>
+      'Lo que gana en una partida (experiencia, EVs, cintas, concursos de Gen 3/4) se pasa a sus otras versiones con vista previa. Solo si el resultado sigue siendo legal; nunca hacia una generación anterior si lo dejaría ilegal. Gen 1 y 2 no tienen PID y no se vinculan.';
+
+  @override
+  String varDone(int n) {
+    return '$n versiones actualizadas.';
+  }
+
+  @override
+  String varNote(int n) {
+    return 'Variantes vinculadas: $n Pokémon actualizados';
+  }
+
+  @override
+  String varInBank(String box) {
+    return 'Banco · $box';
+  }
+
+  @override
+  String get varLatestOnly => 'Se usa la última copia de cada partida.';
+
+  @override
+  String get oldTitle => 'Living Dex con lo que tienes';
+
+  @override
+  String get oldIntro =>
+      'Ordena una caja por número de Pokédex con tus Pokémon reales del Banco y de otras partidas. No crea ninguno y no escribe nada hasta que confirmes.';
+
+  @override
+  String get oldPickTarget => 'Partida de destino';
+
+  @override
+  String get oldStartBox => 'Empezar en la caja';
+
+  @override
+  String get oldWorking => 'Buscando entre tus Pokémon…';
+
+  @override
+  String oldDexOf(String game, String total) {
+    return '/ $total · Pokédex de $game';
+  }
+
+  @override
+  String get oldPlan => 'Plan propuesto';
+
+  @override
+  String oldFetch(int n) {
+    return 'Traer $n Pokémon';
+  }
+
+  @override
+  String oldFetchFrom(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'desde el Banco y $n partidas',
+      one: 'desde el Banco y 1 partida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oldFetchFromSaves(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'desde $n partidas',
+      one: 'desde 1 partida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get oldFetchFromBank => 'desde el Banco';
+
+  @override
+  String oldEvolve(int n) {
+    return 'Evolucionar $n por intercambio';
+  }
+
+  @override
+  String get oldEvolveDesc => 'con la función de la 2.5';
+
+  @override
+  String oldMissing(int n) {
+    return 'Faltan $n';
+  }
+
+  @override
+  String get oldMissingDesc => 'no los tienes en ninguna partida';
+
+  @override
+  String oldKept(int n) {
+    return '$n ya están en su sitio';
+  }
+
+  @override
+  String oldRelocated(int n) {
+    return 'Se apartan $n que estorban';
+  }
+
+  @override
+  String get oldReview => 'Revisar y aplicar';
+
+  @override
+  String get oldFoot =>
+      'Solo usa Pokémon reales tuyos; no genera ninguno. No escribe nada hasta que confirmes.';
+
+  @override
+  String get oldNothing =>
+      'No hay nada que mover: no tienes más Pokémon de este Pokédex fuera del destino.';
+
+  @override
+  String get oldConfirmTitle => '¿Aplicar el plan?';
+
+  @override
+  String oldConfirmBody(String saves) {
+    return 'Se escribirá una copia nueva de $saves partidas y del Banco. Los originales siguen en el historial.';
+  }
+
+  @override
+  String oldDone(String game, int n) {
+    return '$n Pokémon colocados en $game.';
+  }
+
+  @override
+  String oldNote(int n) {
+    return 'Living Dex con lo que tienes: $n Pokémon';
+  }
+
+  @override
+  String get oldNoRoom => 'sin sitio en las cajas';
+
+  @override
+  String get oldCannotMove =>
+      'lo tienes, pero no se puede llevar (generación o legalidad)';
+
+  @override
+  String get oldNotOwned => 'no lo tienes';
+
+  @override
+  String oldLosesItem(int n) {
+    return '$n perderían su objeto al salir del Banco';
+  }
+
+  @override
+  String get oldUnsupported => 'Este juego no tiene Living Dex.';
+
+  @override
+  String get oldCompact =>
+      'Las cajas de Gen 1/2 no tienen huecos: se añaden en orden de Pokédex.';
+
+  @override
+  String get hofTitle => 'Salón de la Fama';
+
+  @override
+  String get hofSubtitle =>
+      'Los equipos campeones de todas tus partidas. Solo lectura.';
+
+  @override
+  String get hofEmpty =>
+      'Ninguna de tus partidas guarda un Salón de la Fama (todavía).';
+
+  @override
+  String get hofScanning => 'Leyendo el Salón de la Fama de tus partidas…';
+
+  @override
+  String hofTeam(int n) {
+    return 'Campeonato $n';
+  }
+
+  @override
+  String hofClears(int n) {
+    return '$n.ª vez';
+  }
+
+  @override
+  String get hofNoDate => 'Gen 3 no guarda la fecha';
+
+  @override
+  String hofOt(String name) {
+    return 'OT $name';
+  }
+
+  @override
+  String get hofSupported =>
+      'Se lee de Gen 3 (Rubí/Zafiro/Esmeralda, Rojo Fuego/Verde Hoja) y Gen 6 (X/Y, Rubí Omega/Zafiro Alfa). Gen 4, 5, 7, 8 y 9 no se leen: no hay una fuente fiable del formato.';
+
+  @override
+  String hofMember(String level, String name) {
+    return '$name · Nv. $level';
+  }
 }

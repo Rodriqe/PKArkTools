@@ -244,6 +244,13 @@ class _Header extends StatelessWidget {
       icon: const Icon(Icons.directions_walk_rounded, size: 16),
       label: Text(l10n.navPaseo, maxLines: 1, softWrap: false),
     );
+    final collection = FilledButton.tonalIcon(
+      key: const ValueKey('arca-coleccion'),
+      onPressed: () => context.go('/arca/coleccion'),
+      style: FilledButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 10)),
+      icon: const Icon(Icons.inventory_2_outlined, size: 16),
+      label: Text(l10n.colEntry, maxLines: 1, softWrap: false),
+    );
     if (compact) {
       // En el teléfono Actividad no cabe en la barra inferior: se abre desde aquí.
       final activity = IconButton(
@@ -261,7 +268,7 @@ class _Header extends StatelessWidget {
         icon: const Icon(Icons.manage_search_rounded),
       );
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), walker, globalSearch, activity]),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), collection, walker, globalSearch, activity]),
         const SizedBox(height: 18),
         field,
       ]);
@@ -278,6 +285,8 @@ class _Header extends StatelessWidget {
           onPressed: () => context.go('/arca/buscar'),
           icon: const Icon(Icons.manage_search_rounded),
         ),
+        const SizedBox(width: 8),
+        collection,
         const SizedBox(width: 8),
         walker,
         const SizedBox(width: 8),

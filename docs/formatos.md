@@ -130,6 +130,29 @@ imágenes, vídeos y otros archivos que no son saves.
   byte. Los archivos editados por PKArkTools los abre PKHeX con las sumas
   correctas. La legalidad no da avisos sin respaldo de PKHeX.
 
+## Banco de Pokémon
+
+El Banco de [Tu colección](usuario/coleccion.md) vive en la carpeta del Arca, **una caja por
+archivo** (`Bank/<id>.json`, unos 10 KB; el id es estable aunque cambie el nombre de
+la caja). No son partidas: el Arca no las indexa.
+
+```json
+{
+  "schema": "pkarktools-bank-box", "version": 1,
+  "id": "3fa91c02", "name": "Favoritos", "position": 0,
+  "createdAt": "2026-12-07T10:00:00Z", "updatedAt": "2026-12-07T10:05:00Z",
+  "slots": [ { "slot": 0, "format": "pk4", "game": "hgss", "data": "<base64>",
+               "addedAt": "2026-12-07T10:05:00Z", "source": "HeartGold · ETHAN" } ]
+}
+```
+
+`slot` va de 0 a 29 y solo se listan los huecos ocupados. `data` es el Pokémon tal
+como estaba en su formato (`format`: `pk3`, `pk4`, `pk5`, `pk6`, `pk7`, `pk8`, `pk9`, `pb7`…) y `game` el juego del que
+viene. `version` sube con los cambios del formato: un archivo de una versión **más
+nueva** se muestra como no disponible y nunca se sobrescribe; uno ilegible se
+avisa y no se toca. Las escrituras son atómicas (temporal + renombrar) y se
+comprueban releyendo.
+
 ## Limitaciones conocidas
 
 * **Encuentros pendientes**: estáticos de Gen 3, Leyendas Arceus y Z-A;

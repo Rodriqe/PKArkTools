@@ -13,6 +13,7 @@ import 'folder_fs.dart' show SystemJunk;
 ///   Competitive/Teams/<equipo>.json  ← equipos de Competitivo (no son partidas)
 ///   RibbonHunter/Tracking/tracking.json  ← cintas de tus Pokémon en seguimiento (no son partidas)
 ///   Pokewalker/<paseo>.json  ← paseos del Pokéwalker de HGSS (en curso y entregados; no son partidas)
+///   Bank/<caja>.json  ← cajas del Banco de Pokémon (una por archivo; no son partidas)
 ///   <Juego>/<Entrenador (TID)>/
 ///     main                      ← última versión (nombre según el juego, ver [mainFileName])
 ///     ultima.json               ← qué copia del historial es la última (derivado)
@@ -65,6 +66,9 @@ abstract final class ArcaLayout {
 
   /// Paseos del Pokéwalker (un JSON por paseo, ver `WalkSession`): no son partidas.
   static const pokewalkerDir = 'Pokewalker';
+
+  /// Banco de Pokémon (2.7): una caja por archivo `Bank/<id>.json` (ver `BankCodec`): no son partidas.
+  static const bankDir = 'Bank';
 
   /// Subcarpeta con las copias inmutables de cada entrenador.
   static const historyDir = 'historial';
@@ -258,7 +262,7 @@ abstract final class ArcaLayout {
   static IgnoreReason? ignoreReason(String relPath) {
     final segments = relPath.split('/');
     if (segments.length > 1 && segments.first == quarantineDir) return IgnoreReason.quarantined;
-    if (segments.length > 1 && (segments.first == competitiveDir || segments.first == ribbonHunterDir || segments.first == pokewalkerDir)) return IgnoreReason.appData;
+    if (segments.length > 1 && (segments.first == competitiveDir || segments.first == ribbonHunterDir || segments.first == pokewalkerDir || segments.first == bankDir)) return IgnoreReason.appData;
     for (final s in segments.take(segments.length - 1)) {
       if (s.startsWith('.') || s.startsWith('~') || SystemJunk.isDir(s)) return IgnoreReason.hidden;
     }
@@ -312,6 +316,11 @@ Estructura
                                      curso o ya entregado. Tampoco son partidas.
                                      Viajan con el Arca, así que puedes seguir un
                                      paseo desde otro dispositivo.
+    Bank/<caja>.json                 tu Banco de Pokémon (2.7): una caja por
+                                     archivo (≈10 KB, nombre estable; el nombre
+                                     de la caja va dentro). Cada Pokémon está tal
+                                     como era en su juego (.pk4, .pk7…). No son
+                                     partidas: el Arca no las indexa.
     <Juego>/<Entrenador (TID)>/
       main                           LA ÚLTIMA VERSIÓN, lista para copiar al
                                      juego o al emulador. Se llama como la
@@ -364,7 +373,7 @@ enum IgnoreReason {
   conflictCopy,
   quarantined,
 
-  /// Datos de la app en `Competitive/`, `RibbonHunter/` y `Pokewalker/`: no son partidas.
+  /// Datos de la app en `Competitive/`, `RibbonHunter/`, `Pokewalker/` y `Bank/`: no son partidas.
   appData,
 }
 

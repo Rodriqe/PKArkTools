@@ -48,6 +48,7 @@ class SelectionDock extends ConsumerWidget {
             onSort: actions.sortSelection,
             onRelease: actions.releaseSelection,
             onEvolve: actions.evolveSelection,
+            onBank: actions.bankSelection,
           );
         },
       );
@@ -70,12 +71,16 @@ class SelectionBar extends StatelessWidget {
     required this.onSort,
     required this.onRelease,
     required this.onEvolve,
+    this.onBank,
   });
 
   final int count;
   final bool writable, canSend, hasBoxMon;
   final int evolvable;
   final VoidCallback onClear, onMove, onDuplicate, onSend, onShowdown, onSort, onRelease, onEvolve;
+
+  /// «Banco» (2.7): llevar la selección al Banco de Pokémon.
+  final VoidCallback? onBank;
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +90,7 @@ class SelectionBar extends StatelessWidget {
       _Act(key: const ValueKey('sel-move'), icon: Icons.drive_file_move_outlined, label: l10n.selMoveToBox, onTap: writable ? onMove : null),
       _Act(key: const ValueKey('sel-duplicate'), icon: Icons.copy_rounded, label: l10n.selDuplicate, onTap: writable ? onDuplicate : null),
       _Act(key: const ValueKey('sel-send'), icon: Icons.swap_horiz_rounded, label: l10n.selSendToSave, onTap: canSend ? onSend : null),
+      if (onBank != null) _Act(key: const ValueKey('sel-bank'), icon: Icons.inventory_2_outlined, label: l10n.bankSelectionAction, onTap: canSend ? onBank : null),
       _Act(key: const ValueKey('sel-showdown'), icon: Icons.ios_share_rounded, label: l10n.selShowdown, onTap: onShowdown),
       _Act(key: const ValueKey('sel-sort'), icon: Icons.sort_rounded, label: l10n.selSort, onTap: writable && hasBoxMon ? onSort : null),
       _Act(
@@ -129,7 +135,7 @@ class SelectionBar extends StatelessWidget {
                 ]),
                 const SizedBox(height: 6),
                 LayoutBuilder(builder: (context, c) {
-                  final cols = c.maxWidth >= 640 ? 6 : 3;
+                  final cols = c.maxWidth >= 640 ? tiles.length : 4;
                   const gap = 6.0;
                   final w = (c.maxWidth - gap * (cols - 1)) / cols;
                   return Wrap(spacing: gap, runSpacing: gap, children: [for (final t in tiles) SizedBox(width: w, child: t)]);
