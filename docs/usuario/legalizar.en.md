@@ -8,6 +8,13 @@ Mystery Gift events) and change only what is needed. Nothing is saved until you
 accept, and the original save is never touched: everything goes to a new copy in
 the Ark.
 
+<p>
+  <img src="../screenshots/en/v26-1-editor.png" width="220" alt="Editor with warnings and the Legalize button">
+  <img src="../screenshots/en/v26-2-antes-despues.png" width="220" alt="Before and after">
+  <img src="../screenshots/en/v26-3-alternativas.png" width="220" alt="When it cannot be done">
+  <img src="../screenshots/en/v26-4-set.png" width="220" alt="Create from a set">
+</p>
+
 ## Legalize
 
 1. Open a Pokémon in the editor. If it has serious legality warnings, **Legalize**

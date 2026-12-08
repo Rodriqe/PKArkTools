@@ -6,6 +6,14 @@ until you save**: they go through the save's draft (undoable) and are saved as a
 or change is checked with the legality validator (and, in the tests, with PKHeX:
 0 invalid).
 
+<p>
+  <img src="../screenshots/en/v28-1-guarderia.png" width="180" alt="Day Care and eggs">
+  <img src="../screenshots/en/v28-2-rng.png" width="180" alt="RNG: nature and PID">
+  <img src="../screenshots/en/v28-3-qr.png" width="180" alt="Share a team by QR">
+  <img src="../screenshots/en/v28-4-nuzlocke.png" width="180" alt="Nuzlocke">
+  <img src="../screenshots/en/v28-5-eventos.png" width="180" alt="World events">
+</p>
+
 ## Day Care and eggs
 
 *Save tools → Day Care and eggs* (Gen 3 to 9, except Let's Go, Legends: Arceus and

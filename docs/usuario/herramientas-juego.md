@@ -6,6 +6,14 @@ partida (se pueden deshacer) y se guardan como una **copia nueva en el Arca**;
 el original nunca se toca. Todo Pokémon que crean o cambian se comprueba con el
 validador de legalidad (y, en las pruebas, con PKHeX: 0 inválidos).
 
+<p>
+  <img src="../screenshots/es/v28-1-guarderia.png" width="180" alt="Guardería y huevos">
+  <img src="../screenshots/es/v28-2-rng.png" width="180" alt="RNG: naturaleza y PID">
+  <img src="../screenshots/es/v28-3-qr.png" width="180" alt="Compartir un equipo por QR">
+  <img src="../screenshots/es/v28-4-nuzlocke.png" width="180" alt="Nuzlocke">
+  <img src="../screenshots/es/v28-5-eventos.png" width="180" alt="Eventos del mundo">
+</p>
+
 ## Guardería y huevos
 
 *Herramientas de la partida → Guardería y huevos* (Gen 3 a 9, menos Let's Go,

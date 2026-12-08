@@ -94,7 +94,7 @@ void main() {
     print('STEP save');
 
     final repo = ArcaRepository(memoryDb(), ArcaFolder(MemoryFolderFs()));
-    final imp = (await tester.runAsync(() => repo.importBytes(ed.build(), fileName: 'Platinum.sav', origin: ImportOrigin.demo)))! as ImportAdded;
+    final imp = (await tester.runAsync(() => repo.importBytes(englishBoxNames(ed).build(), fileName: 'Platinum.sav', origin: ImportOrigin.demo)))! as ImportAdded;
 
     final boundary = GlobalKey();
     Future<void> settle([int frames = 30]) async {

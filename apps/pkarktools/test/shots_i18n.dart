@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart' show Locale;
+import 'package:pkcore/pkcore.dart' show SaveEditor;
 
 const shotsLang = String.fromEnvironment('SHOTS_LANG', defaultValue: 'en');
 const shotsOut = String.fromEnvironment('SHOTS_OUT', defaultValue: '../../docs/screenshots');
@@ -39,3 +40,12 @@ String tr(String es, [String? en]) {
 
 /// Archivo de captura `<shotsOut>/<rel>.png`, creando la carpeta.
 File shotFile(String rel) => File('$shotsOut/$rel.png')..parent.createSync(recursive: true);
+
+/// En las capturas en inglés las cajas llevan nombres en inglés («Box 1»): pkcore usa «Caja N» cuando la partida no tiene nombre.
+T englishBoxNames<T extends SaveEditor>(T ed) {
+  if (shotsSpanish || !ed.canRenameBoxes) return ed;
+  for (var b = 0; b < ed.boxCount; b++) {
+    ed.setBoxName(b, 'Box ${b + 1}');
+  }
+  return ed;
+}

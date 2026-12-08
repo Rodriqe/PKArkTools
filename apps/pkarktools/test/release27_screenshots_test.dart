@@ -61,7 +61,7 @@ void main() {
     // ---- Platino de la entrenadora ficticia DAWN, con la Living Dex jugada
     final dawn = SaveEditor.open(SyntheticSaves.gen4(layout: Gen4Layout.pt, trainer: const SynthTrainer(name: 'DAWN', tid: 4242, sid: 31337)));
     LivingDex.apply(dawn, LivingDex.plan(dawn), language: 2, random: Random(3), today: today);
-    final dawnBytes = dawn.build();
+    final dawnBytes = englishBoxNames(dawn).build();
 
     // ---- Banco: «Favoritos» (variocolores incluidos) y «Gen 4»
     Pkm pick(SaveEditor ed, int species) {
@@ -78,12 +78,12 @@ void main() {
     BankBox boxOf(String id, String name, int position, List<int> species) {
       final box = BankBox(id: id, name: name, position: position);
       for (var i = 0; i < species.length; i++) {
-        box.slots[i] = BankSlot.of(pick(dawn, species[i]), GameVersion.platinum, source: 'Platino · DAWN', addedAt: DateTime.utc(2026, 11, 29));
+        box.slots[i] = BankSlot.of(pick(dawn, species[i]), GameVersion.platinum, source: '${tr('Platino', 'Platinum')} · DAWN', addedAt: DateTime.utc(2026, 11, 29));
       }
       return box;
     }
 
-    final favoritos = boxOf('fav00001', 'Favoritos', 0, [157, 160, 154, 445, 448, 94, 6, 25, 131, 143, 197, 196]);
+    final favoritos = boxOf('fav00001', tr('Favoritos', 'Favorites'), 0, [157, 160, 154, 445, 448, 94, 6, 25, 131, 143, 197, 196]);
     final gen4 = boxOf('gen00002', 'Gen 4', 1, [387, 390, 393, 483, 484, 487]);
     // Un Pokémon del Banco que también está (con menos nivel) en la partida: variantes.
     final fav = favoritos.slots[3]!.toPkm();
@@ -112,7 +112,7 @@ void main() {
     // En la partida queda con nivel 41 y el Banco guarda la copia de nivel 50 (la más avanzada).
     final higher = fav.clone()..exp = Species.expForLevel(fav.species, 50);
     higher.refreshPartyStats();
-    favoritos.slots[3] = BankSlot.of(higher, GameVersion.platinum, source: 'Platino · DAWN', addedAt: DateTime.utc(2026, 11, 29));
+    favoritos.slots[3] = BankSlot.of(higher, GameVersion.platinum, source: '${tr('Platino', 'Platinum')} · DAWN', addedAt: DateTime.utc(2026, 11, 29));
     await tester.runAsync(() async {
       await writeBox(favoritos);
       await repo.saveEdited(dawn2.buildVerified(), slotId: imp.slotId, fileName: 'Platinum.sav', note: 'prueba');
@@ -120,7 +120,7 @@ void main() {
 
     // ---- HeartGold de ETHAN, vacío (destino de la Living Dex con lo que tienes)
     final ethan = SaveEditor.open(SyntheticSaves.gen4(layout: Gen4Layout.hgss, trainer: const SynthTrainer(name: 'ETHAN', tid: 4242, sid: 31337)));
-    await tester.runAsync(() => repo.importBytes(ethan.build(), fileName: 'HeartGold.sav', origin: ImportOrigin.demo));
+    await tester.runAsync(() => repo.importBytes(englishBoxNames(ethan).build(), fileName: 'HeartGold.sav', origin: ImportOrigin.demo));
 
     // ---- Salón de la Fama: Esmeralda y Rojo Fuego (Gen 3, sin fecha) y X/Y (Gen 6, con fecha)
     Uint8List gba(GameVersion g, String name, List<List<(int, int, String)>> teams) {

@@ -49,6 +49,24 @@ file back to your console or emulator.
 No accounts, no servers, no telemetry: put the Ark in iCloud Drive, Google
 Drive, OneDrive, Dropbox or Syncthing and all your devices share it.
 
+## New in 2.5
+
+- **Everyday editing**: select several Pokémon at once (long-press, or Shift/Cmd/Ctrl + click) to move, duplicate, send to another save, export to Showdown, sort, release or evolve them; trade evolutions, bag presets and gym badges. [Guide](docs/usuario/editor.md).
+- **Legalize in one tap**: fixes a Pokémon with a real encounter of the save's game, shows *before / after* and saves a new copy; **Create from a Showdown set** builds a legal Pokémon from pasted text. [Guide](docs/usuario/legalizar.en.md).
+- **Your collection**: a Pokémon Bank with unlimited named boxes, linked variants, a Living Dex with what you have and the Hall of Fame, from the **Collection** button in the Ark header. [Guide](docs/usuario/coleccion.en.md).
+- **Game tools**: Day Care and eggs, RNG, teams by QR, Nuzlocke and *Where to catch*, and world events. [Guide](docs/usuario/herramientas-juego.en.md).
+- A smoother app: launch animation, fade and slide navigation and no empty screens.
+
+<p align="center"><img src="docs/screenshots/en/v25-arca-header.png" width="100%" alt="The Ark with the new header: Collection, PokéWalker and Import"></p>
+
+| Batch editing | Legalize (before / after) | Create from a set |
+|---|---|---|
+| <img src="docs/screenshots/en/v25-1-seleccion.png" alt="Batch editing: four Pokémon selected, with the action bar"> | <img src="docs/screenshots/en/v26-2-antes-despues.png" alt="Legalize: what is kept and what changes, before saving"> | <img src="docs/screenshots/en/v26-4-set.png" alt="Create from a Showdown set, with a legal check"> |
+
+| Bank | Day Care and eggs | Nuzlocke |
+|---|---|---|
+| <img src="docs/screenshots/en/v27-1-banco.png" alt="Bank: named boxes inside the Ark"> | <img src="docs/screenshots/en/v28-1-guarderia.png" alt="Day Care: a legal egg from two parents"> | <img src="docs/screenshots/en/v28-4-nuzlocke.png" alt="Nuzlocke: encounters and the fainted box"> |
+
 ## New in 2.4
 
 - **PokéWalker (HeartGold / SoulSilver)**: the Pokéwalker on your phone. Pick a HGSS save from the Ark, a Pokémon and a route, walk, spend the watts on the Poké Radar and the item search, and when you return a **new copy** of the save is written with the updated Pokémon, captures and items. Opens from the **PokéWalker** button in the Ark header. [Guide](docs/usuario/paseo.en.md).
@@ -271,6 +289,7 @@ background and cached, it opens instantly. [Dex guide](docs/usuario/dex.md).
   caught / gender / shiny / forms), **events** with names, **ribbons and
   marks**, **origin** (game, location, date, OT).
 * Loose Pokémon files `.pk1` … `.pk9`, `.pb7`, `.pb8`, `.pa8`, `.pa9`.
+* **Everyday editing and legalizing**: multi-select in the boxes (move, duplicate, send to another save, release, evolve), **Legalize** with a before/after screen and **Create from a Showdown set**.
 
 **Events, Living Dex and transfers**
 * Mystery Gift event explorer and **create from an event**; import and
@@ -285,6 +304,7 @@ background and cached, it opens instantly. [Dex guide](docs/usuario/dex.md).
   with Stat Points, damage calculator (exact against Showdown) and teams saved
   in the Ark.
 * Shadow Pokémon for Colosseum and XD.
+* **Your collection**: a Pokémon Bank, linked variants, a Living Dex with what you have and the Hall of Fame; **Game tools**: Day Care and eggs, RNG, teams by QR, Nuzlocke and world events.
 
 **Legality**
 * Warnings ported from PKHeX.Core's rules and encounter tables (moves, stats,

@@ -113,7 +113,7 @@ void main() {
       // Caídos (caja 2): Abra y Geodude.
       pt.set(SlotRef.box(i == 2 || i == 3 ? 1 : 0, i), pk);
     }
-    final ptSlot = (await tester.runAsync(() => repo.importBytes(pt.build(), fileName: 'Platinum.sav', origin: ImportOrigin.demo)))! as ImportAdded;
+    final ptSlot = (await tester.runAsync(() => repo.importBytes(englishBoxNames(pt).build(), fileName: 'Platinum.sav', origin: ImportOrigin.demo)))! as ImportAdded;
 
     // ---- Esmeralda de MAY con una Ralts variocolor de un encuentro con método del RNG
     final eRaw = SyntheticSaves.gen3(trainer: const SynthTrainer(name: 'MAY', tid: 4242, sid: 31337));
@@ -129,7 +129,7 @@ void main() {
     }
     if (ralts == null) throw StateError('sin un Pokémon con método');
     em.set(const SlotRef.party(0), ralts);
-    final eSlot = (await tester.runAsync(() => repo.importBytes(em.build(), fileName: 'Emerald.sav', origin: ImportOrigin.demo)))! as ImportAdded;
+    final eSlot = (await tester.runAsync(() => repo.importBytes(englishBoxNames(em).build(), fileName: 'Emerald.sav', origin: ImportOrigin.demo)))! as ImportAdded;
     // La caja de caídos de Platino (Nuzlocke): la caja 2.
     final entries = (await tester.runAsync(() => repo.watchArca().first))!;
     final ptIdentity = entries.firstWhere((e) => e.slot.id == ptSlot.slotId).slot.identityKey;

@@ -52,7 +52,7 @@ tiene su vista previa con la etiqueta **Legal** y estas reglas:
 * Siempre se escriben **dos copias nuevas** (origen solo al mover); los
   originales no se tocan.
 
-<img src="../screenshots/v25/v25-2-enviar.png" width="200" alt="Vista previa de un envío en lote">
+<img src="../screenshots/es/v25-2-enviar.png" width="200" alt="Vista previa de un envío en lote">
 
 ## Detector de clones de HOME
 

@@ -52,6 +52,24 @@ Sin cuentas, sin servidores, sin telemetría: pon el Arca en iCloud Drive,
 Google Drive, OneDrive, Dropbox o Syncthing y todos tus dispositivos la
 comparten.
 
+## Novedades de la 2.5
+
+- **Uso diario**: selecciona varios Pokémon a la vez (pulsación larga, o Mayús/Cmd/Ctrl + clic) para moverlos, duplicarlos, enviarlos a otra partida, exportarlos a Showdown, ordenarlos, liberarlos o evolucionarlos; evoluciones por intercambio, atajos de la mochila y medallas. [Guía](docs/usuario/editor.md).
+- **Legalizar en un toque**: arregla un Pokémon con un encuentro real del juego de la partida, muestra el *antes / después* y guarda una copia nueva; **Crear desde un set de Showdown** arma un Pokémon legal desde el texto pegado. [Guía](docs/usuario/legalizar.md).
+- **Tu colección**: un Banco de Pokémon con cajas con nombre sin límite, variantes vinculadas, una Living Dex con lo que ya tienes y el Salón de la Fama, desde el botón **Colección** de la cabecera del Arca. [Guía](docs/usuario/coleccion.md).
+- **Herramientas de juego**: Guardería y huevos, RNG, equipos por QR, Nuzlocke y *Dónde atrapar*, y eventos del mundo. [Guía](docs/usuario/herramientas-juego.md).
+- Una app más fluida: animación de arranque, navegación con fundidos y deslizamientos y ninguna pantalla vacía.
+
+<p align="center"><img src="docs/screenshots/es/v25-arca-header.png" width="100%" alt="El Arca con la cabecera nueva: Colección, PokéWalker e Importar"></p>
+
+| Edición en lote | Legalizar (antes / después) | Crear desde un set |
+|---|---|---|
+| <img src="docs/screenshots/es/v25-1-seleccion.png" alt="Edición en lote: cuatro Pokémon elegidos, con la barra de acciones"> | <img src="docs/screenshots/es/v26-2-antes-despues.png" alt="Legalizar: lo que se mantiene y lo que cambia, antes de guardar"> | <img src="docs/screenshots/es/v26-4-set.png" alt="Crear desde un set de Showdown, con comprobación legal"> |
+
+| Banco | Guardería y huevos | Nuzlocke |
+|---|---|---|
+| <img src="docs/screenshots/es/v27-1-banco.png" alt="Banco: cajas con nombre dentro del Arca"> | <img src="docs/screenshots/es/v28-1-guarderia.png" alt="Guardería: un huevo legal a partir de dos padres"> | <img src="docs/screenshots/es/v28-4-nuzlocke.png" alt="Nuzlocke: encuentros y caja de caídos"> |
+
 ## Novedades de la 2.4
 
 - **PokéWalker (HeartGold / SoulSilver)**: el Pokéwalker en tu teléfono. Elige una partida HGSS del Arca, un Pokémon y una ruta, camina, gasta los vatios en el Poké Radar y la búsqueda de objetos, y al volver se escribe una **copia nueva** de la partida con el Pokémon actualizado, las capturas y los objetos. Se abre desde el botón **PokéWalker** de la cabecera del Arca. [Guía](docs/usuario/paseo.md).
@@ -284,6 +302,7 @@ opcional. Se indexa en segundo plano y se cachea: abre al instante.
   **Pokédex** (visto / capturado / género / variocolor / formas), **eventos**
   con nombre, **cintas y marcas**, **origen** (juego, lugar, fecha, OT).
 * Pokémon sueltos `.pk1` … `.pk9`, `.pb7`, `.pb8`, `.pa8`, `.pa9`.
+* **Edición diaria y legalizar**: selección múltiple en las cajas (mover, duplicar, enviar a otra partida, liberar, evolucionar), **Legalizar** con pantalla de antes/después y **Crear desde un set de Showdown**.
 
 **Eventos, Living Dex y transferencias**
 * Explorador de eventos del Regalo Misterioso y **crear desde un evento**;
@@ -298,6 +317,7 @@ opcional. Se indexa en segundo plano y se cachea: abre al instante.
   de estadísticas con puntos, calculadora de daño (exacta frente a Showdown) y
   equipos guardados en el Arca.
 * Pokémon oscuros de Colosseum y XD.
+* **Tu colección**: Banco de Pokémon, variantes vinculadas, Living Dex con lo que tienes y Salón de la Fama; **herramientas de juego**: Guardería y huevos, RNG, equipos por QR, Nuzlocke y eventos del mundo.
 
 **Legalidad**
 * Avisos portados de las reglas y tablas de encuentros de PKHeX.Core
