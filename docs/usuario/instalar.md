@@ -1,5 +1,13 @@
 # Instalar
 
+Lo más rápido: la [página de descargas](https://rodriqe.github.io/PKArkTools/)
+elige el archivo para tu dispositivo. Enlaces directos que no caducan (siempre
+el último release): [`PKArkTools.apk`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools.apk) ·
+[`PKArkTools-windows-setup.exe`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-windows-setup.exe) ·
+[`PKArkTools-macos.dmg`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-macos.dmg) ·
+[`PKArkTools-linux-x64.tar.gz`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-linux-x64.tar.gz) ·
+[`PKArkTools-ios.ipa`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-ios.ipa).
+
 | Sistema | Cómo |
 |---|---|
 | Android | APK de la página de *Releases* (o desde la propia app: Ajustes → Actualizaciones). |

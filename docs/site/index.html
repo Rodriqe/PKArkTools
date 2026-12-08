@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PKArkTools – Download</title>
+  <meta name="description" content="Download PKArkTools for Android, Windows, macOS, Linux, iPhone and iPad: the Ark for your Pokémon game saves, with versioned backups, a reader and an editor for every generation.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#151927">
+  <!-- Nothing from third parties: no analytics, no web fonts, no external libraries. The only network call is the GitHub API (version and date). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://rodriqe.github.io/PKArkTools/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PKArkTools – Download">
+  <meta property="og:description" content="The Ark for your Pokémon game saves. Free, open source, on Android, Windows, macOS, Linux and iPhone/iPad.">
+  <meta property="og:url" content="https://rodriqe.github.io/PKArkTools/">
+  <meta property="og:image" content="https://rodriqe.github.io/PKArkTools/assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#top" id="top">
+      <img src="assets/logo.png" width="40" height="40" alt="">
+      <span>PKArkTools</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang_label">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-logo" src="assets/logo.png" width="128" height="128" alt="PKArkTools logo">
+      <h1 id="hero-title" data-i18n="hero_title">Download PKArkTools</h1>
+      <p class="tagline" data-i18n="tagline">The Ark for your game saves: versioned backups, a reader and an editor for every generation, on every device.</p>
+
+      <p class="version" aria-live="polite"><span id="version" data-i18n="version_unknown">Latest release</span></p>
+
+      <div class="hero-cta">
+        <a class="btn btn-big" id="hero-btn" href="https://github.com/Rodriqe/PKArkTools/releases/latest" data-i18n="hero_btn_all">See all downloads</a>
+        <p class="hero-detail" id="hero-detail"></p>
+        <p class="hero-note" id="hero-note"></p>
+      </div>
+      <p class="hero-other"><a href="#all" data-i18n="other_platforms">Other platforms ↓</a></p>
+    </section>
+
+    <section class="platforms" id="all" aria-labelledby="all-title">
+      <h2 id="all-title" data-i18n="all_title">All platforms</h2>
+      <div class="grid">
+        <article class="card" data-platform="android">
+          <h3><span class="dot" aria-hidden="true"></span><span data-i18n="p_android">Android</span></h3>
+          <a class="btn" data-file="PKArkTools.apk" href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools.apk"><span data-i18n="get_apk">Download APK</span></a>
+          <p class="file" data-file-label="PKArkTools.apk">PKArkTools.apk</p>
+          <details>
+            <summary data-i18n="how">How to install</summary>
+            <ol data-i18n-html="steps_android">
+              <li>Open the downloaded APK on your phone.</li>
+              <li>When Android asks, allow installing unknown apps from your browser or file manager (Settings → Apps → Special access → Install unknown apps).</li>
+              <li>Tap Install. Later updates come from inside the app.</li>
+            </ol>
+          </details>
+        </article>
+
+        <article class="card" data-platform="windows">
+          <h3><span class="dot" aria-hidden="true"></span><span data-i18n="p_windows">Windows</span></h3>
+          <a class="btn" data-file="PKArkTools-windows-setup.exe" href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-windows-setup.exe"><span data-i18n="get_installer">Download installer</span></a>
+          <p class="file" data-file-label="PKArkTools-windows-setup.exe">PKArkTools-windows-setup.exe</p>
+          <p class="alt"><a data-file="PKArkTools-windows-x64.zip" href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-windows-x64.zip" data-i18n="get_portable">Portable .zip</a></p>
+          <details>
+            <summary data-i18n="how">How to install</summary>
+            <ol data-i18n-html="steps_windows">
+              <li>Run the installer. The app is not signed yet, so Windows SmartScreen may warn: click <strong>More info → Run anyway</strong>.</li>
+              <li>Or use the portable .zip: unzip it and run <code>PKArkTools.exe</code>.</li>
+            </ol>
+          </details>
+        </article>
+
+        <article class="card" data-platform="macos">
+          <h3><span class="dot" aria-hidden="true"></span><span data-i18n="p_macos">macOS</span></h3>
+          <a class="btn" data-file="PKArkTools-macos.dmg" href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-macos.dmg"><span data-i18n="get_dmg">Download DMG</span></a>
+          <p class="file" data-file-label="PKArkTools-macos.dmg">PKArkTools-macos.dmg</p>
+          <p class="alt"><a data-file="PKArkTools-macos.zip" href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-macos.zip" data-i18n="get_zip">.zip (same app)</a></p>
+          <details>
+            <summary data-i18n="how">How to install</summary>
+            <ol data-i18n-html="steps_macos">
+              <li>Open the DMG and drag PKArkTools to Applications.</li>
+              <li>It is signed and notarized by Apple, so it opens with a double-click. If a release note says a build is not notarized, right-click → Open the first time.</li>
+            </ol>
+          </details>
+        </article>
+
+        <article class="card" data-platform="linux">
+          <h3><span class="dot" aria-hidden="true"></span><span data-i18n="p_linux">Linux</span></h3>
+          <a class="btn" data-file="PKArkTools-linux-x64.tar.gz" href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-linux-x64.tar.gz"><span data-i18n="get_tar">Download .tar.gz</span></a>
+          <p class="file" data-file-label="PKArkTools-linux-x64.tar.gz">PKArkTools-linux-x64.tar.gz</p>
+          <details>
+            <summary data-i18n="how">How to install</summary>
+            <ol data-i18n-html="steps_linux">
+              <li>Extract it: <code>tar -xzf PKArkTools-linux-x64.tar.gz</code></li>
+              <li>Run <code>PKArkTools/pkarktools</code>. It needs GTK 3; the folder picker uses <code>zenity</code> or <code>kdialog</code>.</li>
+            </ol>
+          </details>
+        </article>
+
+        <article class="card" data-platform="ios">
+          <h3><span class="dot" aria-hidden="true"></span><span data-i18n="p_ios">iPhone / iPad</span></h3>
+          <a class="btn" data-guide="1" href="https://github.com/Rodriqe/PKArkTools/blob/main/docs/usuario/instalar.md#iphone-y-ipad-con-altstore"><span data-i18n="get_altstore">AltStore install guide</span></a>
+          <p class="alt"><a data-file="PKArkTools-ios.ipa" href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-ios.ipa" data-i18n="get_ipa">Download the .ipa</a></p>
+          <details>
+            <summary data-i18n="how">How to install</summary>
+            <ol data-i18n-html="steps_ios">
+              <li>Install <a href="https://altstore.io/" rel="noopener">AltStore</a> on your iPhone or iPad with AltServer on a Mac or Windows PC and your own Apple ID (free).</li>
+              <li>Download the .ipa, open AltStore → My Apps → + and pick it. AltStore signs it with your Apple ID.</li>
+              <li>With a free Apple ID the signature lasts 7 days; AltStore renews it while AltServer is running. Your data is not lost if it expires.</li>
+              <li>Step by step (in Spanish): <a href="https://github.com/Rodriqe/PKArkTools/blob/main/docs/usuario/instalar.md#iphone-y-ipad-con-altstore">install guide</a>.</li>
+            </ol>
+          </details>
+        </article>
+      </div>
+      <p class="links-row">
+        <a href="https://github.com/Rodriqe/PKArkTools/releases" data-i18n="all_releases">All releases</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Rodriqe/PKArkTools/blob/main/CHANGELOG.md" data-i18n="changelog">Changelog</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Rodriqe/PKArkTools" data-i18n="source">Source code</a>
+      </p>
+    </section>
+
+    <section class="shots" aria-labelledby="shots-title">
+      <h2 id="shots-title" data-i18n="shots_title">What it looks like</h2>
+      <img class="shot-desktop" data-shot="desktop" src="assets/shots/en-desktop.webp" width="1280" height="800" loading="lazy" alt="The Ark on desktop: filters by generation and console, and the list of saves.">
+      <div class="shot-row">
+        <img data-shot="v25-1-seleccion" src="assets/shots/en-v25-1-seleccion.webp" width="400" height="889" loading="lazy" alt="Batch editing: several Pokémon selected with the action bar.">
+        <img data-shot="v26-2-antes-despues" src="assets/shots/en-v26-2-antes-despues.webp" width="400" height="889" loading="lazy" alt="Legalize: what is kept and what changes, before saving.">
+        <img data-shot="v27-1-banco" src="assets/shots/en-v27-1-banco.webp" width="400" height="889" loading="lazy" alt="Bank: named boxes inside the Ark.">
+        <img data-shot="v28-1-guarderia" src="assets/shots/en-v28-1-guarderia.webp" width="400" height="960" loading="lazy" alt="Day Care: a legal egg from two parents.">
+        <img data-shot="v28-4-nuzlocke" src="assets/shots/en-v28-4-nuzlocke.webp" width="400" height="889" loading="lazy" alt="Nuzlocke: encounters and the fainted box.">
+      </div>
+      <p class="muted" data-i18n="shots_note">All screenshots use synthetic saves.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="privacy">This page has no trackers, no analytics and no cookies. The only request it makes is to the GitHub API, to show the latest version.</p>
+    <p data-i18n="disclaimer">PKArkTools is an unofficial, non-commercial fan project. It is not affiliated with Nintendo, The Pokémon Company or Game Freak. It includes no ROMs, game files or sprites. Use it only with your own saves.</p>
+    <p><a href="https://github.com/Rodriqe/PKArkTools">github.com/Rodriqe/PKArkTools</a> · GPL-3.0</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

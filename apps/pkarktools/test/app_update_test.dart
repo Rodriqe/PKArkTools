@@ -79,6 +79,20 @@ void main() {
       expect(AppVersion.current.toString(), kAppVersion);
     });
 
+    test('con copias de nombre fijo en el release gana el archivo versionado', () {
+      final json = releaseJson('v0.1.3');
+      final assets = json['assets']! as List;
+      const host = 'https://github.com/Rodriqe/PKArkTools/releases/download/v0.1.3';
+      for (final name in ['PKArkTools.apk', 'PKArkTools-macos.zip', 'PKArkTools-windows-setup.exe', 'PKArkTools-linux-x64.tar.gz']) {
+        assets.insert(0, {'name': name, 'size': 1, 'browser_download_url': '$host/$name'});
+      }
+      String? asset(UpdatePlatform pl) => ReleaseInfo.fromGitHub(json, pl)!.asset?.name;
+      expect(asset(UpdatePlatform.android), 'PKArkTools-v0.1.3.apk');
+      expect(asset(UpdatePlatform.macos), 'PKArkTools-v0.1.3-macos.zip');
+      expect(asset(UpdatePlatform.windows), 'PKArkTools-v0.1.3-windows-x64-setup.exe');
+      expect(asset(UpdatePlatform.linux), 'PKArkTools-v0.1.3-linux-x64.tar.gz');
+    });
+
     test('cada plataforma toma su archivo del release; iOS ninguno', () {
       final json = releaseJson('v0.1.3');
       String? asset(UpdatePlatform pl) => ReleaseInfo.fromGitHub(json, pl)!.asset?.name;

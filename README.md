@@ -9,6 +9,18 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools.apk"><img src="https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download for Android (APK)"></a>
+  <a href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-windows-setup.exe"><img src="https://img.shields.io/badge/Windows-installer-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows (installer)"></a>
+  <a href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-macos.dmg"><img src="https://img.shields.io/badge/macOS-DMG-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS (DMG)"></a>
+  <a href="https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-tar.gz-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux (tar.gz)"></a>
+  <a href="docs/usuario/instalar.md#iphone-y-ipad-con-altstore"><img src="https://img.shields.io/badge/iPhone%20%2F%20iPad-AltStore-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="Install on iPhone / iPad with AltStore (.ipa)"></a>
+</p>
+
+<p align="center">
+  <b>⬇ <a href="https://rodriqe.github.io/PKArkTools/">Download page</a></b> (detects your device) · <a href="https://github.com/Rodriqe/PKArkTools/releases">All releases</a> · <a href="docs/usuario/instalar.md#iphone-y-ipad-con-altstore">iPhone / iPad install guide</a> · <a href="#install">Install notes</a>
+</p>
+
+<p align="center">
   <a href="docs/media/pkarktools-demo.mp4"><img src="docs/media/pkarktools-demo.webp" width="600" alt="Animated preview: the Ark, boxes, Dex, Living Dex, ribbons and the Competitive tools"></a><br>
   <sub>▶ <a href="docs/media/pkarktools-demo.mp4">Watch the full demo (52 s, MP4)</a> · <a href="#demo">what it shows</a></sub>
 </p>
@@ -393,18 +405,22 @@ All screenshots use synthetic saves.
 
 ## Install
 
-The current version is **v2.1.0**. Download it from the
-[latest release](https://github.com/Rodriqe/PKArkTools/releases/latest)
+Quickest: the [download page](https://rodriqe.github.io/PKArkTools/) picks the
+right file for your device. Or use the direct links below; they always point to
+the [latest release](https://github.com/Rodriqe/PKArkTools/releases/latest)
 ([all releases](https://github.com/Rodriqe/PKArkTools/releases),
 [changelog](CHANGELOG.md)).
 
-| Platform | How |
-|---|---|
-| Android | `PKArkTools-v2.1.0.apk`: open it on the phone and allow installing from that source when Android asks. |
-| macOS | `PKArkTools-v2.1.0-macos.dmg`: open it and drag PKArkTools to Applications. It is signed and notarized by Apple, so it opens with a double-click (if a build ever ships without notarization, the release notes say so: then **right-click → Open** the first time). |
-| iPhone / iPad | `PKArkTools-v2.1.0-ios-unsigned.ipa`, installed with AltStore and your own Apple ID (it signs it; refresh every 7 days with a free Apple ID). Step by step: [docs/usuario/instalar.md](docs/usuario/instalar.md#iphone-y-ipad-con-altstore) (Spanish). Developers can also build it from source with Xcode (below). |
-| Windows | `PKArkTools-v2.1.0-windows-x64-setup.exe` (installer) or `PKArkTools-v2.1.0-windows-x64.zip` (portable: unzip and run `PKArkTools.exe`). It is not signed: if SmartScreen warns, click **More info → Run anyway**. |
-| Linux | `PKArkTools-v2.1.0-linux-x64.tar.gz`: extract it and run `PKArkTools/pkarktools` (GTK 3; the folder picker needs `zenity` or `kdialog`). |
+| Platform | Download | How |
+|---|---|---|
+| Android | [`PKArkTools.apk`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools.apk) | Open it on the phone and allow installing from that source when Android asks. |
+| macOS | [`PKArkTools-macos.dmg`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-macos.dmg) | Open it and drag PKArkTools to Applications. It is signed and notarized by Apple, so it opens with a double-click (if a build ever ships without notarization, the release notes say so: then **right-click → Open** the first time). The in-app updater uses [`PKArkTools-macos.zip`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-macos.zip). |
+| iPhone / iPad | [`PKArkTools-ios.ipa`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-ios.ipa) | Installed with AltStore and your own Apple ID (it signs it; refresh every 7 days with a free Apple ID). Step by step: [docs/usuario/instalar.md](docs/usuario/instalar.md#iphone-y-ipad-con-altstore) (Spanish). Developers can also build it from source with Xcode (below). |
+| Windows | [`PKArkTools-windows-setup.exe`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-windows-setup.exe) (installer) or [`PKArkTools-windows-x64.zip`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-windows-x64.zip) (portable) | Unzip the portable one and run `PKArkTools.exe`. It is not signed: if SmartScreen warns, click **More info → Run anyway**. |
+| Linux | [`PKArkTools-linux-x64.tar.gz`](https://github.com/Rodriqe/PKArkTools/releases/latest/download/PKArkTools-linux-x64.tar.gz) | Extract it and run `PKArkTools/pkarktools` (GTK 3; the folder picker needs `zenity` or `kdialog`). |
+
+Every release also keeps the versioned files (`PKArkTools-vX.Y.Z.apk`, …); the links above are
+stable copies that never go stale.
 
 Once installed, the app checks for new versions itself (**Settings › About**) and on
 Android installs them after checking the APK signature.

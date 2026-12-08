@@ -41,6 +41,12 @@ FOOTER = """
   Step by step (in Spanish): [docs/usuario/instalar.md]({repo}/blob/{tag}/docs/usuario/instalar.md#iphone-y-ipad-con-altstore).
   Built by CI only; not yet tested on a device.
 
+Each file also has a copy without the version in its name (`PKArkTools.apk`,
+`PKArkTools-macos.dmg`, `PKArkTools-windows-setup.exe`,
+`PKArkTools-linux-x64.tar.gz`, `PKArkTools-ios.ipa`), so
+`{repo}/releases/latest/download/<name>` always gets the newest release.
+Or use the [download page](https://rodriqe.github.io/PKArkTools/).
+
 Fan project, not affiliated with or endorsed by Nintendo, Game Freak,
 Creatures or The Pokémon Company. No ROMs, game files or sprites are
 included (icons are downloaded on demand). Use it only with your own saves

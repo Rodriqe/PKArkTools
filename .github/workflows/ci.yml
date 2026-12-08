@@ -53,6 +53,8 @@ jobs:
         run: flutter test
       - name: docs — links
         run: python3 tool/check_links.py
+      - name: Download page (docs/site) — checks
+        run: node tool/check_site.mjs
       - name: Champions data generator — tests
         run: python3 tool/test_gen_champions_data.py
 
@@ -273,6 +275,11 @@ jobs:
         run: |
           python3 tool/release_notes.py --macos-status dist/macos-signing.txt "$GITHUB_REF_NAME" release-notes.md
           rm -f dist/macos-signing.txt
+      - name: Stable, unversioned copies of every asset
+        # Para que https://github.com/Rodriqe/PKArkTools/releases/latest/download/<nombre>
+        # funcione siempre (README y página de descargas). Los archivos con
+        # versión se quedan igual; el actualizador de la app prefiere esos.
+        run: tool/stable_assets.sh dist
       - uses: softprops/action-gh-release@v2
         with:
           draft: true

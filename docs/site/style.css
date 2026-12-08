@@ -1,0 +1,140 @@
+/* PKArkTools download page. Colours come from the app theme
+ * (apps/pkarktools/lib/theme/app_theme.dart): navy base, gold primary, cyan secondary. */
+:root {
+  --base: #151927;
+  --raised: #1d2236;
+  --sunken: #10131f;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --text: #eceef7;
+  --muted: #9aa1bd;
+  --gold: #f2c14e;
+  --on-gold: #2a1f00;
+  --cyan: #6fd3e6;
+  --link: #6fd3e6;
+  --glow: rgba(242, 193, 78, 0.2);
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --base: #f2f3f8;
+    --raised: #ffffff;
+    --sunken: #e6e8f0;
+    --hairline: rgba(21, 25, 39, 0.14);
+    --text: #151927;
+    --muted: #5d6480;
+    --link: #00667a;
+    --glow: rgba(154, 107, 0, 0.18);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+img { max-width: 100%; height: auto; }
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+code { background: var(--sunken); padding: 0.1em 0.4em; border-radius: 6px; font-size: 0.92em; overflow-wrap: anywhere; }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 14px 16px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+.lang { display: inline-flex; border: 1px solid var(--hairline); border-radius: 999px; overflow: hidden; background: var(--raised); }
+.lang button {
+  appearance: none; border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-weight: 700; font-size: 0.85rem; padding: 8px 14px; min-width: 44px; min-height: 40px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+
+main, footer { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+.hero { text-align: center; padding: 12px 0 40px; }
+.hero-logo { display: block; margin: 8px auto 12px; filter: drop-shadow(0 8px 24px var(--glow)); }
+.hero h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 800; }
+.tagline { max-width: 38em; margin: 12px auto 0; color: var(--muted); font-size: 1.08rem; }
+.version {
+  display: inline-block; margin: 18px 0 0; padding: 4px 14px; border-radius: 999px;
+  background: var(--raised); border: 1px solid var(--hairline); color: var(--cyan); font-weight: 600; font-size: 0.92rem;
+}
+@media (prefers-color-scheme: light) { .version { color: var(--link); } }
+
+.hero-cta { margin-top: 22px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 48px; padding: 12px 22px; border-radius: 14px;
+  background: var(--gold); color: var(--on-gold); font-weight: 800; text-decoration: none;
+  box-shadow: 0 6px 22px var(--glow); transition: transform 0.12s ease, filter 0.12s ease;
+}
+.btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-big { min-height: 64px; padding: 16px 34px; font-size: clamp(1.15rem, 4.6vw, 1.5rem); border-radius: 18px; max-width: 100%; }
+.hero-detail { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.hero-note { margin: 6px auto 0; max-width: 34em; color: var(--text); font-size: 0.98rem; }
+.hero-other { margin: 14px 0 0; }
+
+h2 { font-size: 1.6rem; margin-bottom: 16px; }
+.platforms, .shots { padding: 12px 0 36px; }
+
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.card {
+  background: var(--raised); border: 1px solid var(--hairline); border-radius: var(--radius);
+  padding: 18px; display: flex; flex-direction: column; gap: 10px;
+}
+.card.is-yours { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 8px 28px var(--glow); }
+.card h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 1.2rem; }
+.card .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); flex: none; }
+.card.is-yours .dot { background: var(--gold); }
+.you { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; background: var(--gold); color: var(--on-gold); padding: 2px 8px; border-radius: 999px; }
+.card .btn { width: 100%; }
+.file { margin: 0; color: var(--muted); font-size: 0.82rem; overflow-wrap: anywhere; }
+.alt { margin: 0; font-size: 0.92rem; }
+details { border-top: 1px solid var(--hairline); padding-top: 8px; margin-top: auto; }
+summary { cursor: pointer; font-weight: 700; padding: 6px 0; min-height: 32px; }
+details ol { margin: 6px 0 0; padding-left: 1.3em; font-size: 0.93rem; color: var(--text); }
+details li { margin: 6px 0; }
+.links-row { margin: 18px 0 0; text-align: center; }
+.links-row span { margin: 0 6px; color: var(--muted); }
+
+.shot-desktop { display: block; width: 100%; max-width: 860px; margin: 0 auto 16px; border-radius: var(--radius); border: 1px solid var(--hairline); background: var(--raised); }
+.shot-row {
+  display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 14px;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+}
+.shot-row img {
+  flex: 0 0 auto; height: min(62vh, 440px); width: auto; border-radius: 14px;
+  border: 1px solid var(--hairline); background: var(--raised); scroll-snap-align: start;
+}
+.muted { color: var(--muted); font-size: 0.88rem; margin: 4px 0 0; }
+
+footer { border-top: 1px solid var(--hairline); padding-top: 22px; padding-bottom: 40px; color: var(--muted); font-size: 0.88rem; }
+footer p { margin: 0 0 8px; }
+
+@media (min-width: 720px) {
+  .hero { padding-bottom: 56px; }
+  .shot-row img { height: 420px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}

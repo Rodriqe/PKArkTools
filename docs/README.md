@@ -45,5 +45,9 @@ Las capturas viven en [`screenshots/`](screenshots/) y se generan siempre con
 `screenshots/v2/`, Android en `screenshots/android/` e iOS en
 `screenshots/ios/`.
 
+La página de descargas (<https://rodriqe.github.io/PKArkTools/>) vive en
+[`site/`](site/) (HTML, CSS y JS sin dependencias ni rastreadores); se publica
+con `.github/workflows/pages.yml` y se comprueba con `node tool/check_site.mjs`.
+
 Los enlaces y las rutas de imágenes de toda la documentación se comprueban con
 `python3 tool/check_links.py` (lo ejecuta `tool/ci.sh`).

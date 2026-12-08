@@ -1,0 +1,45 @@
+name: Stable download names
+
+# Añade a un release ya publicado las copias con nombre fijo (PKArkTools.apk,
+# PKArkTools-macos.dmg…) que desde ahora crea ci.yml, para que los enlaces
+# https://github.com/Rodriqe/PKArkTools/releases/latest/download/<nombre> funcionen también
+# con ese release. Solo copia archivos: no compila, no firma, no usa secretos.
+# Lanzar a mano: Actions → Stable download names → Run workflow → tag (p. ej. v2.5.0).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v2.5.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  stable:
+    name: Upload stable copies
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the versioned assets
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9][0-9A-Za-z.+-]*$ ]] || { echo "::error::invalid tag"; exit 1; }
+          mkdir dist
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist \
+            --pattern 'PKArkTools-*.apk' --pattern 'PKArkTools-*-macos.dmg' --pattern 'PKArkTools-*-macos.zip' \
+            --pattern 'PKArkTools-*-windows-x64-setup.exe' --pattern 'PKArkTools-*-windows-x64.zip' \
+            --pattern 'PKArkTools-*-linux-x64.tar.gz' --pattern 'PKArkTools-*-ios-unsigned.ipa'
+      - name: Stable, unversioned copies
+        run: tool/stable_assets.sh dist
+      - name: Upload them to the release
+        run: |
+          set -euo pipefail
+          cd dist
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            PKArkTools.apk PKArkTools-macos.dmg PKArkTools-macos.zip PKArkTools-windows-setup.exe \
+            PKArkTools-windows-x64.zip PKArkTools-linux-x64.tar.gz PKArkTools-ios.ipa

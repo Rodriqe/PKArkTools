@@ -168,7 +168,13 @@ class ReleaseInfo {
       tag: tag as String,
       notes: (json['body'] as String? ?? '').trim(),
       page: page,
-      asset: assets.where((a) => want(a.name.toLowerCase())).firstOrNull,
+      // Los releases traen también copias con nombre fijo (PKArkTools.apk,
+      // PKArkTools-macos.zip…) para los enlaces de la web: se prefiere el
+      // archivo con la versión en el nombre y esas copias solo valen de reserva.
+      asset: () {
+        final mine = assets.where((a) => want(a.name.toLowerCase()));
+        return mine.where((a) => a.name.contains(tag)).firstOrNull ?? mine.firstOrNull;
+      }(),
     );
   }
 }

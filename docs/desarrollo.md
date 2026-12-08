@@ -116,7 +116,24 @@ reindexado por SAF, tema claro y arranque en frío. Deja capturas en
 | `linux` | siempre | `flutter build linux --release` → `tar.gz` con la carpeta `PKArkTools/`. |
 | `macos` | tags `v*` y ejecución manual | `flutter build macos --release` → zip de `PKArkTools.app`. |
 | `ios-ipa` | tags `v*` y ejecución manual | `flutter build ios --release --no-codesign` → `Payload/Runner.app` empaquetado como `PKArkTools-<ref>-ios-unsigned.ipa`. Sin firma ni secretos: AltStore lo firma con el Apple ID del usuario ([instalar.md](usuario/instalar.md#iphone-y-ipad-con-altstore)). |
-| `release` | tags `v*` | Borrador de GitHub Release con todos los binarios y las notas de `tool/release_notes.py`. |
+| `release` | tags `v*` | Borrador de GitHub Release con todos los binarios, las **copias con nombre fijo** (abajo) y las notas de `tool/release_notes.py`. |
+
+Además de `ci.yml` hay dos workflows pequeños para la web de descargas:
+
+| Workflow | Cuándo | Qué hace |
+|---|---|---|
+| `pages.yml` | push a `main` que toque `docs/site/` y ejecución manual (nunca en pull requests) | Publica `docs/site/` en <https://rodriqe.github.io/PKArkTools/> con `actions/deploy-pages`. Requiere **Settings → Pages → Source: GitHub Actions** (una vez). |
+| `stable-assets.yml` | solo manual (tag) | Añade las copias con nombre fijo a un release ya publicado (los anteriores a esta función). Solo copia archivos: no compila, no firma, sin secretos. |
+
+**Enlaces que no caducan.** Cada release lleva, además de los archivos con
+versión, una copia de cada uno con nombre fijo (`tool/stable_assets.sh`):
+`PKArkTools.apk`, `PKArkTools-macos.dmg`, `PKArkTools-macos.zip`,
+`PKArkTools-windows-setup.exe`, `PKArkTools-windows-x64.zip`,
+`PKArkTools-linux-x64.tar.gz` y `PKArkTools-ios.ipa`. Así
+`https://github.com/Rodriqe/PKArkTools/releases/latest/download/<nombre fijo>`
+siempre apunta al último release publicado; los README y la página de
+descargas usan esos enlaces y no hay que tocarlos al publicar. El
+actualizador de la app prefiere el archivo con la versión en el nombre.
 
 En pushes y pull requests los binarios quedan como *artifacts* 7 días: sirven
 para comprobar que todas las plataformas compilan. **Windows y Linux solo se
@@ -163,8 +180,9 @@ requests de forks) el APK sale con la clave debug y el job lo avisa.
    **en inglés**, en `CHANGELOG.md`. Esa sección es el texto del Release
    (`tool/release_notes.py` le añade *Downloads* y el descargo). Añade la
    misma sección traducida en `CHANGELOG.es.md`: se actualizan a la par.
-3. **README**: actualiza la versión de la sección *Install* / *Instalar* (y los
-   nombres de archivo) en `README.md` y `README.es.md`.
+3. **README**: los enlaces de descarga usan los nombres fijos
+   (`…/releases/latest/download/PKArkTools.apk`…), así que no hay que tocarlos;
+   revisa solo que el texto de *Install* / *Instalar* siga siendo cierto.
 4. Comprueba en local: `tool/ci.sh` en verde y
    `python3 tool/release_notes.py vX.Y.Z` (falla si el tag no coincide con el
    `pubspec.yaml` o falta la sección del CHANGELOG). Para regenerar las notas
@@ -175,11 +193,14 @@ requests de forks) el APK sale con la clave debug y el job lo avisa.
    de Release `PKArkTools vX.Y.Z` con las notas en inglés y los binarios:
    `PKArkTools-vX.Y.Z.apk`, `…-macos.dmg`, `…-macos.zip`,
    `…-windows-x64-setup.exe`, `…-windows-x64.zip`, `…-linux-x64.tar.gz` y
-   `…-ios-unsigned.ipa` (para AltStore).
+   `…-ios-unsigned.ipa` (para AltStore), más las copias con nombre fijo
+   (`PKArkTools.apk`, `PKArkTools-macos.dmg`, `PKArkTools-ios.ipa`…).
    La app de macOS sale firmada con Developer ID y notarizada si están los
    secretos ([Firma y notarización de macOS](publicacion.md#firma-y-notarización-de-macos)).
 7. Revisa el borrador en GitHub (*Releases*), descarga al menos el APK y la app
-   de macOS para probarlos y pulsa **Publish release**.
+   de macOS para probarlos y pulsa **Publish release**. Los enlaces de
+   `/releases/latest/download/` solo apuntan a releases **publicados**, no a
+   borradores.
 
 Idioma: las notas del Release, `CHANGELOG.md` y los mensajes de commit van
 en **inglés**; `CHANGELOG.es.md` es su traducción y se actualiza en el mismo

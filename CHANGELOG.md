@@ -11,6 +11,16 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+### Downloads
+
+- **Download page** at <https://rodriqe.github.io/PKArkTools/> (English and Spanish): it detects the device, shows the
+  latest version and date, and keeps working through the stable links if the GitHub API is unavailable. No trackers.
+- **Stable download names**: every release now also carries `PKArkTools.apk`, `PKArkTools-macos.dmg`,
+  `PKArkTools-macos.zip`, `PKArkTools-windows-setup.exe`, `PKArkTools-windows-x64.zip`, `PKArkTools-linux-x64.tar.gz`
+  and `PKArkTools-ios.ipa`, so `…/releases/latest/download/<name>` never goes stale. The versioned files stay, and the
+  in-app updater keeps preferring them.
+- Download buttons pinned at the top of both READMEs.
+
 ## [2.5.0] — 2026-12-08
 
 Everyday editing, one-tap legalizing, your own collection, game tools and a smoother app.

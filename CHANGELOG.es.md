@@ -11,6 +11,17 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+### Descargas
+
+- **Página de descargas** en <https://rodriqe.github.io/PKArkTools/> (inglés y español): detecta el dispositivo, muestra
+  la última versión y su fecha, y sigue funcionando con los enlaces estables si la API de GitHub no responde. Sin
+  rastreadores.
+- **Nombres de descarga fijos**: cada release lleva además `PKArkTools.apk`, `PKArkTools-macos.dmg`,
+  `PKArkTools-macos.zip`, `PKArkTools-windows-setup.exe`, `PKArkTools-windows-x64.zip`, `PKArkTools-linux-x64.tar.gz` y
+  `PKArkTools-ios.ipa`, así que `…/releases/latest/download/<nombre>` nunca caduca. Los archivos con versión se
+  mantienen y el actualizador de la app sigue prefiriéndolos.
+- Botones de descarga fijados al principio de los dos README.
+
 ## [2.5.0] — 2026-12-08
 
 Edición diaria, legalizar en un toque, tu propia colección, herramientas de juego y una app más fluida.
