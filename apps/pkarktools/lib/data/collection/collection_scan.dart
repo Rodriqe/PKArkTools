@@ -135,8 +135,12 @@ class OwnedDexResult {
     required this.sources,
     required this.bankBoxes,
     required this.sourceSlots,
+    this.excludedSpecies = 0,
   });
   final int total;
+
+  /// Especies que el Pokédex del juego no incluye porque no se pueden conseguir en él.
+  final int excludedSpecies;
   final int kept;
   final List<OwnedDexMove> moves;
   final List<OwnedDexMiss> missing;
@@ -191,6 +195,7 @@ Future<OwnedDexResult> runOwnedDex({
       if (plan.moves.isNotEmpty || plan.relocations.isNotEmpty) out = OwnedLivingDex.apply(plan, target.bytes, sources);
       return OwnedDexResult(
         total: plan.total,
+        excludedSpecies: plan.excludedSpecies,
         kept: plan.kept.length,
         moves: moves,
         missing: plan.missing,

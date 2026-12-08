@@ -99,18 +99,19 @@ void main() {
     pt.set(const SlotRef.party(2), legalMon(448));
     // Capturas por ruta de la entrenadora (Nuzlocke): algunas en la caja de caídos.
     final v = LivingDexDb.versionsOf(game).first;
-    final wild = <EncounterSlot>[];
-    final seen = <int>{};
-    for (final s in EncounterTables.forVersion(v)) {
-      if (s.kind == EncounterKind.wild && EncounterTables.hasLocationName(v, s.location) && s.species < 400 && seen.add(s.location)) wild.add(s);
-      if (wild.length == 6) break;
-    }
+    // Primeros encuentros reales de Platino (id de lugar, especie): Ruta 201 Starly, Ruta 202 Shinx, Ruta 203 Abra, Puerta Pirita Geodude.
+    final firsts = <(int, int)>[(16, 396), (17, 403), (18, 63), (59, 74)];
+    final wild = <EncounterSlot>[
+      for (final (loc, sp) in firsts)
+        EncounterTables.forVersion(v).firstWhere((s) => s.kind == EncounterKind.wild && s.location == loc && s.species == sp),
+    ];
     for (var i = 0; i < wild.length; i++) {
       final s = wild[i];
       final pk = PkmFactory.create(game, trainer, species: s.species, level: s.minLevel)
         ..metLocation = s.location
         ..dataGame = game;
-      pt.set(SlotRef.box(i == 3 || i == 4 ? 1 : 0, i), pk);
+      // Caídos (caja 2): Abra y Geodude.
+      pt.set(SlotRef.box(i == 2 || i == 3 ? 1 : 0, i), pk);
     }
     final ptSlot = (await tester.runAsync(() => repo.importBytes(pt.build(), fileName: 'Platinum.sav', origin: ImportOrigin.demo)))! as ImportAdded;
 

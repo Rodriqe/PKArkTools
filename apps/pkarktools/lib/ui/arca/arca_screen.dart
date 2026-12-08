@@ -232,17 +232,15 @@ class _Header extends StatelessWidget {
         ),
       ),
     );
+    final titleText = Text(l10n.arcaTitle, style: compact ? context.text.displaySmall : context.text.displayMedium);
+    final subtitle = Text(
+      shown == null ? l10n.arcaSubtitle(count) : l10n.filtersResults(shown!, count),
+      key: const Key('arca-count'),
+      style: context.text.bodyLarge!.copyWith(color: context.tokens.muted),
+    );
     final title = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(l10n.arcaTitle, style: compact ? context.text.displaySmall : context.text.displayMedium),
-        const SizedBox(height: 6),
-        Text(
-          shown == null ? l10n.arcaSubtitle(count) : l10n.filtersResults(shown!, count),
-          key: const Key('arca-count'),
-          style: context.text.bodyLarge!.copyWith(color: context.tokens.muted),
-        ),
-      ],
+      children: [titleText, const SizedBox(height: 6), subtitle],
     );
     // Entrada al PokéWalker (Paseo): botón con texto arriba a la derecha, en todas las plataformas.
     final walker = FilledButton.tonalIcon(
@@ -276,7 +274,10 @@ class _Header extends StatelessWidget {
         icon: const Icon(Icons.manage_search_rounded),
       );
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), walker, globalSearch, activity]),
+        // El subtítulo va debajo de la fila del título, a todo el ancho: junto a los botones se partía en dos líneas.
+        Row(crossAxisAlignment: CrossAxisAlignment.center, children: [Expanded(child: titleText), walker, globalSearch, activity]),
+        const SizedBox(height: 6),
+        subtitle,
         const SizedBox(height: 12),
         // «Tu colección» (2.7): debajo del título, para que la cabecera no se desborde en teléfonos estrechos.
         // A su derecha, el logo pequeño: es el destino del vuelo de la animación de inicio.

@@ -108,9 +108,14 @@ class OwnedDexPlan {
     required this.missing,
     required this.relocations,
     required this.compact,
+    this.excludedSpecies = 0,
   });
   final GameVersion targetGame;
   final int startBox;
+
+  /// Especies del Pokédex nacional que el plan deja fuera porque no se pueden conseguir en el juego (singulares de evento,
+  /// versión contraria…): [total] ya no las cuenta.
+  final int excludedSpecies;
 
   /// Especies del Pokédex del juego (los huecos del plan).
   final int total;
@@ -165,6 +170,8 @@ abstract final class OwnedLivingDex {
       for (final s in dexPlan.slots)
         if (includeForms || s.form == 0) (s.species, s.form),
     ];
+    final inDex = {for (final d in dex) d.$1};
+    final excludedSpecies = {for (final e in dexPlan.excluded) if (!inDex.contains(e.species)) e.species}.length;
     final per = target.boxSlotCount;
     final gb = target.format.isGameBoy;
     final trainer = target.readTrainer();
@@ -371,6 +378,7 @@ abstract final class OwnedLivingDex {
       missing: missing,
       relocations: relocations,
       compact: gb,
+      excludedSpecies: excludedSpecies,
     );
   }
 

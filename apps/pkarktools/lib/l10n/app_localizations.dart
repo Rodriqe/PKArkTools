@@ -11885,8 +11885,14 @@ abstract class AppLocalizations {
   /// No description provided for @oldDexOf.
   ///
   /// In es, this message translates to:
-  /// **'/ {total} · Pokédex de {game}'**
+  /// **'/ {total} · Pokédex Nacional · {game}'**
   String oldDexOf(String game, String total);
+
+  /// No description provided for @oldExcluded.
+  ///
+  /// In es, this message translates to:
+  /// **'No cuenta {n, plural, =1{1 especie que no se puede conseguir} other{{n} especies que no se pueden conseguir}} en este juego (eventos, versión contraria…).'**
+  String oldExcluded(int n);
 
   /// No description provided for @oldPlan.
   ///
@@ -12737,7 +12743,7 @@ abstract class AppLocalizations {
   /// No description provided for @wevIntro.
   ///
   /// In es, this message translates to:
-  /// **'Cambios de eventos con nombre de PKHeX. Todo se guarda como copia nueva; nada de esto crea Pokémon: el juego los genera al jugar.'**
+  /// **'Arregla el reloj, ve los legendarios errantes y vuelve a activar encuentros únicos. Todo se guarda como copia nueva; los Pokémon los genera el juego al jugar.'**
   String get wevIntro;
 
   /// No description provided for @wevClock.

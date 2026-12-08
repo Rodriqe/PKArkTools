@@ -235,10 +235,13 @@ void main() {
     await write('v27-2-variantes');
 
     // ---- 3: Living Dex con lo que tienes (HeartGold de destino; trae del Banco y de Platino)
-    await open('/arca/coleccion/livingdex', phone);
+    // Más alto que el teléfono normal para que se vean el título, la partida elegida y el plan sin desplazar.
+    await open('/arca/coleccion/livingdex', const Size(360, 1320));
     await tester.tap(find.textContaining('ETHAN').first);
     await settle(120);
     await tester.scrollUntilVisible(find.byKey(const ValueKey('old-fetch')), 200, scrollable: find.byType(Scrollable).first);
+    await settle(10);
+    tester.state<ScrollableState>(find.byType(Scrollable).first).position.jumpTo(0); // desde el título
     await settle(10);
     await write('v27-3-livingdex');
 

@@ -105,6 +105,13 @@ class _OwnedDexScreenState extends ConsumerState<OwnedDexScreen> {
     }
   }
 
+  /// «HeartGold/SoulSilver», «Rojo Fuego/Verde Hoja»: el título sin «Pokémon», sin los «Oro/Plata» de delante y sin espacios
+  /// alrededor de la barra.
+  static String _shortGame(BuildContext c, ArcaEntry e) => gameTitle(c, e.game, e.slot.versionId)
+      .replaceFirst(RegExp(r'^Pokémon '), '')
+      .replaceAll(RegExp(r'\b(Oro|Plata) (?=HeartGold|SoulSilver)'), '')
+      .replaceAll(' / ', '/\u2060'); // sin salto de línea tras la barra
+
   String _reason(BuildContext c, OwnedDexMissing m) => switch (m) {
         OwnedDexMissing.noRoom => c.l10n.oldNoRoom,
         OwnedDexMissing.cannotMove => c.l10n.oldCannotMove,
@@ -175,8 +182,13 @@ class _OwnedDexScreenState extends ConsumerState<OwnedDexScreen> {
           Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text('${r.kept + r.moves.length}', key: const ValueKey('old-have'), style: context.text.displayMedium),
             const SizedBox(width: 8),
-            Expanded(child: Text(l10n.oldDexOf(gameTitle(context, e.game, e.slot.versionId), '${r.total}'), style: context.text.bodyMedium!.copyWith(color: context.tokens.muted))),
+            Expanded(child: Text(l10n.oldDexOf(_shortGame(context, e), '${r.total}'), style: context.text.bodyMedium!.copyWith(color: context.tokens.muted))),
           ]),
+          if (r.excludedSpecies > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(l10n.oldExcluded(r.excludedSpecies), key: const ValueKey('old-excluded'), style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
+            ),
           ColLabel(l10n.oldPlan),
           if (r.moves.isEmpty && r.relocations == 0) ColNote(l10n.oldNothing, key: const ValueKey('old-nothing')),
           if (r.fetched > 0)

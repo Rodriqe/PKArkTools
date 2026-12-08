@@ -7383,7 +7383,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String oldDexOf(String game, String total) {
-    return '/ $total · $game Pokédex';
+    return '/ $total · National Pokédex · $game';
+  }
+
+  @override
+  String oldExcluded(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n species that cannot be obtained',
+      one: '1 species that cannot be obtained',
+    );
+    return 'Not counting $_temp0 in this game (events, other-version exclusives…).';
   }
 
   @override
@@ -7918,7 +7929,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wevIntro =>
-      'Event changes named by PKHeX. Everything is saved as a new copy; none of this creates Pokémon: the game makes them as you play.';
+      'Fix the clock, see the roaming legendaries and re-enable one-time encounters. Everything is saved as a new copy; the game generates the Pokémon as you play.';
 
   @override
   String get wevClock => 'Internal clock';

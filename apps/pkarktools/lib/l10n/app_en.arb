@@ -2111,7 +2111,15 @@
   "oldPickTarget": "Target save",
   "oldStartBox": "Start at box",
   "oldWorking": "Searching your Pokémon…",
-  "oldDexOf": "/ {total} · {game} Pokédex",
+  "oldDexOf": "/ {total} · National Pokédex · {game}",
+  "oldExcluded": "Not counting {n, plural, =1{1 species that cannot be obtained} other{{n} species that cannot be obtained}} in this game (events, other-version exclusives…).",
+  "@oldExcluded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "oldPlan": "Proposed plan",
   "oldFetch": "Bring {n} Pokémon",
   "oldFetchFrom": "{n, plural, =1{from the Bank and 1 save} other{from the Bank and {n} saves}}",
@@ -2253,7 +2261,7 @@
   "catchFoot": "Routes, encounter type and levels from the tables the legalizer uses. Finer detail (grass, surf, rods) is not in the tables yet.",
   "wevEntry": "World events",
   "wevTitle": "World events",
-  "wevIntro": "Event changes named by PKHeX. Everything is saved as a new copy; none of this creates Pokémon: the game makes them as you play.",
+  "wevIntro": "Fix the clock, see the roaming legendaries and re-enable one-time encounters. Everything is saved as a new copy; the game generates the Pokémon as you play.",
   "wevClock": "Internal clock",
   "wevRoamers": "Roaming legendaries",
   "wevRoamerLine": "{name} · Lv. {level}",
