@@ -67,6 +67,10 @@ enum RngBlock {
   /// El PID no sigue el método 1, 2 o 4 (hay que conservar el método para que siga siendo legal).
   method,
 
+  /// Salvaje de Gen 4: PKHeX comprueba que el fotograma encaje con la ranura, el nivel y la sincronía del encuentro (métodos J/K),
+  /// algo que aquí no se puede reproducir. Los fijos y regalos de Gen 4 y los salvajes de Gen 3 sí se pueden.
+  wildGen4,
+
   /// Ese juego/especie fija la naturaleza o el PID no puede cambiar sin cambiar otra cosa (forma, género).
   speciesRule,
 
@@ -189,6 +193,13 @@ abstract final class RngTool {
     }
     if (!info.hatched && info.method == RngMethod.unknown || info.method == RngMethod.method3) {
       return RngPlan(info: info, options: allBlocked(RngBlock.method), block: RngBlock.method);
+    }
+    // Gen 4 salvaje: no hay forma de reproducir el fotograma del encuentro.
+    if (!info.hatched && pk.format == PkFormat.pk4) {
+      final enc = EncounterCheck.of(pk);
+      if (!enc.checked || enc.matching.isEmpty || enc.matching.any((e) => e.kind == EncounterKind.wild)) {
+        return RngPlan(info: info, options: allBlocked(RngBlock.wildGen4), block: RngBlock.wildGen4);
+      }
     }
     final table = GameDataTable.forGame(game);
     final entry = table.entry(pk.species, pk.form);

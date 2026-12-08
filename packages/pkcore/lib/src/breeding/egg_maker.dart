@@ -200,7 +200,6 @@ abstract final class EggMaker {
     final ps = [a, b];
     final nonDitto = [for (var i = 0; i < 2; i++) if (!_isDitto(ps[i])) i];
     final mother = ps[parents.motherIndex];
-    final father = ps[1 - parents.motherIndex];
 
     // ---- Naturaleza: Piedra Eterna (si los dos la llevan, uno al azar).
     final everstone = [for (var i = 0; i < 2; i++) if (_item(ps[i], game) == 'Everstone') i];
@@ -234,9 +233,12 @@ abstract final class EggMaker {
     // En una cadena con bebé (Marill → Azurill, Mr. Mime → Mime Jr…) PKHeX exige comprobar el incienso de cada fase y los
     // movimientos heredados; no se hereda ninguno para no entregar un huevo que PKHeX no acepte.
     final chainOfBaby = SpeciesForms.evolutionChain(parents.species, parents.form, game);
-    final babyLine = chainOfBaby.length > 1 && _babies.contains(chainOfBaby.last.$1);
+    final babyLine = _babies.contains(chainOfBaby.last.$1) || _babies.contains(parents.species);
     final eggMovesOfBaby = babyLine ? const <int>{} : table.eggMoves(parents.species, parents.form).toSet();
-    final sources = gen >= 6 ? [...father.moves, ...mother.moves] : [...father.moves];
+    // El macho (no Ditto) en Gen 3–5; cualquiera de los dos desde Gen 6. Con un Ditto, el otro padre es el que pasa sus movimientos.
+    final real = [for (final p in ps) if (!_isDitto(p)) p];
+    final males = [for (final p in real) if (p.gender == 0) p];
+    final sources = gen >= 6 ? [for (final p in real) ...p.moves] : [for (final p in males.take(1)) ...p.moves];
     final inheritable = [for (final m in sources) if (m != 0 && eggMovesOfBaby.contains(m)) m];
     final eggMove = inheritable.isEmpty ? 0 : inheritable[rnd.nextInt(inheritable.length)];
 

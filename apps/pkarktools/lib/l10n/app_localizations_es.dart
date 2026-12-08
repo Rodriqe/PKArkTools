@@ -8026,4 +8026,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get gtNotWritable =>
       'Esta copia es de solo lectura: se puede mirar, no cambiar.';
+
+  @override
+  String get rngBlockWild4 =>
+      'Es un salvaje de Gen 4: PKHeX comprueba que el fotograma encaje con la ranura y el nivel del encuentro y eso no se puede reproducir. Los fijos y regalos de Gen 4 y todos los de Gen 3 sí.';
+
+  @override
+  String get wevAlready => 'Ya está así';
 }

@@ -12835,6 +12835,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Esta copia es de solo lectura: se puede mirar, no cambiar.'**
   String get gtNotWritable;
+
+  /// No description provided for @rngBlockWild4.
+  ///
+  /// In es, this message translates to:
+  /// **'Es un salvaje de Gen 4: PKHeX comprueba que el fotograma encaje con la ranura y el nivel del encuentro y eso no se puede reproducir. Los fijos y regalos de Gen 4 y todos los de Gen 3 sí.'**
+  String get rngBlockWild4;
+
+  /// No description provided for @wevAlready.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya está así'**
+  String get wevAlready;
 }
 
 class _AppLocalizationsDelegate

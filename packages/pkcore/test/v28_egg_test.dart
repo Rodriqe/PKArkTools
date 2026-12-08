@@ -115,4 +115,35 @@ void main() {
     expect(r.ok, isTrue);
     expect(r.species, 298, reason: 'Azurill');
   });
+
+  test('movimiento huevo: lo pasa el macho (Gen 3–5) o cualquiera (Gen 6+) y es legal', () {
+    for (final code in ['pt', 'b2w2', 'xy', 'usum']) {
+      final (game, raw) = saves[code]!;
+      final ed = SaveEditor.open(filled(raw));
+      final trainer = ed.readTrainer();
+      final mons = allBoxMons(ed);
+      final ditto = mons.firstWhere((m) => m.species == 132);
+      final table = GameDataTable.forGame(game);
+      var inherited = 0;
+      for (final p in mons) {
+        if (p.species == 132 || p.form != 0 || (game.generation <= 5 && p.gender != 0) || !EggMaker.check(p, ditto, game).ok) continue;
+        final baby = EggMaker.check(p, ditto, game);
+        final eggMoves = table.eggMoves(baby.species, baby.form);
+        if (eggMoves.isEmpty) continue;
+        final parent = p.clone()
+          ..dataGame = game
+          ..setMove(0, eggMoves.first, context: table.context);
+        final r = EggMaker.make(parent, ditto, game, trainer, random: Random(3), today: DateTime(2026, 12, 7));
+        if (!r.ok) continue;
+        final o = r.outcome!;
+        if (o.inheritance.eggMove == eggMoves.first) {
+          inherited++;
+          expect(o.hatched.moves, contains(eggMoves.first), reason: '$code ${baby.species}');
+          expect(Legality.check(o.hatched, game).where((i) => i.severity == LegalitySeverity.warning), isEmpty);
+        }
+        if (inherited >= 4) break;
+      }
+      expect(inherited, greaterThan(0), reason: '$code: ningún huevo heredó un movimiento huevo');
+    }
+  });
 }

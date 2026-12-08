@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pkarktools/app.dart';
 import 'package:pkarktools/data/arca_repository.dart';
 import 'package:pkarktools/data/db/arca_database.dart';
+import 'package:pkarktools/data/collection/nuzlocke_store.dart';
 import 'package:pkarktools/data/folder/arca_folder.dart';
 import 'package:pkarktools/data/folder/arca_layout.dart';
 import 'package:pkarktools/data/folder/folder_fs.dart';
@@ -160,9 +161,22 @@ void main() {
   });
 
   testWidgets('Nuzlocke: primer encuentro por ruta, caja de caídos que se guarda en Nuzlocke/, y dónde atrapar', (tester) async {
-    await open(tester, platinum(), 'Platino.sav', 'DAWN');
+    await tester.runAsync(() => repo.importBytes(platinum(), fileName: 'Platino.sav', origin: ImportOrigin.demo));
+    // Una caja de caídos guardada antes (en otro momento) se vuelve a cargar al abrir la pantalla.
+    final identity = (await tester.runAsync(() => repo.watchArca().first))!.first.slot.identityKey;
+    await tester.runAsync(() => NuzlockeStore(repo.folder).save(identity, {2}));
+    await pumpApp(tester);
+    await tester.tap(find.text('DAWN'));
+    await settle(tester, until: find.text('Equipo'));
     await tapTool(tester, 'tool-nuzlocke');
     await settle(tester, until: find.byKey(const ValueKey('nuz-box')));
+    await slowSettle(tester, find.textContaining('1 caídos'), tries: 60);
+    expect(find.textContaining('1 caídos'), findsOneWidget, reason: 'la caja guardada (Caja 3) cuenta como caídos');
+    expect(find.textContaining('2 vivos'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('nuz-box')));
+    await settle(tester);
+    await tester.tap(find.text('Ninguna').last);
+    await settle(tester);
     expect(find.textContaining('3 vivos'), findsOneWidget, reason: 'las dos capturas y el Ditto del Jardín Trofeo');
     await tester.tap(find.byKey(const ValueKey('nuz-box')));
     await settle(tester);

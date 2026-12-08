@@ -55,7 +55,7 @@ class _NuzlockeScreenState extends ConsumerState<NuzlockeScreen> {
     try {
       final repo = ref.read(arcaRepositoryProvider);
       final snap = await repo.snapshot(widget.snapshotId);
-      final entries = await ref.read(arcaEntriesProvider.future);
+      final entries = await repo.watchArca().first;
       final slot = entries.where((e) => e.slot.id == snap.slotId).firstOrNull?.slot;
       _identity = slot?.identityKey;
       final store = _store;

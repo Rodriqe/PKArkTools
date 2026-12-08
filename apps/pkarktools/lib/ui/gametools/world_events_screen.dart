@@ -122,7 +122,7 @@ class _WorldEventsScreenState extends ConsumerState<WorldEventsScreen> {
           key: ValueKey('wev-apply-${a.id}'),
           onPressed: done || !writable ? null : () => _apply(ed, a),
           style: FilledButton.styleFrom(visualDensity: VisualDensity.compact),
-          child: Text(done ? l10n.wevDone : l10n.wevApply),
+          child: Text(_applied.contains(a.id) ? l10n.wevDone : (a.done ? l10n.wevAlready : l10n.wevApply)),
         ),
       ]),
     );

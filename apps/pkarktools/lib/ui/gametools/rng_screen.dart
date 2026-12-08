@@ -74,6 +74,7 @@ class _RngScreenState extends State<RngScreen> {
       RngBlock.generation => l10n.rngBlockGen,
       RngBlock.fixedPid => l10n.rngBlockFixed,
       RngBlock.method => l10n.rngBlockMethod,
+      RngBlock.wildGen4 => l10n.rngBlockWild4,
       RngBlock.speciesRule || RngBlock.noFrame => l10n.rngBlockNoFrame,
       RngBlock.illegal => l10n.rngBlockIllegal,
       RngBlock.same => l10n.rngBlockSame,
@@ -156,7 +157,7 @@ class _RngScreenState extends State<RngScreen> {
         child: Row(children: [
           Text(k, style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
           const Spacer(),
-          Flexible(child: Text(v, textAlign: TextAlign.end, style: context.text.titleSmall!.copyWith(fontFamily: mono ? 'monospace' : null))),
+          Flexible(child: Text(v, textAlign: TextAlign.end, style: context.text.titleSmall!.copyWith(fontFeatures: mono ? const [FontFeature.tabularFigures()] : null, letterSpacing: mono ? 0.6 : null))),
         ]),
       );
 }

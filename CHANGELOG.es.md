@@ -46,6 +46,22 @@ Uso diario: edición por lotes, atajos de la mochila, medallas, marcas de la Pok
   Fama** de solo lectura (partidas de Gen 3 y Gen 6) con sprites, fecha y entrenador. Las partidas solo cambian como un
   snapshot nuevo del Arca. Verificado con PKHeX: 0 inválidos de 3 500 Pokémon en idas y vueltas del Banco, sincronizaciones de variantes
   y movimientos de la Living Dex (`tool/check_v27_pkhex.sh`).
+- **Herramientas de juego** (2.8), sobre la partida abierta: **Guardería y huevos** (eliges dos Pokémon; un huevo legal con
+  las reglas de herencia del juego —naturaleza de la Piedra Eterna, 3 o 5 IVs heredados con Lazo Destino / objetos Poder,
+  Ball y habilidad de la madre, un movimiento huevo— de un encuentro de huevo real, para ponerlo en el equipo o eclosionarlo
+  ya; Gen 3–9 salvo Let's Go, Leyendas Arceus y Z-A); **RNG** (PID, método y semilla de un Pokémon de Gen 3/4, y *cambiar la
+  naturaleza conservando el variocolor* buscando otro PID real del mismo método; las naturalezas tachadas dicen por qué; los
+  huevos conservan sus IVs y los de método reciben la semilla de IVs más parecidos; los salvajes de Gen 4 quedan fuera porque
+  PKHeX comprueba el fotograma del encuentro); **equipos por QR** (*Compartir por QR* en Mis equipos, escanear con la cámara
+  en Android/iOS o desde una imagen en escritorio, y una pestaña **QR** en *Crear desde un set*; los equipos largos van
+  comprimidos); **Nuzlocke** (el primer Pokémon capturado en cada lugar según su lugar de encuentro y una caja de caídos que
+  eliges, guardada en `Nuzlocke/`) con **Dónde atrapar** (rutas, tipo de encuentro y niveles de cada especie por juego, de las
+  tablas del legalizador); y **Eventos del mundo** (el reinicio del reloj de Rubí/Zafiro/Esmeralda, los errantes de Gen 4 en
+  solo lectura, los encuentros fijos repetibles de Esmeralda y Rojo Fuego/Verde Hoja, y los Tickets Eón, Aurora y Místico y la
+  GS Ball como eventos oficiales), siempre con el nombre de PKHeX y solo en una copia nueva del Arca. Verificado con PKHeX: 0
+  inválidos de 956 huevos, Pokémon eclosionados y cambios de naturaleza (`tool/check_v28_pkhex.sh`). Paquetes nuevos: `qr`,
+  `mobile_scanner`, `zxing2`, `image` (ver `docs/licencias.md`); las compilaciones de Android e iOS piden la cámara solo al
+  abrir el escáner.
 
 - Selección múltiple en cajas y equipo: pulsación larga para empezar (Mayús/Cmd/Ctrl + clic en escritorio) y
   tocar o arrastrar para añadir. Una barra inferior ofrece *Mover a caja*, *Duplicar*, *A otra partida*,

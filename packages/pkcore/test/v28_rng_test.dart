@@ -86,32 +86,35 @@ void main() {
   }
 
   // Pokémon salvajes y fijos (no de huevo): su PID sale del LCRNG (método 1, 2 o 4) y se cambia buscando otra semilla real.
-  const wild = {
-    'rs': [263, 261, 276, 273, 283, 300, 129, 118, 74, 41],
-    'e': [263, 261, 276, 273, 283, 300, 129, 118, 74, 41],
-    'frlg': [19, 16, 21, 41, 54, 60, 129, 118, 74, 96],
-    'dp': [396, 399, 401, 403, 412, 415, 41, 129, 74, 63],
-    'pt': [396, 399, 401, 403, 412, 415, 41, 129, 74, 63],
-    'hgss': [396, 399, 161, 163, 165, 167, 41, 129, 74, 63],
-  };
-  for (final code in wild.keys) {
+  // Se recorren las especies hasta juntar unos cuantos con método reconocido en cada juego.
+  for (final code in ['rs', 'e', 'frlg', 'dp', 'pt', 'hgss']) {
     test('naturaleza en $code con Pokémon salvajes y fijos (método del RNG)', () {
       final (game, raw) = saves[code]!;
       final ed = SaveEditor.open(raw);
       final trainer = ed.readTrainer();
-      var viaMethod = 0, tried = 0;
-      for (final sp in wild[code]!) {
+      var viaMethod = 0, mons = 0, shinyOnes = 0, blockedWild = 0, changedMons = 0;
+      for (var sp = 1; sp <= (game.generation == 3 ? 386 : 493) && mons < 24; sp++) {
         for (final shiny in [false, true]) {
-          final r = Legalizer.create(LzWanted(species: sp, level: 20, shiny: shiny, nature: 3, ivs: [31, 20, 25, 12, 30, 28]), game, trainer, random: Random(sp), today: DateTime(2026, 12, 7));
-          final pk = r.pokemon;
-          if (pk == null) continue;
-          tried++;
-          final plan = RngTool.plan(pk, game, random: Random(sp), maxFrames: 150000000);
-          if (plan.info.hatched || !plan.any) continue;
+          if (shiny && (shinyOnes >= 2 || sp % 7 != 0)) continue;
+          Pkm? pk;
+          try {
+            pk = Legalizer.create(LzWanted(species: sp, level: 25, shiny: shiny, nature: 3, ivs: [31, 20, 25, 12, 30, 28]), game, trainer, random: Random(sp), today: DateTime(2026, 12, 7)).pokemon;
+          } catch (_) {}
+          if (pk == null || pk.hatchedFromEgg || RngTool.analyze(pk).method == RngMethod.unknown) continue;
+          mons++;
+          if (shiny) shinyOnes++;
+          final plan = RngTool.plan(pk, game, random: Random(sp), maxFrames: 200000000);
+          expect(plan.info.hatched, isFalse);
+          if (plan.block == RngBlock.wildGen4) {
+            blockedWild++;
+            expect(game.generation, 4);
+            continue;
+          }
           final o = plan.options.where((o) => o.possible).toList()..shuffle(Random(sp));
+          if (o.isNotEmpty) changedMons++;
           for (final opt in o.take(2)) {
             final res = opt.result!;
-            expect(res.nature, opt.nature);
+            expect(res.nature, opt.nature, reason: '$code $sp');
             expect(res.isShiny, pk.isShiny, reason: '$code $sp');
             expect(RngTool.analyze(res).method, plan.info.method, reason: '$code $sp');
             expect(res.gender, pk.gender);
@@ -120,8 +123,10 @@ void main() {
           }
         }
       }
-      expect(tried, greaterThan(4), reason: code);
-      if (!{'rs', 'hgss'}.contains(code)) expect(viaMethod, greaterThan(0), reason: '$code: $tried probados, ninguno por método del RNG');
+      expect(mons, greaterThan(2), reason: '$code: $mons Pokémon con método');
+      // Gen 3: todos los de método se pueden cambiar; Gen 4: los salvajes se bloquean y los fijos o regalos se cambian.
+      if (game.generation == 3) expect(viaMethod, greaterThan(0), reason: '$code: ninguno cambiado por método del RNG');
+      if (game.generation == 4) expect(changedMons + blockedWild, mons, reason: '$code: cada uno se cambió o se bloqueó por salvaje');
     });
   }
 

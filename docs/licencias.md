@@ -32,6 +32,7 @@ distribuirse también bajo GPL-3.0 (con su código fuente).
 | Cadenas | `StringConverter*` (Gen 1–4 y coreano), `SpeciesConverter`, `ItemConverter` | `packages/pkcore/lib/src/strings/`, `data/` |
 | Tablas generadas | `PKHeX.Core/Resources` (movimientos, objetos, habilidades, datos personales, learnsets, encuentros, lugares, cintas, etiquetas de eventos) | `packages/pkcore/lib/src/data/generated/` (con los scripts de `tool/`) |
 | Nombres de iconos de objetos, Balls, tipos y cintas | `SpriteName` | `apps/pkarktools/lib/data/sprites/` |
+| Huevos, RNG y eventos del mundo (2.8) | `EncounterEgg3`–`EncounterEgg9`, `EggStateLegality`, `EggHatchLegality`, `EggVerifier` (estado de huevo sin eclosionar), `PersonalInfo*` (grupos huevo y ciclos), `MethodFinder`/`LCRNG` (método del PID/IV), `Roamer4`, y las flags/constantes con nombre de `Resources/text/script` | `packages/pkcore/lib/src/breeding/`, `tools/rng_tool.dart`, `tools/world_events.dart`, `data/generated/egg_data.dart` (con `tool/gen_egg_data.py`) |
 | Pokéwalker (Paseo) | `PokewalkerCourse4`, `EncounterStatic4Pokewalker`, `PokewalkerRNG` (PID, semillas), `encounter_walker4.pkl`, `SAV4HGSS` (vatios, pasos y rutas) | `packages/pkcore/lib/src/pokewalker/`, `data/generated/pokewalker_data.dart` (con `tool/gen_pokewalker_data.py`) |
 
 ## Auto Legality Mod (MIT)
@@ -55,6 +56,10 @@ para comparar resultados en desarrollo. No forma parte de la app.
 |---|---|---|
 | [PokeAPI](https://github.com/PokeAPI/pokeapi) | BSD-3-Clause | Nombres de especies (es/en/ja), tipos, tablas de experiencia y cadenas evolutivas, generados con `tool/gen_species_data.py` y `tool/gen_encounter_data.py`; y las descripciones de habilidades en español (textos de los juegos, `ability_flavor_text`), con `tool/gen_ability_es.py`, las de movimientos (`move_flavor_text`), con `tool/gen_move_es.py`, y las de objetos (`item_flavor_text`), con `tool/gen_item_es.py` (que anotan el commit y la fecha de PokeAPI) |
 | Flutter y paquetes de Dart (riverpod, go_router, drift, file_picker, path_provider, archive, crypto…) | BSD-3-Clause / MIT | Dependencias de la app; sus licencias se muestran en **Ajustes › Acerca de › Licencias** (generado por Flutter) |
+| [qr](https://pub.dev/packages/qr) (kevmoo) | BSD-3-Clause | Dibuja el código QR de un equipo (2.8, *Equipos por QR*) |
+| [mobile_scanner](https://pub.dev/packages/mobile_scanner) (Julian Steenbakker) | BSD-3-Clause | Escanea el QR con la cámara en Android e iOS (2.8); usa ML Kit en Android y Vision en iOS, solo cuando abres el escáner |
+| [zxing2](https://pub.dev/packages/zxing2) (zxing-dart, port de ZXing) | BSD-3-Clause (ZXing: Apache-2.0) | Lee un QR de una imagen en escritorio, donde no hay cámara (2.8) |
+| [image](https://pub.dev/packages/image) (Brendan Duncan) | MIT | Decodifica la imagen del QR (PNG, JPG…) y dibuja los QR de las pruebas (2.8) |
 | SQLite (vía `sqlite3`/`drift_flutter`) | Dominio público | Índice local |
 | Fuentes Manrope y Bricolage Grotesque | SIL Open Font License 1.1 | `apps/pkarktools/assets/fonts/OFL-*.txt` |
 

@@ -2269,5 +2269,7 @@
   "wevFailed": "\"{title}\" could not be applied to this save.",
   "wevNone": "This save has no world events that can be applied reliably.",
   "wevFoot": "Each action is only offered if this save's flags have the name PKHeX gives them. Gen 4 roamers are read-only (the map shows as a number).",
-  "gtNotWritable": "This copy is read-only: you can look, not change."
+  "gtNotWritable": "This copy is read-only: you can look, not change.",
+  "rngBlockWild4": "It is a Gen 4 wild Pokémon: PKHeX checks that the frame fits the encounter's slot and level, which cannot be reproduced. Gen 4 static encounters and gifts, and all of Gen 3, can.",
+  "wevAlready": "Already so"
 }

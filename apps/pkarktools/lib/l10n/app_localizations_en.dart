@@ -7978,4 +7978,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get gtNotWritable =>
       'This copy is read-only: you can look, not change.';
+
+  @override
+  String get rngBlockWild4 =>
+      'It is a Gen 4 wild Pokémon: PKHeX checks that the frame fits the encounter\'s slot and level, which cannot be reproduced. Gen 4 static encounters and gifts, and all of Gen 3, can.';
+
+  @override
+  String get wevAlready => 'Already so';
 }

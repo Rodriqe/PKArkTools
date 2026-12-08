@@ -43,6 +43,20 @@ Everyday use: batch editing, bag shortcuts, badges, Pokédex marks and trade evo
   evolution where needed and the missing ones listed; nothing is written until you confirm); and a read-only **Hall of
   Fame** timeline (Gen 3 and Gen 6 saves) with sprites, date and trainer. Saves only change as a new Ark snapshot.
   Verified with PKHeX: 0 invalid out of 3,500 Pokémon from bank round-trips, variant syncs and Living Dex moves (`tool/check_v27_pkhex.sh`).
+- **Game tools** (2.8), on the open save: **Day Care and eggs** (pick two Pokémon; a legal egg with the game's inheritance
+  rules — Everstone nature, 3 or 5 inherited IVs with Destiny Knot / Power items, the mother's Ball and ability, one egg
+  move — from a real egg encounter, put it in the party or hatch it now; Gen 3–9 except Let's Go, Legends: Arceus and Z-A);
+  **RNG** (PID, method and seed of a Gen 3/4 Pokémon, and *change nature keeping shininess* by searching another real PID of
+  the same method; struck-out natures say why; eggs keep their IVs, method Pokémon get the closest-IV seed; Gen 4 wild
+  Pokémon are left out because PKHeX checks the encounter frame); **teams by QR** (*Share as QR* in My teams, scan with the
+  camera on Android/iOS or from an image on desktop, and a **QR** tab in *Create from a set*; long teams are compressed);
+  **Nuzlocke** (first Pokémon caught at each place from its met location and a fainted box you choose, saved in
+  `Nuzlocke/`) with **Where to catch** (routes, encounter type and levels of every species per game, from the legalizer's
+  tables); and **World events** (the Ruby/Sapphire/Emerald clock reset, Gen 4 roamers read-only, repeatable fixed encounters
+  in Emerald and FireRed/LeafGreen, and the Eon, Aurora and Mystic Tickets and GS Ball as official events), always named by
+  PKHeX and applied only to a new Ark snapshot. Verified with PKHeX: 0 invalid out of 956 eggs, hatched Pokémon and
+  nature changes (`tool/check_v28_pkhex.sh`). New packages: `qr`, `mobile_scanner`, `zxing2`, `image` (see
+  `docs/licencias.md`); the Android and iOS builds ask for the camera only when you open the scanner.
 
 - Multi-select in the boxes and party: long-press a Pokémon to start (Shift/Cmd/Ctrl + click on desktop),
   then tap or drag to add more. A bottom bar offers *Move to box*, *Duplicate*, *To another save*, *Export

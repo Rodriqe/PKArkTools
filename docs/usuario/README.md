@@ -23,8 +23,9 @@ editarla y exportarla lista para el juego o el emulador.
 15. [Competitivo](competitivo.md): calculadoras de estadísticas y de daño de Champions, equipos guardados en el Arca y Showdown.
 16. [PokéWalker](paseo.md) ([English](paseo.en.md)): el Pokéwalker de HeartGold y SoulSilver con tu teléfono.
 17. [Tu colección](coleccion.md) ([English](coleccion.en.md)): Banco de Pokémon, variantes vinculadas, Living Dex con lo que tienes y Salón de la Fama.
-18. [Instalar](instalar.md): todas las plataformas, y iPhone/iPad con AltStore.
-19. [Preguntas frecuentes y solución de problemas](faq.md).
+18. [Herramientas de juego](herramientas-juego.md) ([English](herramientas-juego.en.md)): Guardería y huevos, RNG, equipos por QR, Nuzlocke y dónde atrapar, y eventos del mundo.
+19. [Instalar](instalar.md): todas las plataformas, y iPhone/iPad con AltStore.
+20. [Preguntas frecuentes y solución de problemas](faq.md).
 
 Consulta también [Formatos soportados](../formatos.md) y
 [Seguridad de datos y privacidad](../seguridad-datos.md).

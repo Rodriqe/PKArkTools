@@ -6110,5 +6110,7 @@
   },
   "wevNone": "Esta partida no tiene eventos del mundo que se puedan aplicar de forma fiable.",
   "wevFoot": "Cada acción solo se ofrece si las flags de este save tienen el nombre que PKHeX les da. Los errantes de Gen 4 son de solo lectura (el mapa se muestra como número).",
-  "gtNotWritable": "Esta copia es de solo lectura: se puede mirar, no cambiar."
+  "gtNotWritable": "Esta copia es de solo lectura: se puede mirar, no cambiar.",
+  "rngBlockWild4": "Es un salvaje de Gen 4: PKHeX comprueba que el fotograma encaje con la ranura y el nivel del encuentro y eso no se puede reproducir. Los fijos y regalos de Gen 4 y todos los de Gen 3 sí.",
+  "wevAlready": "Ya está así"
 }
