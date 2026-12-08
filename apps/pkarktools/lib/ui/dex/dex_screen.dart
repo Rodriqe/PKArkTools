@@ -1,3 +1,5 @@
+import '../common/launch_animation.dart';
+import '../common/motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -101,7 +103,7 @@ class _DexBody extends ConsumerWidget {
     final empty = dex.sources.isEmpty;
     final caughtCount = living ? progress.owned : progress.caught;
 
-    return CustomScrollView(
+    return StaggerScope(child: CustomScrollView(
       key: const PageStorageKey('dex-grid'),
       slivers: [
         SliverPadding(
@@ -238,19 +240,23 @@ class _DexBody extends ConsumerWidget {
               final status = filter.game != null
                   ? dex.statusIn(s, filter.game!, living: living)
                   : (living ? e.livingStatus : e.status);
-              return DexTile(
+              return StaggerIn(
                 key: ValueKey('dex-$s'),
-                entry: e,
-                status: status,
-                name: speciesName(context, s),
-                shiny: e.shinyOwned,
-                onTap: () => context.go('/dex/especie/$s'),
+                index: i,
+                delay: LaunchAnimation.listDelay,
+                child: DexTile(
+                  entry: e,
+                  status: status,
+                  name: speciesName(context, s),
+                  shiny: e.shinyOwned,
+                  onTap: () => context.go('/dex/especie/$s'),
+                ),
               );
             },
           ),
         ),
       ],
-    );
+    ));
   }
 }
 

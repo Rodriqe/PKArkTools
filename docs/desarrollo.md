@@ -61,6 +61,19 @@ inválidos (`packages/pkcore/test/v25_oracle_test.dart`, que solo escribe archiv
 inválidos. Sin `.ref/PKHeX` ni .NET no se puede ejecutar; el resto de pruebas de la
 2.5 (`v25_*_test.dart`) no los necesitan.
 
+## Movimiento y rendimiento (2.8)
+
+Toda la animación sale de `apps/pkarktools/lib/ui/common/motion.dart` (duraciones y curvas de Material 3, transición de
+pantallas, cambio de sección con fundido, entrada escalonada) y de `launch_animation.dart` (animación de inicio). Con «reducir
+movimiento» del sistema no se anima nada. Los tests la apagan en `test/flutter_test_config.dart`
+(`LaunchAnimation.enabled = false`); `test/motion_test.dart` prueba la animación, saltarla y el modo sin movimiento.
+
+- Tiras de fotogramas fuera de pantalla: `flutter test test/anim_screenshots_test.dart --dart-define=SHOTS_ANIM=true
+  --dart-define=SHOTS_LANG=es --dart-define=SHOTS_OUT=../../.scratch/check`.
+- Tiempos de fotograma (construir/maquetar/pintar y `toImage` como aproximación del rasterizado) al cambiar de caja y de
+  sección: `flutter test test/perf_frames_test.dart --dart-define=PERF_LABEL=x --dart-define=PERF_OUT=<archivo>`. Sirven
+  para comparar antes y después; `flutter test` no usa la GPU ni compila en modo profile.
+
 ## Entorno Android dentro del proyecto
 
 ```bash

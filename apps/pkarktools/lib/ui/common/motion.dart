@@ -98,46 +98,63 @@ class _BranchSwitcherState extends State<BranchSwitcher> with SingleTickerProvid
     ]);
   }
 
+  /// Cada sección lleva siempre la misma cadena de widgets (solo cambian sus propiedades): así su estado no se reconstruye
+  /// al pasar de oculta a visible.
   Widget _slot(int i) {
     final current = i == widget.index;
     final leaving = i == _from;
-    if (!current && !leaving) {
-      return Offstage(child: TickerMode(enabled: false, child: widget.children[i]));
+    final visible = current || leaving;
+    final Animation<double> opacity;
+    final Animation<double> scale;
+    if (_from == null || !visible) {
+      opacity = kAlwaysCompleteAnimation;
+      scale = kAlwaysCompleteAnimation;
+    } else if (current) {
+      final k = CurvedAnimation(parent: _c, curve: const Interval(0.3, 1.0, curve: Motion.emphasizedDecelerate));
+      opacity = k;
+      scale = Tween<double>(begin: 0.97, end: 1).animate(k);
+    } else {
+      opacity = Tween<double>(begin: 1, end: 0).animate(CurvedAnimation(parent: _c, curve: const Interval(0.0, 0.3, curve: Curves.easeIn)));
+      scale = kAlwaysCompleteAnimation;
     }
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (context, child) {
-        final t = _c.value;
-        double opacity = 1, scale = 1;
-        if (_from != null) {
-          if (current) {
-            final k = Motion.emphasizedDecelerate.transform(((t - 0.3) / 0.7).clamp(0.0, 1.0));
-            opacity = k;
-            scale = 0.97 + 0.03 * k;
-          } else {
-            opacity = 1 - Curves.easeIn.transform((t / 0.3).clamp(0.0, 1.0));
-          }
-        }
-        return IgnorePointer(
+    return Offstage(
+      offstage: !visible,
+      child: TickerMode(
+        enabled: visible,
+        child: IgnorePointer(
           ignoring: !current,
-          child: Opacity(opacity: opacity, child: Transform.scale(scale: scale, child: child)),
-        );
-      },
-      child: widget.children[i],
+          child: FadeTransition(opacity: opacity, child: ScaleTransition(scale: scale, child: widget.children[i])),
+        ),
+      ),
     );
   }
 }
 
 /// Marca el momento en que se creó una lista: los elementos que se construyen justo después entran escalonados; los que
 /// aparecen más tarde al desplazarse aparecen ya, sin retraso.
-class StaggerScope extends InheritedWidget {
-  StaggerScope({super.key, required super.child}) : created = DateTime.now();
-  final DateTime created;
+class StaggerScope extends StatefulWidget {
+  const StaggerScope({super.key, required this.child});
+  final Widget child;
 
-  static StaggerScope? maybeOf(BuildContext c) => c.dependOnInheritedWidgetOfExactType<StaggerScope>();
+  static DateTime? createdOf(BuildContext c) => c.dependOnInheritedWidgetOfExactType<_StaggerCreated>()?.created;
 
   @override
-  bool updateShouldNotify(StaggerScope old) => false;
+  State<StaggerScope> createState() => _StaggerScopeState();
+}
+
+class _StaggerScopeState extends State<StaggerScope> {
+  final DateTime _created = DateTime.now();
+
+  @override
+  Widget build(BuildContext context) => _StaggerCreated(created: _created, child: widget.child);
+}
+
+class _StaggerCreated extends InheritedWidget {
+  const _StaggerCreated({required this.created, required super.child});
+  final DateTime created;
+
+  @override
+  bool updateShouldNotify(_StaggerCreated old) => false;
 }
 
 /// Un elemento de una lista que entra con un fundido y un pequeño deslizamiento hacia arriba, escalonado por [index].
@@ -165,8 +182,8 @@ class _StaggerInState extends State<StaggerIn> with SingleTickerProviderStateMix
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_t != null || _c.value > 0) return;
-    final scope = StaggerScope.maybeOf(context);
-    final fresh = scope == null || DateTime.now().difference(scope.created) < widget.window;
+    final created = StaggerScope.createdOf(context);
+    final fresh = created == null || DateTime.now().difference(created) < widget.window;
     _animate = fresh && !Motion.reduced(context);
     if (!_animate) {
       _c.value = 1;

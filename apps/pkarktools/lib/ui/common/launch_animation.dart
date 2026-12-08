@@ -76,7 +76,6 @@ abstract final class _Timeline {
   static const fly = (0.95, 1.4);
   static const app = (1.15, 1.45);
   static const total = 1.45;
-  static const logoHeight = 160.0;
 
   static double t(double seconds, (double, double) p, [Curve curve = Curves.linear]) =>
       curve.transform(((seconds - p.$1) / (p.$2 - p.$1)).clamp(0.0, 1.0));

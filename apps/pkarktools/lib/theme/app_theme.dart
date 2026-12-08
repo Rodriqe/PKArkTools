@@ -1,3 +1,4 @@
+import '../ui/common/motion.dart';
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
@@ -263,12 +264,14 @@ abstract final class AppTheme {
           side: BorderSide(color: tokens.hairline),
         ),
       ),
+      // Las pantallas que se abren encima se deslizan con un fundido (eje compartido de Material 3; duraciones y curvas en
+      // `Motion`). En iOS se queda la transición del sistema, que trae el gesto de volver deslizando.
       pageTransitionsTheme: const PageTransitionsTheme(builders: {
-        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.android: MotionPageTransitionsBuilder(),
         TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-        TargetPlatform.macOS: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.macOS: MotionPageTransitionsBuilder(),
+        TargetPlatform.windows: MotionPageTransitionsBuilder(),
+        TargetPlatform.linux: MotionPageTransitionsBuilder(),
       }),
     );
   }

@@ -15,6 +15,8 @@ import '../editor/legality_view.dart';
 import '../editor/pokemon_editor.dart';
 import '../legalize/create_from_set_screen.dart';
 import '../common/event_mark.dart';
+import '../common/launch_animation.dart';
+import '../common/motion.dart';
 import '../common/shadow_mark.dart';
 import '../editor/shadow_panel.dart';
 import '../collection/bank_flows.dart';
@@ -373,6 +375,7 @@ class StorageActions {
       versionId: _editor.versionId,
       canLegalize: !_editor.readOnly,
       onExport: exportPokemon,
+      heroTag: monHeroTag(slot),
     );
     if (!context.mounted || res == null) return;
     switch (res) {
@@ -667,8 +670,17 @@ class _SlotDnD extends StatelessWidget {
   }
 }
 
-int _warnings(Pkm pk, GameVersion game) =>
-    Legality.check(pk, game).where((i) => i.severity == LegalitySeverity.warning).length;
+/// Avisos graves de legalidad de un Pokémon. Se memorizan por contenido: cambiar de caja o seleccionar no vuelve a comprobar
+/// los Pokémon que no han cambiado (la comprobación es lo más caro de pintar una caja).
+final Map<int, int> _warningCache = {};
+
+int _warnings(Pkm pk, GameVersion game) {
+  final key = Object.hash(Object.hashAll(pk.data), game.index, pk.format.index);
+  final hit = _warningCache[key];
+  if (hit != null) return hit;
+  if (_warningCache.length > 4000) _warningCache.clear();
+  return _warningCache[key] = Legality.check(pk, game).where((i) => i.severity == LegalitySeverity.warning).length;
+}
 
 // =================================================================== equipo
 
@@ -728,6 +740,7 @@ class _PartyGridState extends State<PartyGrid> {
                     actions: actions,
                     locked: false,
                     builder: (context, hover) => _PartyTile(
+                      heroTag: monHeroTag(SlotRef.party(i)),
                       selected: actions.selection?.contains(SlotRef.party(i)) ?? false,
                       onLongPress: actions.selection == null ? null : () => actions.longPressSlot(SlotRef.party(i)),
                       p: party[i],
@@ -762,7 +775,8 @@ class _PartyTile extends StatelessWidget {
   /// Lo que sobresalen las insignias de la tesela.
   static final _out = SlotMarkBadges.outsetOf(_avatar);
 
-  const _PartyTile({required this.p, required this.hover, required this.warnings, required this.onTap, this.shadow = false, this.event, this.selected = false, this.onLongPress});
+  const _PartyTile({required this.p, required this.hover, required this.warnings, required this.onTap, this.shadow = false, this.event, this.selected = false, this.onLongPress, this.heroTag});
+  final Object? heroTag;
   final bool selected;
   final VoidCallback? onLongPress;
   final Pkm p;
@@ -800,9 +814,12 @@ class _PartyTile extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(14 - _out, 14 - _out, 14, 14 - _out),
           child: Row(children: [
             Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
-              SpeciesAvatar(
-                  species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: _avatar,
-                  mark: slotMarkColor(context, shadow: shadow, event: event != null), shinyBadge: false),
+              _maybeHero(
+                heroTag,
+                SpeciesAvatar(
+                    species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg, size: _avatar,
+                    mark: slotMarkColor(context, shadow: shadow, event: event != null), shinyBadge: false),
+              ),
               SlotMarkBadges(avatar: _avatar, shiny: p.isShiny, shadow: shadow, event: event),
               if (warnings > 0) Positioned(left: _out - 5, bottom: _out - 5, child: LegalityDot(count: warnings)),
             ]),
@@ -894,6 +911,27 @@ class _BoxBrowserState extends State<BoxBrowser> {
   bool _forward = true;
   final _gridKey = GlobalKey();
 
+  // Lo que se pinta de cada caja se calcula una vez por revisión del editor (no en cada reconstrucción).
+  int _cacheRev = -1;
+  Object? _cacheEditor;
+  List<int>? _counts;
+  final Map<int, List<Pkm?>> _slotCache = {};
+
+  void _syncCache(SaveEditor e) {
+    if (_cacheRev == widget.revision && identical(_cacheEditor, e)) return;
+    _cacheRev = widget.revision;
+    _cacheEditor = e;
+    _counts = null;
+    _slotCache.clear();
+  }
+
+  int _countOf(SaveEditor e, int box) {
+    final counts = _counts ??= [
+      for (var b = 0; b < e.boxCount; b++) [for (var s = 0; s < e.boxSlotCount; s++) e.get(SlotRef.box(b, s))].where((p) => p != null).length,
+    ];
+    return box < counts.length ? counts[box] : 0;
+  }
+
   /// Arrastrar con la selección activa añade los huecos que se atraviesan.
   void _paint(Offset global, int box, int cols, int count) {
     final sel = widget.actions.selection;
@@ -941,10 +979,11 @@ class _BoxBrowserState extends State<BoxBrowser> {
     if (_index >= e.boxCount) _index = 0;
     final tokens = context.tokens;
     final box = _index;
-    final slots = [for (var s = 0; s < e.boxSlotCount; s++) e.get(SlotRef.box(box, s))];
+    _syncCache(e);
+    final slots = _slotCache.putIfAbsent(box, () => [for (var s = 0; s < e.boxSlotCount; s++) e.get(SlotRef.box(box, s))]);
     final cols = e.boxSlotCount == 25 ? 5 : 6;
     final gb = e.format.isGameBoy;
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return StaggerScope(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         IconButton(
           tooltip: context.l10n.boxPrevious,
@@ -958,10 +997,7 @@ class _BoxBrowserState extends State<BoxBrowser> {
               for (var i = 0; i < e.boxCount; i++)
                 Builder(builder: (context) {
                   final selected = i == box;
-                  var count = 0;
-                  for (var s = 0; s < e.boxSlotCount; s++) {
-                    if (e.get(SlotRef.box(i, s)) != null) count++;
-                  }
+                  final count = _countOf(e, i);
                   final name = e.boxName(i);
                   return DragTarget<SlotDrag>(
                     onWillAcceptWithDetails: (d) => d.data.ref.box != i,
@@ -1005,12 +1041,13 @@ class _BoxBrowserState extends State<BoxBrowser> {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(color: tokens.sunken, borderRadius: BorderRadius.circular(22)),
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 220),
-            switchInCurve: Curves.easeOutCubic,
-            switchOutCurve: Curves.easeInCubic,
+            // Cambio de caja: deslizamiento horizontal con los tokens de movimiento (sin animar con «reducir movimiento»).
+            duration: Motion.reduced(context) ? Duration.zero : Motion.medium2,
+            switchInCurve: Motion.emphasizedDecelerate,
+            switchOutCurve: Motion.emphasizedAccelerate,
             layoutBuilder: (current, previous) => Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
             transitionBuilder: (child, a) {
-              final dx = (child.key == ValueKey(box)) == _forward ? 0.06 : -0.06;
+              final dx = (child.key == ValueKey(box)) == _forward ? 0.16 : -0.16;
               return FadeTransition(
                 opacity: a,
                 child: SlideTransition(position: Tween(begin: Offset(dx, 0), end: Offset.zero).animate(a), child: child),
@@ -1028,12 +1065,16 @@ class _BoxBrowserState extends State<BoxBrowser> {
               final ref = SlotRef.box(box, i);
               final pk = slots[i];
               final locked = e.isSlotLocked(ref);
-              return _SlotDnD(
+              return StaggerIn(
+                index: i,
+                delay: LaunchAnimation.listDelay,
+                child: _SlotDnD(
                 slot: ref,
                 pk: pk,
                 actions: widget.actions,
                 locked: locked,
                 builder: (context, hover) => BoxSlot(
+                  heroTag: pk == null ? null : monHeroTag(ref),
                   p: pk,
                   shadow: pk != null && ShadowMark.applies(pk, widget.actions.game),
                   event: pk == null || pk.isEgg ? null : EventMark.nameOf(pk),
@@ -1047,6 +1088,7 @@ class _BoxBrowserState extends State<BoxBrowser> {
                     if (!selecting) widget.actions.emptySlot(ref);
                   },
                 ),
+              ),
               );
             },
           ),
@@ -1060,13 +1102,21 @@ class _BoxBrowserState extends State<BoxBrowser> {
         gb ? context.l10n.dragHintGb : (_touchFirst ? context.l10n.dragHintTouch : context.l10n.dragHint),
         style: context.text.bodySmall!.copyWith(color: tokens.muted),
       ),
-    ]);
+    ]));
   }
 }
 
+/// Etiqueta del vuelo del icono de un hueco al editor: la misma en el hueco y en la cabecera del editor.
+Object monHeroTag(SlotRef ref) => 'mon-${ref.box}-${ref.slot}';
+
+Widget _maybeHero(Object? tag, Widget child) => tag == null ? child : Hero(tag: tag, child: child);
+
 /// Hueco de caja (público para las pruebas de geometría).
 class BoxSlot extends StatelessWidget {
-  const BoxSlot({super.key, required this.p, required this.hover, required this.locked, required this.warnings, required this.onTap, this.shadow = false, this.event, this.selected = false, this.onLongPress});
+  const BoxSlot({super.key, required this.p, required this.hover, required this.locked, required this.warnings, required this.onTap, this.shadow = false, this.event, this.selected = false, this.onLongPress, this.heroTag});
+
+  /// Etiqueta del vuelo del icono hacia el editor (el icono del hueco viaja a la cabecera del editor).
+  final Object? heroTag;
 
   /// Elegido en la selección múltiple: aro dorado y ✓ (lo único que se añade al hueco).
   final bool selected;
@@ -1117,9 +1167,12 @@ class BoxSlot extends StatelessWidget {
           onLongPress: onLongPress,
           child: LayoutBuilder(
             builder: (context, c) => Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: [
-              SpeciesAvatar(
-                  species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg,
-                  size: SlotMarkBadges.avatarFor(c.maxWidth), mark: markColor, shinyBadge: false),
+              _maybeHero(
+                heroTag,
+                SpeciesAvatar(
+                    species: p.species, form: p.form, game: p.dataGame, female: p.gender == 1, shiny: p.isShiny, egg: p.isEgg,
+                    size: SlotMarkBadges.avatarFor(c.maxWidth), mark: markColor, shinyBadge: false),
+              ),
               if (!p.isEgg && c.maxWidth > 56)
                 Positioned(
                   bottom: 2,

@@ -62,6 +62,15 @@ Uso diario: edición por lotes, atajos de la mochila, medallas, marcas de la Pok
   inválidos de 956 huevos, Pokémon eclosionados y cambios de naturaleza (`tool/check_v28_pkhex.sh`). Paquetes nuevos: `qr`,
   `mobile_scanner`, `zxing2`, `image` (ver `docs/licencias.md`); las compilaciones de Android e iOS piden la cámara solo al
   abrir el escáner.
+- **Animación de inicio y navegación más fluida** (2.8): al abrir la app en frío el logo aparece creciendo, un brillo recorre el
+  metal, los cristales destellan en celeste, aparece el nombre y el logo viaja a su sitio en la cabecera del Arca mientras las
+  partidas entran una tras otra (unos 1,2 s; se salta tocando y no hay nada con «reducir movimiento» del sistema; la app sigue
+  cargando debajo y el fondo es el color del splash nativo, sin parpadeo). Moverse por la app también es más suave: fundido
+  encadenado entre secciones (barra inferior y barra lateral de escritorio), deslizamiento de eje compartido al abrir pantallas
+  (iOS conserva el deslizamiento del sistema y su gesto de volver), deslizamiento horizontal entre cajas, el icono del Pokémon
+  volando de su hueco a la cabecera del editor, y entrada escalonada en las listas del Arca, las cajas y la Pokédex. Duraciones y
+  curvas salen de un solo sitio (`Motion`, tokens de Material 3). Las cajas recuerdan los huecos, los recuentos y los avisos de
+  legalidad de cada caja en vez de recalcularlos en cada reconstrucción.
 
 - Selección múltiple en cajas y equipo: pulsación larga para empezar (Mayús/Cmd/Ctrl + clic en escritorio) y
   tocar o arrastrar para añadir. Una barra inferior ofrece *Mover a caja*, *Duplicar*, *A otra partida*,

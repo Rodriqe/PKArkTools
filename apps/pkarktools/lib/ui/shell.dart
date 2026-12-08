@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../data/update/update_notice.dart';
 import '../theme/app_theme.dart';
-import 'common/brand_mark.dart';
+import 'common/launch_animation.dart';
 import 'common/format.dart';
 import 'settings/game_folders.dart';
 
@@ -273,7 +273,7 @@ class _Logo extends StatelessWidget {
       // Ancho útil: el del rail (220 extendido, 80 compacto) menos el margen.
       width: extended ? 196 : 76,
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        BrandMark(size: extended ? extendedHeight : compactHeight),
+        LaunchTarget(size: extended ? extendedHeight : compactHeight),
         SizedBox(height: extended ? 10 : 6),
         FittedBox(fit: BoxFit.scaleDown, child: name),
       ]),

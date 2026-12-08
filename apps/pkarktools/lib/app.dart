@@ -29,6 +29,8 @@ import 'ui/paseo/walk_setup_screen.dart';
 import 'ui/ribbons/ribbon_hunter_screen.dart';
 import 'ui/ribbons/ribbon_tracking_screen.dart';
 import 'ui/settings/settings_screen.dart';
+import 'ui/common/launch_animation.dart';
+import 'ui/common/motion.dart';
 import 'ui/shell.dart';
 import 'ui/competitive/competitive_screen.dart';
 import 'ui/competitive/damage_screen.dart';
@@ -53,8 +55,10 @@ GoRouter buildRouter({String initialLocation = '/arca', ValueNotifier<ArcaSetup>
       routes: [
         GoRoute(path: '/bienvenida', builder: (_, _) => const OnboardingScreen()),
         GoRoute(path: '/acceso', builder: (_, _) => const OnboardingScreen(accessLost: true)),
-        StatefulShellRoute.indexedStack(
+        StatefulShellRoute(
           builder: (context, state, shell) => AppShell(shell: shell),
+          // Cambio de sección con fundido encadenado (las secciones siguen vivas, como en un IndexedStack).
+          navigatorContainerBuilder: (context, shell, children) => BranchSwitcher(index: shell.currentIndex, children: children),
           branches: [
             StatefulShellBranch(routes: [
               GoRoute(
@@ -258,6 +262,8 @@ class _PKArkToolsAppState extends ConsumerState<PKArkToolsApp> {
       localeResolutionCallback: (locale, supported) =>
           supported.firstWhere((s) => s.languageCode == locale?.languageCode, orElse: () => const Locale('es')),
       routerConfig: _router,
+      // Animación de inicio (solo en frío, se salta tocando, nada con «reducir movimiento»).
+      builder: (context, child) => LaunchAnimation(child: child ?? const SizedBox.shrink()),
     );
   }
 }

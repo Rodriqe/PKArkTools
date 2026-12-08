@@ -1,3 +1,5 @@
+import '../common/launch_animation.dart';
+import '../common/motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -101,7 +103,8 @@ class _ArcaScreenState extends ConsumerState<ArcaScreen> {
             final scanning = filter.statuses.contains(ArcaStatus.legality) && scan.running;
             final scroll = NotificationListener<UserScrollNotification>(
               onNotification: _onScroll,
-              child: CustomScrollView(
+              child: StaggerScope(
+                child: CustomScrollView(
                 slivers: [
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(pad, compact ? 20 : 36, pad, 0),
@@ -153,14 +156,19 @@ class _ArcaScreenState extends ConsumerState<ArcaScreen> {
                           crossAxisSpacing: 20,
                         ),
                         itemCount: list.length,
-                        itemBuilder: (context, i) => SaveCard(
+                        itemBuilder: (context, i) => StaggerIn(
                           key: ValueKey(list[i].slot.id),
-                          entry: list[i],
-                          onOpen: () => context.go('/arca/save/${list[i].slot.id}'),
+                          index: i,
+                          delay: LaunchAnimation.listDelay,
+                          child: SaveCard(
+                            entry: list[i],
+                            onOpen: () => context.go('/arca/save/${list[i].slot.id}'),
+                          ),
                         ),
                       ),
                     ),
                 ],
+              ),
               ),
             );
             if (!sidePanel) return scroll;
@@ -271,31 +279,46 @@ class _Header extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), walker, globalSearch, activity]),
         const SizedBox(height: 12),
         // «Tu colección» (2.7): debajo del título, para que la cabecera no se desborde en teléfonos estrechos.
-        Align(alignment: Alignment.centerLeft, child: collection),
+        // A su derecha, el logo pequeño: es el destino del vuelo de la animación de inicio.
+        Row(children: [collection, const Spacer(), const LaunchTarget(size: 30)]),
         const SizedBox(height: 14),
         field,
       ]);
     }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Expanded(child: title),
-        Flexible(child: field),
-        const SizedBox(width: 12),
-        IconButton(
-          key: const ValueKey('arca-global-search'),
-          tooltip: l10n.gsTitle,
-          onPressed: () => context.go('/arca/buscar'),
-          icon: const Icon(Icons.manage_search_rounded),
-        ),
-        const SizedBox(width: 8),
-        collection,
-        const SizedBox(width: 8),
-        walker,
-        const SizedBox(width: 8),
-        FilledButton.icon(onPressed: onImport, icon: const Icon(Icons.add_rounded), label: Text(l10n.importAction)),
-      ],
+    final globalSearch = IconButton(
+      key: const ValueKey('arca-global-search'),
+      tooltip: l10n.gsTitle,
+      onPressed: () => context.go('/arca/buscar'),
+      icon: const Icon(Icons.manage_search_rounded),
     );
+    final import = FilledButton.icon(onPressed: onImport, icon: const Icon(Icons.add_rounded), label: Text(l10n.importAction));
+    return LayoutBuilder(builder: (context, c) {
+      // Con poco ancho (escritorio con el panel de filtros abierto) los botones pasan a una segunda línea.
+      if (c.maxWidth < 900) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), globalSearch]),
+          const SizedBox(height: 12),
+          Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [collection, walker, import]),
+          const SizedBox(height: 14),
+          field,
+        ]);
+      }
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(child: title),
+          Flexible(child: field),
+          const SizedBox(width: 12),
+          globalSearch,
+          const SizedBox(width: 8),
+          collection,
+          const SizedBox(width: 8),
+          walker,
+          const SizedBox(width: 8),
+          import,
+        ],
+      );
+    });
   }
 }
 

@@ -78,7 +78,11 @@ class PokemonEditorScreen extends StatefulWidget {
     this.canEvolve = false,
     this.versionId,
     this.canLegalize = true,
+    this.heroTag,
   });
+
+  /// Etiqueta del vuelo del icono desde el hueco hasta esta cabecera.
+  final Object? heroTag;
 
   final GameVersion game;
   final bool canTransfer;
@@ -108,6 +112,7 @@ class PokemonEditorScreen extends StatefulWidget {
     bool canEvolve = false,
     int? versionId,
     bool canLegalize = true,
+    Object? heroTag,
     Future<void> Function(Pkm pk)? onExport,
   }) =>
       // Navegador raíz: el editor ocupa toda la pantalla (sin la barra inferior).
@@ -123,6 +128,7 @@ class PokemonEditorScreen extends StatefulWidget {
           canEvolve: canEvolve,
           versionId: versionId,
           canLegalize: canLegalize,
+          heroTag: heroTag,
           onExport: onExport,
         ),
       ));
@@ -237,6 +243,7 @@ class _PokemonEditorScreenState extends State<PokemonEditorScreen> {
       onFix: _fix,
       onFixAll: () => _fixAll(issues),
       onLegalize: widget.canLegalize && !widget.isNew && Legalizer.supports(widget.game) ? _legalize : null,
+      heroTag: widget.heroTag,
       onRng: widget.canLegalize && !widget.isNew && RngScreen.supports(widget.game, pk) ? _rng : null,
     );
     final form = _EditorForm(state: this);
@@ -357,7 +364,8 @@ class _PokemonEditorScreenState extends State<PokemonEditorScreen> {
 // =================================================================== ficha
 
 class _Specimen extends StatelessWidget {
-  const _Specimen({required this.pk, required this.game, required this.issues, this.onFix, this.onFixAll, this.onLegalize, this.onRng});
+  const _Specimen({required this.pk, required this.game, required this.issues, this.onFix, this.onFixAll, this.onLegalize, this.onRng, this.heroTag});
+  final Object? heroTag;
   final Pkm pk;
   final GameVersion game;
   final List<LegalityIssue> issues;
@@ -367,6 +375,15 @@ class _Specimen extends StatelessWidget {
   /// «Legalizar» (null = sin botón); solo se muestra si hay avisos graves.
   final VoidCallback? onLegalize;
   final VoidCallback? onRng;
+
+  /// El icono viaja desde su hueco (Hero): el vuelo muestra este avatar grande, escalado al tamaño del vuelo.
+  Widget _heroed(Widget avatar) => heroTag == null
+      ? avatar
+      : Hero(
+          tag: heroTag!,
+          flightShuttleBuilder: (context, animation, direction, from, to) => FittedBox(fit: BoxFit.contain, child: avatar),
+          child: avatar,
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -379,7 +396,9 @@ class _Specimen extends StatelessWidget {
     final g = pk.gender;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        SpeciesAvatar(species: pk.species, form: pk.form, game: pk.dataGame, female: pk.gender == 1, shiny: pk.isShiny, egg: pk.isEgg, size: 104, showNumber: true),
+        _heroed(
+          SpeciesAvatar(species: pk.species, form: pk.form, game: pk.dataGame, female: pk.gender == 1, shiny: pk.isShiny, egg: pk.isEgg, size: 104, showNumber: true),
+        ),
         const SizedBox(width: 20),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

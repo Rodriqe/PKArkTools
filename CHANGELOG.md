@@ -57,6 +57,14 @@ Everyday use: batch editing, bag shortcuts, badges, Pokédex marks and trade evo
   PKHeX and applied only to a new Ark snapshot. Verified with PKHeX: 0 invalid out of 956 eggs, hatched Pokémon and
   nature changes (`tool/check_v28_pkhex.sh`). New packages: `qr`, `mobile_scanner`, `zxing2`, `image` (see
   `docs/licencias.md`); the Android and iOS builds ask for the camera only when you open the scanner.
+- **Launch animation and smoother navigation** (2.8): on a cold start the logo grows in, a sheen sweeps the metal, the crystals
+  flash cyan, the name fades in and the logo flies to its place in the Arca header while the saves enter one after another
+  (about 1.2 s, tap to skip, nothing at all with the system's *reduce motion*; the app keeps loading underneath and the
+  backdrop is the native splash's colour, so there is no flash). Moving around the app is smoother too: fade-through between
+  sections (bottom bar and desktop sidebar), shared-axis slide for pushed screens (iOS keeps the system slide and its swipe
+  back), a horizontal slide between boxes, the Pokémon icon flying from its slot to the editor header, and staggered entry
+  for the Arca, box and Pokédex lists. All durations and curves come from one place (`Motion`, Material 3 tokens). Boxes now
+  remember each box's slots, counts and legality warnings instead of recomputing them on every rebuild.
 
 - Multi-select in the boxes and party: long-press a Pokémon to start (Shift/Cmd/Ctrl + click on desktop),
   then tap or drag to add more. A bottom bar offers *Move to box*, *Duplicate*, *To another save*, *Export
