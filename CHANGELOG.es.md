@@ -31,7 +31,7 @@ Uso diario: edición por lotes, atajos de la mochila, medallas, marcas de la Pok
   `docs/licencias.md`) reescrita en Dart sobre los datos de encuentros de PKHeX (`Legalizer` y `SetBuilder` en pkcore);
   las tablas de la Living Dex ahora llevan también una plantilla sin huevo y medidas por encuentro (habilidades, géneros,
   naturalezas, Balls, IV perfectos). Juegos principales de Gen 1–9; Colosseum/XD y los de solo cajas quedan fuera.
-  Verificado con PKHeX en saves de ejemplo de todas las generaciones: 0 inválidos de más de 37 000 Pokémon legalizados,
+  Verificado con PKHeX en saves de ejemplo de todas las generaciones: 0 inválidos de más de 40 000 Pokémon legalizados,
   alternativas y creados (`tool/check_v26_pkhex.sh`).
 
 - Selección múltiple en cajas y equipo: pulsación larga para empezar (Mayús/Cmd/Ctrl + clic en escritorio) y

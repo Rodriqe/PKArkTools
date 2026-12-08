@@ -30,7 +30,7 @@ Everyday use: batch editing, bag shortcuts, badges, Pokédex marks and trade evo
   Logic follows Auto Legality Mod (MIT, credited in `docs/licencias.md`) rewritten in Dart over PKHeX encounter data
   (`Legalizer`, `SetBuilder` in pkcore); the Living Dex tables now also carry a no-egg template and per-encounter
   measures (abilities, genders, natures, balls, perfect IVs). Gen 1–9 main games; Colosseum/XD and box-only games are
-  left out. Verified with PKHeX on sample saves of every generation: 0 invalid out of 37,000+ legalized, alternative and
+  left out. Verified with PKHeX on sample saves of every generation: 0 invalid out of 40,000+ legalized, alternative and
   created Pokémon (`tool/check_v26_pkhex.sh`).
 
 - Multi-select in the boxes and party: long-press a Pokémon to start (Shift/Cmd/Ctrl + click on desktop),

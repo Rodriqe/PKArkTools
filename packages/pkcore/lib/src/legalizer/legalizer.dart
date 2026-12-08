@@ -600,8 +600,9 @@ abstract final class Legalizer {
       final mm = plan.replaced[m] ?? m;
       if (chosen.contains(mm)) continue;
       if (legal.contains(mm)) {
-        // Alternativas desde un huevo: un movimiento de MT/tutor/huevo no se da por bueno (cadenas de crianza raras).
-        if (plan.strictMoves && c.source != LzSource.wild && !legal.basic(mm) && !plan.replaced.containsValue(mm)) strictBad = true;
+        // Alternativas de una cadena con bebé (Azurill, Cleffa, Tyrogue…): un movimiento de MT/tutor/huevo no se da por
+        // bueno, porque PKHeX acepta el huevo con o sin bebé según el incienso.
+        if (plan.strictMoves && c.source != LzSource.wild && _babyChain(pk.species, pk.form, game) && !legal.basic(mm) && !plan.replaced.containsValue(mm)) strictBad = true;
         // Un huevo solo hereda un movimiento huevo de forma segura: con dos o más, PKHeX exige una cadena
         // de crianza compatible (`ChainBreedLegality`) que no se puede comprobar aquí.
         if (legal.eggOnly(mm) && ++eggOnlyCount > 1) {
@@ -720,6 +721,11 @@ abstract final class Legalizer {
     } else {
       pk.setEvs([for (final v in pk.evs) min(100, (v ~/ 10) * 10)]);
     }
+  }
+
+  static bool _babyChain(int species, int form, GameVersion game) {
+    final chain = SpeciesForms.evolutionChain(species, form, game);
+    return chain.length > 1 && _babies.contains(chain.last.$1);
   }
 
   static const _babies = {172, 173, 174, 175, 236, 238, 239, 240, 298, 360, 406, 433, 438, 439, 440, 446, 447, 458};
