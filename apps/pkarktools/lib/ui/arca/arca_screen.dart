@@ -268,8 +268,11 @@ class _Header extends StatelessWidget {
         icon: const Icon(Icons.manage_search_rounded),
       );
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), collection, walker, globalSearch, activity]),
-        const SizedBox(height: 18),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), walker, globalSearch, activity]),
+        const SizedBox(height: 12),
+        // «Tu colección» (2.7): debajo del título, para que la cabecera no se desborde en teléfonos estrechos.
+        Align(alignment: Alignment.centerLeft, child: collection),
+        const SizedBox(height: 14),
         field,
       ]);
     }

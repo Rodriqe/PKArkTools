@@ -5,7 +5,6 @@ import 'package:pkcore/pkcore.dart';
 import 'package:pkcore/testing.dart';
 
 import 'v26_saves.dart';
-import 'v27_common.dart';
 
 /// Saves de ejemplo de 2.8 (código → juego, bytes), con los de 2.6 incluidos.
 Map<String, (GameVersion, Uint8List)> v28Saves(SynthTrainer t) => {
