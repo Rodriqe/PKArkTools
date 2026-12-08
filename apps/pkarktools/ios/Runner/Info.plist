@@ -11,6 +11,8 @@
 		<string>es</string>
 		<string>en</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>La cámara solo se usa para escanear el código QR de un equipo. / The camera is only used to scan a team's QR code.</string>
 	<key>CFBundleDisplayName</key>
 	<string>PKArkTools</string>
 	<key>CFBundleExecutable</key>

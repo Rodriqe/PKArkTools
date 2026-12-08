@@ -855,7 +855,7 @@ class _AddTile extends StatelessWidget {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.add_rounded, color: tokens.muted),
               const SizedBox(width: 8),
-              Text(context.l10n.addToTeam, style: context.text.labelLarge!.copyWith(color: tokens.muted)),
+              Flexible(child: Text(context.l10n.addToTeam, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelLarge!.copyWith(color: tokens.muted))),
             ]),
           ),
         ),

@@ -12,6 +12,7 @@ import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../common/format.dart';
 import '../common/species_avatar.dart';
+import '../gametools/qr_screens.dart';
 import '../tools/tools_common.dart';
 import 'build_editor.dart';
 import 'damage_screen.dart';
@@ -86,6 +87,21 @@ class TeamsScreen extends ConsumerWidget {
     );
   }
 
+  /// Escanear el QR de un equipo (2.8) y guardarlo en Mis equipos.
+  Future<void> _scanQr(BuildContext context, WidgetRef ref) async {
+    final text = await QrScanScreen.open(context);
+    if (text == null || !context.mounted) return;
+    final r = ChampionsTeam.fromShowdown('QR', text);
+    if (r.team.members.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.qrNotTeam)));
+      return;
+    }
+    final name = await _askName(context, initial: 'QR');
+    if (name == null || !context.mounted) return;
+    await _run(context, ref, (s) => s.save(ChampionsTeam(name: name, members: r.team.members.take(ChampionsTeam.maxMembers).toList())));
+    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.qrSaved)));
+  }
+
   Future<void> _importJson(BuildContext context, WidgetRef ref) async {
     final text = await ref.read(fileSourcesProvider).pickJson();
     if (text == null || !context.mounted) return;
@@ -102,6 +118,13 @@ class TeamsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.compTeamsTitle),
         actions: [
+          if (store != null)
+            IconButton(
+              key: const ValueKey('teams-scan-qr'),
+              tooltip: l10n.qrScan,
+              icon: const Icon(Icons.qr_code_scanner_rounded),
+              onPressed: () => _scanQr(context, ref),
+            ),
           if (store != null)
             PopupMenuButton<String>(
               key: const ValueKey('teams-import'),
@@ -178,6 +201,8 @@ class TeamsScreen extends ConsumerWidget {
                                 await _run(context, ref, (st) => st.duplicate(s, l10n.compCopyOf(s.team.name)));
                               case 'showdown':
                                 await showTeamShowdown(context, s.team);
+                              case 'qr':
+                                await QrShareScreen.open(context, name: s.team.name, showdown: s.team.toShowdown(), count: s.team.members.length);
                               case 'json':
                                 await exportTeamJson(context, ref, s.team);
                               case 'delete':
@@ -205,6 +230,7 @@ class TeamsScreen extends ConsumerWidget {
                             PopupMenuItem(value: 'rename', child: Text(l10n.compRename)),
                             PopupMenuItem(value: 'duplicate', child: Text(l10n.compDuplicate)),
                             PopupMenuItem(value: 'showdown', child: Text(l10n.toolsShowdownText)),
+                            PopupMenuItem(value: 'qr', child: Text(l10n.qrShare)),
                             PopupMenuItem(value: 'json', child: Text(l10n.compExportJson)),
                             PopupMenuItem(
                               value: 'delete',

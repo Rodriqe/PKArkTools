@@ -5797,5 +5797,318 @@
         "type": "String"
       }
     }
-  }
+  },
+  "dayEntry": "Guardería y huevos",
+  "dayTitle": "Guardería",
+  "dayIntro": "Elige dos Pokémon de esta partida: se genera un huevo legal con las reglas de herencia de este juego. Nada se guarda hasta que guardes la copia.",
+  "dayParent": "Padre {n}",
+  "@dayParent": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayPick": "Elegir un Pokémon",
+  "dayChange": "Cambiar",
+  "dayMake": "Generar huevo",
+  "dayMaking": "Generando el huevo…",
+  "dayEggOf": "Huevo de {name}",
+  "@dayEggOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayLegal": "Legal",
+  "dayChipNature": "Naturaleza {name}",
+  "@dayChipNature": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayChipNatureEver": "{name} (Piedra Eterna)",
+  "@dayChipNatureEver": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayChipIvs": "{n} IVs heredados",
+  "@dayChipIvs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayChipMove": "{name} (huevo)",
+  "@dayChipMove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayChipBall": "Ball de la madre",
+  "dayChipAbility": "Habilidad heredada",
+  "dayPutParty": "Poner huevo en el equipo",
+  "dayPutBox": "Poner huevo en una caja",
+  "dayHatch": "Eclosionar ahora",
+  "dayAdded": "{what} añadido en {where}. Guarda la copia desde la partida.",
+  "@dayAdded": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "dayWhatEgg": "Huevo",
+  "dayWhatHatched": "Pokémon eclosionado",
+  "dayNoRoom": "No hay sitio en el equipo ni en las cajas.",
+  "dayBlockUnsupported": "Este juego no tiene un generador de huevos fiable.",
+  "dayBlockInvalid": "Uno de los dos no sirve como padre (un huevo o una especie que el juego no tiene).",
+  "dayBlockUndiscovered": "Uno de los dos no puede criar (grupo huevo Desconocido).",
+  "dayBlockDitto": "Dos Ditto no pueden tener un huevo.",
+  "dayBlockSameGender": "Hace falta un macho y una hembra (o un Ditto).",
+  "dayBlockGenderless": "Un Pokémon sin sexo solo cría con un Ditto.",
+  "dayBlockNoGroup": "No comparten grupo huevo.",
+  "dayBlockSpecial": "La cría de esa especie tiene reglas especiales que no se generan.",
+  "dayBlockIncense": "Hace falta que un padre lleve el incienso de la cría ({baby}); sin él sale otra especie con reglas que no se comprueban.",
+  "@dayBlockIncense": {
+    "placeholders": {
+      "baby": {
+        "type": "String"
+      }
+    }
+  },
+  "dayBlockNoEncounter": "No hay un huevo de esa especie en este juego.",
+  "dayBlockInheritance": "No se pudo conservar la naturaleza heredada y seguir siendo legal.",
+  "dayFoot": "Gen 3 a 9 (menos Let's Go, Leyendas Arceus y Z-A). El huevo sale de un encuentro de huevo real del juego y se comprueba con el validador. Se hereda como máximo un movimiento huevo.",
+  "rngEntry": "RNG",
+  "rngTitle": "RNG: naturaleza y PID",
+  "rngPid": "PID",
+  "rngMethod": "Método",
+  "rngSeed": "Semilla",
+  "rngIvs": "IVs",
+  "rngM1": "Método 1",
+  "rngM2": "Método 2",
+  "rngM3": "Método 3",
+  "rngM4": "Método 4",
+  "rngMNone": "Ninguno (no sale de una semilla)",
+  "rngMEgg": "Huevo (el PID no sigue un método)",
+  "rngNature": "Cambiar naturaleza",
+  "rngApplyKeep": "Cambiar a {name}, mantener ★",
+  "@rngApplyKeep": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rngApply": "Cambiar a {name}",
+  "@rngApply": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rngIvsKept": "Los IVs no cambian.",
+  "rngIvsChanged": "Con otra semilla del mismo método los IVs cambian: {from} → {to}.",
+  "@rngIvsChanged": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "rngNote": "Naturaleza {name} · PID {pid}",
+  "@rngNote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "rngBlockGen": "El RNG solo se trabaja en Gen 3 y 4.",
+  "rngBlockFixed": "Su PID lo fija un evento o un huevo sin eclosionar.",
+  "rngBlockMethod": "Su PID no sigue el método 1, 2 ni 4: no hay forma de conservar el método.",
+  "rngBlockNoFrame": "No hay un PID real de ese método con esa naturaleza y el mismo variocolor, género y habilidad.",
+  "rngBlockIllegal": "Quedaría con avisos de legalidad.",
+  "rngBlockSame": "Es la que tiene ahora.",
+  "rngFoot": "Busca otro PID real del mismo método (Gen 3 y 4) con el mismo variocolor, género y habilidad. Las opciones tachadas no tienen uno.",
+  "rngSearching": "Buscando fotogramas del RNG…",
+  "qrShareTitle": "Compartir equipo",
+  "qrShare": "Compartir por QR",
+  "qrTeamLine": "{n} Pokémon · sets de Showdown",
+  "@qrTeamLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "qrScan": "Escanear un QR",
+  "qrFromImage": "Elegir una imagen con el QR",
+  "qrScanTitle": "Escanear un equipo",
+  "qrScanHint": "Apunta la cámara al código QR de un equipo.",
+  "qrNoCamera": "No hay cámara disponible aquí: elige una imagen que tenga el código.",
+  "qrNotTeam": "Ese código no es un equipo de Showdown.",
+  "qrNoCode": "No se encontró un código QR en esa imagen.",
+  "qrTooBig": "El equipo es demasiado grande para un QR: usa «Texto de Showdown».",
+  "qrFound": "Equipo con {n} Pokémon",
+  "@qrFound": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "qrSaveTeam": "Guardar en Mis equipos",
+  "qrSaved": "Equipo guardado en Mis equipos.",
+  "qrCreateHere": "Crear en la partida",
+  "qrFoot": "El QR lleva el texto de Showdown del equipo (los largos van comprimidos). Al escanearlo se guarda en Mis equipos o se crea en una partida con «Crear desde un set».",
+  "csQr": "QR",
+  "csQrBody": "Escanea el QR de un equipo (con la cámara o desde una imagen) y se pasa al cuadro de texto para construirlo.",
+  "nuzEntry": "Nuzlocke y dónde atrapar",
+  "nuzTitle": "Nuzlocke",
+  "nuzTabEnc": "Encuentros",
+  "nuzTabCatch": "Dónde atrapar",
+  "nuzIntro": "Lee la partida: el primer Pokémon capturado en cada lugar, según su lugar de encuentro. Los que estén en la caja que elijas cuentan como caídos. Solo lee: no cambia la partida.",
+  "nuzFaintedBox": "Caja de caídos",
+  "nuzNoBox": "Ninguna",
+  "nuzAlive": "{n} vivos",
+  "@nuzAlive": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nuzDead": "{n} caídos",
+  "@nuzDead": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nuzCaughtAlive": "Capturado · vivo",
+  "nuzCaughtDead": "Capturado · caído",
+  "nuzNone": "Sin encuentro todavía",
+  "nuzOpen": "Lugares sin encuentro ({n})",
+  "@nuzOpen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nuzEmpty": "Todavía no hay Pokémon capturados por ti en esta partida.",
+  "nuzUnsupported": "El seguimiento del Nuzlocke usa el lugar de encuentro, que es fiable en Gen 3 a 7.",
+  "catchHint": "Busca una especie",
+  "catchNone": "No se encuentra de forma salvaje ni fija en este juego.",
+  "catchVia": "Se captura como {name} y se evoluciona.",
+  "@catchVia": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "catchLevel": "Nv. {n}",
+  "@catchLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "catchLevels": "Nv. {min}–{max}",
+  "@catchLevels": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "kindWild": "Salvaje",
+  "kindStatic": "Fijo",
+  "kindGift": "Regalo",
+  "kindTrade": "Intercambio",
+  "kindRaid": "Incursión",
+  "catchFoot": "Rutas, tipo de encuentro y niveles de las tablas que usa el legalizador. El detalle (hierba, surf, caña) todavía no está en las tablas.",
+  "wevEntry": "Eventos del mundo",
+  "wevTitle": "Eventos del mundo",
+  "wevIntro": "Cambios de eventos con nombre de PKHeX. Todo se guarda como copia nueva; nada de esto crea Pokémon: el juego los genera al jugar.",
+  "wevClock": "Reloj interno",
+  "wevRoamers": "Legendarios errantes",
+  "wevRoamerLine": "{name} · Nv. {level}",
+  "@wevRoamerLine": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wevRoamerInfo": "mapa {map} · PS {hp} · PID {pid}",
+  "@wevRoamerInfo": {
+    "placeholders": {
+      "hp": {
+        "type": "String"
+      },
+      "map": {
+        "type": "String"
+      },
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "wevRoamerOff": "Aún no ha empezado a vagar",
+  "wevRoamerOn": "Vagando",
+  "wevRoamersNone": "No hay errantes en este save todavía.",
+  "wevStatic": "Encuentros fijos que se pueden repetir",
+  "wevOfficial": "Eventos oficiales",
+  "wevApply": "Aplicar",
+  "wevDone": "Aplicado",
+  "wevApplied": "{title}: aplicado. Guarda la copia desde la partida.",
+  "@wevApplied": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wevFailed": "No se pudo aplicar «{title}» en esta partida.",
+  "@wevFailed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wevNone": "Esta partida no tiene eventos del mundo que se puedan aplicar de forma fiable.",
+  "wevFoot": "Cada acción solo se ofrece si las flags de este save tienen el nombre que PKHeX les da. Los errantes de Gen 4 son de solo lectura (el mapa se muestra como número).",
+  "gtNotWritable": "Esta copia es de solo lectura: se puede mirar, no cambiar."
 }

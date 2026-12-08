@@ -12091,6 +12091,750 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{name} · Nv. {level}'**
   String hofMember(String level, String name);
+
+  /// No description provided for @dayEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardería y huevos'**
+  String get dayEntry;
+
+  /// No description provided for @dayTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardería'**
+  String get dayTitle;
+
+  /// No description provided for @dayIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige dos Pokémon de esta partida: se genera un huevo legal con las reglas de herencia de este juego. Nada se guarda hasta que guardes la copia.'**
+  String get dayIntro;
+
+  /// No description provided for @dayParent.
+  ///
+  /// In es, this message translates to:
+  /// **'Padre {n}'**
+  String dayParent(int n);
+
+  /// No description provided for @dayPick.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir un Pokémon'**
+  String get dayPick;
+
+  /// No description provided for @dayChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar'**
+  String get dayChange;
+
+  /// No description provided for @dayMake.
+  ///
+  /// In es, this message translates to:
+  /// **'Generar huevo'**
+  String get dayMake;
+
+  /// No description provided for @dayMaking.
+  ///
+  /// In es, this message translates to:
+  /// **'Generando el huevo…'**
+  String get dayMaking;
+
+  /// No description provided for @dayEggOf.
+  ///
+  /// In es, this message translates to:
+  /// **'Huevo de {name}'**
+  String dayEggOf(String name);
+
+  /// No description provided for @dayLegal.
+  ///
+  /// In es, this message translates to:
+  /// **'Legal'**
+  String get dayLegal;
+
+  /// No description provided for @dayChipNature.
+  ///
+  /// In es, this message translates to:
+  /// **'Naturaleza {name}'**
+  String dayChipNature(String name);
+
+  /// No description provided for @dayChipNatureEver.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} (Piedra Eterna)'**
+  String dayChipNatureEver(String name);
+
+  /// No description provided for @dayChipIvs.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} IVs heredados'**
+  String dayChipIvs(int n);
+
+  /// No description provided for @dayChipMove.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} (huevo)'**
+  String dayChipMove(String name);
+
+  /// No description provided for @dayChipBall.
+  ///
+  /// In es, this message translates to:
+  /// **'Ball de la madre'**
+  String get dayChipBall;
+
+  /// No description provided for @dayChipAbility.
+  ///
+  /// In es, this message translates to:
+  /// **'Habilidad heredada'**
+  String get dayChipAbility;
+
+  /// No description provided for @dayPutParty.
+  ///
+  /// In es, this message translates to:
+  /// **'Poner huevo en el equipo'**
+  String get dayPutParty;
+
+  /// No description provided for @dayPutBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Poner huevo en una caja'**
+  String get dayPutBox;
+
+  /// No description provided for @dayHatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Eclosionar ahora'**
+  String get dayHatch;
+
+  /// No description provided for @dayAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'{what} añadido en {where}. Guarda la copia desde la partida.'**
+  String dayAdded(String what, String where);
+
+  /// No description provided for @dayWhatEgg.
+  ///
+  /// In es, this message translates to:
+  /// **'Huevo'**
+  String get dayWhatEgg;
+
+  /// No description provided for @dayWhatHatched.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokémon eclosionado'**
+  String get dayWhatHatched;
+
+  /// No description provided for @dayNoRoom.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay sitio en el equipo ni en las cajas.'**
+  String get dayNoRoom;
+
+  /// No description provided for @dayBlockUnsupported.
+  ///
+  /// In es, this message translates to:
+  /// **'Este juego no tiene un generador de huevos fiable.'**
+  String get dayBlockUnsupported;
+
+  /// No description provided for @dayBlockInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno de los dos no sirve como padre (un huevo o una especie que el juego no tiene).'**
+  String get dayBlockInvalid;
+
+  /// No description provided for @dayBlockUndiscovered.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno de los dos no puede criar (grupo huevo Desconocido).'**
+  String get dayBlockUndiscovered;
+
+  /// No description provided for @dayBlockDitto.
+  ///
+  /// In es, this message translates to:
+  /// **'Dos Ditto no pueden tener un huevo.'**
+  String get dayBlockDitto;
+
+  /// No description provided for @dayBlockSameGender.
+  ///
+  /// In es, this message translates to:
+  /// **'Hace falta un macho y una hembra (o un Ditto).'**
+  String get dayBlockSameGender;
+
+  /// No description provided for @dayBlockGenderless.
+  ///
+  /// In es, this message translates to:
+  /// **'Un Pokémon sin sexo solo cría con un Ditto.'**
+  String get dayBlockGenderless;
+
+  /// No description provided for @dayBlockNoGroup.
+  ///
+  /// In es, this message translates to:
+  /// **'No comparten grupo huevo.'**
+  String get dayBlockNoGroup;
+
+  /// No description provided for @dayBlockSpecial.
+  ///
+  /// In es, this message translates to:
+  /// **'La cría de esa especie tiene reglas especiales que no se generan.'**
+  String get dayBlockSpecial;
+
+  /// No description provided for @dayBlockIncense.
+  ///
+  /// In es, this message translates to:
+  /// **'Hace falta que un padre lleve el incienso de la cría ({baby}); sin él sale otra especie con reglas que no se comprueban.'**
+  String dayBlockIncense(String baby);
+
+  /// No description provided for @dayBlockNoEncounter.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay un huevo de esa especie en este juego.'**
+  String get dayBlockNoEncounter;
+
+  /// No description provided for @dayBlockInheritance.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo conservar la naturaleza heredada y seguir siendo legal.'**
+  String get dayBlockInheritance;
+
+  /// No description provided for @dayFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'Gen 3 a 9 (menos Let\'s Go, Leyendas Arceus y Z-A). El huevo sale de un encuentro de huevo real del juego y se comprueba con el validador. Se hereda como máximo un movimiento huevo.'**
+  String get dayFoot;
+
+  /// No description provided for @rngEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'RNG'**
+  String get rngEntry;
+
+  /// No description provided for @rngTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'RNG: naturaleza y PID'**
+  String get rngTitle;
+
+  /// No description provided for @rngPid.
+  ///
+  /// In es, this message translates to:
+  /// **'PID'**
+  String get rngPid;
+
+  /// No description provided for @rngMethod.
+  ///
+  /// In es, this message translates to:
+  /// **'Método'**
+  String get rngMethod;
+
+  /// No description provided for @rngSeed.
+  ///
+  /// In es, this message translates to:
+  /// **'Semilla'**
+  String get rngSeed;
+
+  /// No description provided for @rngIvs.
+  ///
+  /// In es, this message translates to:
+  /// **'IVs'**
+  String get rngIvs;
+
+  /// No description provided for @rngM1.
+  ///
+  /// In es, this message translates to:
+  /// **'Método 1'**
+  String get rngM1;
+
+  /// No description provided for @rngM2.
+  ///
+  /// In es, this message translates to:
+  /// **'Método 2'**
+  String get rngM2;
+
+  /// No description provided for @rngM3.
+  ///
+  /// In es, this message translates to:
+  /// **'Método 3'**
+  String get rngM3;
+
+  /// No description provided for @rngM4.
+  ///
+  /// In es, this message translates to:
+  /// **'Método 4'**
+  String get rngM4;
+
+  /// No description provided for @rngMNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguno (no sale de una semilla)'**
+  String get rngMNone;
+
+  /// No description provided for @rngMEgg.
+  ///
+  /// In es, this message translates to:
+  /// **'Huevo (el PID no sigue un método)'**
+  String get rngMEgg;
+
+  /// No description provided for @rngNature.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar naturaleza'**
+  String get rngNature;
+
+  /// No description provided for @rngApplyKeep.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar a {name}, mantener ★'**
+  String rngApplyKeep(String name);
+
+  /// No description provided for @rngApply.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar a {name}'**
+  String rngApply(String name);
+
+  /// No description provided for @rngIvsKept.
+  ///
+  /// In es, this message translates to:
+  /// **'Los IVs no cambian.'**
+  String get rngIvsKept;
+
+  /// No description provided for @rngIvsChanged.
+  ///
+  /// In es, this message translates to:
+  /// **'Con otra semilla del mismo método los IVs cambian: {from} → {to}.'**
+  String rngIvsChanged(String from, String to);
+
+  /// No description provided for @rngNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Naturaleza {name} · PID {pid}'**
+  String rngNote(String name, String pid);
+
+  /// No description provided for @rngBlockGen.
+  ///
+  /// In es, this message translates to:
+  /// **'El RNG solo se trabaja en Gen 3 y 4.'**
+  String get rngBlockGen;
+
+  /// No description provided for @rngBlockFixed.
+  ///
+  /// In es, this message translates to:
+  /// **'Su PID lo fija un evento o un huevo sin eclosionar.'**
+  String get rngBlockFixed;
+
+  /// No description provided for @rngBlockMethod.
+  ///
+  /// In es, this message translates to:
+  /// **'Su PID no sigue el método 1, 2 ni 4: no hay forma de conservar el método.'**
+  String get rngBlockMethod;
+
+  /// No description provided for @rngBlockNoFrame.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay un PID real de ese método con esa naturaleza y el mismo variocolor, género y habilidad.'**
+  String get rngBlockNoFrame;
+
+  /// No description provided for @rngBlockIllegal.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedaría con avisos de legalidad.'**
+  String get rngBlockIllegal;
+
+  /// No description provided for @rngBlockSame.
+  ///
+  /// In es, this message translates to:
+  /// **'Es la que tiene ahora.'**
+  String get rngBlockSame;
+
+  /// No description provided for @rngFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'Busca otro PID real del mismo método (Gen 3 y 4) con el mismo variocolor, género y habilidad. Las opciones tachadas no tienen uno.'**
+  String get rngFoot;
+
+  /// No description provided for @rngSearching.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando fotogramas del RNG…'**
+  String get rngSearching;
+
+  /// No description provided for @qrShareTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir equipo'**
+  String get qrShareTitle;
+
+  /// No description provided for @qrShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir por QR'**
+  String get qrShare;
+
+  /// No description provided for @qrTeamLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} Pokémon · sets de Showdown'**
+  String qrTeamLine(int n);
+
+  /// No description provided for @qrScan.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear un QR'**
+  String get qrScan;
+
+  /// No description provided for @qrFromImage.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir una imagen con el QR'**
+  String get qrFromImage;
+
+  /// No description provided for @qrScanTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanear un equipo'**
+  String get qrScanTitle;
+
+  /// No description provided for @qrScanHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Apunta la cámara al código QR de un equipo.'**
+  String get qrScanHint;
+
+  /// No description provided for @qrNoCamera.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay cámara disponible aquí: elige una imagen que tenga el código.'**
+  String get qrNoCamera;
+
+  /// No description provided for @qrNotTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese código no es un equipo de Showdown.'**
+  String get qrNotTeam;
+
+  /// No description provided for @qrNoCode.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontró un código QR en esa imagen.'**
+  String get qrNoCode;
+
+  /// No description provided for @qrTooBig.
+  ///
+  /// In es, this message translates to:
+  /// **'El equipo es demasiado grande para un QR: usa «Texto de Showdown».'**
+  String get qrTooBig;
+
+  /// No description provided for @qrFound.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo con {n} Pokémon'**
+  String qrFound(int n);
+
+  /// No description provided for @qrSaveTeam.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar en Mis equipos'**
+  String get qrSaveTeam;
+
+  /// No description provided for @qrSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Equipo guardado en Mis equipos.'**
+  String get qrSaved;
+
+  /// No description provided for @qrCreateHere.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear en la partida'**
+  String get qrCreateHere;
+
+  /// No description provided for @qrFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'El QR lleva el texto de Showdown del equipo (los largos van comprimidos). Al escanearlo se guarda en Mis equipos o se crea en una partida con «Crear desde un set».'**
+  String get qrFoot;
+
+  /// No description provided for @csQr.
+  ///
+  /// In es, this message translates to:
+  /// **'QR'**
+  String get csQr;
+
+  /// No description provided for @csQrBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Escanea el QR de un equipo (con la cámara o desde una imagen) y se pasa al cuadro de texto para construirlo.'**
+  String get csQrBody;
+
+  /// No description provided for @nuzEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuzlocke y dónde atrapar'**
+  String get nuzEntry;
+
+  /// No description provided for @nuzTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuzlocke'**
+  String get nuzTitle;
+
+  /// No description provided for @nuzTabEnc.
+  ///
+  /// In es, this message translates to:
+  /// **'Encuentros'**
+  String get nuzTabEnc;
+
+  /// No description provided for @nuzTabCatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde atrapar'**
+  String get nuzTabCatch;
+
+  /// No description provided for @nuzIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Lee la partida: el primer Pokémon capturado en cada lugar, según su lugar de encuentro. Los que estén en la caja que elijas cuentan como caídos. Solo lee: no cambia la partida.'**
+  String get nuzIntro;
+
+  /// No description provided for @nuzFaintedBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Caja de caídos'**
+  String get nuzFaintedBox;
+
+  /// No description provided for @nuzNoBox.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna'**
+  String get nuzNoBox;
+
+  /// No description provided for @nuzAlive.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} vivos'**
+  String nuzAlive(int n);
+
+  /// No description provided for @nuzDead.
+  ///
+  /// In es, this message translates to:
+  /// **'{n} caídos'**
+  String nuzDead(int n);
+
+  /// No description provided for @nuzCaughtAlive.
+  ///
+  /// In es, this message translates to:
+  /// **'Capturado · vivo'**
+  String get nuzCaughtAlive;
+
+  /// No description provided for @nuzCaughtDead.
+  ///
+  /// In es, this message translates to:
+  /// **'Capturado · caído'**
+  String get nuzCaughtDead;
+
+  /// No description provided for @nuzNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin encuentro todavía'**
+  String get nuzNone;
+
+  /// No description provided for @nuzOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Lugares sin encuentro ({n})'**
+  String nuzOpen(int n);
+
+  /// No description provided for @nuzEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay Pokémon capturados por ti en esta partida.'**
+  String get nuzEmpty;
+
+  /// No description provided for @nuzUnsupported.
+  ///
+  /// In es, this message translates to:
+  /// **'El seguimiento del Nuzlocke usa el lugar de encuentro, que es fiable en Gen 3 a 7.'**
+  String get nuzUnsupported;
+
+  /// No description provided for @catchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Busca una especie'**
+  String get catchHint;
+
+  /// No description provided for @catchNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encuentra de forma salvaje ni fija en este juego.'**
+  String get catchNone;
+
+  /// No description provided for @catchVia.
+  ///
+  /// In es, this message translates to:
+  /// **'Se captura como {name} y se evoluciona.'**
+  String catchVia(String name);
+
+  /// No description provided for @catchLevel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nv. {n}'**
+  String catchLevel(int n);
+
+  /// No description provided for @catchLevels.
+  ///
+  /// In es, this message translates to:
+  /// **'Nv. {min}–{max}'**
+  String catchLevels(String max, String min);
+
+  /// No description provided for @kindWild.
+  ///
+  /// In es, this message translates to:
+  /// **'Salvaje'**
+  String get kindWild;
+
+  /// No description provided for @kindStatic.
+  ///
+  /// In es, this message translates to:
+  /// **'Fijo'**
+  String get kindStatic;
+
+  /// No description provided for @kindGift.
+  ///
+  /// In es, this message translates to:
+  /// **'Regalo'**
+  String get kindGift;
+
+  /// No description provided for @kindTrade.
+  ///
+  /// In es, this message translates to:
+  /// **'Intercambio'**
+  String get kindTrade;
+
+  /// No description provided for @kindRaid.
+  ///
+  /// In es, this message translates to:
+  /// **'Incursión'**
+  String get kindRaid;
+
+  /// No description provided for @catchFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutas, tipo de encuentro y niveles de las tablas que usa el legalizador. El detalle (hierba, surf, caña) todavía no está en las tablas.'**
+  String get catchFoot;
+
+  /// No description provided for @wevEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Eventos del mundo'**
+  String get wevEntry;
+
+  /// No description provided for @wevTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Eventos del mundo'**
+  String get wevTitle;
+
+  /// No description provided for @wevIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambios de eventos con nombre de PKHeX. Todo se guarda como copia nueva; nada de esto crea Pokémon: el juego los genera al jugar.'**
+  String get wevIntro;
+
+  /// No description provided for @wevClock.
+  ///
+  /// In es, this message translates to:
+  /// **'Reloj interno'**
+  String get wevClock;
+
+  /// No description provided for @wevRoamers.
+  ///
+  /// In es, this message translates to:
+  /// **'Legendarios errantes'**
+  String get wevRoamers;
+
+  /// No description provided for @wevRoamerLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} · Nv. {level}'**
+  String wevRoamerLine(String level, String name);
+
+  /// No description provided for @wevRoamerInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'mapa {map} · PS {hp} · PID {pid}'**
+  String wevRoamerInfo(String hp, String map, String pid);
+
+  /// No description provided for @wevRoamerOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no ha empezado a vagar'**
+  String get wevRoamerOff;
+
+  /// No description provided for @wevRoamerOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Vagando'**
+  String get wevRoamerOn;
+
+  /// No description provided for @wevRoamersNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay errantes en este save todavía.'**
+  String get wevRoamersNone;
+
+  /// No description provided for @wevStatic.
+  ///
+  /// In es, this message translates to:
+  /// **'Encuentros fijos que se pueden repetir'**
+  String get wevStatic;
+
+  /// No description provided for @wevOfficial.
+  ///
+  /// In es, this message translates to:
+  /// **'Eventos oficiales'**
+  String get wevOfficial;
+
+  /// No description provided for @wevApply.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplicar'**
+  String get wevApply;
+
+  /// No description provided for @wevDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplicado'**
+  String get wevDone;
+
+  /// No description provided for @wevApplied.
+  ///
+  /// In es, this message translates to:
+  /// **'{title}: aplicado. Guarda la copia desde la partida.'**
+  String wevApplied(String title);
+
+  /// No description provided for @wevFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo aplicar «{title}» en esta partida.'**
+  String wevFailed(String title);
+
+  /// No description provided for @wevNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta partida no tiene eventos del mundo que se puedan aplicar de forma fiable.'**
+  String get wevNone;
+
+  /// No description provided for @wevFoot.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada acción solo se ofrece si las flags de este save tienen el nombre que PKHeX les da. Los errantes de Gen 4 son de solo lectura (el mapa se muestra como número).'**
+  String get wevFoot;
+
+  /// No description provided for @gtNotWritable.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta copia es de solo lectura: se puede mirar, no cambiar.'**
+  String get gtNotWritable;
 }
 
 class _AppLocalizationsDelegate

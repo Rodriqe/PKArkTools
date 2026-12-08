@@ -1,6 +1,7 @@
 
 import '../data/game_data.dart';
 import '../edit/events.dart';
+import '../edit/save_edits.dart';
 import '../edit/save_editor.dart';
 import '../model/game.dart';
 import '../util/bytes.dart';
@@ -306,6 +307,24 @@ abstract final class WorldEvents {
 
   /// Nombre en inglés sin el asterisco con que PKHeX marca los objetos de evento («GS Ball*»).
   static String _itemName(int id, GameVersion game) => GameStrings.itemFor(id, game, DataLanguage.en).replaceAll('*', '').trim();
+
+  /// Las ediciones del borrador para [action] (eventos y, si hace falta, objetos clave); null si no se puede.
+  static List<SaveEditOp>? edits(SaveEditor ed, WorldAction action, GameVersion game) {
+    final ev = ed.events;
+    if (ev == null) return null;
+    if (action.flags.any((f) => !_flagOk(ev, f)) || action.work.any((w) => !_workOk(ev, w))) return null;
+    final out = <SaveEditOp>[
+      EventEdit(flags: {for (final f in action.flags) f.index: f.value}, work: {for (final w in action.work) w.index: w.value}),
+    ];
+    if (action.items.isNotEmpty) {
+      final cur = ed.readInventory();
+      if (cur == null) return null;
+      final pouches = _withItems(cur, action.items, game);
+      if (pouches == null) return null;
+      out.add(SetInventoryEdit(pouches));
+    }
+    return out;
+  }
 
   static List<InventoryPouch>? _withItems(List<InventoryPouch> pouches, List<String> names, GameVersion game) {
     final out = [...pouches];

@@ -14,6 +14,7 @@ import 'folder_fs.dart' show SystemJunk;
 ///   RibbonHunter/Tracking/tracking.json  ← cintas de tus Pokémon en seguimiento (no son partidas)
 ///   Pokewalker/<paseo>.json  ← paseos del Pokéwalker de HGSS (en curso y entregados; no son partidas)
 ///   Bank/<caja>.json  ← cajas del Banco de Pokémon (una por archivo; no son partidas)
+///   Nuzlocke/<partida>.json  ← caja de caídos del reto Nuzlocke de cada partida (no son partidas)
 ///   <Juego>/<Entrenador (TID)>/
 ///     main                      ← última versión (nombre según el juego, ver [mainFileName])
 ///     ultima.json               ← qué copia del historial es la última (derivado)
@@ -69,6 +70,9 @@ abstract final class ArcaLayout {
 
   /// Banco de Pokémon (2.7): una caja por archivo `Bank/<id>.json` (ver `BankCodec`): no son partidas.
   static const bankDir = 'Bank';
+
+  /// Cajas de «caídos» del reto Nuzlocke por partida (2.8): un JSON pequeño por partida en `Nuzlocke/`. No son partidas.
+  static const nuzlockeDir = 'Nuzlocke';
 
   /// Subcarpeta con las copias inmutables de cada entrenador.
   static const historyDir = 'historial';
@@ -262,7 +266,7 @@ abstract final class ArcaLayout {
   static IgnoreReason? ignoreReason(String relPath) {
     final segments = relPath.split('/');
     if (segments.length > 1 && segments.first == quarantineDir) return IgnoreReason.quarantined;
-    if (segments.length > 1 && (segments.first == competitiveDir || segments.first == ribbonHunterDir || segments.first == pokewalkerDir || segments.first == bankDir)) return IgnoreReason.appData;
+    if (segments.length > 1 && (segments.first == competitiveDir || segments.first == ribbonHunterDir || segments.first == pokewalkerDir || segments.first == bankDir || segments.first == nuzlockeDir)) return IgnoreReason.appData;
     for (final s in segments.take(segments.length - 1)) {
       if (s.startsWith('.') || s.startsWith('~') || SystemJunk.isDir(s)) return IgnoreReason.hidden;
     }
@@ -321,6 +325,8 @@ Estructura
                                      de la caja va dentro). Cada Pokémon está tal
                                      como era en su juego (.pk4, .pk7…). No son
                                      partidas: el Arca no las indexa.
+    Nuzlocke/<partida>.json          la caja de «caídos» que elegiste para el reto
+                                     Nuzlocke de cada partida (2.8). No son partidas.
     <Juego>/<Entrenador (TID)>/
       main                           LA ÚLTIMA VERSIÓN, lista para copiar al
                                      juego o al emulador. Se llama como la

@@ -7534,4 +7534,448 @@ class AppLocalizationsEn extends AppLocalizations {
   String hofMember(String level, String name) {
     return '$name · Lv. $level';
   }
+
+  @override
+  String get dayEntry => 'Day Care and eggs';
+
+  @override
+  String get dayTitle => 'Day Care';
+
+  @override
+  String get dayIntro =>
+      'Pick two Pokémon from this save: a legal egg is made with this game\'s inheritance rules. Nothing is saved until you save the copy.';
+
+  @override
+  String dayParent(int n) {
+    return 'Parent $n';
+  }
+
+  @override
+  String get dayPick => 'Pick a Pokémon';
+
+  @override
+  String get dayChange => 'Change';
+
+  @override
+  String get dayMake => 'Make an egg';
+
+  @override
+  String get dayMaking => 'Making the egg…';
+
+  @override
+  String dayEggOf(String name) {
+    return '$name Egg';
+  }
+
+  @override
+  String get dayLegal => 'Legal';
+
+  @override
+  String dayChipNature(String name) {
+    return '$name nature';
+  }
+
+  @override
+  String dayChipNatureEver(String name) {
+    return '$name (Everstone)';
+  }
+
+  @override
+  String dayChipIvs(int n) {
+    return '$n IVs inherited';
+  }
+
+  @override
+  String dayChipMove(String name) {
+    return '$name (egg)';
+  }
+
+  @override
+  String get dayChipBall => 'Mother\'s Ball';
+
+  @override
+  String get dayChipAbility => 'Inherited ability';
+
+  @override
+  String get dayPutParty => 'Put the egg in the party';
+
+  @override
+  String get dayPutBox => 'Put the egg in a box';
+
+  @override
+  String get dayHatch => 'Hatch now';
+
+  @override
+  String dayAdded(String what, String where) {
+    return '$what added in $where. Save the copy from the save screen.';
+  }
+
+  @override
+  String get dayWhatEgg => 'Egg';
+
+  @override
+  String get dayWhatHatched => 'Hatched Pokémon';
+
+  @override
+  String get dayNoRoom => 'There is no room in the party or the boxes.';
+
+  @override
+  String get dayBlockUnsupported => 'This game has no reliable egg generator.';
+
+  @override
+  String get dayBlockInvalid =>
+      'One of them cannot be a parent (an egg or a species the game does not have).';
+
+  @override
+  String get dayBlockUndiscovered =>
+      'One of them cannot breed (Undiscovered egg group).';
+
+  @override
+  String get dayBlockDitto => 'Two Ditto cannot make an egg.';
+
+  @override
+  String get dayBlockSameGender => 'You need a male and a female (or a Ditto).';
+
+  @override
+  String get dayBlockGenderless =>
+      'A genderless Pokémon only breeds with a Ditto.';
+
+  @override
+  String get dayBlockNoGroup => 'They share no egg group.';
+
+  @override
+  String get dayBlockSpecial =>
+      'That species\' baby follows special rules that are not generated.';
+
+  @override
+  String dayBlockIncense(String baby) {
+    return 'A parent must hold the baby\'s incense ($baby); without it another species hatches, with rules that are not checked.';
+  }
+
+  @override
+  String get dayBlockNoEncounter =>
+      'There is no egg of that species in this game.';
+
+  @override
+  String get dayBlockInheritance =>
+      'The inherited nature could not be kept while staying legal.';
+
+  @override
+  String get dayFoot =>
+      'Gen 3 to 9 (except Let\'s Go, Legends: Arceus and Z-A). The egg comes from a real egg encounter of the game and is checked by the validator. At most one egg move is inherited.';
+
+  @override
+  String get rngEntry => 'RNG';
+
+  @override
+  String get rngTitle => 'RNG: nature and PID';
+
+  @override
+  String get rngPid => 'PID';
+
+  @override
+  String get rngMethod => 'Method';
+
+  @override
+  String get rngSeed => 'Seed';
+
+  @override
+  String get rngIvs => 'IVs';
+
+  @override
+  String get rngM1 => 'Method 1';
+
+  @override
+  String get rngM2 => 'Method 2';
+
+  @override
+  String get rngM3 => 'Method 3';
+
+  @override
+  String get rngM4 => 'Method 4';
+
+  @override
+  String get rngMNone => 'None (not from a seed)';
+
+  @override
+  String get rngMEgg => 'Egg (the PID follows no method)';
+
+  @override
+  String get rngNature => 'Change nature';
+
+  @override
+  String rngApplyKeep(String name) {
+    return 'Change to $name, keep ★';
+  }
+
+  @override
+  String rngApply(String name) {
+    return 'Change to $name';
+  }
+
+  @override
+  String get rngIvsKept => 'The IVs do not change.';
+
+  @override
+  String rngIvsChanged(String from, String to) {
+    return 'With another seed of the same method the IVs change: $from → $to.';
+  }
+
+  @override
+  String rngNote(String name, String pid) {
+    return '$name nature · PID $pid';
+  }
+
+  @override
+  String get rngBlockGen => 'RNG is only handled in Gen 3 and 4.';
+
+  @override
+  String get rngBlockFixed =>
+      'Its PID is fixed by an event or an unhatched egg.';
+
+  @override
+  String get rngBlockMethod =>
+      'Its PID follows neither method 1, 2 nor 4: there is no way to keep the method.';
+
+  @override
+  String get rngBlockNoFrame =>
+      'There is no real PID of that method with that nature and the same shininess, gender and ability.';
+
+  @override
+  String get rngBlockIllegal => 'It would end up with legality warnings.';
+
+  @override
+  String get rngBlockSame => 'It already has this one.';
+
+  @override
+  String get rngFoot =>
+      'Looks for another real PID of the same method (Gen 3 and 4) with the same shininess, gender and ability. Struck-out options have none.';
+
+  @override
+  String get rngSearching => 'Searching RNG frames…';
+
+  @override
+  String get qrShareTitle => 'Share team';
+
+  @override
+  String get qrShare => 'Share as QR';
+
+  @override
+  String qrTeamLine(int n) {
+    return '$n Pokémon · Showdown sets';
+  }
+
+  @override
+  String get qrScan => 'Scan a QR';
+
+  @override
+  String get qrFromImage => 'Pick an image with the QR';
+
+  @override
+  String get qrScanTitle => 'Scan a team';
+
+  @override
+  String get qrScanHint => 'Point the camera at a team\'s QR code.';
+
+  @override
+  String get qrNoCamera =>
+      'No camera is available here: pick an image that has the code.';
+
+  @override
+  String get qrNotTeam => 'That code is not a Showdown team.';
+
+  @override
+  String get qrNoCode => 'No QR code was found in that image.';
+
+  @override
+  String get qrTooBig =>
+      'The team is too big for a QR: use \"Showdown text\" instead.';
+
+  @override
+  String qrFound(int n) {
+    return 'Team with $n Pokémon';
+  }
+
+  @override
+  String get qrSaveTeam => 'Save to My teams';
+
+  @override
+  String get qrSaved => 'Team saved to My teams.';
+
+  @override
+  String get qrCreateHere => 'Create in the save';
+
+  @override
+  String get qrFoot =>
+      'The QR carries the team\'s Showdown text (long ones are compressed). Scanning it saves to My teams or creates it in a save with \"Create from a set\".';
+
+  @override
+  String get csQr => 'QR';
+
+  @override
+  String get csQrBody =>
+      'Scan a team\'s QR (with the camera or from an image) and it goes into the text box to be built.';
+
+  @override
+  String get nuzEntry => 'Nuzlocke and where to catch';
+
+  @override
+  String get nuzTitle => 'Nuzlocke';
+
+  @override
+  String get nuzTabEnc => 'Encounters';
+
+  @override
+  String get nuzTabCatch => 'Where to catch';
+
+  @override
+  String get nuzIntro =>
+      'Reads the save: the first Pokémon caught at each place, from its met location. Those in the box you choose count as fainted. Read-only: the save does not change.';
+
+  @override
+  String get nuzFaintedBox => 'Fainted box';
+
+  @override
+  String get nuzNoBox => 'None';
+
+  @override
+  String nuzAlive(int n) {
+    return '$n alive';
+  }
+
+  @override
+  String nuzDead(int n) {
+    return '$n fainted';
+  }
+
+  @override
+  String get nuzCaughtAlive => 'Caught · alive';
+
+  @override
+  String get nuzCaughtDead => 'Caught · fainted';
+
+  @override
+  String get nuzNone => 'No encounter yet';
+
+  @override
+  String nuzOpen(int n) {
+    return 'Places with no encounter ($n)';
+  }
+
+  @override
+  String get nuzEmpty => 'There are no Pokémon caught by you in this save yet.';
+
+  @override
+  String get nuzUnsupported =>
+      'Nuzlocke tracking uses the met location, which is reliable in Gen 3 to 7.';
+
+  @override
+  String get catchHint => 'Search a species';
+
+  @override
+  String get catchNone =>
+      'It cannot be found in the wild or as a fixed encounter in this game.';
+
+  @override
+  String catchVia(String name) {
+    return 'Caught as $name and then evolved.';
+  }
+
+  @override
+  String catchLevel(int n) {
+    return 'Lv. $n';
+  }
+
+  @override
+  String catchLevels(String max, String min) {
+    return 'Lv. $min–$max';
+  }
+
+  @override
+  String get kindWild => 'Wild';
+
+  @override
+  String get kindStatic => 'Static';
+
+  @override
+  String get kindGift => 'Gift';
+
+  @override
+  String get kindTrade => 'Trade';
+
+  @override
+  String get kindRaid => 'Raid';
+
+  @override
+  String get catchFoot =>
+      'Routes, encounter type and levels from the tables the legalizer uses. Finer detail (grass, surf, rods) is not in the tables yet.';
+
+  @override
+  String get wevEntry => 'World events';
+
+  @override
+  String get wevTitle => 'World events';
+
+  @override
+  String get wevIntro =>
+      'Event changes named by PKHeX. Everything is saved as a new copy; none of this creates Pokémon: the game makes them as you play.';
+
+  @override
+  String get wevClock => 'Internal clock';
+
+  @override
+  String get wevRoamers => 'Roaming legendaries';
+
+  @override
+  String wevRoamerLine(String level, String name) {
+    return '$name · Lv. $level';
+  }
+
+  @override
+  String wevRoamerInfo(String hp, String map, String pid) {
+    return 'map $map · HP $hp · PID $pid';
+  }
+
+  @override
+  String get wevRoamerOff => 'Not roaming yet';
+
+  @override
+  String get wevRoamerOn => 'Roaming';
+
+  @override
+  String get wevRoamersNone => 'There are no roamers in this save yet.';
+
+  @override
+  String get wevStatic => 'Fixed encounters you can repeat';
+
+  @override
+  String get wevOfficial => 'Official events';
+
+  @override
+  String get wevApply => 'Apply';
+
+  @override
+  String get wevDone => 'Applied';
+
+  @override
+  String wevApplied(String title) {
+    return '$title: applied. Save the copy from the save screen.';
+  }
+
+  @override
+  String wevFailed(String title) {
+    return '\"$title\" could not be applied to this save.';
+  }
+
+  @override
+  String get wevNone =>
+      'This save has no world events that can be applied reliably.';
+
+  @override
+  String get wevFoot =>
+      'Each action is only offered if this save\'s flags have the name PKHeX gives them. Gen 4 roamers are read-only (the map shows as a number).';
+
+  @override
+  String get gtNotWritable =>
+      'This copy is read-only: you can look, not change.';
 }

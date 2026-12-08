@@ -111,7 +111,8 @@ class FileSources {
             (segments.contains(ArcaLayout.competitiveDir) ||
                 segments.contains(ArcaLayout.ribbonHunterDir) ||
                 segments.contains(ArcaLayout.pokewalkerDir) ||
-                segments.contains(ArcaLayout.bankDir)) &&
+                segments.contains(ArcaLayout.bankDir) ||
+                segments.contains(ArcaLayout.nuzlockeDir)) &&
             segments.last.endsWith('.json'));
   }
 
@@ -346,6 +347,13 @@ class FileSources {
     final files = await FilePicker.pickFiles(dialogTitle: 'Importar equipo', type: FileType.custom, allowedExtensions: const ['json']);
     if (files.isEmpty) return null;
     return utf8.decode(await files.first.readAsBytes(), allowMalformed: true);
+  }
+
+  /// Elige una imagen (PNG, JPG…) con un código QR y devuelve sus bytes.
+  Future<Uint8List?> pickImage() async {
+    final files = await FilePicker.pickFiles(dialogTitle: 'Imagen con el QR', type: FileType.image);
+    if (files.isEmpty) return null;
+    return files.first.readAsBytes();
   }
 
   /// Elige un zip exportado del Arca.

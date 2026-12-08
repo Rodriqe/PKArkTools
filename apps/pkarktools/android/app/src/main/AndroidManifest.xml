@@ -10,6 +10,10 @@
          paseo, nunca al abrir la app; sin él el resto de la app funciona igual. No usa Health Connect. -->
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
     <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false"/>
+    <!-- Escanear el QR de un equipo (2.8): solo se pide al abrir «Escanear un QR»; sin cámara se elige una imagen. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
     <application
         android:label="PKArkTools"
         android:name="${applicationName}"

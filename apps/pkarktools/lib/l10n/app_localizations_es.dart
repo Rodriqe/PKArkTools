@@ -7579,4 +7579,451 @@ class AppLocalizationsEs extends AppLocalizations {
   String hofMember(String level, String name) {
     return '$name · Nv. $level';
   }
+
+  @override
+  String get dayEntry => 'Guardería y huevos';
+
+  @override
+  String get dayTitle => 'Guardería';
+
+  @override
+  String get dayIntro =>
+      'Elige dos Pokémon de esta partida: se genera un huevo legal con las reglas de herencia de este juego. Nada se guarda hasta que guardes la copia.';
+
+  @override
+  String dayParent(int n) {
+    return 'Padre $n';
+  }
+
+  @override
+  String get dayPick => 'Elegir un Pokémon';
+
+  @override
+  String get dayChange => 'Cambiar';
+
+  @override
+  String get dayMake => 'Generar huevo';
+
+  @override
+  String get dayMaking => 'Generando el huevo…';
+
+  @override
+  String dayEggOf(String name) {
+    return 'Huevo de $name';
+  }
+
+  @override
+  String get dayLegal => 'Legal';
+
+  @override
+  String dayChipNature(String name) {
+    return 'Naturaleza $name';
+  }
+
+  @override
+  String dayChipNatureEver(String name) {
+    return '$name (Piedra Eterna)';
+  }
+
+  @override
+  String dayChipIvs(int n) {
+    return '$n IVs heredados';
+  }
+
+  @override
+  String dayChipMove(String name) {
+    return '$name (huevo)';
+  }
+
+  @override
+  String get dayChipBall => 'Ball de la madre';
+
+  @override
+  String get dayChipAbility => 'Habilidad heredada';
+
+  @override
+  String get dayPutParty => 'Poner huevo en el equipo';
+
+  @override
+  String get dayPutBox => 'Poner huevo en una caja';
+
+  @override
+  String get dayHatch => 'Eclosionar ahora';
+
+  @override
+  String dayAdded(String what, String where) {
+    return '$what añadido en $where. Guarda la copia desde la partida.';
+  }
+
+  @override
+  String get dayWhatEgg => 'Huevo';
+
+  @override
+  String get dayWhatHatched => 'Pokémon eclosionado';
+
+  @override
+  String get dayNoRoom => 'No hay sitio en el equipo ni en las cajas.';
+
+  @override
+  String get dayBlockUnsupported =>
+      'Este juego no tiene un generador de huevos fiable.';
+
+  @override
+  String get dayBlockInvalid =>
+      'Uno de los dos no sirve como padre (un huevo o una especie que el juego no tiene).';
+
+  @override
+  String get dayBlockUndiscovered =>
+      'Uno de los dos no puede criar (grupo huevo Desconocido).';
+
+  @override
+  String get dayBlockDitto => 'Dos Ditto no pueden tener un huevo.';
+
+  @override
+  String get dayBlockSameGender =>
+      'Hace falta un macho y una hembra (o un Ditto).';
+
+  @override
+  String get dayBlockGenderless =>
+      'Un Pokémon sin sexo solo cría con un Ditto.';
+
+  @override
+  String get dayBlockNoGroup => 'No comparten grupo huevo.';
+
+  @override
+  String get dayBlockSpecial =>
+      'La cría de esa especie tiene reglas especiales que no se generan.';
+
+  @override
+  String dayBlockIncense(String baby) {
+    return 'Hace falta que un padre lleve el incienso de la cría ($baby); sin él sale otra especie con reglas que no se comprueban.';
+  }
+
+  @override
+  String get dayBlockNoEncounter =>
+      'No hay un huevo de esa especie en este juego.';
+
+  @override
+  String get dayBlockInheritance =>
+      'No se pudo conservar la naturaleza heredada y seguir siendo legal.';
+
+  @override
+  String get dayFoot =>
+      'Gen 3 a 9 (menos Let\'s Go, Leyendas Arceus y Z-A). El huevo sale de un encuentro de huevo real del juego y se comprueba con el validador. Se hereda como máximo un movimiento huevo.';
+
+  @override
+  String get rngEntry => 'RNG';
+
+  @override
+  String get rngTitle => 'RNG: naturaleza y PID';
+
+  @override
+  String get rngPid => 'PID';
+
+  @override
+  String get rngMethod => 'Método';
+
+  @override
+  String get rngSeed => 'Semilla';
+
+  @override
+  String get rngIvs => 'IVs';
+
+  @override
+  String get rngM1 => 'Método 1';
+
+  @override
+  String get rngM2 => 'Método 2';
+
+  @override
+  String get rngM3 => 'Método 3';
+
+  @override
+  String get rngM4 => 'Método 4';
+
+  @override
+  String get rngMNone => 'Ninguno (no sale de una semilla)';
+
+  @override
+  String get rngMEgg => 'Huevo (el PID no sigue un método)';
+
+  @override
+  String get rngNature => 'Cambiar naturaleza';
+
+  @override
+  String rngApplyKeep(String name) {
+    return 'Cambiar a $name, mantener ★';
+  }
+
+  @override
+  String rngApply(String name) {
+    return 'Cambiar a $name';
+  }
+
+  @override
+  String get rngIvsKept => 'Los IVs no cambian.';
+
+  @override
+  String rngIvsChanged(String from, String to) {
+    return 'Con otra semilla del mismo método los IVs cambian: $from → $to.';
+  }
+
+  @override
+  String rngNote(String name, String pid) {
+    return 'Naturaleza $name · PID $pid';
+  }
+
+  @override
+  String get rngBlockGen => 'El RNG solo se trabaja en Gen 3 y 4.';
+
+  @override
+  String get rngBlockFixed =>
+      'Su PID lo fija un evento o un huevo sin eclosionar.';
+
+  @override
+  String get rngBlockMethod =>
+      'Su PID no sigue el método 1, 2 ni 4: no hay forma de conservar el método.';
+
+  @override
+  String get rngBlockNoFrame =>
+      'No hay un PID real de ese método con esa naturaleza y el mismo variocolor, género y habilidad.';
+
+  @override
+  String get rngBlockIllegal => 'Quedaría con avisos de legalidad.';
+
+  @override
+  String get rngBlockSame => 'Es la que tiene ahora.';
+
+  @override
+  String get rngFoot =>
+      'Busca otro PID real del mismo método (Gen 3 y 4) con el mismo variocolor, género y habilidad. Las opciones tachadas no tienen uno.';
+
+  @override
+  String get rngSearching => 'Buscando fotogramas del RNG…';
+
+  @override
+  String get qrShareTitle => 'Compartir equipo';
+
+  @override
+  String get qrShare => 'Compartir por QR';
+
+  @override
+  String qrTeamLine(int n) {
+    return '$n Pokémon · sets de Showdown';
+  }
+
+  @override
+  String get qrScan => 'Escanear un QR';
+
+  @override
+  String get qrFromImage => 'Elegir una imagen con el QR';
+
+  @override
+  String get qrScanTitle => 'Escanear un equipo';
+
+  @override
+  String get qrScanHint => 'Apunta la cámara al código QR de un equipo.';
+
+  @override
+  String get qrNoCamera =>
+      'No hay cámara disponible aquí: elige una imagen que tenga el código.';
+
+  @override
+  String get qrNotTeam => 'Ese código no es un equipo de Showdown.';
+
+  @override
+  String get qrNoCode => 'No se encontró un código QR en esa imagen.';
+
+  @override
+  String get qrTooBig =>
+      'El equipo es demasiado grande para un QR: usa «Texto de Showdown».';
+
+  @override
+  String qrFound(int n) {
+    return 'Equipo con $n Pokémon';
+  }
+
+  @override
+  String get qrSaveTeam => 'Guardar en Mis equipos';
+
+  @override
+  String get qrSaved => 'Equipo guardado en Mis equipos.';
+
+  @override
+  String get qrCreateHere => 'Crear en la partida';
+
+  @override
+  String get qrFoot =>
+      'El QR lleva el texto de Showdown del equipo (los largos van comprimidos). Al escanearlo se guarda en Mis equipos o se crea en una partida con «Crear desde un set».';
+
+  @override
+  String get csQr => 'QR';
+
+  @override
+  String get csQrBody =>
+      'Escanea el QR de un equipo (con la cámara o desde una imagen) y se pasa al cuadro de texto para construirlo.';
+
+  @override
+  String get nuzEntry => 'Nuzlocke y dónde atrapar';
+
+  @override
+  String get nuzTitle => 'Nuzlocke';
+
+  @override
+  String get nuzTabEnc => 'Encuentros';
+
+  @override
+  String get nuzTabCatch => 'Dónde atrapar';
+
+  @override
+  String get nuzIntro =>
+      'Lee la partida: el primer Pokémon capturado en cada lugar, según su lugar de encuentro. Los que estén en la caja que elijas cuentan como caídos. Solo lee: no cambia la partida.';
+
+  @override
+  String get nuzFaintedBox => 'Caja de caídos';
+
+  @override
+  String get nuzNoBox => 'Ninguna';
+
+  @override
+  String nuzAlive(int n) {
+    return '$n vivos';
+  }
+
+  @override
+  String nuzDead(int n) {
+    return '$n caídos';
+  }
+
+  @override
+  String get nuzCaughtAlive => 'Capturado · vivo';
+
+  @override
+  String get nuzCaughtDead => 'Capturado · caído';
+
+  @override
+  String get nuzNone => 'Sin encuentro todavía';
+
+  @override
+  String nuzOpen(int n) {
+    return 'Lugares sin encuentro ($n)';
+  }
+
+  @override
+  String get nuzEmpty =>
+      'Todavía no hay Pokémon capturados por ti en esta partida.';
+
+  @override
+  String get nuzUnsupported =>
+      'El seguimiento del Nuzlocke usa el lugar de encuentro, que es fiable en Gen 3 a 7.';
+
+  @override
+  String get catchHint => 'Busca una especie';
+
+  @override
+  String get catchNone =>
+      'No se encuentra de forma salvaje ni fija en este juego.';
+
+  @override
+  String catchVia(String name) {
+    return 'Se captura como $name y se evoluciona.';
+  }
+
+  @override
+  String catchLevel(int n) {
+    return 'Nv. $n';
+  }
+
+  @override
+  String catchLevels(String max, String min) {
+    return 'Nv. $min–$max';
+  }
+
+  @override
+  String get kindWild => 'Salvaje';
+
+  @override
+  String get kindStatic => 'Fijo';
+
+  @override
+  String get kindGift => 'Regalo';
+
+  @override
+  String get kindTrade => 'Intercambio';
+
+  @override
+  String get kindRaid => 'Incursión';
+
+  @override
+  String get catchFoot =>
+      'Rutas, tipo de encuentro y niveles de las tablas que usa el legalizador. El detalle (hierba, surf, caña) todavía no está en las tablas.';
+
+  @override
+  String get wevEntry => 'Eventos del mundo';
+
+  @override
+  String get wevTitle => 'Eventos del mundo';
+
+  @override
+  String get wevIntro =>
+      'Cambios de eventos con nombre de PKHeX. Todo se guarda como copia nueva; nada de esto crea Pokémon: el juego los genera al jugar.';
+
+  @override
+  String get wevClock => 'Reloj interno';
+
+  @override
+  String get wevRoamers => 'Legendarios errantes';
+
+  @override
+  String wevRoamerLine(String level, String name) {
+    return '$name · Nv. $level';
+  }
+
+  @override
+  String wevRoamerInfo(String hp, String map, String pid) {
+    return 'mapa $map · PS $hp · PID $pid';
+  }
+
+  @override
+  String get wevRoamerOff => 'Aún no ha empezado a vagar';
+
+  @override
+  String get wevRoamerOn => 'Vagando';
+
+  @override
+  String get wevRoamersNone => 'No hay errantes en este save todavía.';
+
+  @override
+  String get wevStatic => 'Encuentros fijos que se pueden repetir';
+
+  @override
+  String get wevOfficial => 'Eventos oficiales';
+
+  @override
+  String get wevApply => 'Aplicar';
+
+  @override
+  String get wevDone => 'Aplicado';
+
+  @override
+  String wevApplied(String title) {
+    return '$title: aplicado. Guarda la copia desde la partida.';
+  }
+
+  @override
+  String wevFailed(String title) {
+    return 'No se pudo aplicar «$title» en esta partida.';
+  }
+
+  @override
+  String get wevNone =>
+      'Esta partida no tiene eventos del mundo que se puedan aplicar de forma fiable.';
+
+  @override
+  String get wevFoot =>
+      'Cada acción solo se ofrece si las flags de este save tienen el nombre que PKHeX les da. Los errantes de Gen 4 son de solo lectura (el mapa se muestra como número).';
+
+  @override
+  String get gtNotWritable =>
+      'Esta copia es de solo lectura: se puede mirar, no cambiar.';
 }

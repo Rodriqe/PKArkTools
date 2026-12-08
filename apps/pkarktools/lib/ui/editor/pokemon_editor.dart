@@ -21,6 +21,7 @@ import '../ribbons/ribbon_tracking_screen.dart';
 import '../tools/share_card.dart';
 import '../competitive/damage_screen.dart';
 import '../tools/showdown_ui.dart';
+import '../gametools/rng_screen.dart';
 import '../legalize/legalize_bar.dart';
 import '../legalize/legalize_screen.dart';
 
@@ -177,6 +178,14 @@ class _PokemonEditorScreenState extends State<PokemonEditorScreen> {
 
   /// «Legalizar»: busca un encuentro real y enseña el antes y el después; al aceptar, cierra el editor
   /// con el Pokémon legalizado (el que lo recibe lo aplica y guarda la copia en el Arca).
+  /// «RNG»: PID, método e IV de Gen 3/4 y cambio de naturaleza conservando el variocolor (2.8). Cierra el editor con el
+  /// Pokémon cambiado, como «Legalizar».
+  Future<void> _rng() async {
+    final res = await RngScreen.open(context, game: widget.game, pk: pk);
+    if (res == null || !mounted) return;
+    Navigator.of(context).pop(EditorLegalized(res.pk, res.note));
+  }
+
   Future<void> _legalize() async {
     final res = await LegalizeScreen.open(context, game: widget.game, pk: pk, versionId: widget.versionId);
     if (res == null || !mounted) return;
@@ -228,6 +237,7 @@ class _PokemonEditorScreenState extends State<PokemonEditorScreen> {
       onFix: _fix,
       onFixAll: () => _fixAll(issues),
       onLegalize: widget.canLegalize && !widget.isNew && Legalizer.supports(widget.game) ? _legalize : null,
+      onRng: widget.canLegalize && !widget.isNew && RngScreen.supports(widget.game, pk) ? _rng : null,
     );
     final form = _EditorForm(state: this);
 
@@ -347,7 +357,7 @@ class _PokemonEditorScreenState extends State<PokemonEditorScreen> {
 // =================================================================== ficha
 
 class _Specimen extends StatelessWidget {
-  const _Specimen({required this.pk, required this.game, required this.issues, this.onFix, this.onFixAll, this.onLegalize});
+  const _Specimen({required this.pk, required this.game, required this.issues, this.onFix, this.onFixAll, this.onLegalize, this.onRng});
   final Pkm pk;
   final GameVersion game;
   final List<LegalityIssue> issues;
@@ -356,6 +366,7 @@ class _Specimen extends StatelessWidget {
 
   /// «Legalizar» (null = sin botón); solo se muestra si hay avisos graves.
   final VoidCallback? onLegalize;
+  final VoidCallback? onRng;
 
   @override
   Widget build(BuildContext context) {
@@ -416,6 +427,19 @@ class _Specimen extends StatelessWidget {
       LegalityPanel(issues: issues, onFix: onFix, onFixAll: onFixAll),
       if (onLegalize != null && issues.any((i) => i.severity == LegalitySeverity.warning))
         LegalizeBar(issues: issues, onLegalize: onLegalize!),
+      if (onRng != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              key: const ValueKey('rng-button'),
+              onPressed: onRng,
+              icon: const Icon(Icons.casino_outlined),
+              label: Text(l10n.rngEntry),
+            ),
+          ),
+        ),
     ]);
   }
 }

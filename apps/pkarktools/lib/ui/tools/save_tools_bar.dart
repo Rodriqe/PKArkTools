@@ -6,6 +6,9 @@ import 'package:pkcore/pkcore.dart';
 import '../../editing/draft.dart';
 import '../common/format.dart';
 import '../legalize/create_from_set_screen.dart';
+import '../gametools/daycare_screen.dart';
+import '../gametools/nuzlocke_screen.dart';
+import '../gametools/world_events_screen.dart';
 import 'box_sort_ui.dart';
 import 'showdown_ui.dart';
 import 'trade_evolution_screen.dart';
@@ -107,6 +110,28 @@ class SaveToolsBar extends ConsumerWidget {
             onPressed: () => _sort(context, ref),
             icon: const Icon(Icons.sort_rounded),
             label: Text(context.l10n.toolsSortBoxes),
+          ),
+        // Herramientas de juego (2.8).
+        if (writable && EggMaker.supports(editor.game))
+          OutlinedButton.icon(
+            key: const ValueKey('tool-daycare'),
+            onPressed: () => DaycareScreen.open(context, snapshotId: snapshotId, game: editor.game),
+            icon: const Icon(Icons.egg_outlined),
+            label: Text(context.l10n.dayEntry),
+          ),
+        if (Nuzlocke.supports(editor.game) || WhereToCatch.supports(editor.game))
+          OutlinedButton.icon(
+            key: const ValueKey('tool-nuzlocke'),
+            onPressed: () => NuzlockeScreen.open(context, snapshotId: snapshotId, game: editor.game),
+            icon: const Icon(Icons.flag_outlined),
+            label: Text(context.l10n.nuzEntry),
+          ),
+        if (WorldEventsScreen.available(editor, editor.game))
+          OutlinedButton.icon(
+            key: const ValueKey('tool-world-events'),
+            onPressed: () => WorldEventsScreen.open(context, snapshotId: snapshotId, game: editor.game),
+            icon: const Icon(Icons.public_rounded),
+            label: Text(context.l10n.wevEntry),
           ),
         // Pokéwalker (Paseo): solo en HeartGold/SoulSilver; el Pokémon sale de esta copia.
         if (editor.game == GameVersion.heartGoldSoulSilver)

@@ -13,6 +13,7 @@ import '../common/game_icons.dart';
 import '../common/species_avatar.dart';
 import '../competitive/teams_screen.dart' show teamsProvider;
 import '../editor/pickers.dart' show GameTextX;
+import '../gametools/qr_screens.dart';
 import '../tools/showdown_ui.dart' show ShowdownTarget, placementFor;
 import 'legalize_screen.dart' show legalizeInIsolate, warnRed;
 import 'legalize_text.dart';
@@ -178,7 +179,7 @@ class _CreateFromSetScreenState extends ConsumerState<CreateFromSetScreen> {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
           children: [
             _Segments(
-              labels: [l10n.csPaste, l10n.csTeams],
+              labels: [l10n.csPaste, l10n.csTeams, l10n.csQr],
               selected: _tab,
               onChanged: (i) => setState(() => _tab = i),
             ),
@@ -214,7 +215,15 @@ class _CreateFromSetScreenState extends ConsumerState<CreateFromSetScreen> {
                 l10n.csHintBody,
                 style: context.text.bodySmall!.copyWith(color: tokens.muted),
               ),
-            ] else
+            ] else if (_tab == 2)
+              _QrTab(
+                onText: (text) {
+                  _text.text = text;
+                  setState(() => _tab = 0);
+                  _build();
+                },
+              )
+            else
               _TeamsTab(
                 onPick: (text) {
                   _text.text = text;
@@ -275,6 +284,30 @@ class _CreateFromSetScreenState extends ConsumerState<CreateFromSetScreen> {
         ),
       ),
     );
+  }
+}
+
+/// Pestaña «QR» (2.8): escanea el QR de un equipo y lo pasa al cuadro de texto.
+class _QrTab extends StatelessWidget {
+  const _QrTab({required this.onText});
+  final ValueChanged<String> onText;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(l10n.csQrBody, style: context.text.bodySmall!.copyWith(color: context.tokens.muted)),
+      const SizedBox(height: 10),
+      FilledButton.icon(
+        key: const ValueKey('cs-qr-scan'),
+        onPressed: () async {
+          final text = await QrScanScreen.open(context);
+          if (text != null) onText(text);
+        },
+        icon: const Icon(Icons.qr_code_scanner_rounded),
+        label: Text(l10n.qrScan),
+      ),
+    ]);
   }
 }
 
