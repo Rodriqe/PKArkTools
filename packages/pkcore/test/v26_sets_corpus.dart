@@ -7,10 +7,11 @@ List<String> showdownCorpus() {
   final out = <String>[..._classics];
   final f = io.File('../../data/champions/meta.json');
   if (f.existsSync()) {
-    final meta = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+    final meta = jsonDecode(f.readAsStringSync()) as Map<String, Object?>;
+    final list = ((meta['sets']! as Map<String, Object?>)['list']! as List<Object?>).cast<Map<String, Object?>>();
     var n = 0;
-    for (final s in (meta['sets'] as Map<String, dynamic>)['list'] as List) {
-      final sets = (s['sets'] as List).take(2);
+    for (final s in list) {
+      final sets = (s['sets']! as List<Object?>).cast<Map<String, Object?>>().take(2);
       for (final set in sets) {
         final b = StringBuffer('${s['species']}');
         if (set['item'] != null) b.write(' @ ${set['item']}');
@@ -20,7 +21,7 @@ List<String> showdownCorpus() {
         b.writeln(const ['EVs: 252 Atk / 4 SpD / 252 Spe', 'EVs: 252 HP / 252 SpA / 4 Spe', 'EVs: 4 HP / 252 SpD / 252 Spe', ''][n % 4]);
         if (set['nature'] != null) b.writeln('${set['nature']} Nature');
         if (n % 5 == 4) b.writeln('Shiny: Yes');
-        for (final m in set['moves'] as List) {
+        for (final m in set['moves']! as List<Object?>) {
           b.writeln('- $m');
         }
         out.add(b.toString().replaceAll(RegExp(r'\n\n+'), '\n'));

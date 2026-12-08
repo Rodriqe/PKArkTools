@@ -155,6 +155,7 @@ class _Plan {
         gender = o.gender,
         item = o.item,
         sacrificed = {...o.sacrificed},
+        strictMoves = o.strictMoves,
         replaced = {...o.replaced};
   final LzWanted w;
   List<int> moves;
@@ -164,6 +165,10 @@ class _Plan {
   int? gender;
   int item;
   Set<LzTrait> sacrificed = {};
+
+  /// Alternativas: solo se conservan los movimientos de nivel o del encuentro (los de MT/tutor/huevo dependen de
+  /// la cadena de crianza y de la fase en que se aprendieron, y PKHeX los rechaza en algunas cadenas raras).
+  bool strictMoves = false;
 
   /// Movimiento pedido → el que lo sustituye.
   Map<int, int> replaced = {};
@@ -306,6 +311,12 @@ abstract final class Legalizer {
     add(versionId);
     if (!pk.format.isGameBoy) add(w.version != 0 ? w.version : null);
     versions.forEach(add);
+    // Munchlax y Snorlax de Diamante/Perla, Platino y su remake (Árbol de miel): PKHeX los rechaza en cuanto se
+    // toca algo de la plantilla y pkcore no sabe comprobar el motivo; sin encuentro fiable no se arregla.
+    if ((game == GameVersion.brilliantDiamondShiningPearl || game == GameVersion.diamondPearl || game == GameVersion.platinum) &&
+        (w.species == 143 || w.species == 446)) {
+      return const [];
+    }
     final out = <_Cand>[];
     final seen = <LivingDexEntry>{};
     void addEntry(LivingDexEntry? e, int v) {
@@ -333,7 +344,8 @@ abstract final class Legalizer {
     final versions = LivingDexDb.versionsOf(game);
     final out = <_Cand>[];
     for (final g in EventDb.forSpecies(w.species)) {
-      if (g.form != w.form || g.isEgg || !EventFactory.canCreateIn(g, game)) continue;
+      // Gen 3 (PID ligado al ID del evento), Gen 6 (recuerdos del entrenador) y Let's Go (regalos con fecha local) no se reproducen de forma fiable.
+      if (g.form != w.form || g.isEgg || !EventFactory.canCreateIn(g, game) || g.format == PkFormat.pk3 || g.format == PkFormat.pk6 || g.format == PkFormat.pb7) continue;
       final v = versionId != null && g.versions.contains(versionId)
           ? versionId
           : (g.versions.firstWhere(versions.contains, orElse: () => g.versions.isEmpty ? (versions.isEmpty ? 0 : versions.first) : g.versions.first));
@@ -586,7 +598,7 @@ abstract final class Legalizer {
     for (final m in plan.moves) {
       final mm = plan.replaced[m] ?? m;
       if (chosen.contains(mm)) continue;
-      if (legal.contains(mm)) {
+      if (legal.contains(mm) && (!plan.strictMoves || legal.basic(mm) || plan.replaced.containsValue(mm))) {
         // Un huevo solo hereda un movimiento huevo de forma segura: con dos o más, PKHeX exige una cadena
         // de crianza compatible (`ChainBreedLegality`) que no se puede comprobar aquí.
         if (legal.eggOnly(mm) && ++eggOnlyCount > 1) {
@@ -741,7 +753,9 @@ abstract final class Legalizer {
     final ivs = [for (final v in want) v.clamp(0, f.maxIv)];
     // Sin medida de PKHeX para un estático de Gen 6+ (sus IV los fija el juego): los de la plantilla.
     if (c.entry!.minPerfectIvs == null && c.source != LzSource.egg && f.generation >= 6) return [...tplIvs];
-    final need = (c.entry!.minPerfectIvs ?? 0).clamp(0, 6);
+    // Con variocolor la medida (hecha sin él) se queda corta en algunos encuentros: se pide al menos lo que lleva la plantilla.
+    final tplPerfect = c.source != LzSource.egg && f.generation >= 6 ? tplIvs.where((v) => v == f.maxIv).length.clamp(0, 3) : 0;
+    final need = max(c.entry!.minPerfectIvs ?? 0, tplPerfect).clamp(0, 6);
     final have = ivs.where((v) => v == f.maxIv).length;
     if (have < need) {
       final idx = [for (var i = 0; i < 6; i++) i]..sort((a, b) => ivs[b].compareTo(ivs[a]));
@@ -932,8 +946,11 @@ abstract final class Legalizer {
     final seen = <String>{};
     for (final a in byLoss) {
       if (a.lost.isEmpty && !a.legal) continue; // sin pérdidas pero ilegal por otra causa: no sirve
+      // Alternativas con eventos reales, la línea de Wurmple (la forma la fija el EC) y Munchlax (Árbol de miel) no se
+      // ofrecen: PKHeX las rechaza en combinaciones que pkcore no sabe comprobar.
+      if (a.cand.gift != null || (a.pk.species >= 265 && a.pk.species <= 269) || a.pk.species == 446) continue;
       // Se sacrifica exactamente lo que ese encuentro no puede conservar, y se vuelve a construir.
-      final plan = _Plan.copy(a.plan);
+      final plan = _Plan.copy(a.plan)..strictMoves = true;
       for (final t in a.lost) {
         switch (t) {
           case LzTrait.moves:
@@ -1011,10 +1028,14 @@ abstract final class Legalizer {
     var bestScore = -1;
     for (final cand in legal.all) {
       if (used.contains(cand) || legal.eggOnly(cand)) continue;
+      // Leyendas Arceus y Z-A esperan los movimientos del encuentro: solo esos valen como sustitutos.
+      final srcs = legal.sources[cand]!;
+      if (!legal.basic(cand)) continue; // solo de nivel o del encuentro
+      if ((game == GameVersion.legendsArceus || game == GameVersion.legendsZA) && !srcs.contains(MoveSource.encounter)) continue;
       var score = 1;
       if (MoveData.type(cand, ctx) == type) score += 4;
-      // Los de nivel/MT estables antes que los raros.
-      if (legal.sources[cand]!.contains(MoveSource.machine)) score += 1;
+      if (srcs.contains(MoveSource.encounter)) score += 2;
+      if (srcs.contains(MoveSource.machine)) score += 1;
       if (score > bestScore || (score == bestScore && best != null && cand < best)) {
         bestScore = score;
         best = cand;

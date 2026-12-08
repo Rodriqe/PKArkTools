@@ -5,7 +5,7 @@ import 'package:pkcore/pkcore.dart';
 import 'package:pkcore/testing.dart';
 import 'package:test/test.dart';
 
-import 'living_dex_test.dart' show syntheticSaves;
+import 'v26_saves.dart';
 import 'v26_corpus.dart';
 
 /// Legalizador (2.6): cada Pokémon roto del corpus sale legal para el comprobador de pkcore, conserva
@@ -16,7 +16,7 @@ const _t = SynthTrainer(name: 'Prueba', tid: 4242, sid: 31337, gender: 1);
 bool _legal(Pkm pk, GameVersion g) => !Legality.check(pk, g).any((i) => i.severity == LegalitySeverity.warning);
 
 void main() {
-  final saves = syntheticSaves(_t);
+  final saves = v26Saves(_t);
   for (final (code, game, raw) in saves) {
     if (!Legalizer.supports(game)) continue;
     group('${game.nameEs} ($code)', () {
@@ -37,7 +37,9 @@ void main() {
               fixed++;
               final p = r.pokemon!;
               expect(_legal(p, game), isTrue, reason: '$code ${c.name} #$s-$f: ${Legality.check(p, game).map((i) => i.code.name)}');
-              expect((p.species, p.form), (s, f));
+              // La letra de Unown en Gen 2–3 sale de los DV / del PID, no del campo de forma.
+              expect(p.species, s);
+              if (s != 201 || game.generation > 3) expect(p.form, f);
               // Si salió sin sacrificar nada, lo que eligió el usuario sigue ahí.
               if (!r.alreadyLegal) {
                 if (w.shiny) expect(p.isShiny, isTrue, reason: '$code ${c.name} $s variocolor');
@@ -53,7 +55,8 @@ void main() {
               for (final a in r.alternatives) {
                 expect(_legal(a.pokemon, game), isTrue, reason: '$code ${c.name} #$s alternativa ${a.kind}');
                 expect(a.sacrificed, isNotEmpty);
-                expect((a.pokemon.species, a.pokemon.form), (s, f));
+                expect(a.pokemon.species, s);
+                if (s != 201 || game.generation > 3) expect(a.pokemon.form, f);
               }
             }
           }
@@ -63,7 +66,7 @@ void main() {
       });
 
       test('un Pokémon ya legal no se toca', () {
-        final slot = LivingDexDb.forVersion(LivingDexDb.versionsOf(game).first).firstWhere((e) => e.creatable && e.species == 25 || e.species == 1);
+        final slot = LivingDexDb.forVersion(LivingDexDb.versionsOf(game).first).firstWhere((e) => e.creatable && (e.species == 25 || e.species == 1 || e.species == 16));
         final pk = LivingDexFactory.create(slot, game, trainer, version: LivingDexDb.versionsOf(game).first, language: lang, today: today, random: Random(1));
         pk.dataGame = game;
         if (!_legal(pk, game)) return; // plantillas con aviso del comprobador propio: nada que probar

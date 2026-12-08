@@ -21,6 +21,12 @@ class LegalMoves {
   bool contains(int move) => sources.containsKey(move);
   Iterable<int> get all => sources.keys;
 
+  /// `true` si el movimiento viene del propio encuentro o de subir de nivel (no de MT, tutor ni huevo).
+  bool basic(int move) {
+    final s = sources[move];
+    return s != null && (s.contains(MoveSource.encounter) || s.contains(MoveSource.levelUp));
+  }
+
   /// Solo se puede tener como movimiento huevo (en Gen 6+ debe constar como recordable).
   bool eggOnly(int move) {
     final s = sources[move];
@@ -103,6 +109,10 @@ class LegalMoves {
         final (ps, pf) = stages[i + 1];
         final needsLevelUp = _requiresLevelUp(ps, pf, sp, fo);
         if (needsLevelUp) cap = (cap - 1).clamp(1, 100);
+        // Una evolución por nivel ocurre al llegar a él: la fase anterior no pasa de un nivel menos.
+        for (final st in Evolutions.from(ps, pf)) {
+          if (st.to == sp && st.level > 0 && st.level - 1 < cap) cap = (st.level - 1).clamp(1, 100);
+        }
       }
     }
     // Formas con movimiento propio (Rotom): solo la forma actual.

@@ -4,7 +4,7 @@ import 'package:pkcore/pkcore.dart';
 import 'package:pkcore/testing.dart';
 import 'package:test/test.dart';
 
-import 'living_dex_test.dart' show syntheticSaves;
+import 'v26_saves.dart';
 import 'v26_sets_corpus.dart';
 
 /// Constructor de sets de Showdown (2.6): un Pokémon legal para el juego del save, con el entrenador
@@ -17,7 +17,7 @@ const _gengar = 'Gengar @ Life Orb\nAbility: Levitate\nTimid Nature\nEVs: 252 Sp
 
 void main() {
   final today = DateTime(2026, 12, 7);
-  for (final (code, game, raw) in syntheticSaves(_t)) {
+  for (final (code, game, raw) in v26Saves(_t)) {
     if (!Legalizer.supports(game)) continue;
     group('${game.nameEs} ($code)', () {
       final trainer = SaveEditor.open(raw).readTrainer();
@@ -77,7 +77,7 @@ void main() {
   }
 
   test('especie que no existe en el juego: lo dice y no inventa nada', () {
-    final (_, game, raw) = syntheticSaves(_t).firstWhere((e) => e.$1 == 'pt');
+    final (_, game, raw) = v26Saves(_t).firstWhere((e) => e.$1 == 'pt');
     final trainer = SaveEditor.open(raw).readTrainer();
     final r = SetBuilder.buildAll('Kingambit @ Black Glasses\nAbility: Defiant\nAdamant Nature\n- Sucker Punch', game, trainer, random: Random(1)).single;
     expect(r.ok, isFalse);
@@ -87,7 +87,7 @@ void main() {
   });
 
   test('un movimiento imposible: alternativa legal que lo sustituye, lo demás igual', () {
-    final (_, game, raw) = syntheticSaves(_t).firstWhere((e) => e.$1 == 'pt');
+    final (_, game, raw) = v26Saves(_t).firstWhere((e) => e.$1 == 'pt');
     final trainer = SaveEditor.open(raw).readTrainer();
     // Garchomp no aprende Megapuño en Platino.
     final r = SetBuilder.buildAll('Garchomp @ Choice Scarf\nJolly Nature\nShiny: Yes\nEVs: 252 Atk / 4 SpD / 252 Spe\n- Earthquake\n- Outrage\n- Mega Punch\n- Stone Edge', game, trainer,
@@ -105,7 +105,7 @@ void main() {
   });
 
   test('equipo entero (varios sets) y mote', () {
-    final (_, game, raw) = syntheticSaves(_t).firstWhere((e) => e.$1 == 'sv');
+    final (_, game, raw) = v26Saves(_t).firstWhere((e) => e.$1 == 'sv');
     final trainer = SaveEditor.open(raw).readTrainer();
     final rs = SetBuilder.buildAll('$_gengar\n\nLucky (Garchomp) @ Leftovers\nAbility: Rough Skin\nJolly Nature\n- Earthquake\n- Outrage', game, trainer,
         language: 7, random: Random(3), today: today);

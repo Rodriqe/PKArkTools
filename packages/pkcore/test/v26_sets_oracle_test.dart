@@ -6,7 +6,7 @@ import 'package:pkcore/pkcore.dart';
 import 'package:pkcore/testing.dart';
 import 'package:test/test.dart';
 
-import 'living_dex_test.dart' show syntheticSaves;
+import 'v26_saves.dart';
 import 'v26_sets_corpus.dart';
 
 /// Con `V26_ORACLE_OUT=<carpeta>` escribe como archivos sueltos, para el oráculo PKHeX
@@ -26,7 +26,7 @@ void main() {
     io.Directory(out!).createSync(recursive: true);
     final corpus = showdownCorpus();
     final summary = <String, Map<String, int>>{};
-    for (final (code, game, raw) in syntheticSaves(_t)) {
+    for (final (code, game, raw) in v26Saves(_t)) {
       if (only != null && !only.contains(code)) continue;
       if (!Legalizer.supports(game)) continue;
       final rnd = Random(code.hashCode);

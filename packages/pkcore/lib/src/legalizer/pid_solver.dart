@@ -80,7 +80,10 @@ abstract final class PidSolver {
     final canShiny = e.shinyMode != null;
     final shinyNow = wantShiny && canShiny;
     if (wantShiny && !canShiny) out.shiny = false;
-    final mode = shinyNow ? e.shinyMode! : (e.mode ?? LivingDexMode.keep);
+    var mode = shinyNow ? e.shinyMode! : (e.mode ?? LivingDexMode.keep);
+    // Gen 3–4 salvajes: PKHeX exige que el PID salga de un fotograma real del RNG (método H/J/K) y lo que
+    // pkcore genera no siempre lo es; se queda la tirada de la plantilla (que PKHeX ya aceptó).
+    if (pk.format.generation <= 4 && mode == LivingDexMode.method1) mode = LivingDexMode.keep;
     final pid0 = templatePid >= 0 ? templatePid : pk.pid;
     final table = GameDataTable.forGame(game);
     final finalEntry = table.entry(pk.species, pk.form);

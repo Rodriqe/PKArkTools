@@ -41,7 +41,19 @@ for k in sorted(tot):
 print(f'TOTAL: {sum(tot.values())} Pokémon, {sum(bad.values())} inválidos para PKHeX')
 for w, n in why.most_common(25):
     print(f'   {n:5d}  {w}')
-for p in glob.glob(os.path.join(sys.argv[2], '..', 'pk', 'summary*.json')):
-    pass
+def total(name, keys):
+    path = os.path.join(sys.argv[2], name)
+    if not os.path.exists(path):
+        return
+    d = json.load(open(path))
+    t = collections.Counter()
+    for v in d.values():
+        for k in keys:
+            t[k] += v.get(k, 0)
+    print(name + ': ' + ', '.join(f'{k}={t[k]}' for k in keys))
+
+# Recuentos del corpus: arreglados / alternativas (bloqueados con opciones) / imposibles.
+total('summary.json', ['cases', 'fixed', 'blocked', 'withAlternatives', 'alreadyLegal'])
+total('summary_sets.json', ['sets', 'built', 'alternative', 'impossible', 'notInGame', 'noEncounter', 'other'])
 sys.exit(1 if sum(bad.values()) else 0)
 PY
