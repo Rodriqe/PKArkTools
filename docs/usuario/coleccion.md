@@ -5,6 +5,13 @@ colección** de la cabecera del Arca y reúne cuatro herramientas. En todas, **l
 partidas solo cambian con una copia nueva en el Arca** (la original sigue en el
 historial) y nada se escribe fuera de la carpeta del Arca.
 
+<p>
+  <img src="../screenshots/es/v27-1-banco.png" width="200" alt="Banco con sus cajas con nombre">
+  <img src="../screenshots/es/v27-2-variantes.png" width="200" alt="Variantes vinculadas del mismo Pokémon">
+  <img src="../screenshots/es/v27-3-livingdex.png" width="200" alt="Living Dex con lo que tienes">
+  <img src="../screenshots/es/v27-4-salon.png" width="200" alt="Salón de la Fama">
+</p>
+
 ## Banco de Pokémon
 
 - Cajas **sin límite y con nombre** (30 huecos cada una), guardadas en

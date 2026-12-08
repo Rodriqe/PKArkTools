@@ -9,10 +9,10 @@ solo lo necesario. Nada se guarda hasta que lo aceptas, y la partida original
 nunca se toca: todo va a una copia nueva del Arca.
 
 <p>
-  <img src="../screenshots/v26-1-editor.png" width="220" alt="Editor con avisos y el botón Legalizar">
-  <img src="../screenshots/v26-2-antes-despues.png" width="220" alt="Antes y después">
-  <img src="../screenshots/v26-3-alternativas.png" width="220" alt="Cuando no se puede">
-  <img src="../screenshots/v26-4-set.png" width="220" alt="Crear desde un set">
+  <img src="../screenshots/es/v26-1-editor.png" width="220" alt="Editor con avisos y el botón Legalizar">
+  <img src="../screenshots/es/v26-2-antes-despues.png" width="220" alt="Antes y después">
+  <img src="../screenshots/es/v26-3-alternativas.png" width="220" alt="Cuando no se puede">
+  <img src="../screenshots/es/v26-4-set.png" width="220" alt="Crear desde un set">
 </p>
 
 ## Legalizar

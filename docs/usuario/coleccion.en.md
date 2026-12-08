@@ -5,6 +5,13 @@ collection** button in the Ark header. In all four tools, **saves only change as
 new copy in the Ark** (the original stays in the history) and nothing is written
 outside the Ark folder.
 
+<p>
+  <img src="../screenshots/en/v27-1-banco.png" width="200" alt="Bank with its named boxes">
+  <img src="../screenshots/en/v27-2-variantes.png" width="200" alt="Linked variants of the same Pokémon">
+  <img src="../screenshots/en/v27-3-livingdex.png" width="200" alt="Living Dex with what you have">
+  <img src="../screenshots/en/v27-4-salon.png" width="200" alt="Hall of Fame">
+</p>
+
 ## Pokémon Bank
 
 - **Unlimited, named boxes** (30 slots each) stored in `Ark/Bank/<id>.json`: one

@@ -83,8 +83,8 @@ usa **Mover a caja**); en escritorio se sigue arrastrando para mover. Mientras
 hay selección no se arrastra, para poder elegir arrastrando.
 
 <p>
-  <img src="../screenshots/v25/v25-1-seleccion.png" width="200" alt="Selección múltiple en el teléfono">
-  <img src="../screenshots/v25/v25-desktop-seleccion.png" width="520" alt="Selección múltiple en escritorio">
+  <img src="../screenshots/es/v25-1-seleccion.png" width="200" alt="Selección múltiple en el teléfono">
+  <img src="../screenshots/es/v25-desktop-seleccion.png" width="520" alt="Selección múltiple en escritorio">
 </p>
 
 ## Entrenador
@@ -123,7 +123,7 @@ las especies que existen en ese juego, con sus géneros y formas donde el juego
 los guarda; lo capturado y el variocolor que ya hubiera se conservan, y no se
 agrega ningún Pokémon.
 
-<img src="../screenshots/v25/v25-4-medallas.png" width="200" alt="Medallas y Pokédex de la partida">
+<img src="../screenshots/es/v25-4-medallas.png" width="200" alt="Medallas y Pokédex de la partida">
 Nombre, dinero, TID/SID, tiempo jugado y género donde el juego lo guarda.
 
 <img src="../screenshots/13_entrenador.png" width="420" alt="Entrenador">
@@ -153,7 +153,7 @@ Encima de la lista de cada bolsillo:
 
 Los cambios se aplican con **Aplicar cambios**, como el resto de la mochila.
 
-<img src="../screenshots/v25/v25-3-mochila.png" width="200" alt="Atajos de la mochila">
+<img src="../screenshots/es/v25-3-mochila.png" width="200" alt="Atajos de la mochila">
 
 ## Pokédex
 
@@ -204,7 +204,7 @@ Phantump y Pumpkaboo.
   **copia nueva** en el Arca; comprobado con PKHeX (448 evoluciones, 0 inválidas,
   ver [Desarrollo](../desarrollo.md)).
 
-<img src="../screenshots/v25/v25-5-evolucion.png" width="200" alt="Evolución por intercambio de Onix">
+<img src="../screenshots/es/v25-5-evolucion.png" width="200" alt="Evolución por intercambio de Onix">
 
 ## Eventos
 

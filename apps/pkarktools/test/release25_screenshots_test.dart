@@ -114,8 +114,8 @@ void main() {
     );
 
     final repo = ArcaRepository(memoryDb(), ArcaFolder(MemoryFolderFs()));
-    final hg = (await tester.runAsync(() => repo.importBytes(hgss.build(), fileName: 'HeartGold.sav', origin: ImportOrigin.demo)))! as ImportAdded;
-    await tester.runAsync(() => repo.importBytes(b2w2, fileName: 'Black2.sav', origin: ImportOrigin.demo));
+    final hg = (await tester.runAsync(() => repo.importBytes(englishBoxNames(hgss).build(), fileName: 'HeartGold.sav', origin: ImportOrigin.demo)))! as ImportAdded;
+    await tester.runAsync(() => repo.importBytes(englishBoxNames(SaveEditor.open(b2w2)).build(), fileName: 'Black2.sav', origin: ImportOrigin.demo));
 
     // ignore: avoid_print
     print('STEP imported');
@@ -191,23 +191,23 @@ void main() {
     await tester.tap(find.textContaining('Hilda').first);
     await settle(40);
     // La lista es perezosa: se desliza (fuera del selector de Pokémon) hasta que sale la vista previa.
-    for (var i = 0; i < 12 && find.text('Vista previa').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 12 && find.text(tr('Vista previa')).evaluate().isEmpty; i++) {
       await tester.dragFrom(const Offset(180, 420), const Offset(0, -420));
       await settle(4);
     }
-    await scrollTo(find.text('Vista previa'), alignment: 0.02);
+    await scrollTo(find.text(tr('Vista previa')), alignment: 0.02);
     await tester.dragFrom(const Offset(180, 600), const Offset(0, -640));
     await settle(6);
     await write('v25-2-enviar');
 
     // ---- 3: mochila (teléfono)
     await open(saveRoute, phone);
-    await scrollTo(find.text('Inventario'), alignment: 0.3);
-    await tester.tap(find.text('Inventario'));
+    await scrollTo(find.text(tr('Inventario')), alignment: 0.3);
+    await tester.tap(find.text(tr('Inventario')));
     await settle(12);
-    await tester.ensureVisible(find.textContaining('Botiquín').first);
+    await tester.ensureVisible(find.textContaining(tr('Botiquín')).first);
     await tester.pump();
-    await tester.tap(find.textContaining('Botiquín').first);
+    await tester.tap(find.textContaining(tr('Botiquín')).first);
     await settle(6);
     await tester.tap(find.byKey(const ValueKey('bag-preset-healingKit')));
     await settle(8);
@@ -216,8 +216,8 @@ void main() {
 
     // ---- 4: medallas y Pokédex (teléfono)
     await open(saveRoute, phone);
-    await scrollTo(find.text('Entrenador'), alignment: 0.3);
-    await tester.tap(find.text('Entrenador'));
+    await scrollTo(find.text(tr('Entrenador')), alignment: 0.3);
+    await tester.tap(find.text(tr('Entrenador')));
     await settle(12);
     await scrollTo(find.byKey(const ValueKey('badges-johto-title')), alignment: 0.03);
     await write('v25-4-medallas');

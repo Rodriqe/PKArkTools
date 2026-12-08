@@ -69,7 +69,7 @@ void main() {
     ed.pokewalker!
       ..watts = 1240
       ..steps = 80000;
-    final bytes = ed.build();
+    final bytes = englishBoxNames(ed).build();
     final added =
         (await tester.runAsync(() => repo.importBytes(bytes, fileName: 'HeartGold.sav', origin: ImportOrigin.demo)))! as ImportAdded;
 
