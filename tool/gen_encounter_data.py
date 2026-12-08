@@ -290,7 +290,7 @@ def load_static():
 
 LOC_FILES = {  # generación -> (carpeta, prefijo)
     3: ('gen3', 'rsefrlg'), 4: ('gen4', 'hgss'), 5: ('gen5', 'bw2'), 6: ('gen6', 'xy'), 7: ('gen7', 'sm'),
-    'lgpe': ('gen7', 'gg'), 8: ('gen8', 'swsh'), 'la': ('gen8a', 'la'), 'bdsp': ('gen8b', 'bdsp'), 9: ('gen9', 'sv'),
+    'lgpe': ('gen7', 'gg'), 8: ('gen8', 'swsh'), 'la': ('gen8a', 'la'), 'bdsp': ('gen8b', 'bdsp'), 9: ('gen9', 'sv'), 'za': ('gen9a', 'za'),
 }
 
 
@@ -302,22 +302,37 @@ def loc_key(v):
     if v in (48, 49):
         return 'bdsp'
     if v == 52:
-        return 9
+        return 'za'
     return {1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 7: 4, 8: 4, 10: 4, 11: 4, 12: 4, 20: 5, 21: 5, 22: 5, 23: 5,
             24: 6, 25: 6, 26: 6, 27: 6, 30: 7, 31: 7, 32: 7, 33: 7, 44: 8, 45: 8, 50: 9, 51: 9}[v]
 
 
+# Desplazamientos de los archivos de texto de lugares de PKHeX (huevo, intercambio, eventos…):
+# `text_<juego>_<desplazamiento>_<idioma>.txt` nombra los ids desde ese número.
+LOC_OFFSETS = {3: (0,), 4: (0, 2000, 3000), 5: (0, 30000, 40000, 60000), 6: (0, 30000, 40000, 60000),
+               7: (0, 30000, 40000, 60000), 'lgpe': (0, 40000), 8: (0, 30000, 40000, 60000),
+               'la': (0, 30000, 40000, 60000), 'za': (0, 30000, 40000, 60000), 'bdsp': (0, 30000, 40000, 60000), 9: (0, 30000, 40000, 60000)}
+
+
 def location_names(used):
+    """Todos los lugares con nombre (no solo los de las tablas de encuentros): cualquier lugar que
+    se muestre al usuario (incubación, Guardería, intercambio…) tiene su nombre real."""
     out = {}
-    for key, locs in used.items():
+    for key in LOC_FILES:
         folder, prefix = LOC_FILES[key]
         for lang in ('es', 'en'):
-            path = os.path.join(LOC, folder, f'text_{prefix}_00000_{lang}.txt')
-            if not os.path.exists(path):
-                continue
-            lines = open(path, encoding='utf-8-sig').read().splitlines()
-            rows = [f'{i}\t{lines[i].strip()}' for i in sorted(locs) if i < len(lines) and lines[i].strip()]
-            out[f'{key}_{lang}'] = '\n'.join(rows)
+            rows = []
+            for off in LOC_OFFSETS[key]:
+                path = os.path.join(LOC, folder, f'text_{prefix}_{off:05d}_{lang}.txt')
+                if not os.path.exists(path):
+                    continue
+                lines = open(path, encoding='utf-8-sig').read().splitlines()
+                for i, line in enumerate(lines):
+                    t = line.strip()
+                    if t and not set(t) <= set('-－—–') and '\\x' not in t and not any(ord(c) < 32 or 0xE000 <= ord(c) <= 0xF8FF for c in t):
+                        rows.append(f'{off + i}\t{t}')
+            if rows:
+                out[f'{key}_{lang}'] = '\n'.join(rows)
     return out
 
 
@@ -325,7 +340,21 @@ def dart_str(s):
     return "'" + s.replace('\\', '\\\\').replace("'", "\\'").replace('$', '\\$').replace('\n', '\\n') + "'"
 
 
+def locations_only():
+    """Reescribe solo `kLocationNames` en el archivo ya generado (sin PokeAPI ni tablas de encuentros)."""
+    text = open(OUT, encoding='utf-8').read()
+    head = text[:text.index('const Map<String, String> kLocationNames = {')]
+    out = ['const Map<String, String> kLocationNames = {']
+    for k, txt in location_names({k: () for k in LOC_FILES}).items():
+        out.append(f"  '{k}': {dart_str(txt)},")
+    out.append('};\n')
+    open(OUT, 'w', encoding='utf-8').write(head + '\n'.join(out))
+    print('ok (solo lugares)', OUT, os.path.getsize(OUT))
+
+
 def main():
+    if os.environ.get('LOCATIONS_ONLY') == '1':
+        return locations_only()
     load_wild()
     stats = load_static()
     raids_8()

@@ -678,7 +678,7 @@ class _AltChoice extends StatelessWidget {
     final sub = pk.format.isGameBoy
         ? l10n.lzAltSubGb
         : (alt.source == LzSource.egg
-              ? l10n.lzAltSubEgg(place)
+              ? l10n.lzAltSubEgg(LzDiff.eggOrigin(pk, context.dataLang))
               : l10n.lzAltSub('${alt.encounterLevel}', place));
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),

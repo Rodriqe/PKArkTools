@@ -225,6 +225,7 @@ abstract final class OriginPlace {
         if (parts.length != 2) continue;
         final id = int.tryParse(parts[0]);
         if (id == null || id == 0 || valid.contains(id) || parts[1].trim().isEmpty) continue;
+        if (EncounterTables.isSpecialLocation(PkFormat.pk9, version, id)) continue; // huevo, intercambio, eventos: no son lugares de encuentro
         rest.add(LocationOption(id, parts[1]));
       }
       rest.sort((a, b) => a.name.compareTo(b.name));
@@ -233,18 +234,7 @@ abstract final class OriginPlace {
     return out;
   }
 
-  static String _key(int version) => switch (version) {
-        42 || 43 => 'lgpe',
-        47 => 'la',
-        48 || 49 => 'bdsp',
-        1 || 2 || 3 || 4 || 5 => '3',
-        7 || 8 || 10 || 11 || 12 => '4',
-        20 || 21 || 22 || 23 => '5',
-        24 || 25 || 26 || 27 => '6',
-        30 || 31 || 32 || 33 => '7',
-        44 || 45 => '8',
-        _ => '9',
-      };
+  static String _key(int version) => EncounterTables.locationKey(version);
 
   /// Balls con las que se pudo capturar en el juego de origen (y que el formato actual guarda).
   static List<int> balls(int version, GameVersion current) {

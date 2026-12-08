@@ -85,6 +85,7 @@ String lzWhy(
       LzBlock.notInGame => l10n.lzWhyNotInGame(game0, species),
       LzBlock.noEncounter => l10n.lzWhyNoEncounter(game0, species),
       LzBlock.moves => l10n.lzWhyMoves(
+        blockedMoves.length,
         game0,
         _moveNames(context, blockedMoves),
       ),
@@ -170,8 +171,7 @@ String lzOriginText(
   );
   switch (enc.source) {
     case LzSource.egg:
-      final egg = pk.eggLocation > 0 ? LzDiff.eggPlace(pk, context.dataLang) : place;
-      return l10n.lzOriginEgg(egg);
+      return l10n.lzOriginEgg(LzDiff.eggOrigin(pk, context.dataLang));
     case LzSource.event:
       return l10n.lzOriginEvent(enc.eventTitle ?? place);
     default:

@@ -8,6 +8,7 @@ import '../edit/save_editor.dart' show TrainerData;
 import '../events/event_db.dart' show EventDb, EventGift;
 import '../events/event_factory.dart';
 import '../legal/balls.dart';
+import '../legal/encounters.dart' show PkmEggOrigin;
 import '../legal/legality.dart';
 import '../legal/origin.dart';
 import '../livingdex/living_dex.dart';
@@ -283,17 +284,22 @@ abstract final class Legalizer {
   static int _cost(_Attempt a, Pkm? original) {
     var c = 0;
     final gen = a.pk.format.generation;
-    // Gen 3–4 salvajes: PKHeX comprueba que el PID salga de un fotograma real del RNG (método H/J/K).
-    if ((gen == 3 || gen == 4) && a.cand.source == LzSource.wild && a.cand.entry?.mode == LivingDexMode.method1) c += 20;
+    // Gen 3–4 salvajes: PKHeX comprueba que el PID salga de un fotograma real del RNG (método H/J/K); se prefiere
+    // igualmente el salvaje al huevo (más cercano a lo que tenía el usuario), así que es solo un desempate.
+    if ((gen == 3 || gen == 4) && a.cand.source == LzSource.wild && a.cand.entry?.mode == LivingDexMode.method1) c += 1;
     if (a.cand.gift != null) c += 30; // los eventos, el último recurso
-    if (original != null && original.format.generation >= 3) {
-      final wasEgg = original.metLevel <= 1;
+    if (gen >= 3) {
+      // Si lo que se conserva es igual, se prefiere un encuentro salvaje o estático antes que un huevo (más cerca de lo
+      // que tenía el usuario), salvo que el Pokémon original ya fuera un huevo eclosionado.
+      final wasEgg = original != null && original.format.generation >= 3 && (original.isEgg || original.hatchedFromEgg);
       if ((a.cand.source == LzSource.egg) != wasEgg) c += 5;
-      if (original.version != a.pk.version) c += 2;
-      if (original.metLocation != a.pk.metLocation) c += 1;
-      if (original.ball != a.pk.ball) c += 1;
+      if (original != null && original.format.generation >= 3) {
+        if (original.version != a.pk.version) c += 2;
+        if (original.metLocation != a.pk.metLocation) c += 1;
+        if (original.ball != a.pk.ball) c += 1;
+      }
     } else if (a.cand.source != LzSource.egg) {
-      c += 1;
+      c += 1; // Gen 1/2: el huevo es el encuentro que PKHeX valida con más movimientos
     }
     return c;
   }

@@ -113,9 +113,13 @@ abstract final class EncounterTables {
   static final Map<String, Map<int, String>> _names = {};
   static final _dashesOnly = RegExp(r'^[\s\-－—–]*$');
 
+  /// Clave de las tablas de nombres de lugares del juego (generación, `lgpe`, `la`, `bdsp` o `za`).
+  static String locationKey(int version) => _locKey(version);
+
   static String _locKey(int version) => switch (version) {
         42 || 43 => 'lgpe',
         47 => 'la',
+        52 => 'za',
         48 || 49 => 'bdsp',
         1 || 2 || 3 || 4 || 5 => '3',
         7 || 8 || 10 || 11 || 12 => '4',
@@ -134,7 +138,7 @@ abstract final class EncounterTables {
       final list = lang == DataLanguage.es ? kGcLocationsEs : kGcLocationsEn;
       if (location > 0 && location < list.length && list[location].trim().isNotEmpty) return list[location];
       final es = lang == DataLanguage.es;
-      return location <= 0 ? (es ? 'un lugar desconocido' : 'an unknown place') : (es ? 'un lugar sin nombre (id $location)' : 'an unnamed place (id $location)');
+      return es ? 'un lugar desconocido' : 'an unknown place';
     }
     if ((version == 7 || version == 8) && location == 233) return 'Pokéwalker'; // PKHeX `Locations.PokeWalker4`
     final key = '${_locKey(version)}_${lang.name}';
@@ -149,10 +153,18 @@ abstract final class EncounterTables {
     // Los juegos de Gen 5+ nombran el lugar 0 solo con guiones («－－－»,
     // «——»): no es un nombre, se trata como lugar desconocido.
     if (name != null && !_dashesOnly.hasMatch(name)) return name;
-    // Nunca «#0»: un lugar sin nombre se describe con texto legible.
+    // Lugares fuera de las tablas de texto (Gen 3: 253–255). Nunca «#0» ni un número: texto legible.
     final es = lang == DataLanguage.es;
-    if (location <= 0) return es ? 'un lugar desconocido' : 'an unknown place';
-    return es ? 'un lugar sin nombre (id $location)' : 'an unnamed place (id $location)';
+    if (_locKey(version) == '3' && location >= 253 && location <= 255) {
+      return location == 254 ? (es ? 'intercambio' : 'trade') : (es ? 'evento' : 'event');
+    }
+    return es ? 'un lugar desconocido' : 'an unknown place';
+  }
+
+  /// `true` si [location] tiene nombre propio en el juego [version] (no el texto genérico «lugar desconocido»).
+  static bool hasLocationName(int version, int location) {
+    final n = locationName(version, location);
+    return n != 'un lugar desconocido';
   }
 
   /// Errantes por versión (PKHeX `IsRoaming`): su lugar de encuentro es cualquier ruta.

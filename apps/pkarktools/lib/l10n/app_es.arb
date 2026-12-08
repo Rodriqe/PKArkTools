@@ -5146,9 +5146,12 @@
       }
     }
   },
-  "lzWhyMoves": "{moves} no se pueden tener en {game} con lo demás que elegiste: ningún encuentro real de ese juego los permite a la vez.",
+  "lzWhyMoves": "{count, plural, =1{{moves} no se puede tener} other{{moves} no se pueden tener}} en {game} con lo demás que elegiste: ningún encuentro real de ese juego {count, plural, =1{lo permite} other{los permite a la vez}}.",
   "@lzWhyMoves": {
     "placeholders": {
+      "count": {
+        "type": "int"
+      },
       "game": {
         "type": "String"
       },
@@ -5272,7 +5275,7 @@
       }
     }
   },
-  "lzAltSubEgg": "Legal · huevo («{place}»)",
+  "lzAltSubEgg": "Legal · {place}",
   "@lzAltSubEgg": {
     "placeholders": {
       "place": {
@@ -5281,7 +5284,7 @@
     }
   },
   "lzAltSubGb": "Legal · se mantiene lo demás",
-  "lzOriginEgg": "Huevo · {place}",
+  "lzOriginEgg": "{place}",
   "@lzOriginEgg": {
     "placeholders": {
       "place": {

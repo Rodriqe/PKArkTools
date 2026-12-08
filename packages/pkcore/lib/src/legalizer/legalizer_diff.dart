@@ -10,12 +10,22 @@ import 'legalizer_model.dart';
 
 /// Diferencias entre dos Pokémon, ya como texto (pantalla «Cambia» del legalizador).
 abstract final class LzDiff {
-  /// Dónde se recogió el huevo («Guardería» cuando la tabla de lugares no trae el nombre).
-  static String eggPlace(Pkm p, DataLanguage lang) {
-    final n = EncounterTables.locationName(p.version, p.eggLocation, lang);
-    final unnamed = n.contains('sin nombre') || n.contains('unnamed') || n.contains('desconocido') || n.contains('unknown');
-    if (!unnamed) return n;
-    return lang == DataLanguage.es ? 'la Guardería' : 'the Day Care';
+  /// Dónde se recogió el huevo, en el idioma pedido (el nombre real del lugar de la generación).
+  static String eggPlace(Pkm p, DataLanguage lang) => EncounterTables.locationName(p.version, p.eggLocation, lang);
+
+  /// Frase natural del origen de un huevo: «Huevo de la Guardería», «Huevo de un intercambio», «Huevo de un picnic»…
+  static String eggOrigin(Pkm p, DataLanguage lang) {
+    final es = lang == DataLanguage.es;
+    final loc = p.eggLocation;
+    if (loc <= 0) return es ? 'Huevo' : 'Egg';
+    final gen = p.format.generation;
+    if (loc == 2000 || (gen >= 5 && (loc == 60002 || loc == 60010))) return es ? 'Huevo de la Guardería' : 'Day Care egg';
+    if (gen == 9 && loc == 30023) return es ? 'Huevo de un picnic' : 'Picnic egg';
+    if (loc == 2001 || loc == 2002 || loc == 30001 || loc == 30002 || loc == 30003) {
+      return es ? 'Huevo de un intercambio' : 'Egg from a link trade';
+    }
+    final place = eggPlace(p, lang);
+    return es ? 'Huevo de $place' : 'Egg from $place';
   }
 
   static List<LzChange> between(Pkm a, Pkm b, GameVersion game, DataLanguage lang) {
@@ -29,8 +39,7 @@ abstract final class LzDiff {
         if (p.isEgg) return es ? 'Huevo' : 'Egg';
         // Eclosionado: lo que cuenta es dónde se recogió el huevo (la guardería), no dónde nació.
         if (p.hatchedFromEgg && p.eggLocation > 0) {
-          final egg = eggPlace(p, lang);
-          return es ? 'Huevo ($egg)' : 'Egg ($egg)';
+          return eggOrigin(p, lang);
         }
         return EncounterTables.locationName(p.version, p.metLocation, lang);
       }

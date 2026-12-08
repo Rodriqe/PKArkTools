@@ -11009,8 +11009,8 @@ abstract class AppLocalizations {
   /// No description provided for @lzWhyMoves.
   ///
   /// In es, this message translates to:
-  /// **'{moves} no se pueden tener en {game} con lo demás que elegiste: ningún encuentro real de ese juego los permite a la vez.'**
-  String lzWhyMoves(String game, String moves);
+  /// **'{count, plural, =1{{moves} no se puede tener} other{{moves} no se pueden tener}} en {game} con lo demás que elegiste: ningún encuentro real de ese juego {count, plural, =1{lo permite} other{los permite a la vez}}.'**
+  String lzWhyMoves(int count, String game, String moves);
 
   /// No description provided for @lzWhyShiny.
   ///
@@ -11117,7 +11117,7 @@ abstract class AppLocalizations {
   /// No description provided for @lzAltSubEgg.
   ///
   /// In es, this message translates to:
-  /// **'Legal · huevo («{place}»)'**
+  /// **'Legal · {place}'**
   String lzAltSubEgg(String place);
 
   /// No description provided for @lzAltSubGb.
@@ -11129,7 +11129,7 @@ abstract class AppLocalizations {
   /// No description provided for @lzOriginEgg.
   ///
   /// In es, this message translates to:
-  /// **'Huevo · {place}'**
+  /// **'{place}'**
   String lzOriginEgg(String place);
 
   /// No description provided for @lzOriginEvent.

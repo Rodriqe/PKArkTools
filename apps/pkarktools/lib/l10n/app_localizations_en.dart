@@ -6817,8 +6817,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String lzWhyMoves(String game, String moves) {
-    return '$moves cannot be had in $game together with the rest of what you chose: no real encounter in that game allows them at once.';
+  String lzWhyMoves(int count, String game, String moves) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$moves cannot be had',
+      one: '$moves cannot be had',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'them at once',
+      one: 'it',
+    );
+    return '$_temp0 in $game together with the rest of what you chose: no real encounter in that game allows $_temp1.';
   }
 
   @override
@@ -6897,7 +6909,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lzAltSubEgg(String place) {
-    return 'Legal · egg (“$place”)';
+    return 'Legal · $place';
   }
 
   @override
@@ -6905,7 +6917,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lzOriginEgg(String place) {
-    return 'Egg · $place';
+    return '$place';
   }
 
   @override

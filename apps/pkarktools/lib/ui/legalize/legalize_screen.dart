@@ -687,7 +687,7 @@ class _AltTile extends StatelessWidget {
     final subtitle = pk.format.isGameBoy
         ? l10n.lzAltSubGb
         : (alt.source == LzSource.egg
-              ? l10n.lzAltSubEgg(place)
+              ? l10n.lzAltSubEgg(LzDiff.eggOrigin(pk, context.dataLang))
               : l10n.lzAltSub('${alt.encounterLevel}', place));
     return _OptionTile(
       leading: lead,
