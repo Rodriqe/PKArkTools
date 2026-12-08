@@ -9,8 +9,8 @@ import 'sprite_image.dart';
 
 /// Avatar de especie: tesela partida en diagonal con los colores de sus dos
 /// tipos y, encima, el sprite del Pokémon descargado bajo demanda (no se
-/// distribuye arte con copyright). Sin conexión o mientras carga se ven las
-/// iniciales del nombre.
+/// distribuye arte con copyright). Sin conexión o mientras carga se ve la
+/// tesela vacía (el icono aparece con un fundido): nunca iniciales ni letras.
 class SpeciesAvatar extends StatelessWidget {
   const SpeciesAvatar({
     super.key,
@@ -58,9 +58,7 @@ class SpeciesAvatar extends StatelessWidget {
     final c1 = TypePalette.of(t1);
     final c2 = t2 == PokemonType.none || t2 == t1 ? null : TypePalette.of(t2);
     final name = pokemonName(context, species, form, game);
-    final initials = _initials(name);
     final radius = size * 0.3;
-    final ink = GamePalette.onAccent(c2 == null ? c1 : Color.lerp(c1, c2, 0.35)!);
 
     final sprite = Sprites.pokemon(species, form: form, female: female, shiny: shiny, egg: egg);
     final tile = egg
@@ -77,24 +75,7 @@ class SpeciesAvatar extends StatelessWidget {
                 child: SpriteImage(
                   sprite: sprite,
                   size: size,
-                  fallback: Text(
-                    initials,
-                    style: TextStyle(
-                      fontFamily: AppTheme.display,
-                      fontWeight: FontWeight.w800,
-                      fontVariations: const [FontVariation('wght', 800)],
-                      fontSize: size * 0.36,
-                      height: 1,
-                      color: ink,
-                      letterSpacing: -0.5,
-                      shadows: [
-                        Shadow(
-                          color: Colors.black.withValues(alpha: ink == Colors.white ? 0.28 : 0.0),
-                          blurRadius: size * 0.06,
-                        ),
-                      ],
-                    ),
-                  ),
+                  // Sin icono (todavía o sin conexión) se ve la tesela de color vacía: nunca letras.
                 ),
               ),
             ),
@@ -149,15 +130,6 @@ class SpeciesAvatar extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  static String _initials(String name) {
-    final clean = name.replaceAll(RegExp(r'[^A-Za-zÀ-ÿ0-9 ]'), ' ').trim();
-    if (clean.isEmpty) return name.isEmpty ? '?' : name.characters.first;
-    final parts = clean.split(RegExp(r'\s+'));
-    if (parts.length > 1) return (parts[0].characters.first + parts[1].characters.first).toUpperCase();
-    final w = parts.first;
-    return w.characters.first.toUpperCase() + (w.length > 1 ? w.characters.elementAt(1).toLowerCase() : '');
   }
 }
 

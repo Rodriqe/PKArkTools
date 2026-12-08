@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/sprites/sprite_cache.dart';
 import '../../data/sprites/sprites.dart';
+import 'motion.dart';
 
 /// Icono descargado bajo demanda; mientras carga, sin conexión o si no
 /// existe, muestra [fallback].
@@ -37,6 +38,24 @@ class SpriteImage extends StatefulWidget {
 
   @override
   State<SpriteImage> createState() => _SpriteImageState();
+
+  /// Deja listos (en memoria y ya decodificados) los iconos de [refs] para que los [SpriteImage] que se creen después los
+  /// pinten en el primer fotograma, sin pasar por el disco ni por la decodificación (p. ej. las cajas vecinas antes de
+  /// deslizar a ellas). Nunca lanza: lo que no esté disponible se queda sin precargar.
+  static Future<void> precache(Iterable<SpriteRef> refs) async {
+    final cache = SpriteCache.instance;
+    final seen = <String>{};
+    await Future.wait([
+      for (final ref in refs)
+        if (seen.add(ref.key) && !_Decoded.cache.containsKey(ref.key))
+          () async {
+            try {
+              final bytes = cache.peek(ref) ?? await cache.load(ref);
+              if (bytes != null) await _Decoded.decode(ref.key, bytes);
+            } catch (_) {}
+          }(),
+    ]);
+  }
 }
 
 /// Geometría común a todos los iconos (pura, para poder probarla).
@@ -84,6 +103,9 @@ class _SpriteImageState extends State<SpriteImage> {
   ui.Image? _image;
   int _gen = -1;
 
+  /// El icono llegó después de crearse el hueco (no estaba listo): aparece con un fundido suave en vez de saltar.
+  bool _fresh = false;
+
   SpriteCache get _cache => SpriteCache.instance;
 
   @override
@@ -113,6 +135,7 @@ class _SpriteImageState extends State<SpriteImage> {
     if (identical(b, _bytes)) return;
     _bytes = b;
     _image = null;
+    _fresh = false;
     final ref = widget.sprite;
     if (b == null || ref == null) return;
     final hit = _Decoded.cache[ref.key];
@@ -130,7 +153,10 @@ class _SpriteImageState extends State<SpriteImage> {
         });
         return;
       }
-      setState(() => _image = img);
+      setState(() {
+        _image = img;
+        _fresh = true;
+      });
     });
   }
 
@@ -153,7 +179,10 @@ class _SpriteImageState extends State<SpriteImage> {
     _set(null);
     _cache.load(ref).then((b) {
       if (!mounted || widget.sprite != ref) return;
-      setState(() => _set(b));
+      setState(() {
+        _set(b);
+        _fresh = _image != null;
+      });
     });
   }
 
@@ -162,19 +191,25 @@ class _SpriteImageState extends State<SpriteImage> {
     final img = _image;
     final ref = widget.sprite;
     if (img == null || ref == null) return widget.fallback ?? SizedBox.square(dimension: widget.size);
-    return Semantics(
-      label: widget.semanticLabel,
-      image: widget.semanticLabel != null,
-      child: CustomPaint(
-        size: Size.square(widget.size),
-        painter: _SpritePainter(
-          img,
-          ref,
-          MediaQuery.maybeDevicePixelRatioOf(context) ?? 1,
-          widget.pixelated && Sprites.isPixelArt(ref.group),
-        ),
+    Widget icon = CustomPaint(
+      size: Size.square(widget.size),
+      painter: _SpritePainter(
+        img,
+        ref,
+        MediaQuery.maybeDevicePixelRatioOf(context) ?? 1,
+        widget.pixelated && Sprites.isPixelArt(ref.group),
       ),
     );
+    if (_fresh && !Motion.reduced(context)) {
+      icon = TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: Motion.short4,
+        curve: Motion.standardDecelerate,
+        builder: (_, v, child) => Opacity(opacity: v, child: child),
+        child: icon,
+      );
+    }
+    return Semantics(label: widget.semanticLabel, image: widget.semanticLabel != null, child: icon);
   }
 }
 

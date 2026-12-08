@@ -61,8 +61,8 @@
     `https://raw.githubusercontent.com/kwsch/PKHeX/<commit fijo>/…` por HTTPS.
     La petición solo contiene la ruta del icono (p. ej. el número de especie);
     GitHub ve, como cualquier servidor web, tu dirección IP y la hora. Los
-    iconos se guardan en la caché de la app. Sin red, la app funciona igual con
-    avatares de iniciales.
+    iconos se guardan en la caché de la app. Sin red, la app funciona igual, con las
+    teselas de color sin icono.
   * **Actualizaciones** (la única conexión nueva). Al abrir, como mucho una vez
     cada 24 h, y al pulsar **Buscar actualizaciones**, la app pide
     `https://api.github.com/repos/Rodriqe/PKArkTools/releases/latest`, sin

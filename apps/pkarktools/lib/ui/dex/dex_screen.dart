@@ -58,7 +58,7 @@ class _DexScreenState extends ConsumerState<DexScreen> {
             child: dex == null
                 ? (dexAsync.hasError
                     ? Center(child: Text(l10n.loadError('${dexAsync.error}')))
-                    : const Center(child: CircularProgressIndicator()))
+                    : _DexSkeleton(pad: pad, compact: compact))
                 : _DexBody(
                     dex: dex,
                     filter: filter,
@@ -68,6 +68,64 @@ class _DexScreenState extends ConsumerState<DexScreen> {
                     search: _search,
                     onFilter: _update,
                   ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Esqueleto de la Dex mientras se calcula (con la Dex ya precalentada casi nunca se ve): la misma cabecera, las tarjetas y la
+/// cuadrícula en el estilo de la app, sin ruedas de carga, para que el fundido entre secciones no enseñe una pantalla vacía.
+class _DexSkeleton extends StatelessWidget {
+  const _DexSkeleton({required this.pad, required this.compact});
+  final double pad;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final l10n = context.l10n;
+    Widget block(double h, {double? w, double r = 16, Color? color}) => Container(
+          height: h,
+          width: w,
+          decoration: BoxDecoration(color: color ?? tokens.raised, borderRadius: BorderRadius.circular(r), border: Border.all(color: tokens.hairline)),
+        );
+    return IgnorePointer(
+      child: ExcludeSemantics(
+        child: ClipRect(
+          child: SingleChildScrollView(
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(pad, compact ? 20 : 36, pad, 0),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l10n.navDex, style: compact ? context.text.displaySmall : context.text.displayMedium),
+              const SizedBox(height: 8),
+              block(14, w: 180, r: 7, color: tokens.sunken),
+              const SizedBox(height: 18),
+              LayoutBuilder(builder: (context, c) {
+                final cols = c.maxWidth >= 640 ? 4 : 2;
+                const gap = 10.0;
+                final w = (c.maxWidth - gap * (cols - 1)) / cols;
+                return Wrap(spacing: gap, runSpacing: gap, children: [for (var i = 0; i < 4; i++) block(72, w: w)]);
+              }),
+              const SizedBox(height: 18),
+              block(52, r: 26, color: tokens.sunken),
+              const SizedBox(height: 18),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: compact ? 96 : 112,
+                  mainAxisSpacing: 8,
+                  crossAxisSpacing: 8,
+                  childAspectRatio: 0.86,
+                ),
+                itemCount: 48,
+                itemBuilder: (context, i) => DecoratedBox(
+                  decoration: BoxDecoration(color: tokens.sunken, borderRadius: BorderRadius.circular(16)),
+                ),
+              ),
+            ]),
           ),
         ),
       ),

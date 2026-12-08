@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show HapticFeedback, HardwareKeyboard;
 import 'package:flutter/material.dart';
@@ -10,7 +12,9 @@ import '../../providers.dart';
 import '../../theme/app_theme.dart';
 import '../common/adaptive.dart';
 import '../common/format.dart';
+import '../../data/sprites/sprites.dart';
 import '../common/species_avatar.dart';
+import '../common/sprite_image.dart';
 import '../editor/legality_view.dart';
 import '../editor/pokemon_editor.dart';
 import '../legalize/create_from_set_screen.dart';
@@ -925,6 +929,27 @@ class _BoxBrowserState extends State<BoxBrowser> {
     _slotCache.clear();
   }
 
+  /// Caja y revisión para las que ya se precargaron los iconos de las cajas vecinas.
+  (int, int)? _warmed;
+
+  /// Precarga los iconos de las cajas vecinas (en memoria y decodificados) para que al deslizar a ellas se vean los
+  /// Pokémon desde el primer fotograma, nunca huecos vacíos ni letras.
+  void _warmNeighbours(SaveEditor e, int box) {
+    if (_warmed == (box, widget.revision)) return;
+    _warmed = (box, widget.revision);
+    final refs = <SpriteRef>[];
+    for (final b in [box - 1, box + 1]) {
+      if (b < 0 || b >= e.boxCount) continue;
+      final slots = _slotCache.putIfAbsent(b, () => [for (var s = 0; s < e.boxSlotCount; s++) e.get(SlotRef.box(b, s))]);
+      for (final pk in slots) {
+        if (pk == null) continue;
+        final r = Sprites.pokemon(pk.species, form: pk.form, female: pk.gender == 1, shiny: pk.isShiny, egg: pk.isEgg);
+        if (r != null) refs.add(r);
+      }
+    }
+    if (refs.isNotEmpty) unawaited(SpriteImage.precache(refs));
+  }
+
   int _countOf(SaveEditor e, int box) {
     final counts = _counts ??= [
       for (var b = 0; b < e.boxCount; b++) [for (var s = 0; s < e.boxSlotCount; s++) e.get(SlotRef.box(b, s))].where((p) => p != null).length,
@@ -980,6 +1005,7 @@ class _BoxBrowserState extends State<BoxBrowser> {
     final tokens = context.tokens;
     final box = _index;
     _syncCache(e);
+    _warmNeighbours(e, box);
     final slots = _slotCache.putIfAbsent(box, () => [for (var s = 0; s < e.boxSlotCount; s++) e.get(SlotRef.box(box, s))]);
     final cols = e.boxSlotCount == 25 ? 5 : 6;
     final gb = e.format.isGameBoy;

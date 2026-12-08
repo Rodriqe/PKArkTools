@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/update/update_notice.dart';
+import '../providers.dart';
 import '../theme/app_theme.dart';
 import 'common/launch_animation.dart';
 import 'common/format.dart';
@@ -28,6 +29,8 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    // La Dex se calcula en segundo plano desde que se abre la app: al pasar a ella el contenido ya está (si no, un esqueleto).
+    ref.listen(globalDexProvider, (_, _) {});
     // Punto en Ajustes cuando hay una versión nueva de la que avisar.
     final update = ref.watch(updateNoticeProvider.select((n) => n.available != null));
     Widget dot(int i, IconData icon) => i == settings && update ? Badge(smallSize: 8, child: Icon(icon)) : Icon(icon);

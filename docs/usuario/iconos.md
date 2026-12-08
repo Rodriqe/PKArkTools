@@ -107,8 +107,9 @@ existen en él):
   Leyendas Arceus, Mimikyu descubierto, Ogerpon teracristalizado), que la Dex
   no muestra.
 
-Sin conexión, o si una descarga falla, se muestra un avatar con las iniciales
-y se reintenta más tarde.
+Sin conexión, o si una descarga falla, se muestra la tesela de color del
+Pokémon, sin icono, y se reintenta más tarde (el icono aparece con un fundido
+suave cuando llega). Nunca se sustituye por letras.
 
 ## Ajustes › Iconos
 
