@@ -11,106 +11,121 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
-Uso diario: edición por lotes, atajos de la mochila, medallas, marcas de la Pokédex y evolución por intercambio.
+## [2.5.0] — 2026-12-08
 
-### Añadido
+Edición diaria, legalizar en un toque, tu propia colección, herramientas de juego y una app más fluida.
 
-- **Legalizar en un toque** (2.6): un botón *Legalizar* bajo el resumen de legalidad del editor de Pokémon (solo con
-  avisos graves). Busca encuentros reales del juego de la partida —salvajes, fijos, regalos, huevos y, como último
-  recurso, eventos reales del Regalo Misterioso— y cambia solo lo necesario (lugar y nivel de encuentro, Ball, juego de
-  origen, PID/constante de cifrado/IV según el método de la generación, fechas, movimientos recordables). Lo que elegiste
+### Uso diario
+
+- **Selección múltiple** en cajas y equipo: pulsación larga para empezar (Mayús/Cmd/Ctrl + clic en escritorio) y tocar o
+  arrastrar para añadir. Una barra inferior ofrece *Mover a caja*, *Duplicar*, *A otra partida*, *Exportar Showdown*,
+  *Ordenar* (los elegidos entre sus propios huecos), *Liberar* (pide confirmar; un solo paso de deshacer hasta guardar) y
+  *Evolucionar los que puedan*. Los huecos solo reciben un aro dorado y una marca ✓. En táctil la pulsación larga ahora
+  empieza la selección en vez de arrastrar un Pokémon (usa *Mover a caja*).
+- **Enviar varios Pokémon a otra partida**: vista previa por Pokémon con etiqueta **Legal**, mover o copiar y dos saves
+  nuevos (los originales no se tocan). Cada resultado se valida con el comprobador de legalidad y los ilegales se
+  rechazan; al mover, el objeto que la conversión quita (p. ej. en HOME) vuelve a la mochila del save de origen (si no
+  cabe, ese Pokémon no se mueve); en Gen 1/2 el intercambio evoluciona lo que evoluciona por intercambio, como en los
+  juegos.
+- **Evolución por intercambio**: Kadabra → Alakazam, Onix + Revestimiento Metálico → Steelix y las demás por intercambio o
+  intercambio con objeto (Slowpoke, Poliwhirl, Scyther, Seadra, Porygon/2, Electabuzz, Magmar, Rhydon, Dusclops, Clamperl,
+  Feebas + Escama Bella, Boldore, Gurdurr, Spritzee, Swirlix, Phantump, Pumpkaboo…) desde el menú del editor, un botón de
+  herramientas o la barra de selección. Solo se ofrece si el juego tiene la especie evolucionada y el objeto existe en él;
+  el objeto se consume, nivel, ataques y entrenador original no cambian y la Pokédex registra la especie nueva.
+  Karrablast/Shelmet (evolución por pareja) no se ofrecen; tampoco en Let's Go, Leyendas Arceus ni Leyendas Z-A.
+- **Mochila**: *Rellenar este bolsillo* (sube al máximo del bolsillo lo que ya tienes) y kits (*Kit de curación*,
+  *Poké Balls*, *Todas las MT*) que solo usan objetos que existen en ese juego y respetan los límites de cada bolsillo;
+  los objetos clave (y las MO, fósiles y similares en el bolsillo mixto de Gen 1) nunca se tocan.
+- **Medallas**: cada medalla de gimnasio se activa o quita en la pestaña Entrenador con los iconos reales — Kanto
+  (R/A/Am, RFVH), Johto (O/P/C, HGSS), Hoenn (R/Z/E, RO/ZA), Sinnoh (D/P/Pt, DBPR), Teselia (N/B, N2/B2) y Kalos (X/Y); las
+  de Kanto en Oro/Plata/Cristal y HeartGold/SoulSilver como segundo grupo plegado. Solo cambian los flags de medalla. No
+  disponible (el formato no tiene un campo de medallas conocido): Sol/Luna, Let's Go, Espada/Escudo, Leyendas,
+  Escarlata/Púrpura. Los iconos vienen de PokeAPI/sprites (commit fijo, descarga bajo demanda como los demás iconos; nada
+  se empaqueta).
+- **Pokédex de la partida**: *Marcar todo como visto* y *Marcar todo como capturado* (especies de ese juego, con géneros y
+  formas donde el juego los guarda; se conservan lo capturado y el variocolor), en las pestañas Entrenador y Pokédex.
+- Verificado con PKHeX: 0 inválidos de 448 evoluciones por intercambio y 1.782 Pokémon transferidos en lote entre saves
+  de ejemplo de Gen 1–9 (`tool/check_v25_pkhex.sh`).
+- Corregido: los nombres de Gen 5 con ♂/♀ (p. ej. Nidoran) que escribían las transferencias ahora los reconoce PKHeX; al
+  transferir muchos Pokémon a la vez se respeta el orden elegido; el campo de cantidad de la mochila ya no corta tres
+  cifras.
+
+### Legalizar
+
+- **Legalizar en un toque**: un botón *Legalizar* bajo el resumen de legalidad del editor de Pokémon (solo con avisos
+  graves). Busca encuentros reales del juego de la partida —salvajes, fijos, regalos, huevos y, como último recurso,
+  eventos reales del Regalo Misterioso— y cambia solo lo necesario (lugar y nivel de encuentro, Ball, juego de origen,
+  PID/constante de cifrado/IV según el método de la generación, fechas, movimientos recordables). Lo que elegiste
   (especie/forma, variocolor, naturaleza, ataques, objeto, EVs, mote, habilidad) se conserva, y el variocolor y la
   naturaleza sobreviven al PID nuevo. Pantalla de antes y después (etiquetas *Se mantiene*, *Cambia* con lo anterior
   tachado, resultado del validador) y **Aplicar y guardar copia** (un snapshot nuevo del Arca; el original no se toca).
   Cuando hay que cambiar algo que elegiste, nunca lo hace en silencio: explica el motivo y ofrece 2–3 alternativas ya
   comprobadas (cambiar un ataque, quitar el variocolor, cambiar la naturaleza…) y *Dejarlo como está*.
-- **Crear desde un set de Showdown** (2.6): pega texto de Showdown o elige un miembro de *Competitivo → Equipos*; arma un
-  Pokémon legal para el juego de la partida (nivel del set, entrenador de la partida, un encuentro real con su origen y la
+- **Crear desde un set de Showdown**: pega texto de Showdown o elige un miembro de *Competitivo → Equipos*; arma un Pokémon
+  legal para el juego de la partida (nivel del set, entrenador de la partida, un encuentro real con su origen y la
   comprobación de legalidad) y lo deja en el primer hueco libre de las cajas; un set imposible recibe el motivo en
   palabras llanas y la opción legal más cercana. La lógica sigue el Auto Legality Mod (MIT, con crédito en
-  `docs/licencias.md`) reescrita en Dart sobre los datos de encuentros de PKHeX (`Legalizer` y `SetBuilder` en pkcore);
-  las tablas de la Living Dex ahora llevan también una plantilla sin huevo y medidas por encuentro (habilidades, géneros,
-  naturalezas, Balls, IV perfectos). Juegos principales de Gen 1–9; Colosseum/XD y los de solo cajas quedan fuera.
-  Verificado con PKHeX en saves de ejemplo de todas las generaciones: 0 inválidos de más de 40 000 Pokémon legalizados,
+  `docs/licencias.md`) reescrita en Dart sobre los datos de encuentros de PKHeX. Juegos principales de Gen 1–9;
+  Colosseum/XD y los de solo cajas quedan fuera.
+- Verificado con PKHeX en saves de ejemplo de todas las generaciones: 0 inválidos de más de 32 000 Pokémon legalizados,
   alternativas y creados (`tool/check_v26_pkhex.sh`).
-- **Tu colección** (2.7), un «HOME» propio dentro del Arca, desde el botón *Tu colección* de la cabecera del Arca:
-  **Banco de Pokémon** (cajas sin límite y con nombre en `Arca/Bank/<id>.json`, un archivo por caja para que los
-  conflictos de la nube sean pequeños, formato versionado y documentado en `docs/formatos.md`; mover o copiar entre el
-  Banco y cualquier partida con la selección múltiple de la 2.5, sus reglas de transferencia y el validador de legalidad,
-  añadiendo antes de quitar para no perder nada); **variantes vinculadas** (el mismo Pokémon, por PID/EC + OT/TID, en
-  varias partidas y en el Banco se muestra una vez con sus versiones; *Actualizar las demás versiones* da vista previa y
-  pasa nivel/EXP, EVs, cintas y estadísticas de concurso de Gen 3/4, solo donde el resultado sigue siendo legal y nunca
-  hacia una generación anterior si lo dejaría ilegal); **Living Dex con lo que tienes** (un plan que mueve solo tus
-  Pokémon reales del Banco y de otras partidas a una partida de destino, con la evolución por intercambio de la 2.5 donde
-  hace falta y los que faltan en una lista; nada se escribe hasta que confirmes); y una línea de tiempo de **Salón de la
-  Fama** de solo lectura (partidas de Gen 3 y Gen 6) con sprites, fecha y entrenador. Las partidas solo cambian como un
-  snapshot nuevo del Arca. Verificado con PKHeX: 0 inválidos de 3 500 Pokémon en idas y vueltas del Banco, sincronizaciones de variantes
-  y movimientos de la Living Dex (`tool/check_v27_pkhex.sh`).
-- **Herramientas de juego** (2.8), sobre la partida abierta: **Guardería y huevos** (eliges dos Pokémon; un huevo legal con
-  las reglas de herencia del juego —naturaleza de la Piedra Eterna, 3 o 5 IVs heredados con Lazo Destino / objetos Poder,
-  Ball y habilidad de la madre, un movimiento huevo— de un encuentro de huevo real, para ponerlo en el equipo o eclosionarlo
-  ya; Gen 3–9 salvo Let's Go, Leyendas Arceus y Z-A); **RNG** (PID, método y semilla de un Pokémon de Gen 3/4, y *cambiar la
-  naturaleza conservando el variocolor* buscando otro PID real del mismo método; las naturalezas tachadas dicen por qué; los
-  huevos conservan sus IVs y los de método reciben la semilla de IVs más parecidos; los salvajes de Gen 4 quedan fuera porque
-  PKHeX comprueba el fotograma del encuentro); **equipos por QR** (*Compartir por QR* en Mis equipos, escanear con la cámara
-  en Android/iOS o desde una imagen en escritorio, y una pestaña **QR** en *Crear desde un set*; los equipos largos van
-  comprimidos); **Nuzlocke** (el primer Pokémon capturado en cada lugar según su lugar de encuentro y una caja de caídos que
-  eliges, guardada en `Nuzlocke/`) con **Dónde atrapar** (rutas, tipo de encuentro y niveles de cada especie por juego, de las
-  tablas del legalizador); y **Eventos del mundo** (el reinicio del reloj de Rubí/Zafiro/Esmeralda, los errantes de Gen 4 en
-  solo lectura, los encuentros fijos repetibles de Esmeralda y Rojo Fuego/Verde Hoja, y los Tickets Eón, Aurora y Místico y la
-  GS Ball como eventos oficiales), siempre con el nombre de PKHeX y solo en una copia nueva del Arca. Verificado con PKHeX: 0
-  inválidos de 956 huevos, Pokémon eclosionados y cambios de naturaleza (`tool/check_v28_pkhex.sh`). Paquetes nuevos: `qr`,
-  `mobile_scanner`, `zxing2`, `image` (ver `docs/licencias.md`); las compilaciones de Android e iOS piden la cámara solo al
-  abrir el escáner.
-- **Animación de inicio y navegación más fluida** (2.8): al abrir la app en frío el logo aparece creciendo, un brillo recorre el
-  metal, los cristales destellan en celeste, aparece el nombre y el logo viaja a su sitio en la cabecera del Arca mientras las
-  partidas entran una tras otra (unos 1,2 s; se salta tocando y no hay nada con «reducir movimiento» del sistema; la app sigue
-  cargando debajo y el fondo es el color del splash nativo, sin parpadeo). Moverse por la app también es más suave: fundido
-  encadenado entre secciones (barra inferior y barra lateral de escritorio), deslizamiento de eje compartido al abrir pantallas
-  (iOS conserva el deslizamiento del sistema y su gesto de volver), deslizamiento horizontal entre cajas, el icono del Pokémon
-  volando de su hueco a la cabecera del editor, y entrada escalonada en las listas del Arca, las cajas y la Pokédex. Duraciones y
-  curvas salen de un solo sitio (`Motion`, tokens de Material 3). Las cajas recuerdan los huecos, los recuentos y los avisos de
-  legalidad de cada caja en vez de recalcularlos en cada reconstrucción.
 
-- Selección múltiple en cajas y equipo: pulsación larga para empezar (Mayús/Cmd/Ctrl + clic en escritorio) y
-  tocar o arrastrar para añadir. Una barra inferior ofrece *Mover a caja*, *Duplicar*, *A otra partida*,
-  *Exportar Showdown*, *Ordenar* (los elegidos entre sus propios huecos), *Liberar* (pide confirmar; un solo
-  paso de deshacer hasta guardar) y *Evolucionar los que puedan*. Los huecos solo reciben un aro dorado y una
-  marca ✓; sus contornos, iconos e insignias no cambian. En táctil la pulsación larga ahora empieza la selección
-  en vez de arrastrar un Pokémon (usa *Mover a caja*).
-- Enviar varios Pokémon a otra partida (la pantalla de «HOME local», ahora alimentada por la selección): vista
-  previa por Pokémon con etiqueta **Legal**, mover o copiar y dos saves nuevos (los originales no se tocan). El
-  motor pasó a pkcore (`BatchTransfer`): valida cada resultado con el comprobador de legalidad y **rechaza los
-  ilegales**; al mover, el objeto que la conversión quita (p. ej. en HOME) vuelve a la **mochila del save de
-  origen** (si no cabe, ese Pokémon no se mueve); en Gen 1/2 el intercambio evoluciona lo que evoluciona por
-  intercambio, como en los juegos y como exige PKHeX.
-- Mochila: *Rellenar este bolsillo* (sube al máximo del bolsillo lo que ya tienes) y kits (*Kit de curación*,
-  *Poké Balls*, *Todas las MT*) que solo usan objetos que existen en ese juego y respetan los límites de cada
-  bolsillo; los objetos clave (y las MO, fósiles y similares en el bolsillo mixto de Gen 1) nunca se tocan.
-- Medallas: cada medalla de gimnasio se activa o quita en la pestaña Entrenador con los iconos reales — Kanto
-  (R/A/Am, RFVH), Johto (O/P/C, HGSS), Hoenn (R/Z/E, RO/ZA), Sinnoh (D/P/Pt, DBPR), Teselia (N/B, N2/B2) y Kalos
-  (X/Y); las de Kanto en Oro/Plata/Cristal y HeartGold/SoulSilver como segundo grupo plegado. Solo cambian los
-  flags de medalla. No disponible (el formato no tiene un campo de medallas conocido): Sol/Luna, Let's Go,
-  Espada/Escudo, Leyendas, Escarlata/Púrpura.
-- Pokédex de la partida: *Marcar todo como visto* y *Marcar todo como capturado* (especies de ese juego, con
-  géneros y formas donde el juego los guarda; se conservan lo capturado y el variocolor), en las pestañas
-  Entrenador y Pokédex.
-- Evolución por intercambio: Kadabra → Alakazam, Onix + Revestimiento Metálico → Steelix y las demás por
-  intercambio o intercambio con objeto (Slowpoke, Poliwhirl, Scyther, Seadra, Porygon/2, Electabuzz, Magmar,
-  Rhydon, Dusclops, Clamperl, Feebas + Escama Bella, Boldore, Gurdurr, Spritzee, Swirlix, Phantump,
-  Pumpkaboo…) desde el menú del editor, un botón de herramientas o la barra de selección. Solo se ofrece si el
-  juego tiene la especie evolucionada y el objeto existe en él; el objeto se consume, nivel, ataques y entrenador
-  original no cambian y la Pokédex registra la especie nueva. Karrablast/Shelmet (evolución por pareja) no se
-  ofrecen; tampoco en Let's Go, Leyendas Arceus ni Leyendas Z-A.
-- Los iconos de medallas vienen de PokeAPI/sprites (commit fijo, descarga bajo demanda como los demás iconos;
-  nada se empaqueta). `tool/check_v25_pkhex.sh` pasa por el oráculo PKHeX 448 evoluciones por intercambio y 1.782
-  Pokémon transferidos en lote entre saves de ejemplo de Gen 1–9: **0 inválidos**.
+### Tu colección
 
-### Corregido
+Un «HOME» propio dentro del Arca, desde el botón *Tu colección* de la cabecera del Arca.
 
-- Los nombres de Gen 5 con ♂/♀ (p. ej. Nidoran) que escribían las transferencias ahora los reconoce PKHeX.
-- Al transferir muchos Pokémon a la vez se respeta el orden elegido (la ordenación anterior no era estable) y el
-  campo de cantidad de la mochila ya no corta tres cifras.
+- **Banco de Pokémon**: cajas sin límite y con nombre (`Arca/Bank/<id>.json`, un archivo por caja para que los conflictos
+  de la nube sean pequeños; formato versionado y documentado en `docs/formatos.md`). Mover o copiar entre el Banco y
+  cualquier partida con la selección múltiple, sus reglas de transferencia y el validador de legalidad, añadiendo antes
+  de quitar para no perder nada.
+- **Variantes vinculadas**: el mismo Pokémon (por PID/EC + OT/TID) en varias partidas y en el Banco se muestra una vez con
+  sus versiones. *Actualizar las demás versiones* da vista previa y pasa nivel/EXP, EVs, cintas y estadísticas de
+  concurso de Gen 3/4, solo donde el resultado sigue siendo legal y nunca hacia una generación anterior si lo dejaría
+  ilegal.
+- **Living Dex con lo que tienes**: un plan que mueve solo tus Pokémon reales del Banco y de otras partidas a una partida
+  de destino, con la evolución por intercambio donde hace falta y los que faltan en una lista; nada se escribe hasta que
+  confirmes.
+- **Salón de la Fama**: línea de tiempo de solo lectura (partidas de Gen 3 y Gen 6) con sprites, fecha y entrenador.
+- Las partidas solo cambian como un snapshot nuevo del Arca. Verificado con PKHeX: 0 inválidos de 3 500 Pokémon en idas y
+  vueltas del Banco, sincronizaciones de variantes y movimientos de la Living Dex (`tool/check_v27_pkhex.sh`).
+
+### Herramientas de juego
+
+Sobre la partida abierta.
+
+- **Guardería y huevos**: eliges dos Pokémon y obtienes un huevo legal con las reglas de herencia del juego —naturaleza de
+  la Piedra Eterna, 3 o 5 IVs heredados con Lazo Destino / objetos Poder, Ball y habilidad de la madre, un movimiento
+  huevo— de un encuentro de huevo real; ponlo en el equipo o eclosiónalo ya (Gen 3–9 salvo Let's Go, Leyendas Arceus y
+  Z-A).
+- **RNG**: PID, método y semilla de un Pokémon de Gen 3/4, y *cambiar la naturaleza conservando el variocolor* buscando
+  otro PID real del mismo método; las naturalezas tachadas dicen por qué; los huevos conservan sus IVs y los de método
+  reciben la semilla de IVs más parecidos; los salvajes de Gen 4 quedan fuera porque PKHeX comprueba el fotograma del
+  encuentro.
+- **Equipos por QR**: *Compartir por QR* en Mis equipos, escanear con la cámara en Android/iOS o desde una imagen en
+  escritorio, y una pestaña **QR** en *Crear desde un set*; los equipos largos van comprimidos.
+- **Nuzlocke**: el primer Pokémon capturado en cada lugar según su lugar de encuentro y una caja de caídos que eliges,
+  guardada en `Nuzlocke/`, con **Dónde atrapar** (rutas, tipo de encuentro y niveles de cada especie por juego).
+- **Eventos del mundo**: el reinicio del reloj de Rubí/Zafiro/Esmeralda, los errantes de Gen 4 en solo lectura, los
+  encuentros fijos repetibles de Esmeralda y Rojo Fuego/Verde Hoja, y los Tickets Eón, Aurora y Místico y la GS Ball como
+  eventos oficiales, siempre con el nombre de PKHeX y solo en una copia nueva del Arca.
+- Verificado con PKHeX: 0 inválidos de 956 huevos, Pokémon eclosionados y cambios de naturaleza
+  (`tool/check_v28_pkhex.sh`). Paquetes nuevos: `qr`, `mobile_scanner`, `zxing2`, `image` (ver `docs/licencias.md`); las
+  compilaciones de Android e iOS piden la cámara solo al abrir el escáner.
+
+### App más fluida
+
+- **Animación de inicio**: al abrir la app en frío el logo aparece creciendo, un brillo recorre el metal, los cristales
+  destellan en celeste, aparece el nombre y el logo viaja a su sitio en la cabecera del Arca mientras las partidas entran
+  una tras otra (unos 1,2 s; se salta tocando y no hay nada con «reducir movimiento» del sistema; la app sigue cargando
+  debajo y el fondo es el color del splash nativo, sin parpadeo).
+- **Navegación más suave**: fundido encadenado entre secciones (barra inferior y barra lateral de escritorio),
+  deslizamiento de eje compartido al abrir pantallas (iOS conserva el deslizamiento del sistema y su gesto de volver),
+  deslizamiento horizontal entre cajas, el icono del Pokémon volando de su hueco a la cabecera del editor, y entrada
+  escalonada en las listas del Arca, las cajas y la Pokédex. Duraciones y curvas salen de un solo sitio (tokens de
+  movimiento de Material 3).
+- Las cajas recuerdan los huecos, los recuentos y los avisos de legalidad de cada caja en vez de recalcularlos en cada
+  reconstrucción; los iconos de las cajas vecinas se precargan y la Pokédex muestra un esqueleto mientras se calienta, así
+  que no hay pantallas vacías.
 
 ## [2.4.0] — 2026-12-07
 
