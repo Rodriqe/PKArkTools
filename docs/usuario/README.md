@@ -14,6 +14,7 @@ editarla y exportarla lista para el juego o el emulador.
 7. [Ribbon Hunter](ribbon-hunter.md): todas las cintas que puede ganar un ejemplar de cada especie, juego a juego, y el ranking por niveles.
 8. [Legalidad y avisos](legalidad.md): qué se comprueba y qué hace «Intentar corregir».
 9. [Saves dañados y reparar checksums](reparar-checksums.md).
+   Antes: [Legalizar y crear desde un set](legalizar.md) ([English](legalizar.en.md)): arregla un Pokémon con avisos o crea uno legal desde Showdown.
 10. [Iconos](iconos.md): sprites bajo demanda y su caché.
 11. [Eventos](eventos.md): explorador del Regalo Misterioso, crear Pokémon de evento e importar/exportar tarjetas.
 12. [Living Dex](living-dex.md): llenar las cajas de una partida con un Pokémon legal de cada especie y forma.

@@ -15,6 +15,24 @@ Everyday use: batch editing, bag shortcuts, badges, Pokédex marks and trade evo
 
 ### Added
 
+- **Legalize in one tap** (2.6): a *Legalize* button under the legality summary in the Pokémon editor (only when
+  there are serious warnings). It searches real encounters of the save's game — wild, static, gift, egg and, as a last
+  resort, real Mystery Gift events — and changes only what is needed (met place and level, ball, origin game,
+  PID/encryption constant/IVs as the generation's method requires, dates, relearn moves). Your choices (species/form,
+  shininess, nature, moves, held item, EVs, nickname, ability) are kept, and shininess and nature survive the new PID.
+  A before/after screen (*Kept* chips, *Changes* with old struck through, validator result) and **Apply and save a
+  copy** (a new Ark snapshot; the original is never touched). When something you chose must change it never does so
+  silently: it explains why and offers 2–3 pre-validated alternatives (replace a move, drop shininess, change the
+  nature…) plus *Leave it as it is*.
+- **Create from a Showdown set** (2.6): paste Showdown text or pick a member of *Competitive → Teams*; it builds a legal
+  Pokémon for the save's game (set level, the save's trainer, a real encounter with its origin shown and a legal check)
+  and puts it in the first free box slot; an impossible set gets a plain-words reason and the closest legal option.
+  Logic follows Auto Legality Mod (MIT, credited in `docs/licencias.md`) rewritten in Dart over PKHeX encounter data
+  (`Legalizer`, `SetBuilder` in pkcore); the Living Dex tables now also carry a no-egg template and per-encounter
+  measures (abilities, genders, natures, balls, perfect IVs). Gen 1–9 main games; Colosseum/XD and box-only games are
+  left out. Verified with PKHeX on sample saves of every generation: 0 invalid out of 37,000+ legalized, alternative and
+  created Pokémon (`tool/check_v26_pkhex.sh`).
+
 - Multi-select in the boxes and party: long-press a Pokémon to start (Shift/Cmd/Ctrl + click on desktop),
   then tap or drag to add more. A bottom bar offers *Move to box*, *Duplicate*, *To another save*, *Export
   Showdown*, *Sort* (the chosen ones among their own slots), *Release* (asks to confirm; one undo step until

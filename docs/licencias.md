@@ -34,6 +34,17 @@ distribuirse también bajo GPL-3.0 (con su código fuente).
 | Nombres de iconos de objetos, Balls, tipos y cintas | `SpriteName` | `apps/pkarktools/lib/data/sprites/` |
 | Pokéwalker (Paseo) | `PokewalkerCourse4`, `EncounterStatic4Pokewalker`, `PokewalkerRNG` (PID, semillas), `encounter_walker4.pkl`, `SAV4HGSS` (vatios, pasos y rutas) | `packages/pkcore/lib/src/pokewalker/`, `data/generated/pokewalker_data.dart` (con `tool/gen_pokewalker_data.py`) |
 
+## Auto Legality Mod (MIT)
+
+El legalizador y el constructor de sets de `packages/pkcore/lib/src/legalizer/` siguen la lógica de
+[Auto Legality Mod](https://github.com/architdate/PKHeX-Plugins) (PKHeX-Plugins) — © architdate y colaboradores,
+licencia MIT, compatible con la GPL-3.0 de este proyecto: buscar un encuentro real del juego, ajustar solo lo necesario
+y generar PID/IV según el método del encuentro (`GetRegenTemplate`, `SetEncounterTrainerInfo`, `LegalizationHelper`…).
+Está **reescrita en Dart** sobre las tablas de encuentros de PKHeX (Living Dex); no se copió código C#. Aviso de la
+licencia MIT de Auto Legality Mod: «Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software … The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.»
+
 Además, `tools/pkhex_oracle/` es un pequeño programa .NET que **enlaza**
 PKHeX.Core (clonado aparte en `.ref/PKHeX`, no incluido en el repositorio) solo
 para comparar resultados en desarrollo. No forma parte de la app.

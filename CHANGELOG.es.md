@@ -15,6 +15,25 @@ Uso diario: edición por lotes, atajos de la mochila, medallas, marcas de la Pok
 
 ### Añadido
 
+- **Legalizar en un toque** (2.6): un botón *Legalizar* bajo el resumen de legalidad del editor de Pokémon (solo con
+  avisos graves). Busca encuentros reales del juego de la partida —salvajes, fijos, regalos, huevos y, como último
+  recurso, eventos reales del Regalo Misterioso— y cambia solo lo necesario (lugar y nivel de encuentro, Ball, juego de
+  origen, PID/constante de cifrado/IV según el método de la generación, fechas, movimientos recordables). Lo que elegiste
+  (especie/forma, variocolor, naturaleza, ataques, objeto, EVs, mote, habilidad) se conserva, y el variocolor y la
+  naturaleza sobreviven al PID nuevo. Pantalla de antes y después (etiquetas *Se mantiene*, *Cambia* con lo anterior
+  tachado, resultado del validador) y **Aplicar y guardar copia** (un snapshot nuevo del Arca; el original no se toca).
+  Cuando hay que cambiar algo que elegiste, nunca lo hace en silencio: explica el motivo y ofrece 2–3 alternativas ya
+  comprobadas (cambiar un ataque, quitar el variocolor, cambiar la naturaleza…) y *Dejarlo como está*.
+- **Crear desde un set de Showdown** (2.6): pega texto de Showdown o elige un miembro de *Competitivo → Equipos*; arma un
+  Pokémon legal para el juego de la partida (nivel del set, entrenador de la partida, un encuentro real con su origen y la
+  comprobación de legalidad) y lo deja en el primer hueco libre de las cajas; un set imposible recibe el motivo en
+  palabras llanas y la opción legal más cercana. La lógica sigue el Auto Legality Mod (MIT, con crédito en
+  `docs/licencias.md`) reescrita en Dart sobre los datos de encuentros de PKHeX (`Legalizer` y `SetBuilder` en pkcore);
+  las tablas de la Living Dex ahora llevan también una plantilla sin huevo y medidas por encuentro (habilidades, géneros,
+  naturalezas, Balls, IV perfectos). Juegos principales de Gen 1–9; Colosseum/XD y los de solo cajas quedan fuera.
+  Verificado con PKHeX en saves de ejemplo de todas las generaciones: 0 inválidos de más de 37 000 Pokémon legalizados,
+  alternativas y creados (`tool/check_v26_pkhex.sh`).
+
 - Selección múltiple en cajas y equipo: pulsación larga para empezar (Mayús/Cmd/Ctrl + clic en escritorio) y
   tocar o arrastrar para añadir. Una barra inferior ofrece *Mover a caja*, *Duplicar*, *A otra partida*,
   *Exportar Showdown*, *Ordenar* (los elegidos entre sus propios huecos), *Liberar* (pide confirmar; un solo

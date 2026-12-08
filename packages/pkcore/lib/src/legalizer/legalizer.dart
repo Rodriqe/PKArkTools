@@ -594,11 +594,14 @@ abstract final class Legalizer {
         encounterMoves: [...tplMoves, ...tplRelearn]);
     final chosen = <int>[];
     final lostMoves = <int>[];
+    var strictBad = false;
     var eggOnlyCount = 0;
     for (final m in plan.moves) {
       final mm = plan.replaced[m] ?? m;
       if (chosen.contains(mm)) continue;
-      if (legal.contains(mm) && (!plan.strictMoves || legal.basic(mm) || plan.replaced.containsValue(mm))) {
+      if (legal.contains(mm)) {
+        // Alternativas desde un huevo: un movimiento de MT/tutor/huevo no se da por bueno (cadenas de crianza raras).
+        if (plan.strictMoves && c.source != LzSource.wild && !legal.basic(mm) && !plan.replaced.containsValue(mm)) strictBad = true;
         // Un huevo solo hereda un movimiento huevo de forma segura: con dos o más, PKHeX exige una cadena
         // de crianza compatible (`ChainBreedLegality`) que no se puede comprobar aquí.
         if (legal.eggOnly(mm) && ++eggOnlyCount > 1) {
@@ -629,7 +632,7 @@ abstract final class Legalizer {
       }
       for (final m in fill) {
         if (chosen.length >= 4) break;
-        if (!chosen.contains(m) && legal.contains(m)) chosen.add(m);
+        if (!chosen.contains(m) && legal.contains(m) && (legal.basic(m) || !plan.strictMoves)) chosen.add(m);
       }
     }
     for (var i = 0; i < 4; i++) {
@@ -698,7 +701,7 @@ abstract final class Legalizer {
     pk.refreshChecksum();
     final warnings = Legality.check(pk, game).where((i) => i.severity == LegalitySeverity.warning).toList();
     trace?.call('${c.entry} ${c.source.name} lost=$lost warnings=${warnings.map((i) => i.code.name).toList()}');
-    return _Attempt(pk, c, lost, lostMoves, plan, warnings.isEmpty, legal);
+    return _Attempt(pk, c, lost, lostMoves, plan, warnings.isEmpty && !strictBad, legal);
   }
 
 
@@ -718,6 +721,8 @@ abstract final class Legalizer {
       pk.setEvs([for (final v in pk.evs) min(100, (v ~/ 10) * 10)]);
     }
   }
+
+  static const _babies = {172, 173, 174, 175, 236, 238, 239, 240, 298, 360, 406, 433, 438, 439, 440, 446, 447, 458};
 
   static void _zaPlus(Pkm pk, GameVersion game) {
     for (var round = 0; round < 2; round++) {
@@ -946,9 +951,9 @@ abstract final class Legalizer {
     final seen = <String>{};
     for (final a in byLoss) {
       if (a.lost.isEmpty && !a.legal) continue; // sin pérdidas pero ilegal por otra causa: no sirve
-      // Alternativas con eventos reales, la línea de Wurmple (la forma la fija el EC) y Munchlax (Árbol de miel) no se
+      // Alternativas con eventos reales, la línea de Wurmple (la forma la fija el EC) y los Pokémon bebé (crianza e incienso) no se
       // ofrecen: PKHeX las rechaza en combinaciones que pkcore no sabe comprobar.
-      if (a.cand.gift != null || (a.pk.species >= 265 && a.pk.species <= 269) || a.pk.species == 446) continue;
+      if (a.cand.gift != null || (a.pk.species >= 265 && a.pk.species <= 269) || _babies.contains(a.pk.species)) continue;
       // Se sacrifica exactamente lo que ese encuentro no puede conservar, y se vuelve a construir.
       final plan = _Plan.copy(a.plan)..strictMoves = true;
       for (final t in a.lost) {

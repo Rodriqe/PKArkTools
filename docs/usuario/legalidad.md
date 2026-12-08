@@ -2,7 +2,7 @@
 
 El editor comprueba cada Pokémon y muestra **avisos no bloqueantes**,
 agrupados por área (origen y encuentro, movimientos, estadísticas, otros
-datos) y con una explicación. Son solo avisos: puedes guardar igualmente.
+datos) y con una explicación. Son solo avisos: puedes guardar igualmente. Desde la 2.6, el botón **Legalizar** del editor los arregla buscando un encuentro real (ver [Legalizar y crear desde un set](legalizar.md)).
 
 <p>
   <img src="../screenshots/20_legalidad_detallada.png" width="420" alt="Legalidad detallada">
