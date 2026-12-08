@@ -4,6 +4,7 @@
 /// Dart puro, sin dependencias de Flutter.
 library;
 
+export 'src/breeding/egg_maker.dart';
 export 'src/collection/bank.dart';
 export 'src/collection/bank_transfer.dart';
 export 'src/collection/hall_of_fame.dart';

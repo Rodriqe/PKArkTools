@@ -349,6 +349,11 @@ class Pkm {
     if (generation >= 4) _setIv32((_iv32 & 0x7FFFFFFF) | (value == _defaultName() ? 0 : 1 << 31));
   }
 
+  /// Enciende o apaga el flag de apodado (Gen 4+) sin tocar el texto.
+  void setNicknameFlag(bool v) {
+    if (generation >= 4) _setIv32((_iv32 & 0x7FFFFFFF) | (v ? 1 << 31 : 0));
+  }
+
   void setDefaultNickname() {
     if (isEgg) return;
     nickname = _defaultName();

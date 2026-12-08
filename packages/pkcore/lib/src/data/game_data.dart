@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import '../model/game.dart';
 import '../util/bytes.dart';
+import 'generated/egg_data.dart';
 import 'generated/game_binaries.dart';
 import 'generated/form_names.dart';
 import 'generated/game_text.dart';
@@ -244,6 +245,29 @@ class GameDataTable {
     if (key != 'za') return 0;
     final i = formIndex(species, form);
     return i * 2 + 1 < _zaAlphaMoves.length ? _zaAlphaMoves.u16le(i * 2) : 0;
+  }
+
+  static final Map<String, Uint8List> _eggInfo = {};
+
+  Uint8List? get _eggBytes {
+    final b64 = kEggData[key];
+    return b64 == null ? null : _eggInfo.putIfAbsent(key, () => base64Decode(b64));
+  }
+
+  /// Grupos de huevo (ids de PKHeX: 1 Monstruo … 13 Ditto, 15 Desconocido); null si la tabla no los trae (Gen 1, 7b, 8a, 9a).
+  (int, int)? eggGroups(int species, [int form = 0]) {
+    final d = _eggBytes;
+    final i = formIndex(species, form) * 3;
+    if (d == null || species <= 0 || i + 2 >= d.length) return null;
+    return (d[i], d[i + 1]);
+  }
+
+  /// Ciclos de eclosión de la especie (0 si no se conocen).
+  int hatchCycles(int species, [int form = 0]) {
+    final d = _eggBytes;
+    final i = formIndex(species, form) * 3;
+    if (d == null || species <= 0 || i + 2 >= d.length) return 0;
+    return d[i + 2];
   }
 
   List<int> eggMoves(int species, [int form = 0]) {

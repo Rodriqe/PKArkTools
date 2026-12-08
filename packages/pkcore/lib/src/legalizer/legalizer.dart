@@ -212,7 +212,17 @@ abstract final class Legalizer {
 
   /// Crea el Pokémon de [w] para el entrenador de [trainer] (set de Showdown).
   static LegalizeResult create(LzWanted w, GameVersion game, TrainerData trainer,
-      {int? versionId, int language = 2, DataLanguage lang = DataLanguage.es, Random? random, DateTime? today}) {
+          {int? versionId, int language = 2, DataLanguage lang = DataLanguage.es, Random? random, DateTime? today}) =>
+      _create(w, game, trainer, versionId: versionId, language: language, lang: lang, random: random, today: today, onlyEgg: false);
+
+  /// Crea [w] (la especie de la cría) como un Pokémon recién salido de un huevo de [game]: solo encuentros de huevo (2.8,
+  /// «Huevos y guardería»). El resultado es el Pokémon ya eclosionado; `EggMaker` lo devuelve a su estado de huevo.
+  static LegalizeResult createFromEgg(LzWanted w, GameVersion game, TrainerData trainer,
+          {int? versionId, int language = 2, DataLanguage lang = DataLanguage.es, Random? random, DateTime? today}) =>
+      _create(w, game, trainer, versionId: versionId, language: language, lang: lang, random: random, today: today, onlyEgg: true);
+
+  static LegalizeResult _create(LzWanted w, GameVersion game, TrainerData trainer,
+      {int? versionId, int language = 2, DataLanguage lang = DataLanguage.es, Random? random, DateTime? today, required bool onlyEgg}) {
     final rnd = random ?? Random();
     final wt = LzWanted(
       species: w.species,
@@ -244,13 +254,13 @@ abstract final class Legalizer {
         ? Pkm.fromGb(blank, Uint8List(blank.partySize), nickname: '', otName: trainer.name)
         : Pkm.fromDecrypted(blank, Uint8List(blank.partySize));
     dummy.dataGame = game;
-    return _run(dummy, wt, game, versionId: versionId, lang: lang, rnd: rnd, today: today, original: null);
+    return _run(dummy, wt, game, versionId: versionId, lang: lang, rnd: rnd, today: today, original: null, onlyEgg: onlyEgg);
   }
 
   // ------------------------------------------------------------ motor
 
   static LegalizeResult _run(Pkm pk, LzWanted w, GameVersion game,
-      {int? versionId, required DataLanguage lang, required Random rnd, DateTime? today, Pkm? original}) {
+      {int? versionId, required DataLanguage lang, required Random rnd, DateTime? today, Pkm? original, bool onlyEgg = false}) {
     if (!supports(game)) return LegalizeResult(original: pk, blocks: {LzBlock.notInGame});
     final table = GameDataTable.forGame(game);
     if (!table.hasSpecies(w.species) || !SpeciesForms.isPresent(w.species, w.form, game)) {
@@ -258,7 +268,7 @@ abstract final class Legalizer {
     }
     final day0 = today ?? DateTime.now();
     final day = DateTime(day0.year, day0.month, day0.day);
-    final cands = _candidates(w, game, versionId, pk);
+    final cands = [for (final c in _candidates(w, game, versionId, pk)) if (!onlyEgg || c.source == LzSource.egg) c];
     final plan = _Plan(w);
     final attempts = <_Attempt>[];
     for (final c in cands) {
@@ -266,7 +276,7 @@ abstract final class Legalizer {
       if (a != null) attempts.add(a);
     }
     // Eventos reales: el último recurso, cuando los encuentros normales no bastan.
-    if (!attempts.any((a) => a.perfect)) {
+    if (!onlyEgg && !attempts.any((a) => a.perfect)) {
       for (final c in _eventCandidates(w, game, versionId)) {
         final a = _build(c, plan, game, rnd, day);
         if (a != null) attempts.add(a);
