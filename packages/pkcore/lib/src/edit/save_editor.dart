@@ -385,6 +385,10 @@ abstract class SaveEditor {
   /// formato conocido. Ver `HallOfFame.read`.
   HallOfFameBlock? get hallOfFameBlock => null;
 
+  /// Legendarios errantes (Gen 4: Diamante/Perla, Platino, HeartGold/SoulSilver; PKHeX `Roamer4`), o null si el juego no los
+  /// guarda en un formato conocido. Solo lectura. Ver `WorldEvents.roamers`.
+  RoamerBlock? get roamerBlock => null;
+
   // ------------------------------------------------------------ salida
 
   /// Bytes del save sin contenedor, con checksums corregidos.
@@ -522,6 +526,13 @@ enum SaveDamage {
 
 
 /// Bytes crudos del Salón de la Fama de un save (Gen 3: las dos hojas unidas; Gen 6: el bloque).
+/// Los errantes de un save: bytes del bloque general y desplazamiento de la primera estructura (`Roamer4`, 0x14 bytes).
+class RoamerBlock {
+  const RoamerBlock(this.data, this.offset, this.count);
+  final Uint8List data;
+  final int offset, count;
+}
+
 class HallOfFameBlock {
   const HallOfFameBlock(this.data, {this.japanese = false});
   final Uint8List data;

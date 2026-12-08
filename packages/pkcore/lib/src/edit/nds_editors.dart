@@ -254,6 +254,15 @@ class Gen4Editor extends SaveEditor {
   @override
   HgssWalkerBlock? get pokewalker => _hgss ? HgssWalkerBlock(_general, l.trainer1) : null;
 
+  /// Errantes (PKHeX `SAV4DP`/`SAV4Pt`/`SAV4HGSS`): DP 3 desde 0x73A0, Platino 6 desde 0x7FF4, HGSS 4 desde 0x68B4.
+  @override
+  RoamerBlock? get roamerBlock => switch (game) {
+        GameVersion.diamondPearl => RoamerBlock(_general, 0x73A0, 3),
+        GameVersion.platinum => RoamerBlock(_general, 0x7FF4, 6),
+        GameVersion.heartGoldSoulSilver => RoamerBlock(_general, 0x68B4, 4),
+        _ => null,
+      };
+
   /// Medallas (PKHeX `SAV4.Badges` y `SAV4HGSS.Badges16`): Sinnoh o Johto en
   /// el byte +0x1A del entrenador y, en HeartGold/SoulSilver, Kanto en +0x1F.
   @override
