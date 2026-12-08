@@ -215,9 +215,12 @@ void main() {
       await until(find.byKey(const ValueKey('day-egg')));
       await tester.ensureVisible(find.byKey(const ValueKey('day-hatch')));
       await settle(10);
+      // Desde arriba (el título y los dos padres a la vista); la pantalla es más alta para que quepa todo el resultado.
+      tester.state<ScrollableState>(find.byType(Scrollable).first).position.jumpTo(0);
+      await settle(10);
     }
 
-    await daycare(phone);
+    await daycare(const Size(360, 960));
     await write('v28-1-guarderia');
     await daycare(const Size(1280, 800), isPhone: false);
     await write('v28-desktop-guarderia');

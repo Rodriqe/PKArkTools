@@ -126,6 +126,8 @@ class _DaycareScreenState extends ConsumerState<DaycareScreen> {
           icon: const Icon(Icons.egg_outlined),
           label: Text(_working ? l10n.dayMaking : l10n.dayMake),
         ),
+        // Mismo espacio que entre las demás tarjetas y botones de la pantalla (8): el resultado no queda pegado al botón.
+        if (_working || res != null) const SizedBox(height: 8),
         if (_working) const Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator())),
         if (res != null && out == null) ColNote(_block(context, res.block ?? EggBlock.noEncounter, res.parents), icon: Icons.block_rounded, error: true),
         if (out != null) _eggCard(context, ed, out),
@@ -176,10 +178,19 @@ class _DaycareScreenState extends ConsumerState<DaycareScreen> {
       ColCard(
         key: const ValueKey('day-egg'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          // Igual que las filas de los padres: icono de 46, nombre y una línea de apoyo.
           Row(children: [
-            SpeciesAvatar(species: egg.species, form: egg.form, game: widget.game, egg: true, size: 52, shinyBadge: false),
+            SpeciesAvatar(species: egg.species, form: egg.form, game: widget.game, egg: true, size: 46, shinyBadge: false),
             const SizedBox(width: 12),
-            Expanded(child: Text(l10n.dayEggOf(pokemonName(context, egg.species, egg.form, widget.game)), style: context.text.titleMedium)),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(l10n.dayEggOf(pokemonName(context, egg.species, egg.form, widget.game)), style: context.text.titleSmall),
+                Text(
+                  legal ? '✓ ${l10n.dayLegal}' : GameStrings.nature(egg.nature, lang),
+                  style: context.text.bodySmall!.copyWith(color: legal ? const Color(0xFF52C98A) : context.tokens.muted, fontWeight: legal ? FontWeight.w800 : null),
+                ),
+              ]),
+            ),
           ]),
           const SizedBox(height: 10),
           Wrap(spacing: 6, runSpacing: 6, children: [
@@ -191,8 +202,6 @@ class _DaycareScreenState extends ConsumerState<DaycareScreen> {
             if (inh.ballFrom != null) GtChip(l10n.dayChipBall, leading: BallIcon(ball: hatched.ball, size: 16)),
             if (inh.abilityFrom != null) GtChip(l10n.dayChipAbility),
           ]),
-          const SizedBox(height: 8),
-          if (legal) Text('✓ ${l10n.dayLegal}', style: context.text.labelMedium!.copyWith(color: const Color(0xFF52C98A), fontWeight: FontWeight.w800)),
         ]),
       ),
       FilledButton(
