@@ -80,6 +80,7 @@ export 'src/pkm/pkm.dart';
 export 'src/pkm/pkm_factory.dart';
 export 'src/strings/string_codec.dart';
 export 'src/tools/nuzlocke.dart';
+export 'src/tools/qr_team.dart';
 export 'src/tools/rng_tool.dart';
 export 'src/tools/world_events.dart';
 export 'src/tools/tools.dart';
