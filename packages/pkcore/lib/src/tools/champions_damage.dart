@@ -348,7 +348,7 @@ abstract final class ChampionsDamage {
   /// Objetos que la calculadora modela (el resto no cambia el daño o se avisa).
   static final supportedItems = {
     ..._typeItems.keys, ..._berries.keys, 'chilanberry', 'lifeorb', 'expertbelt', 'muscleband', 'wiseglasses', //
-    'lightball', 'choicescarf', 'airballoon', 'ironball',
+    'lightball', 'choicescarf', 'airballoon', 'ironball', 'assaultvest',
   };
 
   /// Objetos que cambian el daño o el KO y no se modelan.
@@ -990,6 +990,8 @@ class _Calc {
 
   int _modifySpD(int v) {
     final hs = <_H>[];
+    // Chaleco Asalto (onModifySpD, prioridad 1).
+    if (dItem == 'assaultvest') hs.add(_H(1, dSpeed, _Calc._item, () => 1.5));
     if (weather == ChampionsWeather.sand && dHasType('Rock')) {
       hs.add(_H(10, 0, _ChampionsSub.field, () => _Replace(_modify(_currentValue, 6144))));
     }

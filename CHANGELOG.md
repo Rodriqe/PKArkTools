@@ -11,6 +11,12 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Damage calculator**: Assault Vest now multiplies the defender's Sp. Def by 1.5 (it was ignored, so special moves
+  against it did about 50 % too much damage). Added tests for spread moves in Doubles (×0.75, the "hits both foes"
+  switch, Singles never reduced).
+
 ### Downloads
 
 - **Download page** at <https://rodriqe.github.io/PKArkTools/> (English and Spanish): it detects the device, shows the

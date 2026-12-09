@@ -233,6 +233,10 @@ edge(S('meganiummega'), {}, S('incineroar'), { ability: 'intimidate', item: '' }
 edge(S('garchomp'), { ability: 'roughskin', item: '' }, S('incineroar'), { ability: 'intimidate', item: '' }, 'rockslide', { spread: true, reflect: true });
 edge(S('garchomp'), { ability: 'roughskin', item: '' }, S('incineroar'), { ability: 'intimidate', item: '' }, 'rockslide', { doubles: false, reflect: true });
 edge(S('scizor'), { ability: 'technician', item: '' }, S('gardevoir'), { ability: 'trace', item: '' }, 'bulletpunch', {});
+// Onda Ígnea contra Chaleco Asalto, a ambos rivales y a uno solo (Dobles / Individuales).
+for (const f of [{ weather: 'sun' }, { weather: 'sun', spread: false }, { weather: 'sun', doubles: false }]) {
+  edge(S('charizardmegay'), { nature: 'Modest', sp: [0, 0, 0, 32, 0, 0] }, S('rillaboom'), { ability: 'grassysurge', item: 'assaultvest', nature: 'Careful', sp: [32, 0, 0, 0, 20, 0] }, 'heatwave', f);
+}
 edge(S('gengar'), { ability: 'cursedbody', item: '' }, S('kangaskhan'), { ability: 'scrappy', item: '' }, 'shadowball', {});
 
 const cases = [];

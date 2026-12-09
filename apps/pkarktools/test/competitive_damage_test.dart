@@ -153,6 +153,94 @@ void main() {
     expect(pct(tester), isNot(before));
   });
 
+  testWidgets('Dobles/Individuales y «golpea a ambos» cambian el resumen; el modo se conserva al cambiar de ataque y al intercambiar', (
+    tester,
+  ) async {
+    final zard = ChampionsBuild(
+      speciesId: 'charizard',
+      megaId: 'charizardmegay',
+      nature: Showdown.natureId('Modest')!,
+      sp: [0, 0, 0, 32, 0, 0],
+      ability: 'drought',
+      item: 'charizarditey',
+      moves: ['heatwave', 'earthquake'],
+    );
+    final inc = ChampionsDex.species('incineroar')!;
+    String expected({required bool doubles, bool spread = true, String move = 'heatwave'}) {
+      final r = ChampionsDamage.calculate(
+        attacker: ChampionsSide(zard),
+        defender: ChampionsSide(ChampionsBuild(speciesId: 'incineroar', ability: inc.abilities.first)),
+        move: ChampionsDex.move(move)!,
+        field: ChampionsField(doubles: doubles, spread: spread),
+      );
+      return '${r.percent(r.min).toStringAsFixed(1)}–${r.percent(r.max).toStringAsFixed(1)}%';
+    }
+
+    await pump(tester, const Size(360, 900), DamageScreen(attacker: zard));
+    String bar() => tester.widget<Text>(find.byKey(const ValueKey('damage-bar-text'))).data!;
+    String summary() => tester.widget<Text>(find.byKey(const ValueKey('damage-field-summary'))).data!;
+    Future<void> tapKey(String key) async {
+      await tester.ensureVisible(find.byKey(ValueKey(key)));
+      await tester.tap(find.byKey(ValueKey(key)));
+      await tester.pump();
+    }
+
+    Future<void> mode(String label) async {
+      await tester.ensureVisible(find.text(label));
+      await tester.tap(find.text(label));
+      await tester.pump();
+    }
+
+    final dbl = expected(doubles: true), one = expected(doubles: true, spread: false);
+    final sgl = expected(doubles: false);
+    expect({dbl, one, sgl}, hasLength(2), reason: 'área reducida ≠ sin reducir');
+    expect(one, sgl);
+
+    // Por defecto: Dobles con «golpea a ambos» → reducido.
+    expect(bar(), endsWith(dbl));
+    expect(tester.widget<SwitchListTile>(find.byKey(const ValueKey('damage-spread'))).value, isTrue);
+
+    // Interruptor apagado (un solo objetivo) = individuales.
+    await tapKey('damage-spread');
+    expect(bar(), endsWith(one));
+    await tapKey('damage-spread');
+    expect(bar(), endsWith(dbl));
+
+    // Individuales: sin reducción y sin interruptor.
+    await tapKey('damage-field-toggle');
+    await mode('Singles');
+    expect(bar(), endsWith(sgl));
+    expect(find.byKey(const ValueKey('damage-spread')), findsNothing);
+    await mode('Doubles');
+    expect(bar(), endsWith(dbl));
+
+    // El interruptor apagado se conserva al cambiar de modo y de ataque.
+    await tapKey('damage-spread');
+    await mode('Singles');
+    await mode('Doubles');
+    expect(tester.widget<SwitchListTile>(find.byKey(const ValueKey('damage-spread'))).value, isFalse);
+    expect(bar(), endsWith(one));
+    final picker = find.descendant(
+      of: find.byKey(const ValueKey('damage-move-0-heatwave')),
+      matching: find.byType(TextField),
+    );
+    await tester.ensureVisible(picker);
+    await tester.enterText(picker, 'Earthquake');
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(InkWell, 'Earthquake').first);
+    await tester.pumpAndSettle();
+    expect(bar(), endsWith(expected(doubles: true, spread: false, move: 'earthquake')));
+    expect(tester.widget<SwitchListTile>(find.byKey(const ValueKey('damage-spread'))).value, isFalse);
+
+    // Intercambiar atacante/defensor no toca el modo.
+    expect(summary(), startsWith('Doubles'));
+    await tapKey('damage-swap');
+    expect(summary(), startsWith('Doubles'));
+    await tapKey('damage-swap');
+    expect(summary(), startsWith('Doubles'));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('la barra inferior (móvil) muestra el resumen del KO', (tester) async {
     await pump(tester, const Size(360, 700), DamageScreen(attacker: chomp()));
     expect(find.byKey(const ValueKey('damage-bar-text')), findsOneWidget);

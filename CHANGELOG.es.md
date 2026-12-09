@@ -11,6 +11,12 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+### Corregido
+
+- **Calculadora de daño**: el Chaleco Asalto ahora multiplica por 1,5 la Def. Esp. del defensor (se ignoraba y los
+  ataques especiales contra él hacían un 50 % de más). Pruebas nuevas de ataques en área en Dobles (×0,75, el
+  interruptor «golpea a ambos» y Individuales sin reducción).
+
 ### Descargas
 
 - **Página de descargas** en <https://rodriqe.github.io/PKArkTools/> (inglés y español): detecta el dispositivo, muestra
