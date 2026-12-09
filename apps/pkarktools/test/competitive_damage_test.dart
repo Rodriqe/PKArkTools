@@ -166,6 +166,35 @@ void main() {
     expect(pct(tester), isNot(before));
   });
 
+  testWidgets('la tarjeta traduce naturaleza y habilidad, también las que el dex aún no trae', (tester) async {
+    for (final (lang, nature, ability) in [('es', 'Firme', 'Paleosíntesis'), ('en', 'Adamant', 'Protosynthesis')]) {
+      await tester.pumpWidget(const SizedBox());
+      await pump(
+        tester,
+        const Size(1280, 1600),
+        DamageScreen(
+          attacker: ChampionsBuild(
+            speciesId: 'garchomp',
+            ability: 'protosynthesis',
+            nature: Showdown.natureId('Adamant')!,
+            moves: const ['earthquake'],
+          ),
+        ),
+        lang: lang,
+      );
+      expect(find.textContaining('$nature · $ability'), findsOneWidget, reason: lang);
+    }
+    // Carga Cuark.
+    await tester.pumpWidget(const SizedBox());
+    await pump(
+      tester,
+      const Size(1280, 1600),
+      DamageScreen(attacker: ChampionsBuild(speciesId: 'garchomp', ability: 'quarkdrive', moves: const ['earthquake'])),
+      lang: 'es',
+    );
+    expect(find.textContaining('Carga Cuark'), findsOneWidget);
+  });
+
   testWidgets('cambiar un escalón de estadística cambia el resultado', (tester) async {
     await pump(tester, const Size(1280, 1600), DamageScreen(attacker: chomp()));
     final base = pct(tester);

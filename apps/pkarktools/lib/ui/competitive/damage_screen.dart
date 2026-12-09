@@ -292,7 +292,7 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
 
   String _summary(ChampionsBuild b) {
     final parts = <String>[
-      Showdown.natureName(b.nature),
+      GameStrings.nature(b.nature.clamp(0, 24), context.dataLang),
       if (b.item.isNotEmpty) ChampionsDex.itemName(b.item, context.dataLang),
       if (b.ability.isNotEmpty || b.mega != null) abilityWithMega(context, b.ability, b.mega),
       context.l10n.compSpShort(b.sp.fold(0, (x, v) => x + v)),

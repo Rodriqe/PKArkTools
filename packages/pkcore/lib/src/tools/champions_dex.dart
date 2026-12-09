@@ -343,9 +343,20 @@ abstract final class ChampionsDex {
     return en;
   }
 
+  /// Número de habilidad por id de Showdown, de la lista de los juegos: sirve para las que el dex de Champions
+  /// aún no trae (ninguna especie permitida las tiene, p. ej. Paleosíntesis y Carga Cuark).
+  static final Map<String, int> _abilityNumById = {
+    for (final e in GameStrings.abilityList(DataLanguage.en).indexed)
+      if (e.$2.isNotEmpty) toId(e.$2): e.$1,
+  };
+
   static String abilityName(String id, DataLanguage lang) {
     final a = _abilities[id];
-    if (a == null) return id;
+    if (a == null) {
+      final n = _abilityNumById[id];
+      final name = n == null ? '' : GameStrings.ability(n, lang);
+      return name.isEmpty ? id : name;
+    }
     final n = a.num > 0 ? GameStrings.ability(a.num, lang) : '';
     return n.isEmpty ? a.name : n;
   }
