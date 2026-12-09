@@ -4,6 +4,11 @@
 // calcula las 16 tiradas del primer golpe (y del segundo con Parental Bond).
 //
 //   node tool/showdown_ref/damage_ref.js .scratch/sd/ps [n] > packages/pkcore/test/data/champions_damage_ref.json
+//   node tool/showdown_ref/damage_ref.js .scratch/sd/ps items [casos por objeto] > packages/pkcore/test/data/champions_damage_items_ref.json
+//
+// El modo `items` genera, para cada objeto del pool de Champions que cambia el
+// daño de un golpe, casos con el objeto en el atacante y en el defensor, con un
+// movimiento físico y uno especial (y la clasificación de los 178 objetos).
 //
 // Casos: unos fijos que buscan los bordes (inmunidades, críticos, ataques a
 // varios objetivos, bayas, Multiscale, Parental Bond, Mega Sol…) y el resto
@@ -13,7 +18,9 @@
 const fs = require('fs');
 const path = require('path');
 const ps = path.resolve(process.argv[2] || '.scratch/sd/ps');
-const N = Number(process.argv[3] || 260);
+const ITEMS_MODE = process.argv[3] === 'items';
+const PER_ITEM = Number(process.argv[4] || 3); // casos por objeto, lado y categoría (en el lado natural del objeto)
+const N = ITEMS_MODE ? 0 : Number(process.argv[3] || 260);
 const { Dex, Battle, PRNG } = require(path.join(ps, 'dist/sim'));
 const dex = Dex.mod('champions');
 const prng = new PRNG([7, 7, 7, 7]);
@@ -38,7 +45,8 @@ const items = ('silverpowder blackglasses dragonfang magnet fairyfeather blackbe
   'softsand nevermeltice silkscarf poisonbarb twistedspoon hardstone metalcoat mysticwater tangaberry colburberry ' +
   'habanberry wacanberry roseliberry chopleberry occaberry cobaberry kasibberry rindoberry shucaberry yacheberry ' +
   'kebiaberry payapaberry chartiberry babiriberry passhoberry chilanberry lifeorb expertbelt muscleband wiseglasses ' +
-  'choicescarf airballoon leftovers').split(' ');
+  'choicescarf airballoon leftovers choiceband choicespecs electricseed grassyseed psychicseed mistyseed normalgem ' +
+  'ironball assaultvest').split(' ');
 
 function learnset(s) {
   const base = s.isMega ? dex.species.get(s.baseSpecies) : s;
@@ -102,7 +110,6 @@ function setup(c) {
   b.field.clearWeather();
   b.field.clearTerrain();
   if (weathers[c.field.weather]) b.field.setWeather(weathers[c.field.weather], a);
-  if (terrains[c.field.terrain]) b.field.setTerrain(terrains[c.field.terrain], a);
   for (const sc of Object.keys(b.p2.sideConditions)) b.p2.removeSideCondition(sc);
   if (c.field.reflect) b.p2.addSideCondition('reflect', d);
   if (c.field.lightScreen) b.p2.addSideCondition('lightscreen', d);
@@ -117,6 +124,9 @@ function setup(c) {
     for (const v of Object.keys(p.volatiles)) p.removeVolatile(v);
   }
   if (c.field.helpingHand) a.addVolatile('helpinghand', a);
+  // El terreno va después de los cambios de estadística: las semillas (onTerrainChange)
+  // se gastan y suben +1 encima de ellos.
+  if (terrains[c.field.terrain]) b.field.setTerrain(terrains[c.field.terrain], a);
   for (const p of b.getAllActive()) p.updateSpeed();
   return [b, a, d];
 }
@@ -133,6 +143,8 @@ function activeMove(b, a, d, c, hit) {
   else if (!move.willCrit) move.willCrit = false;
   move.spreadHit = c.field.doubles && c.field.spread && ['allAdjacentFoes', 'allAdjacent'].includes(move.target);
   if (hit) { move.multihitType = 'parentalbond'; move.hit = hit; }
+  // Gema Normal: se gasta antes de calcular el daño y deja el volátil `gem` (+30 %).
+  b.runEvent('TryPrimaryHit', d, a, move);
   return move;
 }
 
@@ -238,6 +250,176 @@ for (const f of [{ weather: 'sun' }, { weather: 'sun', spread: false }, { weathe
   edge(S('charizardmegay'), { nature: 'Modest', sp: [0, 0, 0, 32, 0, 0] }, S('rillaboom'), { ability: 'grassysurge', item: 'assaultvest', nature: 'Careful', sp: [32, 0, 0, 0, 20, 0] }, 'heatwave', f);
 }
 edge(S('gengar'), { ability: 'cursedbody', item: '' }, S('kangaskhan'), { ability: 'scrappy', item: '' }, 'shadowball', {});
+
+// ---------------------------------------------------------------------------
+// Modo `items`: todos los objetos del pool de Champions.
+// ---------------------------------------------------------------------------
+const typeItems = {
+  silverpowder: 'Bug', blackglasses: 'Dark', dragonfang: 'Dragon', magnet: 'Electric', fairyfeather: 'Fairy',
+  blackbelt: 'Fighting', charcoal: 'Fire', sharpbeak: 'Flying', spelltag: 'Ghost', miracleseed: 'Grass',
+  softsand: 'Ground', nevermeltice: 'Ice', silkscarf: 'Normal', poisonbarb: 'Poison', twistedspoon: 'Psychic',
+  hardstone: 'Rock', metalcoat: 'Steel', mysticwater: 'Water',
+};
+const berries = {
+  tangaberry: 'Bug', colburberry: 'Dark', habanberry: 'Dragon', wacanberry: 'Electric', roseliberry: 'Fairy',
+  chopleberry: 'Fighting', occaberry: 'Fire', cobaberry: 'Flying', kasibberry: 'Ghost', rindoberry: 'Grass',
+  shucaberry: 'Ground', yacheberry: 'Ice', kebiaberry: 'Poison', payapaberry: 'Psychic', chartiberry: 'Rock',
+  babiriberry: 'Steel', passhoberry: 'Water', chilanberry: 'Normal',
+};
+const seeds = { electricseed: 'electric', grassyseed: 'grassy', psychicseed: 'psychic', mistyseed: 'misty' };
+// Los que la calculadora modela (ChampionsDamage.supportedItems).
+const modeled = [...Object.keys(typeItems), ...Object.keys(berries), ...Object.keys(seeds), 'lifeorb', 'expertbelt',
+  'muscleband', 'wiseglasses', 'lightball', 'choiceband', 'choicespecs', 'choicescarf', 'airballoon', 'ironball',
+  'assaultvest', 'normalgem'];
+// Cambian el daño o el KO y no se modelan (ChampionsDamage.unsupportedItems), con el motivo.
+const unmodeled = {
+  metronome: 'depende de cuántos turnos seguidos se repite el movimiento',
+  focussash: 'deja a 1 PS desde PS completos: cambia el KO, no las tiradas',
+  focusband: 'azar de aguantar con 1 PS: cambia el KO, no las tiradas',
+  sitrusberry: 'cura entre golpes: cambia el KO en varios turnos',
+  oranberry: 'cura entre golpes: cambia el KO en varios turnos',
+  leftovers: 'cura entre turnos: cambia el KO en varios turnos',
+};
+// No cambian el daño de un golpe en getDamage (no son un modificador de las 16 tiradas).
+const noEffect = {
+  cheriberry: 'cura un estado', chestoberry: 'cura un estado', pechaberry: 'cura un estado', rawstberry: 'cura un estado',
+  aspearberry: 'cura un estado', persimberry: 'cura la confusión', lumberry: 'cura un estado', leppaberry: 'restaura PP',
+  brightpowder: 'solo precisión', widelens: 'solo precisión', zoomlens: 'solo precisión', quickclaw: 'solo prioridad',
+  kingsrock: 'solo retroceso', shellbell: 'cura al atacante tras golpear', scopelens: 'solo la probabilidad de crítico',
+  leek: 'solo la probabilidad de crítico', lightclay: 'solo la duración de las pantallas',
+  toxicorb: 'envenena al portador al acabar el turno (el estado se elige a mano)',
+  flameorb: 'quema al portador al acabar el turno (el estado se elige a mano)',
+  icyrock: 'solo la duración del clima', smoothrock: 'solo la duración del clima', heatrock: 'solo la duración del clima',
+  damprock: 'solo la duración del clima', shedshell: 'solo escapar de trampas', bigroot: 'solo la cura por drenaje',
+  rockyhelmet: 'daña al atacante tras el golpe', redcard: 'expulsa al atacante tras el golpe',
+  bindingband: 'solo el daño de las trampas', ejectbutton: 'cambia al portador tras el golpe',
+  weaknesspolicy: 'sube Ataque tras el golpe (no cambia ese golpe)', adrenalineorb: 'sube Velocidad tras Intimidación',
+  terrainextender: 'solo la duración del terreno', mirrorherb: 'copia subidas del rival', whiteherb: 'restaura bajadas',
+  mentalherb: 'cura efectos de ataque',
+};
+
+function itemPool() {
+  return dex.items.all().filter(i => i.exists && !i.isNonstandard);
+}
+function classification() {
+  const out = { modeled, unmodeled, noEffect: {} };
+  for (const i of itemPool()) {
+    if (modeled.includes(i.id) || unmodeled[i.id]) continue;
+    if (i.megaStone) out.noEffect[i.id] = 'megapiedra: solo permite megaevolucionar (la Mega ya es la forma elegida)';
+    else if (noEffect[i.id]) out.noEffect[i.id] = noEffect[i.id];
+    else throw new Error(`objeto sin clasificar: ${i.id} (${Object.keys(i).filter(k => /^on[A-Z]/.test(k)).join(',')})`);
+  }
+  for (const id of modeled) if (!dex.items.get(id).exists) throw new Error(`no existe: ${id}`);
+  return out;
+}
+
+let universeCache;
+function moveUniverse() {
+  if (universeCache) return universeCache;
+  const ids = new Set();
+  for (const sp of allowed) for (const id of damagingMoves(sp)) ids.add(id);
+  universeCache = [...ids].sort().map(id => dex.moves.get(id)).filter(m => m.basePower >= 40 && !m.basePowerCallback &&
+    !m.damageCallback && !m.damage && !m.multihit && !m.willCrit && !m.onModifyType && !m.onBasePower &&
+    !m.overrideOffensiveStat && !m.overrideOffensivePokemon && !m.overrideDefensiveStat && !m.selfdestruct &&
+    !m.ignoreDefensive && !m.ignoreAbility && ['normal', 'allAdjacentFoes', 'allAdjacent'].includes(m.target));
+  return universeCache;
+}
+const pickMove = (type, cat) => {
+  const l = moveUniverse().filter(m => (!type || m.type === type) && m.category === cat);
+  return l.length ? pick(l).id : null;
+};
+const weakTo = (type, sp) => dex.getEffectiveness(type, sp) > 0;
+const monWhere = f => { const l = allowed.filter(f); return l.length ? pick(l) : pick(allowed); };
+const TYPES = dex.types.all().map(t => t.name).filter(t => t !== 'Stellar' && t !== '???');
+const SPECIAL_MOVES = { phys: 'gyroball', spec: 'electroball' };
+
+/** Un caso de un objeto en un lado (role) con una categoría (phys|spec). */
+function itemCase(item, role, cat, natural) {
+  const category = cat === 'phys' ? 'Physical' : 'Special';
+  const holder = role === 'attacker';
+  const type = typeItems[item] || berries[item] || (item === 'normalgem' ? 'Normal' : null);
+  const field = { doubles: prng.random(2) === 0, terrain: 'none', spread: true };
+  if (seeds[item]) field.terrain = seeds[item];
+  else if (prng.random(5) === 0) field.terrain = pick(['electric', 'grassy', 'psychic', 'misty']);
+  if (prng.random(5) === 0) field.weather = pick(['sun', 'rain', 'sand', 'snow']);
+  if (prng.random(6) === 0) field.crit = true;
+  let moveType = natural && type ? type : null;
+  if (!moveType && natural && (item === 'expertbelt' || item === 'ironball' || item === 'airballoon')) {
+    moveType = item === 'expertbelt' ? pick(TYPES) : 'Ground';
+  }
+  let move = pickMove(moveType, category);
+  if (!move) move = pickMove(null, category);
+  let aSp = pick(allowed), dSp = pick(allowed);
+  const aOpts = {}, dOpts = {};
+  if (holder) aOpts.item = item; else dOpts.item = item;
+  if (item === 'lightball') { aSp = S(holder ? 'pikachu' : pick(allowed).id); if (!holder) dSp = S('pikachu'); }
+  if (item === 'choicescarf' || item === 'ironball') {
+    if (natural || item === 'choicescarf') move = SPECIAL_MOVES[cat];
+    if (item === 'ironball' && !holder && prng.random(2) === 0) {
+      move = pickMove('Ground', category); dSp = monWhere(s => s.types.includes('Flying'));
+    }
+  }
+  if (natural && !holder) {
+    const m = dex.moves.get(move);
+    if (berries[item] && item !== 'chilanberry') dSp = monWhere(s => weakTo(m.type, s));
+    if (item === 'airballoon' && prng.random(2) === 0) dSp = monWhere(s => !s.types.includes('Flying'));
+  }
+  if (natural && holder && item === 'expertbelt') {
+    const m = dex.moves.get(move);
+    dSp = monWhere(s => weakTo(m.type, s));
+  }
+  if (seeds[item] && role === 'attacker' && cat === 'phys') move = 'bodypress';
+  if (seeds[item] && role === 'attacker' && cat === 'spec') move = pickMove(null, 'Special');
+  const sd = (sp, o) => side(sp, { ...o, boosts: prng.random(5) === 0 ? { [pick(['atk', 'spa', 'def', 'spd'])]: prng.random(5) - 2 } : {} });
+  // Gyro Ball / Electro Ball dependen de la Velocidad: sin habilidades que la cambien (la calculadora no las modela).
+  if (['gyroball', 'electroball'].includes(move)) { aOpts.ability = 'keeneye'; dOpts.ability = 'keeneye'; }
+  const out = { item, role, category: cat, attacker: sd(aSp, aOpts), defender: sd(dSp, dOpts), move, field: F(field) };
+  // Fuerza Bruta (Sheer Force) con movimientos de efecto propio no es lo que se prueba aquí.
+  if (out.attacker.ability === 'sheerforce') out.attacker.ability = 'keeneye';
+  return out;
+}
+
+function itemSuite() {
+  const cases = [];
+  let ties = 0;
+  const naturalRoles = id => {
+    if (typeItems[id] || ['lifeorb', 'expertbelt', 'muscleband', 'wiseglasses', 'lightball', 'choiceband', 'choicespecs',
+      'normalgem'].includes(id)) return ['attacker'];
+    if (berries[id] || seeds[id] || ['assaultvest', 'airballoon'].includes(id)) return ['defender'];
+    return ['attacker', 'defender']; // choicescarf, ironball
+  };
+  for (const item of modeled) {
+    for (const role of ['attacker', 'defender']) {
+      for (const cat of ['phys', 'spec']) {
+        const natural = naturalRoles(item).includes(role);
+        const wanted = natural ? PER_ITEM : Math.max(1, Math.round(PER_ITEM / 3));
+        let got = 0;
+        for (let tries = 0; got < wanted && tries < 60; tries++) {
+          const c = itemCase(item, role, cat, natural);
+          if (!c.move) continue;
+          const e = evaluate(c);
+          if (e.tie) { ties++; continue; }
+          // Un caso donde el objeto debería actuar no vale si el golpe es inmune (salvo el Globo, que lo provoca).
+          if (natural && e.immune && !(item === 'airballoon' && dex.moves.get(c.move).type === 'Ground')) continue;
+          cases.push({ ...c, expected: e });
+          got++;
+        }
+        if (!got) throw new Error(`sin caso: ${item} ${role} ${cat}`);
+      }
+    }
+  }
+  return { cases, ties };
+}
+
+if (ITEMS_MODE) {
+  const { cases: ic, ties } = itemSuite();
+  process.stdout.write(JSON.stringify({
+    source: 'Pokémon Showdown sim, mod champions: un objeto por caso, en el atacante y en el defensor',
+    skipped_speed_ties_or_unsupported: ties, classification: classification(), cases: ic,
+  }) + '\n');
+  process.stderr.write(`items=${modeled.length} cases=${ic.length} immune=${ic.filter(c => c.expected.immune).length} skipped=${ties}\n`);
+  process.exit(0);
+}
 
 const cases = [];
 let ties = 0;

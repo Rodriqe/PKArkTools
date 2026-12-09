@@ -20,6 +20,14 @@ Damage calculator fix and easier downloads.
 - **Damage calculator**: Assault Vest now multiplies the defender's Sp. Def by 1.5 (it was ignored, so special moves
   against it did about 50 % too much damage). Results now match Showdown. Added tests for spread moves in Doubles
   (×0.75, the "hits both foes" switch, Singles never reduced).
+- **Damage calculator, all held items**: every item of the Champions pool (178) was checked against Showdown's
+  simulator. Choice Band and Choice Specs (×1.5 Atk / Sp. Atk) were silently ignored and are now applied. Also added:
+  terrain seeds (+1 Def / Sp. Def with their terrain, then consumed), Normal Gem (×1.3 and consumed), Iron Ball halving
+  Speed (it matters for Gyro Ball / Electro Ball) and giving a Flying defender neutral damage from Ground moves like
+  Showdown does, Klutz (the holder ignores its item) and Unnerve (the defender can't eat its resist berry). Castform's
+  Forecast now changes its type with the weather. Oran Berry joins Sitrus Berry, Leftovers, Focus Sash/Band and
+  Metronome in the "not considered" warning. New tests compare all 16 damage rolls with the simulator for every item
+  that changes damage, held by the attacker and by the defender, with a physical and a special move (424 cases, 100 %).
 
 ### Downloads
 

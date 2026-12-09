@@ -19,8 +19,9 @@ void main() {
         '${c['field']}';
   }
 
-  test('las ${cases.length} referencias de Showdown coinciden tirada a tirada', () {
-    expect(cases.length, greaterThanOrEqualTo(200));
+  /// Compara las 16 tiradas (y las del 2.º golpe) de cada caso con las de Showdown;
+  /// devuelve los fallos y cuenta las tiradas comparadas.
+  (List<String>, int) compare(List<Map<String, Object?>> cases) {
     final fails = <String>[];
     var rolls = 0;
     for (final c in cases) {
@@ -48,12 +49,71 @@ void main() {
         );
       }
     }
+    return (fails, rolls);
+  }
+
+  test('las ${cases.length} referencias de Showdown coinciden tirada a tirada', () {
+    expect(cases.length, greaterThanOrEqualTo(200));
+    final (fails, rolls) = compare(cases);
     final ok = cases.length - fails.length;
     // ignore: avoid_print
     print(
       'Coincidencias: $ok/${cases.length} casos (${(ok * 100 / cases.length).toStringAsFixed(1)} %), $rolls tiradas',
     );
     expect(fails, isEmpty, reason: fails.take(15).join('\n'));
+  });
+
+  group('objetos (todos los del pool de Champions, como en Showdown)', () {
+    final itemRef =
+        jsonDecode(File('test/data/champions_damage_items_ref.json').readAsStringSync()) as Map<String, Object?>;
+    final itemCases = (itemRef['cases'] as List).cast<Map<String, Object?>>();
+    final cls = (itemRef['classification'] as Map).cast<String, Object?>();
+    final modeled = (cls['modeled'] as List).cast<String>().toSet();
+    final unmodeled = (cls['unmodeled'] as Map).keys.cast<String>().toSet();
+    final noEffect = (cls['noEffect'] as Map).keys.cast<String>().toSet();
+
+    test('todos los objetos del pool están clasificados y la clasificación coincide con el motor', () {
+      final pool = ChampionsDex.allItems.map((i) => i.id).toSet();
+      expect(modeled, ChampionsDamage.supportedItems);
+      expect(unmodeled, ChampionsDamage.unsupportedItems);
+      expect({...modeled, ...unmodeled, ...noEffect}, pool, reason: 'objeto sin clasificar o que ya no está');
+      expect(modeled.intersection(unmodeled), isEmpty);
+      expect(modeled.intersection(noEffect), isEmpty);
+      expect(unmodeled.intersection(noEffect), isEmpty);
+    });
+
+    test('cada objeto que cambia el daño tiene casos de atacante y defensor, físicos y especiales', () {
+      final seen = <String, Set<String>>{};
+      for (final c in itemCases) {
+        seen.putIfAbsent(c['item'] as String, () => {}).add('${c['role']}-${c['category']}');
+      }
+      expect(seen.keys.toSet(), modeled);
+      for (final e in seen.entries) {
+        expect(e.value, {'attacker-phys', 'attacker-spec', 'defender-phys', 'defender-spec'}, reason: e.key);
+      }
+    });
+
+    test('las ${itemCases.length} tiradas de objetos coinciden con las de Showdown', () {
+      final (fails, rolls) = compare(itemCases);
+      final ok = itemCases.length - fails.length;
+      // ignore: avoid_print
+      print('Objetos: $ok/${itemCases.length} casos, $rolls tiradas');
+      expect(fails, isEmpty, reason: fails.take(15).join('\n'));
+    });
+
+    test('los que no se modelan avisan en el resultado', () {
+      final a = ChampionsSide(ChampionsBuild(speciesId: 'garchomp', ability: 'roughskin', item: 'leftovers'));
+      for (final id in ChampionsDamage.unsupportedItems) {
+        final d = ChampionsSide(ChampionsBuild(speciesId: 'incineroar', ability: 'intimidate', item: id));
+        final r = ChampionsDamage.calculate(attacker: a, defender: d, move: ChampionsDex.move('earthquake')!);
+        expect(r.unsupported, contains(ChampionsDex.item(id)!.name), reason: id);
+      }
+      for (final id in modeled) {
+        final d = ChampionsSide(ChampionsBuild(speciesId: 'incineroar', ability: 'intimidate', item: id));
+        final r = ChampionsDamage.calculate(attacker: a, defender: d, move: ChampionsDex.move('earthquake')!);
+        expect(r.unsupported, isNot(contains(ChampionsDex.item(id)!.name)), reason: id);
+      }
+    });
   });
 
   test('probabilidad de KO y texto', () {

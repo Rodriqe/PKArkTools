@@ -20,6 +20,15 @@ Arreglo de la calculadora de daño y descargas más fáciles.
 - **Calculadora de daño**: el Chaleco Asalto ahora multiplica por 1,5 la Def. Esp. del defensor (se ignoraba y los
   ataques especiales contra él hacían un 50 % de más). Ahora coincide con Showdown. Pruebas nuevas de ataques en área en Dobles (×0,75, el
   interruptor «golpea a ambos» y Individuales sin reducción).
+- **Calculadora de daño, todos los objetos**: se han revisado los 178 objetos del pool de Champions contra el simulador
+  de Showdown. La Cinta Elegida y las Gafas Elegidas (×1,5 Ataque / Atq. Esp.) se ignoraban sin avisar y ahora se
+  aplican. También se añaden las semillas de terreno (+1 Def / Def. Esp. con su terreno, y se gastan), la Gema Normal
+  (×1,3 y se gasta), la Bola de Hierro (mitad de Velocidad, que cuenta en Giro Bola / Bola Voltio, y daño neutro de
+  Tierra a un defensor Volador, como en Showdown), Zoquete (el portador ignora su objeto) y Nerviosismo (el
+  defensor no puede comer su baya de resistencia). La Predicción de Castform ahora cambia su tipo con el clima. La Baya
+  Aranja se une a la Baya Zidra, Restos, Banda/Cinta Focus y Metrónomo en el aviso de «no se tiene en cuenta». Pruebas
+  nuevas comparan las 16 tiradas con el simulador para cada objeto que cambia el daño, en el atacante y en el defensor,
+  con un movimiento físico y uno especial (424 casos, 100 %).
 
 ### Descargas
 

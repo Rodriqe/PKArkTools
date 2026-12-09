@@ -345,14 +345,42 @@ abstract final class ChampionsDamage {
     'payapaberry': 'Psychic', 'chartiberry': 'Rock', 'babiriberry': 'Steel', 'passhoberry': 'Water',
   };
 
-  /// Objetos que la calculadora modela (el resto no cambia el daño o se avisa).
-  static final supportedItems = {
-    ..._typeItems.keys, ..._berries.keys, 'chilanberry', 'lifeorb', 'expertbelt', 'muscleband', 'wiseglasses', //
-    'lightball', 'choicescarf', 'airballoon', 'ironball', 'assaultvest',
+  /// Semillas de terreno: con su terreno activo se consumen y suben +1 la
+  /// estadística (`boosts` del objeto en Showdown): terreno → (objeto, estadística).
+  static const _seeds = {
+    ChampionsTerrain.electric: ('electricseed', 'def'),
+    ChampionsTerrain.grassy: ('grassyseed', 'def'),
+    ChampionsTerrain.psychic: ('psychicseed', 'spd'),
+    ChampionsTerrain.misty: ('mistyseed', 'spd'),
   };
 
-  /// Objetos que cambian el daño o el KO y no se modelan.
-  static const unsupportedItems = {'normalgem', 'metronome', 'focussash', 'sitrusberry', 'leftovers', 'focusband'};
+  static const _seedItems = {'electricseed', 'grassyseed', 'psychicseed', 'mistyseed'};
+
+  /// Objetos que la calculadora modela (los demás no cambian el daño de un
+  /// golpe o están en [unsupportedItems]).
+  static final supportedItems = {
+    ..._typeItems.keys, ..._berries.keys, ..._seedItems, 'chilanberry', 'lifeorb', 'expertbelt', 'muscleband', //
+    'wiseglasses', 'lightball', 'choiceband', 'choicespecs', 'choicescarf', 'airballoon', 'ironball', 'assaultvest',
+    'normalgem',
+  };
+
+  /// Objetos que cambian el daño o el KO y no se modelan: dependen de los
+  /// turnos o de los PS (Metrónomo, Banda Focus, Cinta Focus) o curan entre golpes.
+  static const unsupportedItems = {'metronome', 'focussash', 'focusband', 'sitrusberry', 'oranberry', 'leftovers'};
+
+  /// Objeto que cuenta en el cálculo: con Zoquete (Klutz) el Pokémon ignora el
+  /// suyo (`ignoringItem` de Showdown); en el pool de Champions ningún objeto lo evita.
+  static String itemOf(ChampionsSide side) => side.build.battleAbility == 'klutz' ? '' : side.build.item;
+
+  /// Subida de una semilla de terreno para [stat] (0 si [side] no la lleva o no hay su terreno).
+  static int seedBoost(ChampionsSide side, ChampionsField field, String stat) {
+    final seed = _seeds[field.terrain];
+    return seed != null && seed.$1 == itemOf(side) && seed.$2 == stat ? 1 : 0;
+  }
+
+  /// Cambio de estadística efectivo: el del Pokémon más el de su semilla de terreno.
+  static int effectiveBoost(ChampionsSide side, ChampionsField field, String stat) =>
+      ((side.boosts[stat] ?? 0) + seedBoost(side, field, stat)).clamp(-6, 6);
 
   /// Movimientos de daño que la calculadora no sabe calcular (potencia o daño
   /// que dependen de cosas que no se piden: turnos, golpes recibidos…).
@@ -458,11 +486,28 @@ class _Calc {
     'bulletproof', 'soundproof', 'wonderguard', 'auraguard', 'battlearmor', 'shellarmor',
   };
   late final String dAbility = moldBreaker && _breakable.contains(d.build.battleAbility) ? '' : d.build.battleAbility;
-  String get aItem => a.build.item;
-  String get dItem => d.build.item;
+  String get aItem => ChampionsDamage.itemOf(a);
+  String get dItem => ChampionsDamage.itemOf(d);
 
-  /// Mimetismo: el tipo pasa a ser el del campo.
+  /// Objeto que sigue en su sitio al calcular (Acrobacia, Desarme; Zoquete no
+  /// lo quita): la semilla de su terreno y la Gema Normal con un movimiento
+  /// Normal ya se han gastado.
+  String get aHeld => _usedUp(a) || (aItem == 'normalgem' && type == 'Normal') ? '' : a.build.item;
+  String get dHeld => _usedUp(d) ? '' : d.build.item;
+  bool _usedUp(ChampionsSide s) =>
+      ChampionsDamage.seedBoost(s, field, 'def') + ChampionsDamage.seedBoost(s, field, 'spd') > 0;
+
+  /// Mimetismo: el tipo pasa a ser el del campo. Predicción (Castform, nº 351):
+  /// el del clima.
   List<String> _types(ChampionsSpecies s, String ability) {
+    if (ability == 'forecast' && s.num == 351) {
+      return switch (weather) {
+        ChampionsWeather.sun => const ['Fire'],
+        ChampionsWeather.rain => const ['Water'],
+        ChampionsWeather.snow => const ['Ice'],
+        _ => const ['Normal'],
+      };
+    }
     if (ability != 'mimicry') return s.types;
     return switch (field.terrain) {
       ChampionsTerrain.electric => const ['Electric'],
@@ -493,7 +538,9 @@ class _Calc {
     var v = _boosted(stats[5], s.boosts['spe'] ?? 0);
     // getStat: runEvent('ModifySpe') → modificador encadenado y modify.
     var mod = 4096;
-    if (s.build.item == 'choicescarf') mod = _chain(mod, 6144);
+    final item = ChampionsDamage.itemOf(s);
+    if (item == 'choicescarf') mod = _chain(mod, 6144);
+    if (item == 'ironball') mod = _chain(mod, 2048);
     if (s.status == 'par' && ability != 'quickfeet') mod = _chain(mod, 2048);
     v = _modify(v, mod);
     return v;
@@ -704,12 +751,13 @@ class _Calc {
   }
 
   int _typeMod() {
+    // Bola Hierro: onEffectiveness da 0 a cada tipo del defensor si es Volador (también al otro).
+    if (dItem == 'ironball' && type == 'Ground' && dHasType('Flying')) return 0;
     var total = 0;
     for (final t in dTypes) {
       var m = ChampionsDamage.effectiveness(type, t) ?? 0;
       if (move.id == 'freezedry' && t == 'Water') m = 1;
       if (move.id == 'flyingpress') m += ChampionsDamage.effectiveness('Flying', t) ?? 0;
-      if (dItem == 'ironball' && type == 'Ground' && t == 'Flying') m = 0;
       total += m;
     }
     return total;
@@ -727,7 +775,7 @@ class _Calc {
     var bp = basePowerBase;
     switch (move.id) {
       case 'acrobatics':
-        if (aItem.isEmpty) bp *= 2;
+        if (aHeld.isEmpty) bp *= 2;
       case 'eruption' || 'waterspout' || 'dragonenergy':
         bp = bp * a.hp ~/ a.maxHp;
       case 'hex':
@@ -792,8 +840,8 @@ class _Calc {
     final offStats = identical(offMon, d) ? dStats : aStats;
     final offStat = (move.extra['offStat'] as String?) ?? (physical ? 'atk' : 'spa');
     final defStat = (move.extra['defStat'] as String?) ?? (physical ? 'def' : 'spd');
-    var atkBoost = offMon.boosts[offStat] ?? 0;
-    var defBoost = d.boosts[defStat] ?? 0;
+    var atkBoost = ChampionsDamage.effectiveBoost(offMon, field, offStat);
+    var defBoost = ChampionsDamage.effectiveBoost(d, field, defStat);
     if (crit && atkBoost < 0) atkBoost = 0;
     if (crit && defBoost > 0) defBoost = 0;
     if (move.extra['ignoreDef'] != null) defBoost = 0;
@@ -819,7 +867,7 @@ class _Calc {
       case 'knockoff':
         // Las megapiedras no se pueden quitar.
         final stone = ChampionsDex.allSpecies.any((s) => s.megaStone == dItem && s.megaOf == d.build.speciesId);
-        aH(0, _Calc._move, () => dItem.isNotEmpty && !stone ? 1.5 : null);
+        aH(0, _Calc._move, () => dHeld.isNotEmpty && !stone ? 1.5 : null);
       case 'venoshock':
         aH(0, _Calc._move, () => d.status == 'psn' || d.status == 'tox' ? 2 : null);
       case 'solarbeam' || 'solarblade':
@@ -872,6 +920,8 @@ class _Calc {
     if (ti != null) aH(15, _Calc._item, () => type == ti ? (4915, 4096) : null);
     if (aItem == 'muscleband') aH(16, _Calc._item, () => move.isPhysical ? (4505, 4096) : null);
     if (aItem == 'wiseglasses') aH(16, _Calc._item, () => !move.isPhysical ? (4505, 4096) : null);
+    // Gema Normal: el volátil `gem` que deja al gastarse (onBasePower, prioridad 14).
+    if (aItem == 'normalgem' && type == 'Normal') aH(14, _Calc._cond, () => (5325, 4096));
     // Refuerzo.
     if (field.helpingHand) aH(10, _Calc._cond, () => 1.5);
     // Defensor: Piel Seca (onSourceBasePower).
@@ -916,6 +966,7 @@ class _Calc {
         _commonAtk(aH);
     }
     if (aItem == 'lightball' && aSp.num == 25) aH(1, _Calc._item, () => 2);
+    if (aItem == 'choiceband') aH(1, _Calc._item, () => 1.5);
     _commonSourceAtk(dH);
     return _run(v, hs);
   }
@@ -937,6 +988,7 @@ class _Calc {
         _commonAtk(aH);
     }
     if (aItem == 'lightball' && aSp.num == 25) aH(1, _Calc._item, () => 2);
+    if (aItem == 'choicespecs') aH(1, _Calc._item, () => 1.5);
     _commonSourceAtk(dH);
     return _run(v, hs);
   }
@@ -1077,8 +1129,10 @@ class _Calc {
         dH(0, _Calc._ability, () => move.flags.contains('contact') ? 0.5 : null);
     }
     final berry = ChampionsDamage._berries[dItem];
+    // Con Nerviosismo (Unnerve) en el atacante el defensor no puede comerse la baya.
     final berryEaten =
         hitNumber == 1 &&
+        aAbility != 'unnerve' &&
         ((berry != null && type == berry && typeMod > 0) || (dItem == 'chilanberry' && type == 'Normal'));
     if (berryEaten) {
       dH(0, _Calc._item, () => 0.5);
@@ -1121,7 +1175,7 @@ String championsDamageText(
         : t == 9
         ? '-'
         : '';
-    final boost = s.boosts[key] ?? 0;
+    final boost = ChampionsDamage.effectiveBoost(s, field, key);
     return '${boost != 0 ? '${boost > 0 ? '+' : ''}$boost ' : ''}${s.build.sp[i]}$sign $label';
   }
 

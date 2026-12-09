@@ -95,9 +95,63 @@ daño; la calculadora pone primero al atacante.
 mod para cada caso (dobles con un compañero neutro, o individuales), pone
 clima, campo, pantallas, cambios, estado y PS, y llama a `getDamage` forzando
 cada una de las 16 tiradas. `packages/pkcore/test/champions_damage_test.dart`
-compara las 16 tiradas de 317 casos (16 de bordes y 300 al azar entre las
+compara las 16 tiradas de 320 casos (20 de bordes y 300 al azar entre las
 especies, Megas, habilidades, objetos y movimientos de la regulación vigente):
-**317/317 (100 %)**. Una pasada más larga de 2017 casos también dio 100 %.
+**320/320 (100 %)**. Pasadas más largas (4020 casos al azar, con todos los
+objetos modelados en el sorteo) solo difieren en cosas que no son objetos
+(Fuerza Bruta con movimientos de efecto propio, habilidades de velocidad con
+Giro Bola).
+
+### Objetos
+
+Los 178 objetos del pool de Champions están clasificados en
+`classification` de `packages/pkcore/test/data/champions_damage_items_ref.json`
+(lo genera `node tool/showdown_ref/damage_ref.js .scratch/sd/ps items`, que
+falla si aparece un objeto sin clasificar; el test también). Ese mismo archivo
+trae 424 casos del simulador: cada objeto que cambia el daño, en el atacante y
+en el defensor, con un movimiento físico y uno especial (más Giro Bola/Bola
+Voltio para la Velocidad). Coinciden las 16 tiradas de los 424.
+
+**Modelados (52)**, con su prioridad en el evento (mayor = antes):
+
+| Objeto | Evento de Showdown | Qué hace en la calculadora |
+|---|---|---|
+| Tipo-potenciadores (18: Carbón, Imán…, Pluma Feérica) | `onBasePower` (15) | ×4915/4096 si el movimiento es de su tipo |
+| Cinta Fuerte / Gafas Especiales | `onBasePower` (16) | ×4505/4096 físico / especial |
+| Gema Normal | volátil `gem`, `onBasePower` (14) | ×5325/4096 con movimientos Normales; se gasta (Acrobacia ya cuenta sin objeto) |
+| **Cinta Elegida** / **Gafas Elegidas** | `onModifyAtk` / `onModifySpA` (1) | ×1,5 Ataque / Atq. Esp. (también Pulso Corporal y Juego Sucio: va por categoría) |
+| Bola Luminosa | `onModifyAtk`/`onModifySpA` (1) | ×2 si es Pikachu |
+| Chaleco Asalto | `onModifySpD` (1) | ×1,5 Def. Esp. |
+| **Semillas de terreno** (Eléctrica, Hierba: Def; Psíquica, Niebla: Def. Esp.) | `onTerrainChange`/`useItem` | con su terreno activo suben +1 la estadística (sobre los cambios que ya tenga, tope +6) y se gastan (Acrobacia/Desarme cuentan sin objeto) |
+| Vidasfera / Cinta Experto | `onModifyDamage` (0) | ×5324/4096 / ×4915/4096 si es supereficaz |
+| 17 bayas de tipo + Chilan | `onSourceModifyDamage` (0) | ×0,5 en el primer golpe (supereficaz; Chilan: Normal); Nerviosismo (Unnerve) del atacante impide comerla |
+| Pañuelo Elegido | `onModifySpe` | ×1,5 Velocidad (orden de los modificadores, Giro Bola, Bola Voltio) |
+| Bola de Hierro | `onModifySpe`, `onEffectiveness`, `isGrounded` | ×0,5 Velocidad; el defensor está en el suelo y **a un defensor Volador** el Tierra le hace daño neutro (0 a *cada* tipo, como el simulador y @smogon/calc) |
+| Globo | `isGrounded` | el portador no está en el suelo |
+
+Zoquete (Klutz) hace que el Pokémon ignore su objeto (`ignoringItem`), también
+las semillas y la Gema (en el pool ningún objeto lo evita); Acrobacia y
+Desarme miran el objeto que lleva, no el que funciona. Predicción (Forecast)
+de Castform cambia su tipo según el clima.
+
+**Cambian el KO y no se modelan (6)**, y la app lo avisa: Metronome (depende de
+los usos seguidos), Focus Sash y Focus Band (dejan a 1 PS), Sitrus Berry, Oran
+Berry y Leftovers (curan entre golpes o turnos).
+
+**No cambian el daño de un golpe (120)**: 85 megapiedras (solo permiten
+megaevolucionar; la Mega ya es la forma elegida) y 35 más: bayas que curan
+estados o PP, precisión (Bright Powder, Wide Lens, Zoom Lens), prioridad
+(Quick Claw), retroceso (King's Rock), crítico (Scope Lens, Leek: el crítico es
+un interruptor, no se calcula su probabilidad), duración de pantallas, clima y
+terreno (Light Clay, las rocas, Terrain Extender), efectos tras el golpe (Shell
+Bell, Rocky Helmet, Red Card, Eject Button, Weakness Policy, Adrenaline Orb,
+Mirror Herb…), Toxic/Flame Orb (el estado se elige a mano) y las hierbas. La
+lista exacta y el motivo de cada uno están en `classification.noEffect`.
+
+Contraste opcional con la calculadora de Smogon: `node tool/showdown_ref/calc_ref.js`
+(necesita `@smogon/calc` en `.scratch/calc`). Su modo Champions (0.12.0) no
+aplica Cinta/Gafas Elegidas ni Chaleco Asalto y difiere en movimientos de
+turno de carga y de efecto propio; el simulador del mod es la referencia.
 
 **No se tiene en cuenta** (la app lo avisa cuando aparece):
 
@@ -105,7 +159,7 @@ especies, Megas, habilidades, objetos y movimientos de la regulación vigente):
   Cloud Nine/Air Lock, Metal Pesado/Liviano, Paleosíntesis/Carga Cuark,
   Rastro, Impostor, Libero/Mutatipo, Sturdy y las que dependen del turno o de
   aliados (ver `unsupportedAbilities`).
-* Objetos: Gema Normal, Metrónomo, Banda Focus/Cinta Focus, Baya Zidra y Restos
+* Objetos: Metrónomo, Banda Focus/Cinta Focus, Baya Zidra, Baya Aranja y Restos
   (no cambian el daño de un golpe, pero sí el KO).
 * Movimientos con daño que depende de lo que pasó antes (Contraataque, Puño
   Furia, Desquite, Represalia, Último Lugar…), los de KO directo y Premonición.
