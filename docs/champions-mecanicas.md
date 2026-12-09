@@ -95,10 +95,10 @@ daño; la calculadora pone primero al atacante.
 mod para cada caso (dobles con un compañero neutro, o individuales), pone
 clima, campo, pantallas, cambios, estado y PS, y llama a `getDamage` forzando
 cada una de las 16 tiradas. `packages/pkcore/test/champions_damage_test.dart`
-compara las 16 tiradas de 343 casos (43 de bordes y 300 al azar entre las
+compara las 16 tiradas de 357 casos (57 de bordes y 300 al azar entre las
 especies, Megas, habilidades, objetos y movimientos de la regulación vigente):
-**343/343 (100 %)**. Pasadas más largas (4031 casos al azar, 5620 de objetos y
-30 202 de habilidades, una por una en el atacante y en el defensor) también
+**357/357 (100 %)**. Pasadas más largas (4057 casos al azar, 5620 de objetos y
+33 725 de habilidades, una por una en el atacante y en el defensor) también
 dan 100 %.
 
 **Fuerza Bruta**: Showdown la aplica (×5325/4096, prioridad 21) si el movimiento
@@ -113,14 +113,35 @@ Pokémon, y el orden de los modificadores): cambio de estadística →
 Quitanieves y Surf Surge ×2 con su clima o terreno, Pies Rápidos ×1,5 con
 estado, Liberación ×2 si el objeto se ha gastado, Pañuelo Elegido ×1,5, Bola de
 Hierro ×0,5, Viento Afín ×2 del lado) → parálisis, que va la última: parte
-entera de la mitad, salvo con Pies Rápidos. Paleosíntesis, Carga Cuark y Inicio
-Lento siguen avisándose como no modelados, y no hay Pantano (Hierba+Fuego).
-Liberación solo cuenta si la semilla o la Gema se han gastado en el cálculo: un
-Pokémon que simplemente no lleva objeto no tiene el volátil.
+entera de la mitad, salvo con Pies Rápidos. Liberación solo cuenta si la
+semilla o la Gema se han gastado en el cálculo: un Pokémon que simplemente no
+lleva objeto no tiene el volátil.
+
+**Paleosíntesis y Carga Cuark** (volátil con `bestStat`, `getBestStat(false,
+true)`): con Sol (Paleosíntesis), Campo Eléctrico (Carga Cuark) o Energía
+Potenciadora, suben ×5325/4096 la estadística más alta (×1,5 la Velocidad). Se
+elige entre Atq, Def, Atq. Esp., Def. Esp. y Vel. con los cambios de
+estadística de ese momento y sin otros modificadores; en un empate gana la
+primera de ese orden. El simulador no deja escoger la estadística, así que la
+pantalla tampoco: solo el interruptor **Energía Potenciadora** de cada lado
+(el objeto ya gastado: quien la usó no lleva otro). Prioridad 5 en Ataque y
+Atq. Esp., 6 en Defensa y Def. Esp.
+
+**Inicio Lento**: Ataque (prioridad 5) y Velocidad ×0,5 mientras dura su cuenta
+atrás de 5 turnos. Interruptor **Inicio Lento activo**, activado por defecto
+como en el simulador y en @smogon/calc.
+
+**Votos (Pledge)**: Voto Fuego, Agua y Planta están marcados `Past` en el mod de
+Champions: no existen en el juego, así que el pantano (Velocidad ×0,25 del lado
+de Voto Planta) y el mar de fuego (daño residual) no pueden darse y no tienen
+interruptor; el daño residual tampoco entra en el KO.
 
 El barrido de habilidades (`damage_ref.js <ps> abilities [n] [ids]`) compara con
-el simulador cada habilidad modelada; `champions_damage_abilities_ref.json`
-guarda los casos de Fuerza Bruta y de las habilidades de Velocidad (384).
+el simulador todas las habilidades modeladas y todas las que no están en
+`unsupportedAbilities` (212, incluidas Paleosíntesis y Carga Cuark, que hoy no
+tiene ninguna especie permitida); `champions_damage_abilities_ref.json` guarda
+los casos de Fuerza Bruta y de las habilidades de Velocidad, Inicio Lento,
+Paleosíntesis y Carga Cuark (528).
 
 ### Objetos
 
@@ -176,7 +197,7 @@ turno de carga y de efecto propio; el simulador del mod es la referencia.
 **No se tiene en cuenta** (la app lo avisa cuando aparece):
 
 * Habilidades: Analítico, Ímpetu Ardiente/Tóxico, Unaware, Compiescolta,
-  Cloud Nine/Air Lock, Metal Pesado/Liviano, Paleosíntesis/Carga Cuark,
+  Cloud Nine/Air Lock, Metal Pesado/Liviano,
   Rastro, Impostor, Libero/Mutatipo, Sturdy y las que dependen del turno o de
   aliados (ver `unsupportedAbilities`).
 * Objetos: Metrónomo, Banda Focus/Cinta Focus, Baya Zidra, Baya Aranja y Restos

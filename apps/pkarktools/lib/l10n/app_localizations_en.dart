@@ -7996,4 +7996,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wevAlready => 'Already so';
+
+  @override
+  String get compBoosterEnergy => 'Booster Energy';
+
+  @override
+  String get compSlowStart => 'Slow Start active';
 }

@@ -33,9 +33,9 @@ const megas = champ.megas.map(id => dex.species.get(id)).filter(s => s.exists);
 
 // Lo que modela la calculadora (packages/pkcore/lib/src/tools/champions_damage.dart).
 const unsupportedAbilities = new Set(('analytic supremeoverlord stakeout unaware friendguard cloudnine airlock heavymetal ' +
-  'lightmetal protosynthesis quarkdrive flowergift powerspot battery steelyspirit aurabreak fairyaura darkaura ' +
+  'lightmetal flowergift powerspot battery steelyspirit aurabreak fairyaura darkaura ' +
   'neutralizinggas gorillatactics libero protean stancechange disguise iceface merciless rivalry toxicboost flareboost ' +
-  'defeatist slowstart plus minus unseenfist piercingdrill sturdy contrary simple trace imposter').split(' '));
+  'defeatist plus minus unseenfist piercingdrill sturdy contrary simple trace imposter').split(' '));
 const unsupportedMoves = new Set(('assurance avalanche beatup comeuppance counter endeavor expandingforce ficklebeam ' +
   'finalgambit fissure guillotine hardpress horndrill infernalparade lashout lastrespects metalburst mirrorcoat ' +
   'mistyexplosion payback ragefist ragingbull risingvoltage round sheercold spitup stompingtantrum superfang ' +
@@ -82,6 +82,8 @@ function side(s, opts = {}) {
     boosts: opts.boosts || {},
     status: opts.status || '',
     hpPercent: opts.hpPercent || 100,
+    ...(opts.boosterEnergy ? { boosterEnergy: true } : {}),
+    ...(opts.slowStart === false ? { slowStart: false } : {}),
   };
 }
 
@@ -112,7 +114,6 @@ function setup(c) {
   // Una habilidad de terreno de la entrada (Electrogénesis…) puede haber gastado la semilla: se devuelve el objeto
   // antes de poner el terreno del caso.
   for (const [p, sd] of [[a, c.attacker], [d, c.defender]]) if (p.item !== dex.items.get(sd.item).id) p.setItem(sd.item);
-  if (weathers[c.field.weather]) b.field.setWeather(weathers[c.field.weather], a);
   for (const sc of Object.keys(b.p2.sideConditions)) b.p2.removeSideCondition(sc);
   if (c.field.reflect) b.p2.addSideCondition('reflect', d);
   if (c.field.lightScreen) b.p2.addSideCondition('lightscreen', d);
@@ -129,9 +130,17 @@ function setup(c) {
   if (c.field.helpingHand) a.addVolatile('helpinghand', a);
   if (c.field.attackerTailwind) b.p1.addSideCondition('tailwind', a);
   if (c.field.defenderTailwind) b.p2.addSideCondition('tailwind', d);
-  // El terreno va después de los cambios de estadística: las semillas (onTerrainChange)
-  // se gastan y suben +1 encima de ellos.
+  // Inicio Lento: la cuenta atrás de 5 turnos empieza al entrar; el caso puede darlo por terminado.
+  for (const [p, sd] of [[a, c.attacker], [d, c.defender]]) if (sd.slowStart === false) delete p.abilityState.counter;
+  // El clima y el terreno van después de los cambios de estadística: las semillas (onTerrainChange) se gastan y suben
+  // +1 encima de ellos, y Paleosíntesis / Carga Cuark eligen su estadística con los cambios del caso.
+  if (weathers[c.field.weather]) b.field.setWeather(weathers[c.field.weather], a);
   if (terrains[c.field.terrain]) b.field.setTerrain(terrains[c.field.terrain], a);
+  // Energía Potenciadora: activa Paleosíntesis / Carga Cuark sin Sol ni Campo Eléctrico.
+  for (const [p, sd] of [[a, c.attacker], [d, c.defender]]) {
+    const id = p.ability;
+    if (sd.boosterEnergy && ['protosynthesis', 'quarkdrive'].includes(id)) p.addVolatile(id, p, dex.items.get('boosterenergy'));
+  }
   for (const p of b.getAllActive()) p.updateSpeed();
   return [b, a, d];
 }
@@ -279,6 +288,22 @@ edge(S('hawlucha'), { ability: 'unburden', item: 'electricseed' }, S('bastiodon'
 edge(S('hawlucha'), { ability: 'unburden', item: '' }, S('bastiodon'), { ability: 'soundproof' }, 'electroball', {});
 edge(S('infernape'), { ability: 'quickfeet', status: 'par' }, S('bastiodon'), { ability: 'soundproof' }, 'electroball', {});
 edge(S('infernape'), { ability: 'quickfeet', status: 'brn', item: 'choicescarf' }, S('bastiodon'), { ability: 'soundproof' }, 'electroball', { attackerTailwind: true });
+// Paleosíntesis / Carga Cuark (la estadística más alta, con los cambios del momento; Energía Potenciadora) e Inicio Lento.
+const best = { sp: [0, 32, 0, 0, 0, 20], nature: 'Adamant' };
+edge(S('garchomp'), { ...best, ability: 'protosynthesis' }, S('incineroar'), { ability: 'intimidate' }, 'earthquake', { weather: 'sun', doubles: false });
+edge(S('garchomp'), { ...best, ability: 'protosynthesis', boosterEnergy: true, boosts: { spa: 2 } }, S('incineroar'), { ability: 'intimidate' }, 'dragonpulse', {});
+edge(S('garchomp'), { ...best, ability: 'protosynthesis', boosts: { spe: 2 } }, S('bastiodon'), { ability: 'soundproof' }, 'gyroball', { weather: 'sun' });
+edge(S('bastiodon'), { ability: 'soundproof' }, S('garchomp'), { ...best, ability: 'protosynthesis', boosts: { spe: 1 } }, 'gyroball', { weather: 'sun', doubles: false });
+edge(S('glimmora'), { ability: 'quarkdrive', sp: [0, 0, 0, 32, 0, 20], nature: 'Modest' }, S('incineroar'), { ability: 'intimidate' }, 'powergem', { terrain: 'electric' });
+edge(S('glimmora'), { ability: 'quarkdrive', sp: [0, 0, 0, 32, 0, 20], nature: 'Modest' }, S('incineroar'), { ability: 'intimidate' }, 'powergem', { terrain: 'psychic' });
+edge(S('hatterene'), { ability: 'magicbounce' }, S('garchomp'), { ...best, ability: 'quarkdrive', boosterEnergy: true, boosts: { def: 2 }, item: '' }, 'psychic', {});
+edge(S('hatterene'), { ability: 'magicbounce' }, S('garchomp'), { ...best, ability: 'quarkdrive', boosts: { spd: 1 }, sp: [0, 0, 0, 0, 32, 0] }, 'psychic', { terrain: 'electric' });
+edge(S('hatterene'), { ability: 'magicbounce' }, S('garchomp'), { ...best, ability: 'protosynthesis', sp: [0, 0, 32, 0, 0, 0] }, 'shadowball', { weather: 'sun' });
+edge(S('regigigas'), { ability: 'slowstart', nature: 'Adamant', sp: [0, 32, 0, 0, 0, 0] }, S('incineroar'), { ability: 'intimidate' }, 'bodyslam', { doubles: false });
+edge(S('regigigas'), { ability: 'slowstart', nature: 'Adamant', sp: [0, 32, 0, 0, 0, 0], slowStart: false }, S('incineroar'), { ability: 'intimidate' }, 'bodyslam', { doubles: false });
+edge(S('regigigas'), { ability: 'slowstart', nature: 'Adamant', item: 'choicescarf', status: 'par' }, S('bastiodon'), { ability: 'soundproof' }, 'electroball', { attackerTailwind: true });
+edge(S('bastiodon'), { ability: 'soundproof' }, S('regigigas'), { ability: 'slowstart' }, 'gyroball', {});
+edge(S('bastiodon'), { ability: 'soundproof' }, S('regigigas'), { ability: 'slowstart', slowStart: false }, 'gyroball', {});
 
 // ---------------------------------------------------------------------------
 // Modo `items`: todos los objetos del pool de Champions.
@@ -441,7 +466,8 @@ function itemSuite() {
 //   node tool/showdown_ref/damage_ref.js <ps> abilities [casos por habilidad] [id,id…] > ref.json
 // Sin lista de ids recorre todas las habilidades modeladas de las especies permitidas; con lista, solo esas.
 // ---------------------------------------------------------------------------
-const SPEED_ABILITIES = ['chlorophyll', 'swiftswim', 'sandrush', 'slushrush', 'surgesurfer', 'quickfeet', 'unburden'];
+const SPEED_ABILITIES = ['chlorophyll', 'swiftswim', 'sandrush', 'slushrush', 'surgesurfer', 'quickfeet', 'unburden', 'slowstart',
+  'protosynthesis', 'quarkdrive'];
 
 function abilityCase(id, role, cat) {
   const category = cat === 'phys' ? 'Physical' : 'Special';
@@ -459,14 +485,27 @@ function abilityCase(id, role, cat) {
   let move = speedMove ? SPECIAL_MOVES[cat] : pickMove(null, category);
   if (id === 'sheerforce' && prng.random(2) === 0) move = pick(['electroshot', 'orderup']);
   if (!move) move = pickMove(null, category);
+  // La Energía Potenciadora es el objeto que ya se ha gastado: quien la usó no lleva otro.
   const sdOpts = h => ({ ...(h ? { ability: id } : {}), item: prng.random(3) === 0 ? pick(['choicescarf', 'ironball', 'electricseed', 'psychicseed', 'normalgem', 'lifeorb', '']) : '',
-    status: prng.random(5) === 0 ? pick(['par', 'brn', 'psn']) : '', boosts: prng.random(4) === 0 ? { spe: prng.random(5) - 2 } : {} });
-  return { ability: id, role, category: cat, attacker: side(holder ? sp1 : sp2, sdOpts(holder)),
-    defender: side(holder ? sp2 : sp1, sdOpts(!holder)), move, field: F(field) };
+    status: prng.random(5) === 0 ? pick(['par', 'brn', 'psn']) : '',
+    boosts: prng.random(3) === 0 ? { [pick(['atk', 'def', 'spa', 'spd', 'spe'])]: prng.random(9) - 4 } : {},
+    boosterEnergy: prng.random(3) === 0, slowStart: prng.random(4) !== 0 });
+  const noItemWithBooster = o => (o.boosterEnergy ? { ...o, item: '' } : o);
+  return { ability: id, role, category: cat, attacker: side(holder ? sp1 : sp2, noItemWithBooster(sdOpts(holder))),
+    defender: side(holder ? sp2 : sp1, noItemWithBooster(sdOpts(!holder))), move, field: F(field) };
+}
+
+/** Las habilidades que el motor dice modelar (`supportedAbilities` de champions_damage.dart). */
+function modeledAbilities() {
+  const src = fs.readFileSync(path.join(__dirname, '../../packages/pkcore/lib/src/tools/champions_damage.dart'), 'utf8');
+  const block = src.match(/static const supportedAbilities = \{([\s\S]*?)\};/)[1];
+  return [...block.matchAll(/'(\w+)'/g)].map(m => m[1]).filter(id => dex.abilities.get(id).exists);
 }
 
 function abilitySuite(per, only) {
-  const ids = only || [...new Set(allowed.flatMap(sp => Object.values(sp.abilities).map(a => dex.abilities.get(a).id)))]
+  // Paleosíntesis y Carga Cuark: ninguna especie permitida las tiene hoy, pero el motor las modela (se prueban con un set cualquiera).
+  const ids = only || [...new Set([...allowed.flatMap(sp => Object.values(sp.abilities).map(a => dex.abilities.get(a).id)),
+    'protosynthesis', 'quarkdrive', ...modeledAbilities()])]
     .filter(a => !unsupportedAbilities.has(a)).sort();
   const cases = []; let ties = 0;
   for (const id of ids) for (const role of ['attacker', 'defender']) for (const cat of ['phys', 'spec']) {

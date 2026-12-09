@@ -12853,6 +12853,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ya está así'**
   String get wevAlready;
+
+  /// No description provided for @compBoosterEnergy.
+  ///
+  /// In es, this message translates to:
+  /// **'Energía Potenciadora'**
+  String get compBoosterEnergy;
+
+  /// No description provided for @compSlowStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio Lento activo'**
+  String get compSlowStart;
 }
 
 class _AppLocalizationsDelegate

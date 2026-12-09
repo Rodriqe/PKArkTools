@@ -126,6 +126,46 @@ void main() {
     expect(tester.widget<Text>(find.byKey(const ValueKey('damage-field-summary'))).data, contains('Critical hit'));
   });
 
+  testWidgets('Energía Potenciadora e Inicio Lento: interruptores solo con la habilidad, y cambian el resultado', (
+    tester,
+  ) async {
+    ChampionsBuild build(String ability) => ChampionsBuild(
+      speciesId: 'regigigas',
+      ability: ability,
+      sp: const [0, 32, 0, 0, 0, 0],
+      nature: Showdown.natureId('Adamant')!,
+      moves: const ['bodyslam'],
+    );
+    // Sin la habilidad no hay interruptores.
+    await pump(tester, const Size(1280, 1600), DamageScreen(attacker: build('slowstart')));
+    await tester.tap(find.byKey(const ValueKey('damage-field-toggle')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('atk-booster')), findsNothing);
+    final slow = find.byKey(const ValueKey('atk-slowstart'));
+    expect(slow, findsOneWidget);
+    expect(find.text('Slow Start active'), findsWidgets);
+    final active = pct(tester);
+    await tester.ensureVisible(slow);
+    await tester.tap(slow);
+    await tester.pump();
+    expect(pct(tester), isNot(active), reason: 'sin Inicio Lento el Ataque no va a la mitad');
+    expect(find.byKey(const ValueKey('def-slowstart')), findsNothing);
+
+    // Paleosíntesis: Energía Potenciadora sube la estadística más alta.
+    await tester.pumpWidget(const SizedBox());
+    await pump(tester, const Size(1280, 1600), DamageScreen(attacker: build('protosynthesis')));
+    await tester.tap(find.byKey(const ValueKey('damage-field-toggle')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('atk-slowstart')), findsNothing);
+    final booster = find.byKey(const ValueKey('atk-booster'));
+    expect(booster, findsOneWidget);
+    final before = pct(tester);
+    await tester.ensureVisible(booster);
+    await tester.tap(booster);
+    await tester.pump();
+    expect(pct(tester), isNot(before));
+  });
+
   testWidgets('cambiar un escalón de estadística cambia el resultado', (tester) async {
     await pump(tester, const Size(1280, 1600), DamageScreen(attacker: chomp()));
     final base = pct(tester);

@@ -79,7 +79,14 @@ class ChampionsField {
 
 /// Un Pokémon en el combate: su set más el estado del momento.
 class ChampionsSide {
-  ChampionsSide(this.build, {Map<String, int>? boosts, this.status = '', this.hpPercent = 100}) : boosts = boosts ?? {};
+  ChampionsSide(
+    this.build, {
+    Map<String, int>? boosts,
+    this.status = '',
+    this.hpPercent = 100,
+    this.boosterEnergy = false,
+    this.slowStart = true,
+  }) : boosts = boosts ?? {};
   final ChampionsBuild build;
 
   /// Cambios de estadística (`atk`, `def`, `spa`, `spd`, `spe`: −6…+6).
@@ -91,16 +98,32 @@ class ChampionsSide {
   /// PS actuales en % (para Blaze, Eruption, Multiscale y el KO).
   final int hpPercent;
 
+  /// Energía Potenciadora (Booster Energy) consumida: activa Paleosíntesis / Carga Cuark sin Sol ni Campo Eléctrico.
+  final bool boosterEnergy;
+
+  /// Inicio Lento (Slow Start) activo: Ataque y Velocidad a la mitad (dura 5 turnos desde que entra; el simulador
+  /// y @smogon/calc lo dan por activo).
+  final bool slowStart;
+
   int get maxHp => build.stats[0];
   int get hp => hpPercent >= 100 ? maxHp : (maxHp * hpPercent / 100).floor().clamp(1, maxHp);
 
-  Map<String, Object?> toJson() => {...build.toJson(), 'boosts': boosts, 'status': status, 'hpPercent': hpPercent};
+  Map<String, Object?> toJson() => {
+    ...build.toJson(),
+    'boosts': boosts,
+    'status': status,
+    'hpPercent': hpPercent,
+    'boosterEnergy': boosterEnergy,
+    'slowStart': slowStart,
+  };
 
   static ChampionsSide fromJson(Map<String, Object?> j) => ChampionsSide(
     ChampionsBuild.fromJson(j),
     boosts: (j['boosts'] as Map?)?.cast<String, int>(),
     status: j['status'] as String? ?? '',
     hpPercent: j['hpPercent'] as int? ?? 100,
+    boosterEnergy: j['boosterEnergy'] == true,
+    slowStart: j['slowStart'] != false,
   );
 }
 
@@ -309,8 +332,6 @@ abstract final class ChampionsDamage {
     'airlock',
     'heavymetal',
     'lightmetal',
-    'protosynthesis',
-    'quarkdrive',
     'flowergift',
     'powerspot',
     'battery',
@@ -330,7 +351,6 @@ abstract final class ChampionsDamage {
     'toxicboost',
     'flareboost',
     'defeatist',
-    'slowstart',
     'plus',
     'minus',
     'unseenfist',
@@ -548,7 +568,14 @@ class _Calc {
   /// `getStat('spe')` de Showdown: cambio de estadística (×(2+n)/2) → `ModifySpe`
   /// (habilidad, objeto y Viento Afín encadenados en base 4096, `modify`) → parálisis,
   /// que va la última (prioridad −101), parte entera de la mitad de lo anterior.
-  int speedOf(ChampionsSide s, List<int> stats, String ability, {required bool tailwind, required bool itemSpent}) {
+  int speedOf(
+    ChampionsSide s,
+    List<int> stats,
+    String ability, {
+    required bool tailwind,
+    required bool itemSpent,
+    required bool paradoxSpeed,
+  }) {
     var v = _boosted(stats[5], s.boosts['spe'] ?? 0);
     var mod = 4096;
     final w = weather;
@@ -561,11 +588,14 @@ class _Calc {
         mod = _chain(mod, 8192);
       case 'quickfeet' when s.status.isNotEmpty:
         mod = _chain(mod, 6144);
+      case 'slowstart' when s.slowStart:
+        mod = _chain(mod, 2048);
       // Liberación: solo con el volátil `unburden`, es decir, si el objeto se ha gastado
       // (semilla de terreno, Gema Normal); un Pokémon que ya no lleva nada no lo tiene.
       case 'unburden' when itemSpent:
         mod = _chain(mod, 8192);
     }
+    if (paradoxSpeed) mod = _chain(mod, 6144); // Paleosíntesis / Carga Cuark en la Velocidad: ×1,5
     final item = ChampionsDamage.itemOf(s);
     if (item == 'choicescarf') mod = _chain(mod, 6144);
     if (item == 'ironball') mod = _chain(mod, 2048);
@@ -575,12 +605,37 @@ class _Calc {
     return v;
   }
 
+  /// Paleosíntesis (con Sol) y Carga Cuark (con Campo Eléctrico), o con Energía Potenciadora: el volátil sube
+  /// ×1,3 (×1,5 la Velocidad) la estadística más alta, la primera en el orden Atq, Def, Atq. Esp., Def. Esp.,
+  /// Vel. si empatan, con los cambios de estadística de ese momento y sin otros modificadores (`getBestStat`).
+  String? _paradoxStat(ChampionsSide s, List<int> stats, String ability) {
+    final on = switch (ability) {
+      'protosynthesis' => weather == ChampionsWeather.sun || s.boosterEnergy,
+      'quarkdrive' => field.terrain == ChampionsTerrain.electric || s.boosterEnergy,
+      _ => false,
+    };
+    if (!on) return null;
+    var best = 'atk', bestValue = 0;
+    for (var i = 1; i <= 5; i++) {
+      final v = _boosted(stats[i], s.boosts[_statKeys[i]] ?? 0);
+      if (v > bestValue) {
+        bestValue = v;
+        best = _statKeys[i];
+      }
+    }
+    return best;
+  }
+
+  late final String? aParadox = _paradoxStat(a, aStats, aAbility);
+  late final String? dParadox = _paradoxStat(d, dStats, d.build.battleAbility);
+
   late final int aSpeed = speedOf(
     a,
     aStats,
     aAbility,
     tailwind: field.attackerTailwind,
     itemSpent: aHeld.isEmpty && a.build.item.isNotEmpty,
+    paradoxSpeed: aParadox == 'spe',
   );
   late final int dSpeed = speedOf(
     d,
@@ -588,6 +643,7 @@ class _Calc {
     d.build.battleAbility,
     tailwind: field.defenderTailwind,
     itemSpent: dHeld.isEmpty && d.build.item.isNotEmpty,
+    paradoxSpeed: dParadox == 'spe',
   );
 
   static int _chain(int prev, int next) => (prev * next + 2048) >> 12;
@@ -1010,6 +1066,8 @@ class _Calc {
     }
     if (aItem == 'lightball' && aSp.num == 25) aH(1, _Calc._item, () => 2);
     if (aItem == 'choiceband') aH(1, _Calc._item, () => 1.5);
+    if (aParadox == 'atk') aH(5, _Calc._cond, () => (5325, 4096));
+    if (aAbility == 'slowstart' && a.slowStart) aH(5, _Calc._ability, () => 0.5);
     _commonSourceAtk(dH);
     return _run(v, hs);
   }
@@ -1032,6 +1090,7 @@ class _Calc {
     }
     if (aItem == 'lightball' && aSp.num == 25) aH(1, _Calc._item, () => 2);
     if (aItem == 'choicespecs') aH(1, _Calc._item, () => 1.5);
+    if (aParadox == 'spa') aH(5, _Calc._cond, () => (5325, 4096));
     _commonSourceAtk(dH);
     return _run(v, hs);
   }
@@ -1077,6 +1136,7 @@ class _Calc {
       case 'grasspelt':
         dH(6, _Calc._ability, () => field.terrain == ChampionsTerrain.grassy ? 1.5 : null);
     }
+    if (dParadox == 'def') dH(6, _Calc._cond, () => (5325, 4096));
     if (weather == ChampionsWeather.snow && dHasType('Ice')) {
       hs.add(_H(10, 0, _ChampionsSub.field, () => _Replace(_modify(_currentValue, 6144))));
     }
@@ -1087,6 +1147,7 @@ class _Calc {
     final hs = <_H>[];
     // Chaleco Asalto (onModifySpD, prioridad 1).
     if (dItem == 'assaultvest') hs.add(_H(1, dSpeed, _Calc._item, () => 1.5));
+    if (dParadox == 'spd') hs.add(_H(6, dSpeed, _Calc._cond, () => (5325, 4096)));
     if (weather == ChampionsWeather.sand && dHasType('Rock')) {
       hs.add(_H(10, 0, _ChampionsSub.field, () => _Replace(_modify(_currentValue, 6144))));
     }

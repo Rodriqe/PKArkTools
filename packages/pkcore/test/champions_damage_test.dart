@@ -130,8 +130,15 @@ void main() {
       expect(fails, isEmpty, reason: fails.take(15).join('\n'));
     });
 
-    ChampionsDamageResult calc(String atk, String ability, String move, String def, String defAbility,
-        {ChampionsField field = const ChampionsField(doubles: false), String item = ''}) {
+    ChampionsDamageResult calc(
+      String atk,
+      String ability,
+      String move,
+      String def,
+      String defAbility, {
+      ChampionsField field = const ChampionsField(doubles: false),
+      String item = '',
+    }) {
       final a = ChampionsSide(ChampionsBuild(speciesId: atk, ability: ability, item: item));
       final d = ChampionsSide(ChampionsBuild(speciesId: def, ability: defAbility));
       return ChampionsDamage.calculate(attacker: a, defender: d, move: ChampionsDex.move(move)!, field: field);
@@ -155,16 +162,101 @@ void main() {
       expect(swift.max, greaterThan(noSwift.max * 3 ~/ 2));
       expect(noSwift.rolls, plain.rolls);
       // Viento Afín del defensor: lo mismo; el del atacante, al revés.
-      final tw = calc('bastiodon', 'soundproof', 'gyroball', 'qwilfish', 'poisonpoint',
-          field: const ChampionsField(doubles: false, defenderTailwind: true));
+      final tw = calc(
+        'bastiodon',
+        'soundproof',
+        'gyroball',
+        'qwilfish',
+        'poisonpoint',
+        field: const ChampionsField(doubles: false, defenderTailwind: true),
+      );
       expect(tw.max, greaterThan(plain.max));
-      final twMine = calc('bastiodon', 'soundproof', 'gyroball', 'qwilfish', 'poisonpoint',
-          field: const ChampionsField(doubles: false, attackerTailwind: true));
+      final twMine = calc(
+        'bastiodon',
+        'soundproof',
+        'gyroball',
+        'qwilfish',
+        'poisonpoint',
+        field: const ChampionsField(doubles: false, attackerTailwind: true),
+      );
       expect(twMine.max, lessThan(plain.max));
       // Bola Voltio: con Pañuelo Elegido el atacante es más rápido.
       final e1 = calc('raichualola', 'surgesurfer', 'electroball', 'bastiodon', 'soundproof');
       final e2 = calc('raichualola', 'surgesurfer', 'electroball', 'bastiodon', 'soundproof', item: 'choicescarf');
       expect(e2.max, greaterThanOrEqualTo(e1.max));
+    });
+  });
+
+  group('Paleosíntesis, Carga Cuark e Inicio Lento', () {
+    ChampionsDamageResult calc(
+      String atk,
+      String ability,
+      String move, {
+      ChampionsField field = const ChampionsField(doubles: false),
+      bool booster = false,
+      bool slowStart = true,
+      Map<String, int> boosts = const {},
+      List<int> sp = const [0, 32, 0, 0, 0, 0],
+    }) => ChampionsDamage.calculate(
+      attacker: ChampionsSide(
+        ChampionsBuild(speciesId: atk, ability: ability, sp: sp, nature: Showdown.natureId('Adamant')!),
+        boosterEnergy: booster,
+        slowStart: slowStart,
+        boosts: {...boosts},
+      ),
+      defender: ChampionsSide(ChampionsBuild(speciesId: 'incineroar', ability: 'intimidate')),
+      move: ChampionsDex.move(move)!,
+      field: field,
+    );
+
+    test('ya no se avisan como no modelados', () {
+      for (final a in ['protosynthesis', 'quarkdrive', 'slowstart']) {
+        expect(ChampionsDamage.unsupportedAbilities, isNot(contains(a)));
+        final r = calc('garchomp', a, 'earthquake');
+        expect(r.unsupported, isEmpty, reason: a);
+      }
+    });
+
+    test('Paleosíntesis: ×1,3 a la estadística más alta con Sol o con Energía Potenciadora', () {
+      const sun = ChampionsField(doubles: false, weather: ChampionsWeather.sun);
+      final off = calc('garchomp', 'protosynthesis', 'earthquake');
+      final on = calc('garchomp', 'protosynthesis', 'earthquake', field: sun);
+      final booster = calc('garchomp', 'protosynthesis', 'earthquake', booster: true);
+      expect(on.max / off.max, closeTo(1.3, 0.05));
+      expect(booster.rolls, on.rolls);
+      // El Sol sin Paleosíntesis no hace nada de esto.
+      expect(
+        calc('garchomp', 'roughskin', 'earthquake', field: sun).rolls,
+        calc('garchomp', 'roughskin', 'earthquake').rolls,
+      );
+      // Si la más alta es otra (Atq. Esp. +2), el Ataque no sube.
+      final other = calc('garchomp', 'protosynthesis', 'earthquake', field: sun, boosts: {'spa': 4});
+      expect(other.rolls, calc('garchomp', 'protosynthesis', 'earthquake', boosts: {'spa': 4}).rolls);
+    });
+
+    test('Carga Cuark: Campo Eléctrico o Energía Potenciadora, no el Sol', () {
+      const electric = ChampionsField(doubles: false, terrain: ChampionsTerrain.electric);
+      const sun = ChampionsField(doubles: false, weather: ChampionsWeather.sun);
+      final off = calc('garchomp', 'quarkdrive', 'earthquake');
+      expect(calc('garchomp', 'quarkdrive', 'earthquake', field: sun).rolls, off.rolls);
+      expect(calc('garchomp', 'quarkdrive', 'earthquake', field: electric).max, greaterThan(off.max));
+      expect(calc('garchomp', 'quarkdrive', 'earthquake', booster: true).max, greaterThan(off.max));
+    });
+
+    test('Inicio Lento: Ataque a la mitad mientras está activo', () {
+      final on = calc('regigigas', 'slowstart', 'bodyslam');
+      final off = calc('regigigas', 'slowstart', 'bodyslam', slowStart: false);
+      expect(on.max / off.max, closeTo(0.5, 0.05));
+      expect(
+        ChampionsSide.fromJson({...ChampionsSide(ChampionsBuild(speciesId: 'regigigas')).toJson()}).slowStart,
+        isTrue,
+      );
+    });
+
+    test('los interruptores se guardan en el JSON del lado', () {
+      final side = ChampionsSide(ChampionsBuild(speciesId: 'garchomp'), boosterEnergy: true, slowStart: false);
+      final back = ChampionsSide.fromJson(side.toJson());
+      expect((back.boosterEnergy, back.slowStart), (true, false));
     });
   });
 

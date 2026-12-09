@@ -8044,4 +8044,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wevAlready => 'Ya está así';
+
+  @override
+  String get compBoosterEnergy => 'Energía Potenciadora';
+
+  @override
+  String get compSlowStart => 'Inicio Lento activo';
 }

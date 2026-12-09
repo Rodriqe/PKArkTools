@@ -56,9 +56,18 @@ class _Mon {
   final boosts = <String, int>{};
   String status = '';
   int hpPercent = 100;
+  bool boosterEnergy = false;
+  bool slowStart = true;
   int version = 0;
 
-  ChampionsSide get side => ChampionsSide(build, boosts: {...boosts}, status: status, hpPercent: hpPercent);
+  ChampionsSide get side => ChampionsSide(
+    build,
+    boosts: {...boosts},
+    status: status,
+    hpPercent: hpPercent,
+    boosterEnergy: boosterEnergy,
+    slowStart: slowStart,
+  );
 }
 
 class _DamageScreenState extends ConsumerState<DamageScreen> {
@@ -466,6 +475,12 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
       if (_defTailwind) '${l10n.compDefender}: ${l10n.compSpeedTailwind}',
       if (_a.status.isNotEmpty) '${l10n.compAttacker}: ${_statusName(context, _a.status)}',
       if (_d.status.isNotEmpty) '${l10n.compDefender}: ${_statusName(context, _d.status)}',
+      if (_a.boosterEnergy && const {'protosynthesis', 'quarkdrive'}.contains(_a.build.battleAbility))
+        '${l10n.compAttacker}: ${l10n.compBoosterEnergy}',
+      if (_d.boosterEnergy && const {'protosynthesis', 'quarkdrive'}.contains(_d.build.battleAbility))
+        '${l10n.compDefender}: ${l10n.compBoosterEnergy}',
+      if (_a.slowStart && _a.build.battleAbility == 'slowstart') '${l10n.compAttacker}: ${l10n.compSlowStart}',
+      if (_d.slowStart && _d.build.battleAbility == 'slowstart') '${l10n.compDefender}: ${l10n.compSlowStart}',
       if (_a.hpPercent < 100) '${l10n.compAttacker} ${l10n.compHp} ${_a.hpPercent}%',
       if (_d.hpPercent < 100) '${l10n.compDefender} ${l10n.compHp} ${_d.hpPercent}%',
       for (final m in [(_a, l10n.compAttacker), (_d, l10n.compDefender)])
@@ -631,6 +646,27 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
           ],
           onChanged: (v) => setState(() => m.status = v ?? ''),
         ),
+        // Paleosíntesis / Carga Cuark (Energía Potenciadora) e Inicio Lento: solo si el Pokémon tiene la habilidad.
+        if (const {'protosynthesis', 'quarkdrive'}.contains(m.build.battleAbility))
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilterChip(
+              key: ValueKey('$prefix-booster'),
+              label: Text(l10n.compBoosterEnergy),
+              selected: m.boosterEnergy,
+              onSelected: (v) => setState(() => m.boosterEnergy = v),
+            ),
+          ),
+        if (m.build.battleAbility == 'slowstart')
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilterChip(
+              key: ValueKey('$prefix-slowstart'),
+              label: Text(l10n.compSlowStart),
+              selected: m.slowStart,
+              onSelected: (v) => setState(() => m.slowStart = v),
+            ),
+          ),
         Row(
           children: [
             Text('${l10n.compHp} ${m.hpPercent}%'),
@@ -754,7 +790,9 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              l10n.compNotConsidered(r.unsupported.map((n) => ChampionsDex.localizedName(n, context.dataLang)).join(', ')),
+              l10n.compNotConsidered(
+                r.unsupported.map((n) => ChampionsDex.localizedName(n, context.dataLang)).join(', '),
+              ),
               key: const ValueKey('damage-not-considered'),
               style: muted,
             ),
@@ -851,7 +889,12 @@ class TeamMemberPicker extends ConsumerWidget {
                 key: ValueKey('team-pick-$i'),
                 leading: sp.iconKey == null
                     ? null
-                    : SpeciesAvatar(species: sp.iconKey!.$1, form: sp.iconKey!.$2, game: GameVersion.scarletViolet, size: 40),
+                    : SpeciesAvatar(
+                        species: sp.iconKey!.$1,
+                        form: sp.iconKey!.$2,
+                        game: GameVersion.scarletViolet,
+                        size: 40,
+                      ),
                 title: Text(sp.name),
                 subtitle: Text(team),
                 onTap: () => Navigator.pop(context, m.copy()),

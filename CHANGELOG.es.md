@@ -35,6 +35,13 @@ Arreglo de la calculadora de daño y descargas más fáciles.
   gastado), Pañuelo Elegido, Bola de Hierro, Viento Afín (interruptores nuevos «Viento Afín ×2» para el atacante y el
   defensor) y parálisis (se aplica la última y redondea hacia abajo). Las pruebas comparan las 16 tiradas con el
   simulador en estos casos y en un barrido de 30 000 casos de todas las habilidades modeladas.
+- **Calculadora de daño, Paleosíntesis, Carga Cuark e Inicio Lento**: dejan de avisarse como «no se tiene en cuenta».
+  Paleosíntesis (Sol) y Carga Cuark (Campo Eléctrico) suben ×1,3 la estadística más alta (×1,5 la Velocidad) como en
+  Showdown, con un interruptor nuevo «Energía Potenciadora» por Pokémon para cuando se ha usado el objeto; Inicio Lento
+  reduce a la mitad Ataque y Velocidad, con el interruptor «Inicio Lento activo» (activado por defecto). Los Votos
+  Fuego/Planta/Agua no existen en Champions, así que el pantano y el mar de fuego no pueden darse. Las pruebas comparan
+  las 16 tiradas con el simulador, y un barrido de 33 000 casos de todas las habilidades y 5 600 de objetos no muestra
+  diferencias.
 
 ### Descargas
 

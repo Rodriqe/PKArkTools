@@ -33,6 +33,12 @@ Damage calculator fix and easier downloads.
   Slush Rush, Surge Surfer, Quick Feet, Unburden (after its item is used up), Choice Scarf, Iron Ball, Tailwind (new
   "Tailwind ×2" toggles for the attacker and the defender) and paralysis (applied last, halving with rounding down).
   Tests compare all 16 rolls with the simulator for these cases and for a 30,000-case sweep of every supported ability.
+- **Damage calculator, Protosynthesis, Quark Drive and Slow Start**: they are no longer "not considered". Protosynthesis
+  (Sun) and Quark Drive (Electric Terrain) raise the highest stat ×1.3 (×1.5 Speed) like Showdown, with a new "Booster
+  Energy" switch per Pokémon for when the item was used; Slow Start halves Attack and Speed, with a "Slow Start active"
+  switch (on by default). The Fire/Grass/Water Pledge moves do not exist in Champions, so the swamp and sea of fire
+  cannot happen. Tests compare all 16 rolls with the simulator, and a 33,000-case sweep of every ability and 5,600
+  item cases show no differences.
 
 ### Downloads
 
