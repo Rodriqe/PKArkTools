@@ -11,10 +11,14 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+## [2.5.1] — 2026-12-09
+
+Arreglo de la calculadora de daño y descargas más fáciles.
+
 ### Corregido
 
 - **Calculadora de daño**: el Chaleco Asalto ahora multiplica por 1,5 la Def. Esp. del defensor (se ignoraba y los
-  ataques especiales contra él hacían un 50 % de más). Pruebas nuevas de ataques en área en Dobles (×0,75, el
+  ataques especiales contra él hacían un 50 % de más). Ahora coincide con Showdown. Pruebas nuevas de ataques en área en Dobles (×0,75, el
   interruptor «golpea a ambos» y Individuales sin reducción).
 
 ### Descargas
