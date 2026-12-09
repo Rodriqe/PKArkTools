@@ -116,6 +116,58 @@ void main() {
     });
   });
 
+  group('Fuerza Bruta y Velocidad (Giro Bola, Bola Voltio)', () {
+    final abRef =
+        jsonDecode(File('test/data/champions_damage_abilities_ref.json').readAsStringSync()) as Map<String, Object?>;
+    final abCases = (abRef['cases'] as List).cast<Map<String, Object?>>();
+
+    test('las ${abCases.length} tiradas de Showdown con Fuerza Bruta y habilidades de Velocidad coinciden', () {
+      expect((abRef['abilities'] as List).cast<String>(), contains('sheerforce'));
+      expect((abRef['abilities'] as List).cast<String>(), contains('swiftswim'));
+      final (fails, rolls) = compare(abCases);
+      // ignore: avoid_print
+      print('Habilidades: ${abCases.length - fails.length}/${abCases.length} casos, $rolls tiradas');
+      expect(fails, isEmpty, reason: fails.take(15).join('\n'));
+    });
+
+    ChampionsDamageResult calc(String atk, String ability, String move, String def, String defAbility,
+        {ChampionsField field = const ChampionsField(doubles: false), String item = ''}) {
+      final a = ChampionsSide(ChampionsBuild(speciesId: atk, ability: ability, item: item));
+      final d = ChampionsSide(ChampionsBuild(speciesId: def, ability: defAbility));
+      return ChampionsDamage.calculate(attacker: a, defender: d, move: ChampionsDex.move(move)!, field: field);
+    }
+
+    test('Fuerza Bruta potencia Disparo Eléctrico y Menú Completo (sus subidas no cuentan como secundarias)', () {
+      for (final (move, atk) in [('electroshot', 'rampardos'), ('orderup', 'tauros')]) {
+        expect(ChampionsDex.move(move)!.extra['sfBoost'], isNotNull, reason: move);
+        final base = calc(atk, 'sheerforce', move, 'incineroar', 'intimidate');
+        final none = calc(atk, ChampionsDex.species(atk)!.abilities.first, move, 'incineroar', 'intimidate');
+        expect(base.max / none.max, closeTo(1.3, 0.04), reason: move);
+      }
+    });
+
+    test('Giro Bola usa la Velocidad final: habilidad, Pañuelo, Bola de Hierro, Viento Afín y parálisis', () {
+      const rain = ChampionsField(doubles: false, weather: ChampionsWeather.rain);
+      final plain = calc('bastiodon', 'soundproof', 'gyroball', 'qwilfish', 'poisonpoint');
+      final swift = calc('bastiodon', 'soundproof', 'gyroball', 'qwilfish', 'swiftswim', field: rain);
+      final noSwift = calc('bastiodon', 'soundproof', 'gyroball', 'qwilfish', 'poisonpoint', field: rain);
+      // Nado Rápido duplica la Velocidad del rival: Giro Bola hace casi el doble que sin la habilidad.
+      expect(swift.max, greaterThan(noSwift.max * 3 ~/ 2));
+      expect(noSwift.rolls, plain.rolls);
+      // Viento Afín del defensor: lo mismo; el del atacante, al revés.
+      final tw = calc('bastiodon', 'soundproof', 'gyroball', 'qwilfish', 'poisonpoint',
+          field: const ChampionsField(doubles: false, defenderTailwind: true));
+      expect(tw.max, greaterThan(plain.max));
+      final twMine = calc('bastiodon', 'soundproof', 'gyroball', 'qwilfish', 'poisonpoint',
+          field: const ChampionsField(doubles: false, attackerTailwind: true));
+      expect(twMine.max, lessThan(plain.max));
+      // Bola Voltio: con Pañuelo Elegido el atacante es más rápido.
+      final e1 = calc('raichualola', 'surgesurfer', 'electroball', 'bastiodon', 'soundproof');
+      final e2 = calc('raichualola', 'surgesurfer', 'electroball', 'bastiodon', 'soundproof', item: 'choicescarf');
+      expect(e2.max, greaterThanOrEqualTo(e1.max));
+    });
+  });
+
   test('probabilidad de KO y texto', () {
     final a = ChampionsSide(
       ChampionsBuild.fromShowdown(

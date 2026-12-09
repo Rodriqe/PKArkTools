@@ -17,6 +17,8 @@ class ChampionsField {
     this.lightScreen = false,
     this.auroraVeil = false,
     this.helpingHand = false,
+    this.attackerTailwind = false,
+    this.defenderTailwind = false,
     this.crit = false,
     this.spread = true,
   });
@@ -34,6 +36,11 @@ class ChampionsField {
   /// Refuerzo (Helping Hand) sobre el atacante.
   final bool helpingHand;
 
+  /// Viento Afín (Tailwind) en el lado del atacante / del defensor: Velocidad ×2
+  /// (cuenta en Giro Bola y Bola Voltio).
+  final bool attackerTailwind;
+  final bool defenderTailwind;
+
   /// Golpe crítico.
   final bool crit;
 
@@ -49,6 +56,8 @@ class ChampionsField {
     'lightScreen': lightScreen,
     'auroraVeil': auroraVeil,
     'helpingHand': helpingHand,
+    'attackerTailwind': attackerTailwind,
+    'defenderTailwind': defenderTailwind,
     'crit': crit,
     'spread': spread,
   };
@@ -61,6 +70,8 @@ class ChampionsField {
     lightScreen: j['lightScreen'] == true,
     auroraVeil: j['auroraVeil'] == true,
     helpingHand: j['helpingHand'] == true,
+    attackerTailwind: j['attackerTailwind'] == true,
+    defenderTailwind: j['defenderTailwind'] == true,
     crit: j['crit'] == true,
     spread: j['spread'] != false,
   );
@@ -534,20 +545,50 @@ class _Calc {
 
   static const _statKeys = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 
-  int speedOf(ChampionsSide s, List<int> stats, String ability) {
+  /// `getStat('spe')` de Showdown: cambio de estadística (×(2+n)/2) → `ModifySpe`
+  /// (habilidad, objeto y Viento Afín encadenados en base 4096, `modify`) → parálisis,
+  /// que va la última (prioridad −101), parte entera de la mitad de lo anterior.
+  int speedOf(ChampionsSide s, List<int> stats, String ability, {required bool tailwind, required bool itemSpent}) {
     var v = _boosted(stats[5], s.boosts['spe'] ?? 0);
-    // getStat: runEvent('ModifySpe') → modificador encadenado y modify.
     var mod = 4096;
+    final w = weather;
+    switch (ability) {
+      case 'chlorophyll' when w == ChampionsWeather.sun:
+      case 'swiftswim' when w == ChampionsWeather.rain:
+      case 'sandrush' when w == ChampionsWeather.sand:
+      case 'slushrush' when w == ChampionsWeather.snow:
+      case 'surgesurfer' when field.terrain == ChampionsTerrain.electric:
+        mod = _chain(mod, 8192);
+      case 'quickfeet' when s.status.isNotEmpty:
+        mod = _chain(mod, 6144);
+      // Liberación: solo con el volátil `unburden`, es decir, si el objeto se ha gastado
+      // (semilla de terreno, Gema Normal); un Pokémon que ya no lleva nada no lo tiene.
+      case 'unburden' when itemSpent:
+        mod = _chain(mod, 8192);
+    }
     final item = ChampionsDamage.itemOf(s);
     if (item == 'choicescarf') mod = _chain(mod, 6144);
     if (item == 'ironball') mod = _chain(mod, 2048);
-    if (s.status == 'par' && ability != 'quickfeet') mod = _chain(mod, 2048);
+    if (tailwind) mod = _chain(mod, 8192);
     v = _modify(v, mod);
+    if (s.status == 'par' && ability != 'quickfeet') v = v * 50 ~/ 100;
     return v;
   }
 
-  late final int aSpeed = speedOf(a, aStats, aAbility);
-  late final int dSpeed = speedOf(d, dStats, d.build.battleAbility);
+  late final int aSpeed = speedOf(
+    a,
+    aStats,
+    aAbility,
+    tailwind: field.attackerTailwind,
+    itemSpent: aHeld.isEmpty && a.build.item.isNotEmpty,
+  );
+  late final int dSpeed = speedOf(
+    d,
+    dStats,
+    d.build.battleAbility,
+    tailwind: field.defenderTailwind,
+    itemSpent: dHeld.isEmpty && d.build.item.isNotEmpty,
+  );
 
   static int _chain(int prev, int next) => (prev * next + 2048) >> 12;
   static int _mod4096(num n, [num den = 1]) => (n * 4096 / den).truncate();
@@ -696,7 +737,9 @@ class _Calc {
 
   void _modifyMove() {
     if (move.id == 'weatherball' && attackerWeather != ChampionsWeather.none) basePowerBase *= 2;
-    if (aAbility == 'sheerforce' && move.extra['sec'] != null) sheerForce = true;
+    // Fuerza Bruta: onBasePower con `hasSheerForce` (movimiento con efectos secundarios) o
+    // `hasSheerForceBoost` (Disparo Eléctrico, Menú Completo: sus subidas no son «secundarias»).
+    if (aAbility == 'sheerforce' && (move.extra['sec'] != null || move.extra['sfBoost'] != null)) sheerForce = true;
     if (aAbility == 'infiltrator') infiltrates = true;
   }
 
@@ -809,7 +852,7 @@ class _Calc {
       case 'gyroball':
         bp = (25 * dSpeed ~/ aSpeed + 1).clamp(1, 150);
       case 'electroball':
-        final r = dSpeed == 0 ? 4 : aSpeed ~/ dSpeed;
+        final r = dSpeed == 0 ? 0 : aSpeed ~/ dSpeed; // isFinite(ratio) ? ratio : 0
         bp = const [40, 60, 80, 120, 150][r.clamp(0, 4)];
       case 'flail' || 'reversal':
         final r = (a.hp * 48 ~/ a.maxHp).clamp(1, 48);

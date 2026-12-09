@@ -95,12 +95,32 @@ daño; la calculadora pone primero al atacante.
 mod para cada caso (dobles con un compañero neutro, o individuales), pone
 clima, campo, pantallas, cambios, estado y PS, y llama a `getDamage` forzando
 cada una de las 16 tiradas. `packages/pkcore/test/champions_damage_test.dart`
-compara las 16 tiradas de 320 casos (20 de bordes y 300 al azar entre las
+compara las 16 tiradas de 343 casos (43 de bordes y 300 al azar entre las
 especies, Megas, habilidades, objetos y movimientos de la regulación vigente):
-**320/320 (100 %)**. Pasadas más largas (4020 casos al azar, con todos los
-objetos modelados en el sorteo) solo difieren en cosas que no son objetos
-(Fuerza Bruta con movimientos de efecto propio, habilidades de velocidad con
-Giro Bola).
+**343/343 (100 %)**. Pasadas más largas (4031 casos al azar, 5620 de objetos y
+30 202 de habilidades, una por una en el atacante y en el defensor) también
+dan 100 %.
+
+**Fuerza Bruta**: Showdown la aplica (×5325/4096, prioridad 21) si el movimiento
+tiene efectos secundarios (`hasSheerForce`) o lleva la marca
+`hasSheerForceBoost`, que tienen Disparo Eléctrico y Menú Completo: sus subidas
+no son «secundarias» pero también reciben el aumento. `gen_champions_dex.js` la
+exporta como `sfBoost` en el `extra` del movimiento.
+
+**Velocidad** (`getStat('spe')`; Giro Bola y Bola Voltio la usan de los dos
+Pokémon, y el orden de los modificadores): cambio de estadística →
+`ModifySpe` encadenado en base 4096 (Clorofila, Nado Rápido, Ímpetu Arena,
+Quitanieves y Surf Surge ×2 con su clima o terreno, Pies Rápidos ×1,5 con
+estado, Liberación ×2 si el objeto se ha gastado, Pañuelo Elegido ×1,5, Bola de
+Hierro ×0,5, Viento Afín ×2 del lado) → parálisis, que va la última: parte
+entera de la mitad, salvo con Pies Rápidos. Paleosíntesis, Carga Cuark y Inicio
+Lento siguen avisándose como no modelados, y no hay Pantano (Hierba+Fuego).
+Liberación solo cuenta si la semilla o la Gema se han gastado en el cálculo: un
+Pokémon que simplemente no lleva objeto no tiene el volátil.
+
+El barrido de habilidades (`damage_ref.js <ps> abilities [n] [ids]`) compara con
+el simulador cada habilidad modelada; `champions_damage_abilities_ref.json`
+guarda los casos de Fuerza Bruta y de las habilidades de Velocidad (384).
 
 ### Objetos
 

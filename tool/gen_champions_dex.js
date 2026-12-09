@@ -95,6 +95,7 @@ const data = {
     if (m.ohko) extra.ohko = 1;
     if (m.selfdestruct) extra.selfKO = 1;
     if (m.secondaries && m.secondaries.length) extra.sec = 1;
+    if (m.hasSheerForceBoost) extra.sfBoost = 1; // Fuerza Bruta siempre (Disparo Eléctrico, Menú Completo…)
     if (m.hasCrashDamage) extra.crash = 1;
     if (m.mindBlownRecoil) extra.mindBlown = 1;
     if (m.multiaccuracy) extra.multiAcc = 1;

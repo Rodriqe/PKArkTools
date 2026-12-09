@@ -34,6 +34,8 @@ ChampionsField _field(
   lightScreen: f.lightScreen,
   auroraVeil: f.auroraVeil,
   helpingHand: helpingHand ?? f.helpingHand,
+  attackerTailwind: f.attackerTailwind,
+  defenderTailwind: f.defenderTailwind,
   crit: crit ?? f.crit,
   spread: spread ?? f.spread,
 );

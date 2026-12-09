@@ -28,6 +28,11 @@ Damage calculator fix and easier downloads.
   Forecast now changes its type with the weather. Oran Berry joins Sitrus Berry, Leftovers, Focus Sash/Band and
   Metronome in the "not considered" warning. New tests compare all 16 damage rolls with the simulator for every item
   that changes damage, held by the attacker and by the defender, with a physical and a special move (424 cases, 100 %).
+- **Damage calculator, Sheer Force and Speed**: Sheer Force now also boosts Electro Shot and Order Up (×1.3), as Showdown
+  does. Gyro Ball and Electro Ball now use the real final Speed of both Pokémon: Chlorophyll, Swift Swim, Sand Rush,
+  Slush Rush, Surge Surfer, Quick Feet, Unburden (after its item is used up), Choice Scarf, Iron Ball, Tailwind (new
+  "Tailwind ×2" toggles for the attacker and the defender) and paralysis (applied last, halving with rounding down).
+  Tests compare all 16 rolls with the simulator for these cases and for a 30,000-case sweep of every supported ability.
 
 ### Downloads
 

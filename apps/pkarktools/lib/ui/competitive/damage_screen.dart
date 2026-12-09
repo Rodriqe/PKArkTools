@@ -71,6 +71,7 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
   bool _fieldOpen = false;
   final _open = <_Mon, bool>{};
   bool _reflect = false, _lightScreen = false, _veil = false, _hh = false, _crit = false, _spread = true;
+  bool _atkTailwind = false, _defTailwind = false;
 
   @override
   void initState() {
@@ -135,6 +136,8 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
     lightScreen: _lightScreen,
     auroraVeil: _veil,
     helpingHand: _doubles && _hh,
+    attackerTailwind: _atkTailwind,
+    defenderTailwind: _defTailwind,
     crit: _crit,
     spread: _spread,
   );
@@ -459,6 +462,8 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
       if (_reflect) l10n.compReflect,
       if (_lightScreen) l10n.compLightScreen,
       if (_veil) l10n.compAuroraVeil,
+      if (_atkTailwind) '${l10n.compAttacker}: ${l10n.compSpeedTailwind}',
+      if (_defTailwind) '${l10n.compDefender}: ${l10n.compSpeedTailwind}',
       if (_a.status.isNotEmpty) '${l10n.compAttacker}: ${_statusName(context, _a.status)}',
       if (_d.status.isNotEmpty) '${l10n.compDefender}: ${_statusName(context, _d.status)}',
       if (_a.hpPercent < 100) '${l10n.compAttacker} ${l10n.compHp} ${_a.hpPercent}%',
@@ -573,6 +578,18 @@ class _DamageScreenState extends ConsumerState<DamageScreen> {
                       chip('damage-reflect', l10n.compReflect, _reflect, (v) => _reflect = v),
                       chip('damage-lightscreen', l10n.compLightScreen, _lightScreen, (v) => _lightScreen = v),
                       chip('damage-veil', l10n.compAuroraVeil, _veil, (v) => _veil = v),
+                      chip(
+                        'damage-tailwind-atk',
+                        '${l10n.compAttacker}: ${l10n.compSpeedTailwind}',
+                        _atkTailwind,
+                        (v) => _atkTailwind = v,
+                      ),
+                      chip(
+                        'damage-tailwind-def',
+                        '${l10n.compDefender}: ${l10n.compSpeedTailwind}',
+                        _defTailwind,
+                        (v) => _defTailwind = v,
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),

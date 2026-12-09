@@ -109,6 +109,9 @@ function setup(c) {
   const a = b.p1.active[0], d = b.p2.active[0];
   b.field.clearWeather();
   b.field.clearTerrain();
+  // Una habilidad de terreno de la entrada (Electrogénesis…) puede haber gastado la semilla: se devuelve el objeto
+  // antes de poner el terreno del caso.
+  for (const [p, sd] of [[a, c.attacker], [d, c.defender]]) if (p.item !== dex.items.get(sd.item).id) p.setItem(sd.item);
   if (weathers[c.field.weather]) b.field.setWeather(weathers[c.field.weather], a);
   for (const sc of Object.keys(b.p2.sideConditions)) b.p2.removeSideCondition(sc);
   if (c.field.reflect) b.p2.addSideCondition('reflect', d);
@@ -124,6 +127,8 @@ function setup(c) {
     for (const v of Object.keys(p.volatiles)) p.removeVolatile(v);
   }
   if (c.field.helpingHand) a.addVolatile('helpinghand', a);
+  if (c.field.attackerTailwind) b.p1.addSideCondition('tailwind', a);
+  if (c.field.defenderTailwind) b.p2.addSideCondition('tailwind', d);
   // El terreno va después de los cambios de estadística: las semillas (onTerrainChange)
   // se gastan y suben +1 encima de ellos.
   if (terrains[c.field.terrain]) b.field.setTerrain(terrains[c.field.terrain], a);
@@ -214,6 +219,8 @@ function randomCase() {
       lightScreen: prng.random(6) === 0,
       auroraVeil: prng.random(10) === 0,
       helpingHand: doubles && prng.random(6) === 0,
+      attackerTailwind: prng.random(12) === 0,
+      defenderTailwind: prng.random(12) === 0,
       crit: prng.random(7) === 0,
       spread: prng.random(5) !== 0,
     },
@@ -223,7 +230,8 @@ function randomCase() {
 // Casos fijos de bordes.
 const S = id => dex.species.get(id);
 const F = (o = {}) => ({ doubles: true, weather: 'none', terrain: 'none', reflect: false, lightScreen: false,
-  auroraVeil: false, helpingHand: false, crit: false, spread: true, ...o });
+  auroraVeil: false, helpingHand: false, attackerTailwind: false, defenderTailwind: false, crit: false,
+  spread: true, ...o });
 const fixed = [];
 function edge(a, aOpts, dS, dOpts, move, field) {
   const legal = s => s.exists && s.tier !== 'Illegal' && !s.isNonstandard;
@@ -250,6 +258,27 @@ for (const f of [{ weather: 'sun' }, { weather: 'sun', spread: false }, { weathe
   edge(S('charizardmegay'), { nature: 'Modest', sp: [0, 0, 0, 32, 0, 0] }, S('rillaboom'), { ability: 'grassysurge', item: 'assaultvest', nature: 'Careful', sp: [32, 0, 0, 0, 20, 0] }, 'heatwave', f);
 }
 edge(S('gengar'), { ability: 'cursedbody', item: '' }, S('kangaskhan'), { ability: 'scrappy', item: '' }, 'shadowball', {});
+// Fuerza Bruta: movimientos con efectos secundarios, y los que llevan `hasSheerForceBoost` (sus subidas no son «secundarias»).
+for (const m of ['electroshot', 'orderup', 'flamethrower', 'crunch', 'closecombat']) {
+  edge(S('tauros'), { ability: 'sheerforce', item: 'lifeorb' }, S('garchomp'), { ability: 'roughskin', item: '' }, m, { doubles: false });
+  edge(S('rampardos'), { ability: 'sheerforce', item: '' }, S('porygonz'), { ability: 'adaptability', item: '' }, m, {});
+}
+// Velocidad en Giro Bola / Bola Voltio: habilidades de clima y terreno, Pies Rápidos, Liberación (con la semilla gastada),
+// Pañuelo Elegido, Bola de Hierro, Viento Afín, parálisis (va la última) y cambios de Velocidad.
+const slow = { sp: [32, 0, 32, 0, 2, 0], nature: 'Brave', boosts: { spe: -1 } };
+edge(S('qwilfish'), { ability: 'swiftswim', sp: [0, 32, 0, 0, 0, 20] }, S('blaziken'), { ability: 'speedboost', item: 'colburberry' }, 'gyroball', { weather: 'rain', auroraVeil: true });
+edge(S('bastiodon'), { ...slow, ability: 'soundproof', item: 'ironball' }, S('venusaur'), { ability: 'chlorophyll' }, 'gyroball', { weather: 'sun' });
+edge(S('bastiodon'), { ...slow, ability: 'soundproof' }, S('excadrill'), { ability: 'sandrush', item: 'choicescarf' }, 'gyroball', { weather: 'sand' });
+edge(S('bastiodon'), { ...slow, ability: 'soundproof' }, S('ninetalesalola'), { ability: 'slushrush' }, 'gyroball', { weather: 'snow', doubles: false });
+edge(S('bastiodon'), { ...slow, ability: 'soundproof' }, S('raichualola'), { ability: 'surgesurfer' }, 'gyroball', { terrain: 'electric', defenderTailwind: true });
+edge(S('bastiodon'), { ...slow, ability: 'soundproof' }, S('gyarados'), { ability: 'intimidate', status: 'par', item: 'choicescarf' }, 'gyroball', {});
+edge(S('bastiodon'), { ...slow, ability: 'soundproof' }, S('gengar'), { ability: 'cursedbody', status: 'brn' }, 'gyroball', { attackerTailwind: true });
+edge(S('raichualola'), { ability: 'surgesurfer' }, S('bastiodon'), { ability: 'soundproof', item: 'ironball' }, 'electroball', { terrain: 'electric' });
+edge(S('raichualola'), { ability: 'surgesurfer', status: 'par', item: 'choicescarf' }, S('bastiodon'), { ...slow, ability: 'soundproof' }, 'electroball', {});
+edge(S('hawlucha'), { ability: 'unburden', item: 'electricseed' }, S('bastiodon'), { ability: 'soundproof' }, 'electroball', { terrain: 'electric' });
+edge(S('hawlucha'), { ability: 'unburden', item: '' }, S('bastiodon'), { ability: 'soundproof' }, 'electroball', {});
+edge(S('infernape'), { ability: 'quickfeet', status: 'par' }, S('bastiodon'), { ability: 'soundproof' }, 'electroball', {});
+edge(S('infernape'), { ability: 'quickfeet', status: 'brn', item: 'choicescarf' }, S('bastiodon'), { ability: 'soundproof' }, 'electroball', { attackerTailwind: true });
 
 // ---------------------------------------------------------------------------
 // Modo `items`: todos los objetos del pool de Champions.
@@ -371,11 +400,7 @@ function itemCase(item, role, cat, natural) {
   if (seeds[item] && role === 'attacker' && cat === 'phys') move = 'bodypress';
   if (seeds[item] && role === 'attacker' && cat === 'spec') move = pickMove(null, 'Special');
   const sd = (sp, o) => side(sp, { ...o, boosts: prng.random(5) === 0 ? { [pick(['atk', 'spa', 'def', 'spd'])]: prng.random(5) - 2 } : {} });
-  // Gyro Ball / Electro Ball dependen de la Velocidad: sin habilidades que la cambien (la calculadora no las modela).
-  if (['gyroball', 'electroball'].includes(move)) { aOpts.ability = 'keeneye'; dOpts.ability = 'keeneye'; }
   const out = { item, role, category: cat, attacker: sd(aSp, aOpts), defender: sd(dSp, dOpts), move, field: F(field) };
-  // Fuerza Bruta (Sheer Force) con movimientos de efecto propio no es lo que se prueba aquí.
-  if (out.attacker.ability === 'sheerforce') out.attacker.ability = 'keeneye';
   return out;
 }
 
@@ -409,6 +434,64 @@ function itemSuite() {
     }
   }
   return { cases, ties };
+}
+
+// ---------------------------------------------------------------------------
+// Modo `abilities`: barrido de habilidades y de Velocidad (Giro Bola, Bola Voltio).
+//   node tool/showdown_ref/damage_ref.js <ps> abilities [casos por habilidad] [id,id…] > ref.json
+// Sin lista de ids recorre todas las habilidades modeladas de las especies permitidas; con lista, solo esas.
+// ---------------------------------------------------------------------------
+const SPEED_ABILITIES = ['chlorophyll', 'swiftswim', 'sandrush', 'slushrush', 'surgesurfer', 'quickfeet', 'unburden'];
+
+function abilityCase(id, role, cat) {
+  const category = cat === 'phys' ? 'Physical' : 'Special';
+  const holder = role === 'attacker';
+  const own = allowed.filter(sp => Object.values(sp.abilities).some(a => dex.abilities.get(a).id === id));
+  const sp1 = own.length ? pick(own) : pick(allowed);
+  const sp2 = pick(allowed);
+  const field = { doubles: prng.random(2) === 0, terrain: 'none', spread: true };
+  if (prng.random(2) === 0) field.weather = pick(['sun', 'rain', 'sand', 'snow']);
+  if (prng.random(2) === 0) field.terrain = pick(['electric', 'grassy', 'psychic', 'misty']);
+  if (prng.random(6) === 0) field.crit = true;
+  if (prng.random(4) === 0) field.attackerTailwind = true;
+  if (prng.random(4) === 0) field.defenderTailwind = true;
+  const speedMove = SPEED_ABILITIES.includes(id) || prng.random(4) === 0;
+  let move = speedMove ? SPECIAL_MOVES[cat] : pickMove(null, category);
+  if (id === 'sheerforce' && prng.random(2) === 0) move = pick(['electroshot', 'orderup']);
+  if (!move) move = pickMove(null, category);
+  const sdOpts = h => ({ ...(h ? { ability: id } : {}), item: prng.random(3) === 0 ? pick(['choicescarf', 'ironball', 'electricseed', 'psychicseed', 'normalgem', 'lifeorb', '']) : '',
+    status: prng.random(5) === 0 ? pick(['par', 'brn', 'psn']) : '', boosts: prng.random(4) === 0 ? { spe: prng.random(5) - 2 } : {} });
+  return { ability: id, role, category: cat, attacker: side(holder ? sp1 : sp2, sdOpts(holder)),
+    defender: side(holder ? sp2 : sp1, sdOpts(!holder)), move, field: F(field) };
+}
+
+function abilitySuite(per, only) {
+  const ids = only || [...new Set(allowed.flatMap(sp => Object.values(sp.abilities).map(a => dex.abilities.get(a).id)))]
+    .filter(a => !unsupportedAbilities.has(a)).sort();
+  const cases = []; let ties = 0;
+  for (const id of ids) for (const role of ['attacker', 'defender']) for (const cat of ['phys', 'spec']) {
+    let got = 0;
+    for (let tries = 0; got < per && tries < 40; tries++) {
+      const c = abilityCase(id, role, cat);
+      if (!c.move) continue;
+      const e = evaluate(c);
+      if (e.tie) { ties++; continue; }
+      cases.push({ ...c, expected: e }); got++;
+    }
+  }
+  return { cases, ties, ids };
+}
+
+if (process.argv[3] === 'abilities') {
+  const per = Number(process.argv[4] || 4);
+  const only = process.argv[5] ? process.argv[5].split(',') : null;
+  const { cases: ac, ties, ids } = abilitySuite(per, only);
+  process.stdout.write(JSON.stringify({
+    source: 'Pokémon Showdown sim, mod champions: una habilidad por caso, en el atacante y en el defensor',
+    skipped_speed_ties_or_unsupported: ties, abilities: ids, cases: ac,
+  }) + '\n');
+  process.stderr.write(`abilities=${ids.length} cases=${ac.length} immune=${ac.filter(c => c.expected.immune).length} skipped=${ties}\n`);
+  process.exit(0);
 }
 
 if (ITEMS_MODE) {

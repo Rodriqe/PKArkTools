@@ -29,6 +29,12 @@ Arreglo de la calculadora de daño y descargas más fáciles.
   Aranja se une a la Baya Zidra, Restos, Banda/Cinta Focus y Metrónomo en el aviso de «no se tiene en cuenta». Pruebas
   nuevas comparan las 16 tiradas con el simulador para cada objeto que cambia el daño, en el atacante y en el defensor,
   con un movimiento físico y uno especial (424 casos, 100 %).
+- **Calculadora de daño, Fuerza Bruta y Velocidad**: Fuerza Bruta ahora también potencia Disparo Eléctrico y Menú
+  Completo (×1,3), como en Showdown. Giro Bola y Bola Voltio ahora usan la Velocidad final real de los dos Pokémon:
+  Clorofila, Nado Rápido, Ímpetu Arena, Quitanieves, Surf Surge, Pies Rápidos, Liberación (cuando su objeto se ha
+  gastado), Pañuelo Elegido, Bola de Hierro, Viento Afín (interruptores nuevos «Viento Afín ×2» para el atacante y el
+  defensor) y parálisis (se aplica la última y redondea hacia abajo). Las pruebas comparan las 16 tiradas con el
+  simulador en estos casos y en un barrido de 30 000 casos de todas las habilidades modeladas.
 
 ### Descargas
 
