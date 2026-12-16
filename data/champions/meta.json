@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-15T22:58:04Z",
+ "generatedAt": "2026-12-16T14:15:52Z",
  "regulation": {
   "code": "M-D",
   "name": "VGC 2026 Reg M-D"
@@ -4240,8 +4240,8 @@
    "url": "https://play.limitlesstcg.com/",
    "api": "https://docs.limitlesstcg.com/developer",
    "format": "M-D",
-   "from": "2026-11-15",
-   "to": "2026-12-15",
+   "from": "2026-11-16",
+   "to": "2026-12-16",
    "used": [
     {
      "id": "6b157d0a7af758ea4ced1b3f",
@@ -4277,11 +4277,6 @@
      "id": "6afff366ada8eea1c94ce8ca",
      "name": "Alpensee Tour (Reg M-D) #87",
      "date": "2026-12-09"
-    },
-    {
-     "id": "6b0c21f5e0b5cca158bc0217",
-     "name": "🏰Fort Tournaments🏰REGULATION M-D $20+ SHINY",
-     "date": "2026-12-05"
     }
    ],
    "minPlayers": 48
@@ -4692,88 +4687,6 @@
        "Last Respects",
        "Liquidation",
        "Aqua Jet",
-       "Protect"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "6b0c21f5e0b5cca158bc0217",
-    "name": "🏰Fort Tournaments🏰REGULATION M-D $20+ SHINY",
-    "date": "2026-12-05",
-    "players": 62,
-    "url": "https://play.limitlesstcg.com/tournament/6b0c21f5e0b5cca158bc0217",
-    "placing": 1,
-    "team": [
-     {
-      "species": "Heatran",
-      "item": "Life Orb",
-      "ability": "Flash Fire",
-      "nature": "Modest",
-      "moves": [
-       "Heat Wave",
-       "Flash Cannon",
-       "Earth Power",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Rillaboom",
-      "item": "Assault Vest",
-      "ability": "Grassy Surge",
-      "nature": "Adamant",
-      "moves": [
-       "Fake Out",
-       "Wood Hammer",
-       "Grassy Glide",
-       "High Horsepower"
-      ]
-     },
-     {
-      "species": "Clefable",
-      "item": "Sitrus Berry",
-      "ability": "Unaware",
-      "nature": "Calm",
-      "moves": [
-       "Moonblast",
-       "Follow Me",
-       "Helping Hand",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Sneasler",
-      "item": "Grassy Seed",
-      "ability": "Unburden",
-      "nature": "Adamant",
-      "moves": [
-       "Close Combat",
-       "Gunk Shot",
-       "Acrobatics",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Froslass",
-      "item": "Froslassite",
-      "ability": "Cursed Body",
-      "nature": "Modest",
-      "moves": [
-       "Blizzard",
-       "Shadow Ball",
-       "Aurora Veil",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Regieleki",
-      "item": "Focus Sash",
-      "ability": "Transistor",
-      "nature": "Timid",
-      "moves": [
-       "Thunderbolt",
-       "Volt Switch",
-       "Electroweb",
        "Protect"
       ]
      }
@@ -5272,88 +5185,6 @@
     ]
    },
    {
-    "id": "6b0c21f5e0b5cca158bc0217",
-    "name": "🏰Fort Tournaments🏰REGULATION M-D $20+ SHINY",
-    "date": "2026-12-05",
-    "players": 62,
-    "url": "https://play.limitlesstcg.com/tournament/6b0c21f5e0b5cca158bc0217",
-    "placing": 2,
-    "team": [
-     {
-      "species": "Regieleki",
-      "item": "Focus Sash",
-      "ability": "Transistor",
-      "nature": "Timid",
-      "moves": [
-       "Thunderbolt",
-       "Round",
-       "Electroweb",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Sylveon",
-      "item": "Fairy Feather",
-      "ability": "Pixilate",
-      "nature": "Modest",
-      "moves": [
-       "Hyper Voice",
-       "Quick Attack",
-       "Round",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Sneasler",
-      "item": "White Herb",
-      "ability": "Unburden",
-      "nature": "Jolly",
-      "moves": [
-       "Fake Out",
-       "Close Combat",
-       "Dire Claw",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Rillaboom",
-      "item": "Assault Vest",
-      "ability": "Grassy Surge",
-      "nature": "Jolly",
-      "moves": [
-       "Fake Out",
-       "Grassy Glide",
-       "Wood Hammer",
-       "U-turn"
-      ]
-     },
-     {
-      "species": "Garchomp",
-      "item": "Garchompite Z",
-      "ability": "Rough Skin",
-      "nature": "Modest",
-      "moves": [
-       "Draco Meteor",
-       "Flamethrower",
-       "Earth Power",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Kingambit",
-      "item": "Life Orb",
-      "ability": "Defiant",
-      "nature": "Adamant",
-      "moves": [
-       "Swords Dance",
-       "Protect",
-       "Sucker Punch",
-       "Kowtow Cleave"
-      ]
-     }
-    ]
-   },
-   {
     "id": "6af9f938b2fccaf0272d3610",
     "name": "Maddo's Cup #14 | 100€ for the Winner | Reg M-D",
     "date": "2026-12-12",
@@ -5764,88 +5595,6 @@
     ]
    },
    {
-    "id": "6b0c21f5e0b5cca158bc0217",
-    "name": "🏰Fort Tournaments🏰REGULATION M-D $20+ SHINY",
-    "date": "2026-12-05",
-    "players": 62,
-    "url": "https://play.limitlesstcg.com/tournament/6b0c21f5e0b5cca158bc0217",
-    "placing": 3,
-    "team": [
-     {
-      "species": "Raichu",
-      "item": "Raichunite Y",
-      "ability": "Lightning Rod",
-      "nature": "Timid",
-      "moves": [
-       "Zap Cannon",
-       "Focus Blast",
-       "Fake Out",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Salamence",
-      "item": "Salamencite",
-      "ability": "Intimidate",
-      "nature": "Timid",
-      "moves": [
-       "Hyper Voice",
-       "Draco Meteor",
-       "Tailwind",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Rillaboom",
-      "item": "Assault Vest",
-      "ability": "Grassy Surge",
-      "nature": "Adamant",
-      "moves": [
-       "Wood Hammer",
-       "Grassy Glide",
-       "Fake Out",
-       "High Horsepower"
-      ]
-     },
-     {
-      "species": "Heatran",
-      "item": "Life Orb",
-      "ability": "Flash Fire",
-      "nature": "Modest",
-      "moves": [
-       "Heat Wave",
-       "Flash Cannon",
-       "Earth Power",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Sneasler",
-      "item": "Grassy Seed",
-      "ability": "Unburden",
-      "nature": "Adamant",
-      "moves": [
-       "Dire Claw",
-       "Close Combat",
-       "Rock Slide",
-       "Protect"
-      ]
-     },
-     {
-      "species": "Basculegion",
-      "item": "Choice Scarf",
-      "ability": "Adaptability",
-      "nature": "Jolly",
-      "moves": [
-       "Wave Crash",
-       "Last Respects",
-       "Aqua Jet",
-       "Flip Turn"
-      ]
-     }
-    ]
-   },
-   {
     "id": "6af9f938b2fccaf0272d3610",
     "name": "Maddo's Cup #14 | 100€ for the Winner | Reg M-D",
     "date": "2026-12-12",
@@ -5926,6 +5675,252 @@
       ]
      }
     ]
+   },
+   {
+    "id": "6ad8ed9a8a8383117e3f0bae",
+    "name": "Talon's FIGHT CLUB #113 POKEMON CHAMPIONS REG M-D",
+    "date": "2026-12-11",
+    "players": 111,
+    "url": "https://play.limitlesstcg.com/tournament/6ad8ed9a8a8383117e3f0bae",
+    "placing": 4,
+    "team": [
+     {
+      "species": "Regidrago",
+      "item": "Dragon Fang",
+      "ability": "Dragon's Maw",
+      "nature": "Timid",
+      "moves": [
+       "Dragon Energy",
+       "Draco Meteor",
+       "Earth Power",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Whimsicott",
+      "item": "Focus Sash",
+      "ability": "Prankster",
+      "nature": "Timid",
+      "moves": [
+       "Moonblast",
+       "Tailwind",
+       "Encore",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Charizard",
+      "item": "Charizardite Y",
+      "ability": "Blaze",
+      "nature": "Modest",
+      "moves": [
+       "Heat Crash",
+       "Weather Ball",
+       "Solar Beam",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Eternal Flower Floette",
+      "item": "Floettite",
+      "ability": "Flower Veil",
+      "nature": "Timid",
+      "moves": [
+       "Moonblast",
+       "Dazzling Gleam",
+       "Light of Ruin",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Basculegion",
+      "item": "Mystic Water",
+      "ability": "Adaptability",
+      "nature": "Adamant",
+      "moves": [
+       "Wave Crash",
+       "Last Respects",
+       "Aqua Jet",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Kingambit",
+      "item": "Assault Vest",
+      "ability": "Defiant",
+      "nature": "Adamant",
+      "moves": [
+       "Kowtow Cleave",
+       "Iron Head",
+       "Sucker Punch",
+       "Low Kick"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6afff366ada8eea1c94ce8ca",
+    "name": "Alpensee Tour (Reg M-D) #87",
+    "date": "2026-12-09",
+    "players": 106,
+    "url": "https://play.limitlesstcg.com/tournament/6afff366ada8eea1c94ce8ca",
+    "placing": 4,
+    "team": [
+     {
+      "species": "Raichu",
+      "item": "Raichunite Y",
+      "ability": "Lightning Rod",
+      "nature": "Timid",
+      "moves": [
+       "Zap Cannon",
+       "Focus Blast",
+       "Fake Out",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Armarouge",
+      "item": "Weakness Policy",
+      "ability": "Weak Armor",
+      "nature": "Modest",
+      "moves": [
+       "Armor Cannon",
+       "Heat Wave",
+       "Stored Power",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Terrakion",
+      "item": "Life Orb",
+      "ability": "Justified",
+      "nature": "Jolly",
+      "moves": [
+       "Sacred Sword",
+       "Rock Slide",
+       "Quick Attack",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Liquid Voice",
+      "nature": "Quiet",
+      "moves": [
+       "Hyper Voice",
+       "Moonblast",
+       "Hydro Cannon",
+       "Aqua Jet"
+      ]
+     },
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Hasty",
+      "moves": [
+       "Draco Meteor",
+       "Double-Edge",
+       "Earthquake",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Maushold",
+      "item": "Focus Sash",
+      "ability": "Friend Guard",
+      "nature": "Timid",
+      "moves": [
+       "Beat Up",
+       "Super Fang",
+       "Follow Me",
+       "Protect"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "6b0cd4e8e0b5cca158bc07f1",
+    "name": "🍋Sitrus-Series🍋x USPA 2027|MD|#86|Showdown",
+    "date": "2026-12-09",
+    "players": 104,
+    "url": "https://play.limitlesstcg.com/tournament/6b0cd4e8e0b5cca158bc07f1",
+    "placing": 4,
+    "team": [
+     {
+      "species": "Dondozo",
+      "item": "Leftovers",
+      "ability": "Oblivious",
+      "nature": "Jolly",
+      "moves": [
+       "Wave Crash",
+       "Order Up",
+       "Earthquake",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Tatsugiri",
+      "item": "Tatsugirinite",
+      "ability": "Commander",
+      "nature": "Timid",
+      "moves": [
+       "Muddy Water",
+       "Draco Meteor",
+       "Dragon Pulse",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Scovillain",
+      "item": "Scovillainite",
+      "ability": "Moody",
+      "nature": "Bold",
+      "moves": [
+       "Overheat",
+       "Leech Seed",
+       "Rage Powder",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Sneasler",
+      "item": "Focus Sash",
+      "ability": "Poison Touch",
+      "nature": "Jolly",
+      "moves": [
+       "Poison Jab",
+       "Close Combat",
+       "Fake Out",
+       "Protect"
+      ]
+     },
+     {
+      "species": "Kingambit",
+      "item": "Life Orb",
+      "ability": "Defiant",
+      "nature": "Adamant",
+      "moves": [
+       "Kowtow Cleave",
+       "Sucker Punch",
+       "Protect",
+       "Swords Dance"
+      ]
+     },
+     {
+      "species": "Dragapult",
+      "item": "Choice Specs",
+      "ability": "Clear Body",
+      "nature": "Timid",
+      "moves": [
+       "U-turn",
+       "Shadow Ball",
+       "Flamethrower",
+       "Draco Meteor"
+      ]
+     }
+    ]
    }
   ]
  },
@@ -5935,8 +5930,8 @@
    "url": "https://play.limitlesstcg.com/",
    "api": "https://docs.limitlesstcg.com/developer",
    "format": "M-D",
-   "from": "2026-11-15",
-   "to": "2026-12-15",
+   "from": "2026-11-16",
+   "to": "2026-12-16",
    "used": [
     {
      "id": "6b157d0a7af758ea4ced1b3f",
@@ -5972,11 +5967,6 @@
      "id": "6afff366ada8eea1c94ce8ca",
      "name": "Alpensee Tour (Reg M-D) #87",
      "date": "2026-12-09"
-    },
-    {
-     "id": "6b0c21f5e0b5cca158bc0217",
-     "name": "🏰Fort Tournaments🏰REGULATION M-D $20+ SHINY",
-     "date": "2026-12-05"
     }
    ],
    "minPlayers": 32
