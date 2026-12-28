@@ -11,12 +11,35 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+## [2.6.0] — 2026-12-28
+
+El Juego de Cartas Coleccionables Pokémon llega a Combate: los mazos más jugados y las listas ganadoras del formato Estándar vigente.
+
 ### Añadido
 
-- **Combate › TCG**: un selector **Champions / TCG** (recuerda tu última elección; *Champions* es lo de siempre: Pokémon Champions) con el Pokémon TCG (cartas físicas / TCG Live) en el formato **Estándar** vigente. **Top** lista los mazos más jugados de los torneos recientes con los sprites reales de sus Pokémon, nº de mazos, **% de victorias** (victorias ÷ victorias + derrotas + empates) y **% de uso** con barra, bajo una cabecera con el formato, nº de torneos, rango de fechas, total de mazos y fuente; **Ver todos** muestra el resto y tocar un mazo abre su mejor lista reciente. **Ganadores** lista los torneos recientes con el mazo ganador, los jugadores, la fecha y el récord. Una lista muestra el resultado, si es legal en Estándar, el total de cartas y las cartas por Pokémon / Entrenador / Energía con su imagen y nº de copias; tocar una carta la abre en grande con sus datos (ataques, texto) y **Copiar lista** la deja en el portapapeles en el formato de texto que importa Pokémon TCG Live (nombres en inglés, código de set y número).
-- Los nombres y textos de las cartas siguen el idioma de la app (español si TCGdex tiene la carta en español, inglés si no; nunca otro idioma). Las imágenes de las cartas se descargan al verlas y se guardan en una caché con límite de tamaño (200 MB), nunca van dentro de la app; sin conexión se ve un estado claro de *Sin conexión* con *Reintentar*. Las Energías Básicas de los sets más nuevos no tienen imagen en TCGdex, así que se muestra la de otra impresión de la misma Energía Básica (la carta en grande lo avisa).
-- Detalle de cartas: los tipos de energía se dibujan como los **símbolos de energía** reales (costes de ataque, debilidad, resistencia, coste de retirada, tipo de la carta y dentro del texto de las reglas) con etiqueta de accesibilidad, legibles en claro/oscuro y con texto grande. Los diez símbolos son **trazados vectoriales de las cartas impresas** (el símbolo grande de las energías básicas; el de la esquina para Dragón e Incoloro), medidos contra ellas (solape 0,97-0,99 en los ocho grandes), no dibujos a mano. El número de carta muestra los dígitos impresos (**086/088**, no 086/88; las promos Black Star llevan solo el número). La fase (**Básico / Fase 1 / Fase 2**, *Evoluciona de*) y **Energía Básica / Especial** se comprueban con la línea evolutiva y la carta impresa (TCGdex marcaba como básicas algunas Energías Especiales y como Básicas algunas evoluciones); lo que no se puede confirmar no se muestra. Los textos de cartas en español que TCGdex dejaba con palabras de tipo en inglés («Energía Psychic Telepática», «Pokémon Dragon») ahora muestran el símbolo del tipo o la palabra de tipo oficial en español.
-- Datos: `data/tcg/meta.json`, regenerado cada día por `tool/gen_tcg_meta.py` (workflow `tcg-meta.yml`) con la API pública de Limitless (torneos de Estándar de 50 o más jugadores de los últimos 7 días, sin reglas especiales; respeta sus límites de peticiones) y TCGdex (cartas e imágenes); la app lo descarga como mucho cada 24 h y lleva una copia integrada para uso sin conexión; no se publican nombres ni usuarios de jugadores. Criterios y fuentes: `docs/datos-tcg.md`. Ajustes › Acerca de acredita a **Limitless** y **TCGdex**.
+- **Combate › TCG**: Combate tiene ahora un selector **Champions / TCG** y la app recuerda tu elección (Champions es lo
+  que Combate siempre fue: Pokémon Champions). TCG muestra el Juego de Cartas Coleccionables Pokémon en el formato
+  **Estándar** vigente:
+  - **Top**: los mazos más jugados de los torneos recientes, con sus Pokémon, número de mazos, porcentaje de victorias
+    y de uso. **Ver todos** muestra el resto.
+  - **Ganadores**: los torneos recientes con el mazo ganador, el número de jugadores, la fecha y el récord.
+  - Toca un mazo o un ganador para abrir su lista: las cartas de Pokémon, Entrenador y Energía con su imagen y su número
+    de copias, y si la lista es legal en Estándar. Toca una carta para verla en grande, con sus ataques y su texto.
+  - **Copiar lista** deja la lista en el portapapeles en el formato de texto que importa Pokémon TCG Live.
+- **Detalles de carta fiables**: los tipos de energía se dibujan con los símbolos de energía reales (costes de ataque,
+  debilidad, resistencia, coste de retirada y dentro del texto de la carta), el número de carta muestra los dígitos
+  impresos en la carta (por ejemplo 086/088), y la fase (Básico / Fase 1 / Fase 2) y la Energía Básica / Especial se
+  comprueban con las cartas impresas. Lo que no se puede confirmar no se muestra.
+- Los nombres y textos de las cartas siguen el idioma de la app (español si la carta existe en español, inglés si no).
+  Las imágenes de las cartas se descargan al verlas y se guardan en una caché limitada a 200 MB; sin conexión se ve un
+  aviso de *Sin conexión* con *Reintentar*. Algunas Energías Básicas recientes no tienen imagen propia, así que se
+  muestra la de otra impresión y la carta en grande lo avisa.
+
+### Datos
+
+- Los datos de los mazos se actualizan cada día con Limitless (torneos y mazos) y TCGdex (cartas). La app los descarga
+  como mucho una vez cada 24 horas y lleva una copia integrada para usarla sin conexión. No se publican nombres ni
+  usuarios de jugadores. Ajustes › Acerca de acredita las dos fuentes. Detalles: `docs/datos-tcg.md`.
 
 ## [2.5.1] — 2026-12-09
 
