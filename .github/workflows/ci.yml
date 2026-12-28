@@ -57,6 +57,8 @@ jobs:
         run: node tool/check_site.mjs
       - name: Champions data generator — tests
         run: python3 tool/test_gen_champions_data.py
+      - name: TCG meta generator — tests
+        run: python3 tool/test_gen_tcg_meta.py
 
   android:
     name: Android APK (release)

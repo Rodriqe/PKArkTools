@@ -1,0 +1,52 @@
+name: TCG meta
+
+# Cada día a las 03:45 UTC (después de champions-meta.yml, 03:15): vuelve a
+# generar data/tcg/meta.json (el «Top de mazos» y los «Ganadores» del Pokémon
+# TCG en Estándar: torneos recientes de Limitless con sus mazos y listas, y los
+# datos e imágenes de las cartas de TCGdex) y, solo si cambió, lo sube a main.
+# Si algo falla o el resultado no pasa la validación, el job falla sin commit
+# y la app sigue con el último JSON bueno.
+# Criterios, fuentes y condiciones: docs/datos-tcg.md.
+on:
+  schedule:
+    - cron: '45 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: tcg-meta
+  cancel-in-progress: false
+
+jobs:
+  meta:
+    name: Regenerate TCG meta
+    runs-on: ubuntu-latest
+    # Limitless limita a 50 peticiones cada 5 min: el generador espera lo que
+    # indican sus cabeceras (unos 10 min con ~30 torneos).
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Tests
+        run: python3 tool/test_gen_tcg_meta.py
+      - name: Regenerate
+        run: python3 tool/gen_tcg_meta.py
+      - name: Validate
+        run: python3 tool/gen_tcg_meta.py --validate data/tcg/meta.json
+      - name: Commit if changed
+        run: |
+          file=data/tcg/meta.json
+          if git diff --quiet -- $file; then
+            echo "No changes."
+            exit 0
+          fi
+          msg=$(python3 tool/gen_tcg_meta.py --commit-message $file)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $file
+          git commit -m "$msg"
+          git push origin HEAD:main

@@ -11,6 +11,12 @@ developer documentation in `docs/` is in Spanish.
 
 ## [Unreleased]
 
+### Added
+
+- **Combat › Cards**: a **Video game / Cards** selector (it remembers your last choice; *Video game* is unchanged) with the Pokémon TCG (physical cards / TCG Live) in the current **Standard** format. **Top** lists the most played decks of the recent tournaments with their real Pokémon sprites, number of decks, **win %** (wins ÷ wins + losses + ties) and **usage %** with a bar, under a header with the format, number of tournaments, date range, total decks and source; **View all** shows the rest, and tapping a deck opens its best recent list. **Winners** lists the recent tournaments with the winning deck, players, date and record. A list shows the result, whether it is legal in Standard, the total number of cards and the cards by Pokémon / Trainer / Energy with their image and number of copies; tapping a card opens it large with its data (attacks, text), and **Copy list** puts it on the clipboard in the text format Pokémon TCG Live imports (English names, set code and number).
+- Card names and texts follow the app language (Spanish when TCGdex has the card in Spanish, English otherwise; never another language). Card images are downloaded when you view them and kept in a size-limited cache (200 MB), never bundled; offline you see a clear *Offline* state with *Retry*. Basic Energies from the newest sets have no image in TCGdex, so the image of another printing of the same Basic Energy is shown (the large card says so).
+- Data: `data/tcg/meta.json`, regenerated daily by `tool/gen_tcg_meta.py` (workflow `tcg-meta.yml`) from the public Limitless API (Standard tournaments of 50+ players in the last 7 days, without special rules; rate limits respected) and TCGdex (cards and images), downloaded by the app at most every 24 h with a bundled copy for offline use; no player names or usernames are published. Criteria and sources: `docs/datos-tcg.md`. Settings › About credits **Limitless** and **TCGdex**.
+
 ## [2.5.1] — 2026-12-09
 
 Damage calculator fix and easier downloads.

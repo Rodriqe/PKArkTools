@@ -12,6 +12,8 @@ inferior del teléfono) reúne todo lo del juego competitivo oficial, que desde
 * **Mis equipos**, guardados en tu Arca, con su cobertura y debilidades.
 * **Showdown**: comprobar un equipo pegado y exportar el de una partida.
 * **Top**: lo más usado, los mejores equipos y los equipos ganadores de los últimos torneos de la regulación vigente.
+* **Cartas**: el Top de mazos y los mazos ganadores del Pokémon TCG (cartas
+  físicas / TCG Live) en Estándar; ver [Cartas](#cartas-jcc-pokémon).
 
 **Siempre la regulación vigente.** No hay selector de regulaciones: todo usa
 la que vale hoy (los datos se actualizan solos, ver
@@ -21,6 +23,12 @@ el … · siguiente: …»; cuando cambia, cambia todo a la vez.
 En el teléfono, **Actividad** ya no está en la barra inferior (seis entradas
 no caben a 320 puntos de ancho): se abre con el botón 🕘 de la cabecera del
 Arca. En la barra lateral del escritorio sigue en su sitio.
+
+## Videojuego / Cartas
+
+Arriba hay un selector **Videojuego / Cartas** que recuerda tu última
+elección. **Videojuego** es todo lo de Pokémon Champions descrito en esta
+página. **Cartas** es el Pokémon TCG (ver [Cartas](#cartas-jcc-pokémon)).
 
 ## Calculadora de estadísticas
 
@@ -236,3 +244,39 @@ Los datos se descargan de este repositorio como mucho una vez cada 24 h (un
 GET anónimo, sin identificadores) y se guardan; sin conexión se usa la última
 copia. Cada pestaña dice de dónde salen («Datos: Smogon usage stats, 2026-10»,
 «Torneo: …, fecha»). Fuentes y condiciones: [datos del Top](../datos-top.md).
+
+## Cartas (JCC Pokémon)
+
+Elige **Cartas** en el selector de arriba. Dos pestañas, siempre con el
+formato **Estándar** vigente:
+
+* **Top**: los mazos más jugados de los torneos recientes. Cada fila lleva su
+  posición, los Pokémon del mazo, el nombre, cuántos mazos hubo, su **% de
+  victorias** (victorias ÷ victorias + derrotas + empates) y su **% de uso**
+  con una barra (mazos con ese arquetipo ÷ todos los mazos). Arriba se ve el
+  formato, cuántos torneos, el rango de fechas, el total de mazos y la
+  fuente (Limitless; las cartas, de TCGdex). **Ver todos** muestra el resto.
+  Tocar un mazo abre su **mejor lista reciente** (la de mejor puesto), si la hay.
+* **Ganadores**: los torneos recientes con el mazo que ganó, los jugadores, la
+  fecha y el récord; tocar uno abre la lista ganadora.
+
+La lista muestra el resultado (puesto, récord, fecha), si es **legal en
+Estándar** y cuántas cartas son, y las cartas por **Pokémon / Entrenador /
+Energía** con su imagen y el número de copias. **Tocar una carta** la abre en
+grande con sus datos (ataques, texto…). **Copiar lista** deja la lista en el
+portapapeles en el formato de texto que importa **Pokémon TCG Live** (nombres
+en inglés, código de set y número).
+
+Las cartas salen en **español** si tu app está en español y TCGdex la tiene en
+español; si no, en inglés (nunca otro idioma). Los nombres de los mazos se dejan
+como vienen (en inglés). Las **imágenes se descargan al verlas** y se guardan en
+la caché de la app (máximo 200 MB); sin conexión verás «Sin conexión» con
+**Reintentar** en lugar de la carta. Las Energías Básicas recientes no tienen
+imagen propia en TCGdex: se muestra la de otra impresión de la misma energía
+(y la carta en grande lo dice).
+
+Los datos (torneos de al menos 50 jugadores de los últimos 7 días, sin reglas
+especiales) se regeneran cada día y la app los descarga como mucho cada 24 h;
+sin conexión usa la última copia (o la que lleva la app). Criterios y fuentes:
+[datos de cartas](../datos-tcg.md). Las cartas son © Nintendo / Creatures /
+GAME FREAK / The Pokémon Company.

@@ -51,6 +51,7 @@ class TcgCardText {
     this.effect = '',
     this.retreat,
     this.rarity = '',
+    this.set = '',
     this.types = const [],
     this.attacks = const [],
     this.abilities = const [],
@@ -73,6 +74,7 @@ class TcgCardText {
       effect: (j['effect'] as String?) ?? '',
       retreat: (j['retreat'] as num?)?.toInt(),
       rarity: (j['rarity'] as String?) ?? '',
+      set: (j['set'] as String?) ?? '',
       types: [for (final t in (j['types'] as List?) ?? const []) t as String],
       attacks: [for (final a in (j['attacks'] as List?) ?? const []) TcgAttack.fromJson((a as Map).cast())],
       abilities: [for (final a in (j['abilities'] as List?) ?? const []) TcgAbility.fromJson((a as Map).cast())],
@@ -83,6 +85,9 @@ class TcgCardText {
   }
 
   final String name, stage, evolveFrom, trainerType, energyType, effect, rarity;
+
+  /// Nombre del set en este idioma.
+  final String set;
   final int? hp, retreat;
   final List<String> types;
   final List<TcgAttack> attacks;
@@ -107,7 +112,6 @@ class TcgCard {
     this.es,
     this.tcgdex,
     this.legal = false,
-    this.set = '',
     this.number = '',
     this.imageFrom,
   });
@@ -119,7 +123,6 @@ class TcgCard {
     es: j['es'] == null ? null : TcgCardText.fromJson((j['es']! as Map).cast()),
     tcgdex: j['tcgdex'] as String?,
     legal: j['legal'] == true,
-    set: (j['set'] as String?) ?? '',
     number: (j['number'] as String?) ?? '',
     imageFrom: j['imageFrom'] as String?,
   );
@@ -133,7 +136,7 @@ class TcgCard {
   final TcgCardText? es;
   final String? tcgdex;
   final bool legal;
-  final String set, number;
+  final String number;
 
   /// Id de la impresión de la que sale la imagen cuando la de esta carta no
   /// existe en TCGdex (Energías Básicas de MEE/SVE).

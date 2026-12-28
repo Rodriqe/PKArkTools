@@ -95,7 +95,7 @@ class _Details extends StatelessWidget {
       if (text.energyType.isNotEmpty && card.category == TcgSection.energy) text.energyType,
       if (text.evolveFrom.isNotEmpty) l10n.tcgEvolvesFrom(text.evolveFrom),
     ].join(' · ');
-    final printed = [if (card.set.isNotEmpty) l10n.tcgSetNumber(card.set, card.number), if (text.rarity.isNotEmpty) text.rarity].join(' · ');
+    final printed = [if (text.set.isNotEmpty) l10n.tcgSetNumber(text.set, card.number), if (text.rarity.isNotEmpty) text.rarity].join(' · ');
     Widget labeled(String label, String value) => Padding(
       padding: const EdgeInsets.only(right: 16, top: 6),
       child: Column(

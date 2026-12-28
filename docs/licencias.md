@@ -63,6 +63,19 @@ para comparar resultados en desarrollo. No forma parte de la app.
 | SQLite (vía `sqlite3`/`drift_flutter`) | Dominio público | Índice local |
 | Fuentes Manrope y Bricolage Grotesque | SIL Open Font License 1.1 | `apps/pkarktools/assets/fonts/OFL-*.txt` |
 
+## Cartas del JCC Pokémon (Combate → Cartas)
+
+Los datos de torneos y mazos son públicos y salen de la API de
+[Limitless](https://play.limitlesstcg.com/) (sin clave, con atribución y
+respetando sus límites; el generador `tool/gen_tcg_meta.py` hace las
+peticiones, la app no). Los datos de las cartas y sus imágenes salen de
+[TCGdex](https://tcgdex.dev/) (API abierta). Las cartas y su arte son **©
+Nintendo / Creatures / GAME FREAK / The Pokémon Company**: las imágenes **no**
+se empaquetan ni están en este repositorio; la app las descarga al verlas de
+`assets.tcgdex.net` y las guarda en su caché (máximo 200 MB). El JSON del
+repositorio solo contiene texto (nombres, ataques, efectos) y direcciones de
+imagen, y ningún dato de jugadores. Ver [datos de cartas](datos-tcg.md).
+
 ## Sprites
 
 Los sprites de Pokémon, objetos, Balls, tipos y cintas son **© Nintendo /

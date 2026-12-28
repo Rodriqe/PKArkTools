@@ -249,6 +249,8 @@ def trim_card(c: dict) -> dict:
     for k in ('hp', 'stage', 'evolveFrom', 'trainerType', 'energyType', 'effect', 'retreat', 'rarity', 'suffix'):
         if c.get(k) not in (None, '', []):
             out[k] = c[k]
+    if (c.get('set') or {}).get('name'):
+        out['set'] = c['set']['name']
     if c.get('types'):
         out['types'] = c['types']
     if c.get('attacks'):
@@ -295,7 +297,6 @@ def resolve_card(dex: TcgDex, code: str, number: str, name: str, section: str, w
     es = dex.card('es', cid)
     if es:
         rec['es'] = merge_es(rec['en'], trim_card(es))
-    rec['set'] = (en.get('set') or {}).get('name', '')
     num = en.get('localId', number)
     official = (en.get('set') or {}).get('cardCount', {}).get('official')
     rec['number'] = f'{num}/{official}' if official else num

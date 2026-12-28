@@ -11,6 +11,12 @@ que es el que usan las notas de los Releases; se actualizan a la par.
 
 ## [Unreleased]
 
+### Añadido
+
+- **Combate › Cartas**: un selector **Videojuego / Cartas** (recuerda tu última elección; *Videojuego* queda igual) con el Pokémon TCG (cartas físicas / TCG Live) en el formato **Estándar** vigente. **Top** lista los mazos más jugados de los torneos recientes con los sprites reales de sus Pokémon, nº de mazos, **% de victorias** (victorias ÷ victorias + derrotas + empates) y **% de uso** con barra, bajo una cabecera con el formato, nº de torneos, rango de fechas, total de mazos y fuente; **Ver todos** muestra el resto y tocar un mazo abre su mejor lista reciente. **Ganadores** lista los torneos recientes con el mazo ganador, los jugadores, la fecha y el récord. Una lista muestra el resultado, si es legal en Estándar, el total de cartas y las cartas por Pokémon / Entrenador / Energía con su imagen y nº de copias; tocar una carta la abre en grande con sus datos (ataques, texto) y **Copiar lista** la deja en el portapapeles en el formato de texto que importa Pokémon TCG Live (nombres en inglés, código de set y número).
+- Los nombres y textos de las cartas siguen el idioma de la app (español si TCGdex tiene la carta en español, inglés si no; nunca otro idioma). Las imágenes de las cartas se descargan al verlas y se guardan en una caché con límite de tamaño (200 MB), nunca van dentro de la app; sin conexión se ve un estado claro de *Sin conexión* con *Reintentar*. Las Energías Básicas de los sets más nuevos no tienen imagen en TCGdex, así que se muestra la de otra impresión de la misma Energía Básica (la carta en grande lo avisa).
+- Datos: `data/tcg/meta.json`, regenerado cada día por `tool/gen_tcg_meta.py` (workflow `tcg-meta.yml`) con la API pública de Limitless (torneos de Estándar de 50 o más jugadores de los últimos 7 días, sin reglas especiales; respeta sus límites de peticiones) y TCGdex (cartas e imágenes); la app lo descarga como mucho cada 24 h y lleva una copia integrada para uso sin conexión; no se publican nombres ni usuarios de jugadores. Criterios y fuentes: `docs/datos-tcg.md`. Ajustes › Acerca de acredita a **Limitless** y **TCGdex**.
+
 ## [2.5.1] — 2026-12-09
 
 Arreglo de la calculadora de daño y descargas más fáciles.

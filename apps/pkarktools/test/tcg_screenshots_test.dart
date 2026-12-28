@@ -1,0 +1,173 @@
+import 'dart:io' hide Platform;
+import 'dart:io' as io show Platform;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart' show FontLoader;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pkarktools/app.dart';
+import 'package:pkarktools/data/arca_repository.dart';
+import 'package:pkarktools/data/arca_session.dart';
+import 'package:pkarktools/data/db/arca_database.dart';
+import 'package:pkarktools/data/folder/arca_folder.dart';
+import 'package:pkarktools/data/folder/folder_fs.dart';
+import 'package:pkarktools/data/sprites/sprite_cache.dart';
+import 'package:pkarktools/data/tcg/tcg_image_cache.dart';
+import 'package:pkarktools/data/tcg/tcg_meta.dart';
+import 'package:pkarktools/data/tcg/tcg_sprites.dart';
+import 'package:pkarktools/data/update/app_update.dart' show MemoryUpdateStore;
+import 'package:pkarktools/data/update/tcg_meta_update.dart';
+
+import 'arca_folder_test.dart' show memoryDb;
+import 'arca_screen_test.dart' show settle;
+import 'phone_layout_test.dart' show loadAppFonts;
+
+/// Capturas offscreen de Combate → Cartas con los datos reales de la app
+/// (assets/tcg/meta.json), las imágenes reales de TCGdex y los sprites reales:
+/// `.scratch/out/shots/`. Necesita red (descarga a `.scratch/`).
+///
+///   flutter test test/tcg_screenshots_test.dart --dart-define=SHOTS_TCG=true
+const _enabled = bool.fromEnvironment('SHOTS_TCG');
+const _out = '../../.scratch/out/shots';
+
+Future<void> _loadIcons() async {
+  final root = io.Platform.environment['FLUTTER_ROOT'];
+  final f = root == null ? null : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (f != null && f.existsSync()) {
+    await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())))).load();
+  }
+}
+
+void main() {
+  late ArcaDatabase db;
+  late Directory tmp;
+  late ArcaRepository repo;
+
+  setUpAll(() async {
+    await loadAppFonts();
+    await _loadIcons();
+  });
+
+  setUp(() async {
+    db = memoryDb();
+    tmp = await Directory.systemTemp.createTemp('tcg_shots');
+    repo = ArcaRepository(db, ArcaFolder(IoFolderFs(tmp)));
+  });
+
+  tearDown(() async {
+    await db.close();
+    await tmp.delete(recursive: true);
+  });
+
+  Future<void> shoot(
+    WidgetTester tester, {
+    required String name,
+    required String lang,
+    required Size size,
+    required Future<void> Function() script,
+    bool dark = true,
+    String initial = '/competitivo',
+  }) async {
+    tester.view.physicalSize = size * 2;
+    tester.view.devicePixelRatio = 2;
+    tester.platformDispatcher.localesTestValue = [Locale(lang)];
+    tester.platformDispatcher.platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    final key = GlobalKey();
+    final store = MemoryUpdateStore()..values[TcgMetaUpdater.keyCheckedAt] = DateTime.now().toUtc().toIso8601String();
+    final raw = File('assets/tcg/meta.json').readAsStringSync();
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: ProviderScope(
+          overrides: [
+            arcaRepositoryProvider.overrideWithValue(repo),
+            tcgMetaUpdaterProvider.overrideWithValue(TcgMetaUpdater(store: store, builtin: () async => raw, fetch: (_) async => throw const SocketException('x'))),
+          ],
+          child: PKArkToolsApp(initialLocation: initial),
+        ),
+      ),
+    );
+    await settle(tester);
+    await script();
+    // Espera a que carguen sprites e imágenes reales (hasta 90 s).
+    for (var i = 0; i < 600; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+      await tester.pump(const Duration(milliseconds: 50));
+      if (find.byKey(const ValueKey('tcg-image-loading')).evaluate().isEmpty && i > 8) break;
+    }
+    expect(find.byKey(const ValueKey('tcg-image-offline')), findsNothing, reason: 'imágenes sin descargar');
+    expect(find.byKey(const ValueKey('tcg-image-missing')), findsNothing);
+    final ro = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final png = await tester.runAsync(() async => (await ro.toImage(pixelRatio: 2)).toByteData(format: ui.ImageByteFormat.png));
+    File('$_out/$name-$lang.png')
+      ..parent.createSync(recursive: true)
+      ..writeAsBytesSync(png!.buffer.asUint8List());
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  for (final lang in ['es', 'en']) {
+    testWidgets('capturas Combate → Cartas ($lang)', skip: !_enabled, timeout: const Timeout(Duration(minutes: 15)), (tester) async {
+      HttpOverrides.global = null;
+      final cards = Directory('../../.scratch/tcg-image-cache')..createSync(recursive: true);
+      TcgImageCache.instance = TcgImageCache(directory: () async => cards);
+      final sprites = Directory('../../.scratch/sprite-cache-tcg')..createSync(recursive: true);
+      SpriteCache.instance = SpriteCache(directory: () async => sprites);
+      final meta = TcgMeta.parse(File('assets/tcg/meta.json').readAsStringSync());
+      await tester.runAsync(() async {
+        for (final d in meta.decks.take(12)) {
+          for (final i in d.icons) {
+            final r = TcgSprites.ref(i);
+            if (r != null) await SpriteCache.instance.load(r);
+          }
+        }
+        for (final t in meta.tournaments) {
+          for (final i in t.winnerIcons) {
+            final r = TcgSprites.ref(i);
+            if (r != null) await SpriteCache.instance.load(r);
+          }
+        }
+      });
+
+      Future<void> toCards() async {
+        await tester.tap(find.byKey(const ValueKey('combat-mode-cards')));
+        await settle(tester);
+      }
+
+      await shoot(tester, name: 'tcg-1-top', lang: lang, size: const Size(360, 800), script: toCards);
+      await shoot(tester, name: 'tcg-2-winners', lang: lang, size: const Size(360, 800), script: () async {
+        await toCards();
+        await tester.tap(find.byKey(const ValueKey('tcg-tab-winners')));
+        await settle(tester);
+      });
+      final first = meta.decks.first;
+      final list = meta.listOf(first)!;
+      await shoot(tester, name: 'tcg-3-detail', lang: lang, size: const Size(360, 1900), script: () async {
+        await toCards();
+        await tester.tap(find.byKey(ValueKey('tcg-deck-${first.id}')));
+        await settle(tester);
+      });
+      final attacker = list.section(TcgSection.pokemon).firstWhere((e) => meta.cards[e.key]!.en.attacks.isNotEmpty);
+      await shoot(tester, name: 'tcg-4-card', lang: lang, size: const Size(360, 800), script: () async {
+        await toCards();
+        await tester.tap(find.byKey(ValueKey('tcg-deck-${first.id}')));
+        await settle(tester);
+        await tester.tap(find.byKey(ValueKey('tcg-card-${attacker.key}')));
+        await settle(tester);
+      });
+      // Escritorio, tema claro.
+      await shoot(tester, name: 'tcg-5-top-desktop-light', lang: lang, size: const Size(1100, 860), dark: false, script: toCards);
+      await shoot(tester, name: 'tcg-6-detail-desktop-light', lang: lang, size: const Size(1100, 1200), dark: false, script: () async {
+        await toCards();
+        await tester.tap(find.byKey(ValueKey('tcg-deck-${first.id}')));
+        await settle(tester);
+      });
+    });
+  }
+}

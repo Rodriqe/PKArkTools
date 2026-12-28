@@ -63,6 +63,15 @@
     GitHub ve, como cualquier servidor web, tu dirección IP y la hora. Los
     iconos se guardan en la caché de la app. Sin red, la app funciona igual, con las
     teselas de color sin icono.
+  * **Cartas (Combate → Cartas).** Los datos de torneos y mazos salen de
+    `https://raw.githubusercontent.com/Rodriqe/PKArkTools/main/data/tcg/meta.json`
+    (un GET anónimo, como mucho cada 24 h, sin cabeceras propias; la app no
+    llama a Limitless ni a la API de TCGdex). Las imágenes de las cartas se
+    descargan al verlas de `https://assets.tcgdex.net/…` (solo la ruta de la
+    carta; TCGdex ve, como cualquier servidor, tu IP y la hora) y se guardan en
+    la caché de la app (máximo 200 MB). Sin red la app funciona igual: los
+    datos vienen en la app y las imágenes muestran «Sin conexión». Ver
+    [datos de cartas](datos-tcg.md).
   * **Actualizaciones** (la única conexión nueva). Al abrir, como mucho una vez
     cada 24 h, y al pulsar **Buscar actualizaciones**, la app pide
     `https://api.github.com/repos/Rodriqe/PKArkTools/releases/latest`, sin
