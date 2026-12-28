@@ -1,0 +1,7640 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-28T05:00:00Z",
+ "format": {
+  "id": "STANDARD",
+  "name": "Standard"
+ },
+ "source": {
+  "name": "Limitless",
+  "url": "https://play.limitlesstcg.com/",
+  "cards": {
+   "name": "TCGdex",
+   "url": "https://tcgdex.dev/"
+  },
+  "from": "2026-12-26",
+  "to": "2026-12-27",
+  "tournaments": 4,
+  "decks": 79,
+  "minPlayers": 50,
+  "windowDays": 7,
+  "minDeckCount": 3
+ },
+ "decks": [
+  {
+   "id": "basic-box-m",
+   "name": "Basic Box",
+   "icons": [
+    "kangaskhan-mega",
+    "clefairy"
+   ],
+   "count": 17,
+   "wins": 52,
+   "losses": 31,
+   "ties": 3,
+   "list": "L1"
+  },
+  {
+   "id": "mega-rayquaza-ex",
+   "name": "Mega Rayquaza",
+   "icons": [
+    "rayquaza-mega"
+   ],
+   "count": 10,
+   "wins": 15,
+   "losses": 20,
+   "ties": 0,
+   "list": "L2"
+  },
+  {
+   "id": "dragapult-ex",
+   "name": "Dragapult",
+   "icons": [
+    "dragapult"
+   ],
+   "count": 10,
+   "wins": 13,
+   "losses": 21,
+   "ties": 0,
+   "list": "L3"
+  },
+  {
+   "id": "n-zoroark",
+   "name": "N's Zoroark",
+   "icons": [
+    "zoroark"
+   ],
+   "count": 8,
+   "wins": 8,
+   "losses": 17,
+   "ties": 2,
+   "list": "L4"
+  },
+  {
+   "id": "alakazam-dudunsparce",
+   "name": "Alakazam Dudunsparce",
+   "icons": [
+    "alakazam",
+    "dudunsparce"
+   ],
+   "count": 5,
+   "wins": 8,
+   "losses": 9,
+   "ties": 0,
+   "list": "L5"
+  },
+  {
+   "id": "ogerpon-meganium-hydrapple",
+   "name": "Ogerpon Meganium Hydrapple",
+   "icons": [
+    "ogerpon",
+    "hydrapple"
+   ],
+   "count": 4,
+   "wins": 13,
+   "losses": 10,
+   "ties": 1,
+   "list": "L6"
+  },
+  {
+   "id": "mega-excadrill-ex",
+   "name": "Mega Excadrill",
+   "icons": [
+    "excadrill-mega"
+   ],
+   "count": 4,
+   "wins": 12,
+   "losses": 7,
+   "ties": 0,
+   "list": null
+  }
+ ],
+ "tournaments": [
+  {
+   "id": "6b2968eeef9304f9b97aaa0c",
+   "name": "Top Deck Trainer Trials #9",
+   "date": "2026-12-27T22:00:00.000Z",
+   "players": 118,
+   "url": "https://play.limitlesstcg.com/tournament/6b2968eeef9304f9b97aaa0c",
+   "winner": {
+    "deck": "talonflame-dusknoir",
+    "name": "Talonflame Dusknoir",
+    "icons": [
+     "talonflame",
+     "dusknoir"
+    ],
+    "record": [
+     9,
+     0,
+     1
+    ],
+    "list": "L13"
+   }
+  },
+  {
+   "id": "6b2a4a28ef9304f9b97ab514",
+   "name": "Tournoi amical LEAGUE canto N67° SPECIAL",
+   "date": "2026-12-27T13:00:00.000Z",
+   "players": 52,
+   "url": "https://play.limitlesstcg.com/tournament/6b2a4a28ef9304f9b97ab514",
+   "winner": {
+    "deck": "basic-box-m",
+    "name": "Basic Box",
+    "icons": [
+     "kangaskhan-mega",
+     "clefairy"
+    ],
+    "record": [
+     7,
+     1,
+     0
+    ],
+    "list": "L14"
+   }
+  },
+  {
+   "id": "6b2c90bfef9304f9b97ad07e",
+   "name": "SEASAC League Challenge #15 (SEASON 7) [50 CODES]",
+   "date": "2026-12-27T11:30:00.000Z",
+   "players": 117,
+   "url": "https://play.limitlesstcg.com/tournament/6b2c90bfef9304f9b97ad07e",
+   "winner": {
+    "deck": "grimmsnarl-froslass",
+    "name": "Grimmsnarl Froslass",
+    "icons": [
+     "grimmsnarl",
+     "froslass"
+    ],
+    "record": [
+     9,
+     1,
+     0
+    ],
+    "list": "L15"
+   }
+  },
+  {
+   "id": "6b286e63688eccc4e903e997",
+   "name": "🪎Vault Of Games #16🪙|REGIONAL FORMAT🏆|WEEKLY",
+   "date": "2026-12-27T02:00:00.000Z",
+   "players": 164,
+   "url": "https://play.limitlesstcg.com/tournament/6b286e63688eccc4e903e997",
+   "winner": {
+    "deck": "basic-box-m",
+    "name": "Basic Box",
+    "icons": [
+     "kangaskhan-mega",
+     "clefairy"
+    ],
+    "record": [
+     10,
+     1,
+     2
+    ],
+    "list": null
+   }
+  }
+ ],
+ "lists": {
+  "L1": {
+   "tournament": "6b286e63688eccc4e903e997",
+   "placing": 1,
+   "players": 164,
+   "date": "2026-12-27T02:00:00.000Z",
+   "record": [
+    10,
+    1,
+    2
+   ],
+   "cards": [
+    [
+     "MEG",
+     "104",
+     4,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     3,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "56",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "25",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "25",
+     1,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "64",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "123",
+     1,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "56",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "121",
+     1,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "88",
+     1,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "14",
+     1,
+     "pokemon"
+    ],
+    [
+     "SCR",
+     "133",
+     4,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "170",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "145",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "115",
+     3,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "165",
+     1,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "135",
+     1,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "151",
+     1,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "131",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "9",
+     6,
+     "energy"
+    ],
+    [
+     "MEE",
+     "13",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "14",
+     2,
+     "energy"
+    ],
+    [
+     "MEE",
+     "12",
+     1,
+     "energy"
+    ],
+    [
+     "MEE",
+     "11",
+     1,
+     "energy"
+    ],
+    [
+     "MEE",
+     "10",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L2": {
+   "tournament": "6b286e63688eccc4e903e997",
+   "placing": null,
+   "players": 164,
+   "date": "2026-12-27T02:00:00.000Z",
+   "record": [
+    4,
+    3,
+    0
+   ],
+   "cards": [
+    [
+     "MEG",
+     "104",
+     3,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "84",
+     3,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "88",
+     2,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "39",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "77",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "172",
+     1,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "170",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "119",
+     3,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "133",
+     2,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "103",
+     1,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "89",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "115",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "165",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     1,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "86",
+     1,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "94",
+     2,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "95",
+     2,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "10",
+     10,
+     "energy"
+    ],
+    [
+     "MEE",
+     "12",
+     5,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L3": {
+   "tournament": "6b1e3999d3a8bbad63668a9b",
+   "placing": null,
+   "players": 556,
+   "date": "2026-12-26T19:00:00.000Z",
+   "record": [
+    4,
+    2,
+    0
+   ],
+   "cards": [
+    [
+     "TWM",
+     "128",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "129",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "130",
+     3,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "16",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "95",
+     2,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "128",
+     1,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "129",
+     1,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "121",
+     1,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "133",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "84",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "71",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     3,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "165",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "127",
+     2,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "13",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "10",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "15",
+     3,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L4": {
+   "tournament": "6b2a4a28ef9304f9b97ab514",
+   "placing": 17,
+   "players": 52,
+   "date": "2026-12-27T13:00:00.000Z",
+   "record": [
+    2,
+    2,
+    1
+   ],
+   "cards": [
+    [
+     "JTG",
+     "97",
+     3,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "98",
+     3,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "40",
+     3,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "41",
+     2,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "24",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "95",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "64",
+     2,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "56",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "51",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "155",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "56",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "170",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     3,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "125",
+     2,
+     "trainer"
+    ],
+    [
+     "SVI",
+     "186",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "165",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "72",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "131",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "15",
+     4,
+     "energy"
+    ],
+    [
+     "MEE",
+     "12",
+     1,
+     "energy"
+    ],
+    [
+     "MEE",
+     "10",
+     1,
+     "energy"
+    ],
+    [
+     "MEE",
+     "13",
+     1,
+     "energy"
+    ],
+    [
+     "MEE",
+     "11",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L5": {
+   "tournament": "6b286e63688eccc4e903e997",
+   "placing": null,
+   "players": 164,
+   "date": "2026-12-27T02:00:00.000Z",
+   "record": [
+    2,
+    1,
+    0
+   ],
+   "cards": [
+    [
+     "MEG",
+     "54",
+     3,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "80",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "55",
+     4,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "56",
+     3,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "120",
+     3,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "129",
+     2,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "10",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "56",
+     1,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "78",
+     1,
+     "pokemon"
+    ],
+    [
+     "SFA",
+     "40",
+     1,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "87",
+     4,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "125",
+     2,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "94",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "168",
+     1,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "151",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "150",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "197",
+     3,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "85",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "88",
+     4,
+     "energy"
+    ],
+    [
+     "MEE",
+     "13",
+     2,
+     "energy"
+    ],
+    [
+     "TEF",
+     "161",
+     1,
+     "energy"
+    ],
+    [
+     "SSP",
+     "191",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L6": {
+   "tournament": "6b2a4a28ef9304f9b97ab514",
+   "placing": 2,
+   "players": 52,
+   "date": "2026-12-27T13:00:00.000Z",
+   "record": [
+    6,
+    2,
+    0
+   ],
+   "cards": [
+    [
+     "TWM",
+     "25",
+     4,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "8",
+     2,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "9",
+     2,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "10",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "17",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "18",
+     2,
+     "pokemon"
+    ],
+    [
+     "SCR",
+     "14",
+     2,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "12",
+     2,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "155",
+     1,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "132",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "145",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "143",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     2,
+     "trainer"
+    ],
+    [
+     "PRE",
+     "116",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "117",
+     4,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "9",
+     13,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L13": {
+   "tournament": "6b2968eeef9304f9b97aaa0c",
+   "placing": 1,
+   "players": 118,
+   "date": "2026-12-27T22:00:00.000Z",
+   "record": [
+    9,
+    0,
+    1
+   ],
+   "cards": [
+    [
+     "PRE",
+     "35",
+     4,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "36",
+     3,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "37",
+     3,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "104",
+     4,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "88",
+     3,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "141",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "119",
+     2,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "143",
+     2,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "87",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "170",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "175",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "125",
+     3,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     2,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "153",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "177",
+     1,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "86",
+     4,
+     "energy"
+    ],
+    [
+     "TEF",
+     "162",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L14": {
+   "tournament": "6b2a4a28ef9304f9b97ab514",
+   "placing": 1,
+   "players": 52,
+   "date": "2026-12-27T13:00:00.000Z",
+   "record": [
+    7,
+    1,
+    0
+   ],
+   "cards": [
+    [
+     "MEG",
+     "104",
+     4,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     3,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "25",
+     2,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "56",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "56",
+     1,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "88",
+     1,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "25",
+     1,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "19",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "121",
+     1,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "64",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "14",
+     1,
+     "pokemon"
+    ],
+    [
+     "SCR",
+     "133",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "170",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "145",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "115",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "157",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "135",
+     1,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "131",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "9",
+     5,
+     "energy"
+    ],
+    [
+     "MEE",
+     "13",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "10",
+     2,
+     "energy"
+    ],
+    [
+     "MEE",
+     "14",
+     1,
+     "energy"
+    ],
+    [
+     "ASC",
+     "216",
+     1,
+     "energy"
+    ],
+    [
+     "MEE",
+     "11",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L15": {
+   "tournament": "6b2c90bfef9304f9b97ad07e",
+   "placing": 1,
+   "players": 117,
+   "date": "2026-12-27T11:30:00.000Z",
+   "record": [
+    9,
+    1,
+    0
+   ],
+   "cards": [
+    [
+     "DRI",
+     "134",
+     4,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "135",
+     3,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "136",
+     3,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "95",
+     4,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "46",
+     3,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "53",
+     3,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "16",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "10",
+     1,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "131",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "176",
+     3,
+     "trainer"
+    ],
+    [
+     "PBL",
+     "78",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "163",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "125",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "181",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "169",
+     4,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "15",
+     9,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  }
+ },
+ "cards": {
+  "ASC 121": {
+   "category": "pokemon",
+   "tcgdex": "me02.5-121",
+   "legal": true,
+   "en": {
+    "name": "Koraidon ex",
+    "hp": 230,
+    "stage": "Basic",
+    "retreat": 2,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Fighting"
+    ],
+    "attacks": [
+     {
+      "name": "Orichalcum Fang",
+      "cost": [
+       "Fighting",
+       "Colorless"
+      ],
+      "damage": "50+",
+      "effect": "If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 120 more damage."
+     },
+     {
+      "name": "Impact Blow",
+      "cost": [
+       "Fighting",
+       "Fighting",
+       "Colorless"
+      ],
+      "damage": 200,
+      "effect": "During your next turn, this Pokémon can't use Impact Blow."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Psychic",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me02.5/121"
+   },
+   "es": {
+    "name": "Koraidon ex",
+    "hp": 230,
+    "stage": "Básico",
+    "retreat": 2,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Lucha"
+    ],
+    "attacks": [
+     {
+      "name": "Colmillo Oricalco",
+      "cost": [
+       "Lucha",
+       "Incolora"
+      ],
+      "damage": "50+",
+      "effect": "Si alguno de tus Pokémon quedó Fuera de Combate por el daño de un ataque durante el último turno de tu rival, este ataque hace 120 puntos de daño más."
+     },
+     {
+      "name": "Golpe Impactante",
+      "cost": [
+       "Lucha",
+       "Lucha",
+       "Incolora"
+      ],
+      "damage": 200,
+      "effect": "Durante tu próximo turno, este Pokémon no puede usar Golpe Impactante."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Psíquico",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me02.5/121"
+   },
+   "set": "Ascended Heroes",
+   "number": "121/217"
+  },
+  "ASC 142": {
+   "category": "pokemon",
+   "tcgdex": "me02.5-142",
+   "legal": true,
+   "en": {
+    "name": "Fezandipiti ex",
+    "hp": 210,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Darkness"
+    ],
+    "attacks": [
+     {
+      "name": "Cruel Arrow",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "effect": "This attack does 100 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Flip the Script",
+      "type": "Ability",
+      "effect": "Once during your turn, if any of your Pokémon were Knocked Out during your opponent's last turn, you may draw 3 cards. You can't use more than 1 Flip the Script Ability each turn."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me02.5/142"
+   },
+   "es": {
+    "name": "Fezandipiti ex",
+    "hp": 210,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Oscura"
+    ],
+    "attacks": [
+     {
+      "name": "Flecha Cruel",
+      "cost": [
+       "Incolora",
+       "Incolora",
+       "Incolora"
+      ],
+      "effect": "Este ataque hace 100 puntos de daño a uno de los Pokémon de tu rival. (No apliques Debilidad y Resistencia a los Pokémon en Banca)."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Giro de Guion",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, si alguno de tus Pokémon quedó Fuera de Combate durante el último turno de tu rival, puedes robar 3 cartas. No puedes usar más de una habilidad Giro de Guion en cada turno."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me02.5/142"
+   },
+   "set": "Ascended Heroes",
+   "number": "142/217"
+  },
+  "ASC 155": {
+   "category": "pokemon",
+   "tcgdex": "me02.5-155",
+   "legal": true,
+   "en": {
+    "name": "N's Zekrom",
+    "hp": 130,
+    "stage": "Basic",
+    "retreat": 2,
+    "rarity": "Rare",
+    "types": [
+     "Dragon"
+    ],
+    "attacks": [
+     {
+      "name": "Shred",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 70,
+      "effect": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+     },
+     {
+      "name": "Rampaging Thunder",
+      "cost": [
+       "Fire",
+       "Lightning",
+       "Lightning",
+       "Colorless"
+      ],
+      "damage": 250,
+      "effect": "During your next turn, this Pokémon can't use attacks."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me02.5/155"
+   },
+   "es": {
+    "name": "Zekrom de N",
+    "hp": 130,
+    "stage": "Básico",
+    "retreat": 2,
+    "rarity": "Rara",
+    "types": [
+     "Dragón"
+    ],
+    "attacks": [
+     {
+      "name": "Hacer Trizas",
+      "cost": [
+       "Incolora",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 70,
+      "effect": "El daño de este ataque no se ve afectado por ningún efecto en el Pokémon Activo de tu rival."
+     },
+     {
+      "name": "Furia Trueno",
+      "cost": [
+       "Fuego",
+       "Rayo",
+       "Rayo",
+       "Incolora"
+      ],
+      "damage": 250,
+      "effect": "Durante tu próximo turno, este Pokémon no puede usar ataques."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me02.5/155"
+   },
+   "set": "Ascended Heroes",
+   "number": "155/217"
+  },
+  "ASC 16": {
+   "category": "pokemon",
+   "tcgdex": "me02.5-016",
+   "legal": true,
+   "en": {
+    "name": "Budew",
+    "hp": 30,
+    "stage": "Basic",
+    "retreat": 0,
+    "rarity": "Common",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Itchy Pollen",
+      "damage": 10,
+      "effect": "During your opponent's next turn, they can't play any Item cards from their hand."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me02.5/016"
+   },
+   "es": {
+    "name": "Budew",
+    "hp": 30,
+    "stage": "Básico",
+    "retreat": 0,
+    "rarity": "Común",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Polen Picazón",
+      "damage": 10,
+      "effect": "Durante el próximo turno de tu rival, este no puede jugar ninguna carta de Objeto de su mano."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me02.5/016"
+   },
+   "set": "Ascended Heroes",
+   "number": "016/217"
+  },
+  "ASC 172": {
+   "category": "pokemon",
+   "tcgdex": "me02.5-172",
+   "legal": true,
+   "en": {
+    "name": "Mega Audino ex",
+    "hp": 270,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Kaleidowaltz",
+      "cost": [
+       "Colorless"
+      ],
+      "effect": "Flip 3 coins. For each heads, search your deck for up to 2 Basic Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+     },
+     {
+      "name": "Ear Force",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": "20+",
+      "effect": "This attack does 80 more damage for each Energy attached to your opponent's Active Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me02.5/172"
+   },
+   "es": {
+    "name": "Mega-Audino ex",
+    "hp": 270,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Incolora"
+    ],
+    "attacks": [
+     {
+      "name": "Caleidovals",
+      "cost": [
+       "Incolora"
+      ],
+      "effect": "Lanza 3 monedas. Por cada cara, busca en tu baraja hasta 2 cartas de Energía Básica y únelas a tus Pokémon de la manera que desees. Después, baraja las cartas de tu baraja."
+     },
+     {
+      "name": "Fuerza Auditiva",
+      "cost": [
+       "Incolora",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": "20+",
+      "effect": "Este ataque hace 80 puntos de daño más por cada Energía unida al Pokémon Activo de tu rival."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me02.5/172"
+   },
+   "set": "Ascended Heroes",
+   "number": "172/217"
+  },
+  "ASC 181": {
+   "category": "trainer",
+   "tcgdex": "me02.5-181",
+   "legal": true,
+   "en": {
+    "name": "Air Balloon",
+    "trainerType": "Tool",
+    "effect": "The Retreat Cost of the Pokémon this card is attached to is {C}{C} less.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me02.5/181"
+   },
+   "es": {
+    "name": "Globo Helio",
+    "trainerType": "Herramienta",
+    "effect": "El Coste de Retirada del Pokémon al que esté unida esta carta es de {C}{C} menos.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me02.5/181"
+   },
+   "set": "Ascended Heroes",
+   "number": "181/217"
+  },
+  "ASC 196": {
+   "category": "trainer",
+   "tcgdex": "me02.5-196",
+   "legal": true,
+   "en": {
+    "name": "Night Stretcher",
+    "trainerType": "Item",
+    "effect": "Put a Pokémon or a Basic Energy card from your discard pile into your hand.",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/me/me02.5/196"
+   },
+   "es": {
+    "name": "Camilla Nocturna",
+    "trainerType": "Objeto",
+    "effect": "Pon 1 Pokémon o 1 carta de Energía Básica de tu pila de descartes en tu mano.",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/me/me02.5/196"
+   },
+   "set": "Ascended Heroes",
+   "number": "196/217"
+  },
+  "ASC 197": {
+   "category": "trainer",
+   "tcgdex": "me02.5-197",
+   "legal": true,
+   "en": {
+    "name": "Nighttime Mine",
+    "trainerType": "Stadium",
+    "effect": "Attacks used by each Tera Pokémon in play (both yours and your opponent's) cost {C} more.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me02.5/197"
+   },
+   "es": {
+    "name": "Mina Nocturna",
+    "trainerType": "Estadio",
+    "effect": "Los ataques usados por cada Pokémon Teracristal en juego (tanto tuyos como de tu rival) cuestan {C} más.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me02.5/197"
+   },
+   "set": "Ascended Heroes",
+   "number": "197/217"
+  },
+  "ASC 216": {
+   "category": "energy",
+   "tcgdex": "me02.5-216",
+   "legal": true,
+   "en": {
+    "name": "Prism Energy",
+    "energyType": "Normal",
+    "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to a Basic Pokémon, this card provides every type of Energy but provides only 1 Energy at a time.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me02.5/216"
+   },
+   "es": {
+    "name": "Energía Prisma",
+    "energyType": "Básico",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\n\nSi esta carta está unida a un Pokémon Básico, esta carta proporciona cualquier tipo de Energía, pero proporciona solo una Energía a la vez.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me02.5/216"
+   },
+   "set": "Ascended Heroes",
+   "number": "216/217"
+  },
+  "ASC 46": {
+   "category": "pokemon",
+   "tcgdex": "me02.5-046",
+   "legal": true,
+   "en": {
+    "name": "Snorunt",
+    "hp": 70,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Chilly",
+      "cost": [
+       "Water"
+      ],
+      "damage": 10
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me02.5/046"
+   },
+   "es": {
+    "name": "Snorunt",
+    "hp": 70,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Agua"
+    ],
+    "attacks": [
+     {
+      "name": "Fresquito",
+      "cost": [
+       "Agua"
+      ],
+      "damage": 10
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Metálica",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me02.5/046"
+   },
+   "set": "Ascended Heroes",
+   "number": "046/217"
+  },
+  "ASC 62": {
+   "category": "pokemon",
+   "tcgdex": "me02.5-062",
+   "legal": true,
+   "en": {
+    "name": "Stunfisk",
+    "hp": 110,
+    "stage": "Basic",
+    "retreat": 2,
+    "rarity": "Common",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Pouncing Trap",
+      "cost": [
+       "Lightning"
+      ],
+      "damage": 30,
+      "effect": "During your opponent's next turn, the Defending Pokémon can't retreat. During your next turn, the Defending Pokémon takes 100 more damage from attacks (after applying Weakness and Resistance)."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me02.5/062"
+   },
+   "es": {
+    "name": "Stunfisk",
+    "hp": 110,
+    "stage": "Básico",
+    "retreat": 2,
+    "rarity": "Común",
+    "types": [
+     "Rayo"
+    ],
+    "attacks": [
+     {
+      "name": "Trampa Brinco",
+      "cost": [
+       "Rayo"
+      ],
+      "damage": 30,
+      "effect": "Durante el próximo turno de tu rival, el Pokémon Defensor no puede retirarse. Durante tu próximo turno, los ataques hacen 100 puntos de daño más al Pokémon Defensor (después de aplicar Debilidad y Resistencia)."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me02.5/062"
+   },
+   "set": "Ascended Heroes",
+   "number": "062/217"
+  },
+  "CRI 82": {
+   "category": "trainer",
+   "tcgdex": "me04-082",
+   "legal": true,
+   "en": {
+    "name": "Special Red Card",
+    "trainerType": "Item",
+    "effect": "You can use this card only if your opponent has 3 or fewer Prize cards remaining.\n\nYour opponent shuffles their hand and puts it on the bottom of their deck. If they put any cards on the bottom of their deck in this way, they draw 3 cards.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me04/082"
+   },
+   "es": {
+    "name": "Tarjeta Roja Especial",
+    "trainerType": "Objeto",
+    "effect": "Puedes usar esta carta solo si a tu rival le quedan 3 cartas de Premio o menos.\n\nTu rival baraja las cartas de su mano y las pone en la parte inferior de su baraja. Si pone alguna carta en la parte inferior de su baraja de esta manera, tu rival roba 3 cartas.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me04/082"
+   },
+   "set": "Chaos Rising",
+   "number": "082/86"
+  },
+  "DLR 103": {
+   "category": "trainer",
+   "tcgdex": "me06-103",
+   "legal": true,
+   "en": {
+    "name": "Zinnia's Trust",
+    "trainerType": "Supporter",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me06/103"
+   },
+   "es": {
+    "name": "Confianza de Tristana",
+    "trainerType": "Partidario",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me06/103"
+   },
+   "set": "Delta Reign",
+   "number": "103/103"
+  },
+  "DLR 84": {
+   "category": "pokemon",
+   "tcgdex": "me06-084",
+   "legal": true,
+   "en": {
+    "name": "Mega Rayquaza ex",
+    "hp": 280,
+    "stage": "Basic",
+    "retreat": 2,
+    "rarity": "Double rare",
+    "suffix": "EX",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Storm Emerald",
+      "cost": [
+       "Fire",
+       "Lightning",
+       "Colorless"
+      ],
+      "damage": "50×",
+      "effect": "This attack does 50 damage for each <span class=\"energy-symbol Fire\" title=\"Fire\">Fire</span> Energy and each <span class=\"energy-symbol Lightning\" title=\"Lightning\">Lightning</span> Energy attached to all of your Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Ruler's Roar",
+      "type": "Ability",
+      "effect": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Look at the top 4 cards of your deck and attach a Basic Energy card you find there to this Pokémon. Shuffle the other cards and put them on the bottom of your deck."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me06/084"
+   },
+   "es": {
+    "name": "Mega-Rayquaza ex",
+    "hp": 280,
+    "stage": "Básico",
+    "retreat": 2,
+    "rarity": "Rara Doble",
+    "suffix": "EX",
+    "types": [
+     "Incolora"
+    ],
+    "attacks": [
+     {
+      "name": "Tormenta Esmeralda",
+      "cost": [
+       "Fuego",
+       "Rayo",
+       "Incolora"
+      ],
+      "damage": "50×",
+      "effect": "Este ataque hace 50 puntos de daño por cada Energía <span class=\"energy-symbol Fire\" title=\"Fuego\">Fire</span> y cada Energía <span class=\"energy-symbol Lightning\" title=\"Rayo\">Lightning</span> unidas a todos tus Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Rugido Regio",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, cuando juegas este Pokémon de tu mano a tu Banca, puedes usar esta habilidad. Mira las 4 primeras cartas de tu baraja y une 1 carta de Energía Básica que encuentres entre ellas a este Pokémon. Baraja el resto de las cartas y ponlas en la parte inferior de tu baraja."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Rayo",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me06/084"
+   },
+   "set": "Delta Reign",
+   "number": "084/103"
+  },
+  "DLR 88": {
+   "category": "pokemon",
+   "tcgdex": "me06-088",
+   "legal": true,
+   "en": {
+    "name": "Talonflame ex",
+    "hp": 280,
+    "stage": "Basic",
+    "retreat": 0,
+    "rarity": "Double rare",
+    "suffix": "EX",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Talon Hunt",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 150,
+      "effect": "You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Excited Dive",
+      "type": "Ability",
+      "effect": "Once during your turn, if this Pokémon is in your hand, and if you have any Colorless Mega Evolution Pokémon ex in play, you may use this Ability. Put this Pokémon onto your Bench."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me06/088"
+   },
+   "es": {
+    "name": "Talonflame ex",
+    "hp": 280,
+    "stage": "Básico",
+    "retreat": 0,
+    "rarity": "Rara Doble",
+    "suffix": "EX",
+    "types": [
+     "Incolora"
+    ],
+    "attacks": [
+     {
+      "name": "Garra Cazadora",
+      "cost": [
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 150,
+      "effect": "Puedes buscar en tu baraja hasta 2 cartas y ponerlas en tu mano. Después, baraja las cartas de tu baraja."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Impulso en Picado",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, si este Pokémon está en tu mano y si tienes algún Pokémon ex Megaevolución Colorless en juego, puedes usar esta habilidad. Pon este Pokémon en tu Banca."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Rayo",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me06/088"
+   },
+   "set": "Delta Reign",
+   "number": "088/103"
+  },
+  "DLR 89": {
+   "category": "trainer",
+   "tcgdex": "me06-089",
+   "legal": true,
+   "en": {
+    "name": "Aarune",
+    "trainerType": "Supporter",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me06/089"
+   },
+   "es": {
+    "name": "Perico",
+    "trainerType": "Partidario",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me06/089"
+   },
+   "set": "Delta Reign",
+   "number": "089/103"
+  },
+  "DLR 94": {
+   "category": "trainer",
+   "tcgdex": "me06-094",
+   "legal": true,
+   "en": {
+    "name": "Legendary Pyroduct",
+    "trainerType": "Stadium",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me06/094"
+   },
+   "es": {
+    "name": "Piroducto Legendario",
+    "trainerType": "Estadio",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me06/094"
+   },
+   "set": "Delta Reign",
+   "number": "094/103"
+  },
+  "DLR 95": {
+   "category": "trainer",
+   "tcgdex": "me06-095",
+   "legal": true,
+   "en": {
+    "name": "Legendary Pyroduct",
+    "trainerType": "Stadium",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me06/095"
+   },
+   "es": {
+    "name": "Piroducto Legendario",
+    "trainerType": "Estadio",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me06/095"
+   },
+   "set": "Delta Reign",
+   "number": "095/103"
+  },
+  "DRI 10": {
+   "category": "pokemon",
+   "tcgdex": "sv10-010",
+   "legal": true,
+   "en": {
+    "name": "Shaymin",
+    "hp": 80,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Smash Kick",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 30
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Flower Curtain",
+      "type": "Ability",
+      "effect": "Prevent all damage done to your Benched Pokémon that don't have a Rule Box by attacks from your opponent's Pokémon. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)"
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv10/010"
+   },
+   "es": {
+    "name": "Shaymin",
+    "hp": 80,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Patada Destrucción",
+      "cost": [
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 30
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Cortina Floral",
+      "type": "Habilidad",
+      "effect": "Se evita todo el daño infligido a tus Pokémon en Banca que no tengan un recuadro de regla por ataques de los Pokémon de tu rival. (Pokémon ex, Pokémon V, etc. tienen recuadros de regla)."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv10/010"
+   },
+   "set": "Destined Rivals",
+   "number": "010/182"
+  },
+  "DRI 134": {
+   "category": "pokemon",
+   "tcgdex": "sv10-134",
+   "legal": true,
+   "en": {
+    "name": "Marnie's Impidimp",
+    "hp": 70,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Darkness"
+    ],
+    "attacks": [
+     {
+      "name": "Filch",
+      "cost": [
+       "Colorless"
+      ],
+      "effect": "Draw a card."
+     },
+     {
+      "name": "Corkscrew Punch",
+      "cost": [
+       "Darkness"
+      ],
+      "damage": 10
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv10/134"
+   },
+   "es": {
+    "name": "Impidimp de Roxy",
+    "hp": 70,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Oscura"
+    ],
+    "attacks": [
+     {
+      "name": "Birlar",
+      "cost": [
+       "Incolora"
+      ],
+      "effect": "Roba 1 carta."
+     },
+     {
+      "name": "Puño Tirabuzón",
+      "cost": [
+       "Oscura"
+      ],
+      "damage": 10
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Planta",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv10/134"
+   },
+   "set": "Destined Rivals",
+   "number": "134/182"
+  },
+  "DRI 135": {
+   "category": "pokemon",
+   "tcgdex": "sv10-135",
+   "legal": true,
+   "en": {
+    "name": "Marnie's Morgrem",
+    "hp": 100,
+    "stage": "Stage1",
+    "evolveFrom": "Marnie's Impidimp",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Darkness"
+    ],
+    "attacks": [
+     {
+      "name": "Corkscrew Punch",
+      "cost": [
+       "Darkness",
+       "Darkness"
+      ],
+      "damage": 60
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv10/135"
+   },
+   "es": {
+    "name": "Morgrem de Roxy",
+    "hp": 100,
+    "stage": "Fase 1",
+    "evolveFrom": "Impidimp de Roxy",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Oscura"
+    ],
+    "attacks": [
+     {
+      "name": "Puño Tirabuzón",
+      "cost": [
+       "Oscura",
+       "Oscura"
+      ],
+      "damage": 60
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Planta",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv10/135"
+   },
+   "set": "Destined Rivals",
+   "number": "135/182"
+  },
+  "DRI 136": {
+   "category": "pokemon",
+   "tcgdex": "sv10-136",
+   "legal": true,
+   "en": {
+    "name": "Marnie's Grimmsnarl ex",
+    "hp": 320,
+    "stage": "Stage2",
+    "evolveFrom": "Marnie's Morgrem",
+    "retreat": 2,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Darkness"
+    ],
+    "attacks": [
+     {
+      "name": "Shadow Bullet",
+      "cost": [
+       "Darkness",
+       "Darkness"
+      ],
+      "damage": 180,
+      "effect": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Punk Up",
+      "type": "Ability",
+      "effect": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may search your deck for up to 5 Basic {D} Energy cards and attach them to your Marnie's Pokémon in any way you like. Then, shuffle your deck."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv10/136"
+   },
+   "es": {
+    "name": "Grimmsnarl ex de Roxy",
+    "hp": 320,
+    "stage": "Fase 2",
+    "evolveFrom": "Morgrem de Roxy",
+    "retreat": 2,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Oscura"
+    ],
+    "attacks": [
+     {
+      "name": "Bala Sombra",
+      "cost": [
+       "Oscura",
+       "Oscura"
+      ],
+      "damage": 180,
+      "effect": "Este ataque también hace 30 puntos de daño a uno de los Pokémon en Banca de tu rival. (No apliques Debilidad y Resistencia a los Pokémon en Banca)."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Gamberrear",
+      "type": "Habilidad",
+      "effect": "Cuando juegas este Pokémon de tu mano para hacer evolucionar a uno de tus Pokémon durante tu turno, puedes buscar en tu baraja hasta 5 cartas de Energía {D} Básica y unirlas a tus Pokémon de Roxy de la manera que desees. Después, baraja las cartas de tu baraja."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Planta",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv10/136"
+   },
+   "set": "Destined Rivals",
+   "number": "136/182"
+  },
+  "DRI 168": {
+   "category": "trainer",
+   "tcgdex": "sv10-168",
+   "legal": true,
+   "en": {
+    "name": "Sacred Ash",
+    "trainerType": "Item",
+    "effect": "Shuffle up to 5 Pokémon from your discard pile into your deck.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv10/168"
+   },
+   "es": {
+    "name": "Ceniza Sagrada",
+    "trainerType": "Objeto",
+    "effect": "Pon hasta 5 Pokémon de tu pila de descartes en tu baraja y baraja todas las cartas.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv10/168"
+   },
+   "set": "Destined Rivals",
+   "number": "168/182"
+  },
+  "DRI 169": {
+   "category": "trainer",
+   "tcgdex": "sv10-169",
+   "legal": true,
+   "en": {
+    "name": "Spikemuth Gym",
+    "trainerType": "Stadium",
+    "effect": "Once during each player's turn, that player may search their deck for a Marnie's Pokémon, reveal it, and put it into their hand. Then, that player shuffles their deck.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv10/169"
+   },
+   "es": {
+    "name": "Gimnasio de Pueblo Crampón",
+    "trainerType": "Estadio",
+    "effect": "Una vez durante el turno de cada jugador, ese jugador puede buscar en su baraja 1 Pokémon de Roxy, enseñarlo y ponerlo en su mano. Después, ese jugador baraja las cartas de su baraja.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv10/169"
+   },
+   "set": "Destined Rivals",
+   "number": "169/182"
+  },
+  "DRI 176": {
+   "category": "trainer",
+   "tcgdex": "sv10-176",
+   "legal": true,
+   "en": {
+    "name": "Team Rocket's Petrel",
+    "trainerType": "Supporter",
+    "effect": "Search your deck for a Trainer card, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv10/176"
+   },
+   "es": {
+    "name": "Petrel del Team Rocket",
+    "trainerType": "Partidario",
+    "effect": "Busca en tu baraja 1 carta de Entrenador, enséñala y ponla en tu mano. Después, baraja las cartas de tu baraja.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv10/176"
+   },
+   "set": "Destined Rivals",
+   "number": "176/182"
+  },
+  "DRI 39": {
+   "category": "pokemon",
+   "tcgdex": "sv10-039",
+   "legal": true,
+   "en": {
+    "name": "Ethan's Ho-Oh ex",
+    "hp": 230,
+    "stage": "Basic",
+    "retreat": 2,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Shining Feathers",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Fire",
+       "Fire"
+      ],
+      "damage": 160,
+      "effect": "Heal 50 damage from each of your Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Golden Flame",
+      "type": "Ability",
+      "effect": "Once during your turn, you may attach up to 2 Basic {R} Energy cards from your hand to 1 of your Benched Ethan's Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv10/039"
+   },
+   "es": {
+    "name": "Ho-Oh ex de Eco",
+    "hp": 230,
+    "stage": "Básico",
+    "retreat": 2,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Fuego"
+    ],
+    "attacks": [
+     {
+      "name": "Plumas Radiantes",
+      "cost": [
+       "Fuego",
+       "Fuego",
+       "Fuego",
+       "Fuego"
+      ],
+      "damage": 160,
+      "effect": "Cura 50 puntos de daño a cada uno de tus Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Llama Dorada",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, puedes unir hasta 2 cartas de Energía {R} Básica de tu mano a uno de tus Pokémon de Eco en Banca."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Agua",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv10/039"
+   },
+   "set": "Destined Rivals",
+   "number": "039/182"
+  },
+  "DRI 40": {
+   "category": "pokemon",
+   "tcgdex": "sv10-040",
+   "legal": true,
+   "en": {
+    "name": "Torchic",
+    "hp": 70,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Collect",
+      "cost": [
+       "Colorless"
+      ],
+      "effect": "Draw a card."
+     },
+     {
+      "name": "Combustion",
+      "cost": [
+       "Fire"
+      ],
+      "damage": 10
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv10/040"
+   },
+   "es": {
+    "name": "Torchic",
+    "hp": 70,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Fuego"
+    ],
+    "attacks": [
+     {
+      "name": "Coleccionar",
+      "cost": [
+       "Incolora"
+      ],
+      "effect": "Roba 1 carta."
+     },
+     {
+      "name": "Combustión",
+      "cost": [
+       "Fuego"
+      ],
+      "damage": 10
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Agua",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv10/040"
+   },
+   "set": "Destined Rivals",
+   "number": "040/182"
+  },
+  "DRI 41": {
+   "category": "pokemon",
+   "tcgdex": "sv10-041",
+   "legal": true,
+   "en": {
+    "name": "Combusken",
+    "hp": 100,
+    "stage": "Stage1",
+    "evolveFrom": "Torchic",
+    "retreat": 2,
+    "rarity": "Common",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Combustion",
+      "cost": [
+       "Colorless"
+      ],
+      "damage": 20
+     },
+     {
+      "name": "Double Kick",
+      "cost": [
+       "Fire",
+       "Colorless"
+      ],
+      "damage": "40×",
+      "effect": "Flip 2 coins. This attack does 40 damage for each heads."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv10/041"
+   },
+   "es": {
+    "name": "Combusken",
+    "hp": 100,
+    "stage": "Fase 1",
+    "evolveFrom": "Torchic",
+    "retreat": 2,
+    "rarity": "Común",
+    "types": [
+     "Fuego"
+    ],
+    "attacks": [
+     {
+      "name": "Combustión",
+      "cost": [
+       "Incolora"
+      ],
+      "damage": 20
+     },
+     {
+      "name": "Doble Patada",
+      "cost": [
+       "Fuego",
+       "Incolora"
+      ],
+      "damage": "40×",
+      "effect": "Lanza 2 monedas. Este ataque hace 40 puntos de daño por cada cara."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Agua",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv10/041"
+   },
+   "set": "Destined Rivals",
+   "number": "041/182"
+  },
+  "JTG 120": {
+   "category": "pokemon",
+   "tcgdex": "sv09-120",
+   "legal": true,
+   "en": {
+    "name": "Dunsparce",
+    "hp": 70,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Trading Places",
+      "cost": [
+       "Colorless"
+      ],
+      "effect": "Switch this Pokémon with 1 of your Benched Pokémon."
+     },
+     {
+      "name": "Ram",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 20
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv09/120"
+   },
+   "es": {
+    "name": "Dunsparce",
+    "hp": 70,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Incolora"
+    ],
+    "attacks": [
+     {
+      "name": "Cambio de Puesto",
+      "cost": [
+       "Incolora"
+      ],
+      "effect": "Cambia este Pokémon por uno de tus Pokémon en Banca."
+     },
+     {
+      "name": "Apisonar",
+      "cost": [
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 20
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv09/120"
+   },
+   "set": "Journey Together",
+   "number": "120/159"
+  },
+  "JTG 121": {
+   "category": "pokemon",
+   "tcgdex": "sv09-121",
+   "legal": true,
+   "en": {
+    "name": "Dudunsparce ex",
+    "hp": 270,
+    "stage": "Stage1",
+    "evolveFrom": "Dunsparce",
+    "retreat": 3,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Tenacious Tail",
+      "cost": [
+       "Colorless"
+      ],
+      "damage": "60×",
+      "effect": "This attack does 60 damage for each of your opponent's Pokémon ex in play."
+     },
+     {
+      "name": "Destructive Drill",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 150,
+      "effect": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv09/121"
+   },
+   "es": {
+    "name": "Dudunsparce ex",
+    "hp": 270,
+    "stage": "Fase 1",
+    "evolveFrom": "Dunsparce",
+    "retreat": 3,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Incolora"
+    ],
+    "attacks": [
+     {
+      "name": "Cola Tenaz",
+      "cost": [
+       "Incolora"
+      ],
+      "damage": "60×",
+      "effect": "Este ataque hace 60 puntos de daño por cada uno de los Pokémon ex en juego de tu rival."
+     },
+     {
+      "name": "Taladro Destructivo",
+      "cost": [
+       "Incolora",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 150,
+      "effect": "El daño de este ataque no se ve afectado por ningún efecto en el Pokémon Activo de tu rival."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv09/121"
+   },
+   "set": "Journey Together",
+   "number": "121/159"
+  },
+  "JTG 143": {
+   "category": "trainer",
+   "tcgdex": "sv09-143",
+   "legal": true,
+   "en": {
+    "name": "Black Belt's Training",
+    "trainerType": "Supporter",
+    "effect": "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/sv/sv09/143"
+   },
+   "es": {
+    "name": "Entrenamiento de Karateka",
+    "trainerType": "Partidario",
+    "effect": "Durante este turno, los ataques usados por tus Pokémon hacen 40 puntos de daño más al Pokémon ex Activo de tu rival (antes de aplicar Debilidad y Resistencia).",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/sv/sv09/143"
+   },
+   "set": "Journey Together",
+   "number": "143/159"
+  },
+  "JTG 151": {
+   "category": "trainer",
+   "tcgdex": "sv09-151",
+   "legal": true,
+   "en": {
+    "name": "Lillie's Pearl",
+    "trainerType": "Tool",
+    "effect": "If the Lillie's Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv09/151"
+   },
+   "es": {
+    "name": "Perla de Lylia",
+    "trainerType": "Herramienta",
+    "effect": "Si el Pokémon de Lylia al que está unida esta carta queda Fuera de Combate por el daño de un ataque de los Pokémon de tu rival, ese jugador coge 1 carta de Premio menos.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv09/151"
+   },
+   "set": "Journey Together",
+   "number": "151/159"
+  },
+  "JTG 24": {
+   "category": "pokemon",
+   "tcgdex": "sv09-024",
+   "legal": true,
+   "en": {
+    "name": "Blaziken ex",
+    "hp": 320,
+    "stage": "Stage2",
+    "evolveFrom": "Combusken",
+    "retreat": 2,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Smolder-sault",
+      "cost": [
+       "Fire",
+       "Colorless"
+      ],
+      "damage": 200,
+      "effect": "During your next turn, this Pokémon can't attack."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Seething Spirit",
+      "type": "Ability",
+      "effect": "Once during your turn, you may attach a Basic Energy card from your discard pile to 1 of your Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv09/024"
+   },
+   "es": {
+    "name": "Blaziken ex",
+    "hp": 320,
+    "stage": "Fase 2",
+    "evolveFrom": "Combusken",
+    "retreat": 2,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Fuego"
+    ],
+    "attacks": [
+     {
+      "name": "Salto Abrasador",
+      "cost": [
+       "Fuego",
+       "Incolora"
+      ],
+      "damage": 200,
+      "effect": "Durante tu próximo turno, este Pokémon no puede atacar."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Espíritu Incandescente",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, puedes unir 1 carta de Energía Básica de tu pila de descartes a uno de tus Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Agua",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv09/024"
+   },
+   "set": "Journey Together",
+   "number": "024/159"
+  },
+  "JTG 51": {
+   "category": "pokemon",
+   "tcgdex": "sv09-051",
+   "legal": true,
+   "en": {
+    "name": "Tapu Koko ex",
+    "hp": 200,
+    "stage": "Basic",
+    "retreat": 0,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Linked Lightning",
+      "cost": [
+       "Lightning",
+       "Colorless"
+      ],
+      "damage": "60+",
+      "effect": "This attack does 20 more damage for each of your Benched Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv09/051"
+   },
+   "es": {
+    "name": "Tapu Koko ex",
+    "hp": 200,
+    "stage": "Básico",
+    "retreat": 0,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Rayo"
+    ],
+    "attacks": [
+     {
+      "name": "Relámpago Encadenado",
+      "cost": [
+       "Rayo",
+       "Incolora"
+      ],
+      "damage": "60+",
+      "effect": "Este ataque hace 20 puntos de daño más por cada uno de tus Pokémon en Banca."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv09/051"
+   },
+   "set": "Journey Together",
+   "number": "051/159"
+  },
+  "JTG 56": {
+   "category": "pokemon",
+   "tcgdex": "sv09-056",
+   "legal": true,
+   "en": {
+    "name": "Lillie's Clefairy ex",
+    "hp": 190,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Full Moon Rondo",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "damage": "20+",
+      "effect": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's)."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Fairy Zone",
+      "type": "Ability",
+      "effect": "The Weakness of each of your opponent's {N} Pokémon in play is now {P}. (Apply Weakness as ×2.)"
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv09/056"
+   },
+   "es": {
+    "name": "Clefairy ex de Lylia",
+    "hp": 190,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Rondó Luna Llena",
+      "cost": [
+       "Psíquico",
+       "Incolora"
+      ],
+      "damage": "20+",
+      "effect": "Este ataque hace 20 puntos de daño más por cada Pokémon en Banca (tanto tuyos como de tu rival)."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Zona Feérica",
+      "type": "Habilidad",
+      "effect": "La Debilidad de cada uno de los Pokémon {N} en juego de tu rival pasa a ser {P}. (Aplica una Debilidad de × 2)."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Metálica",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv09/056"
+   },
+   "set": "Journey Together",
+   "number": "056/159"
+  },
+  "JTG 97": {
+   "category": "pokemon",
+   "tcgdex": "sv09-097",
+   "legal": true,
+   "en": {
+    "name": "N's Zorua",
+    "hp": 70,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Darkness"
+    ],
+    "attacks": [
+     {
+      "name": "Scratch",
+      "cost": [
+       "Darkness"
+      ],
+      "damage": 20
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv09/097"
+   },
+   "es": {
+    "name": "Zorua de N",
+    "hp": 70,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Oscura"
+    ],
+    "attacks": [
+     {
+      "name": "Arañazo",
+      "cost": [
+       "Oscura"
+      ],
+      "damage": 20
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Planta",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv09/097"
+   },
+   "set": "Journey Together",
+   "number": "097/159"
+  },
+  "JTG 98": {
+   "category": "pokemon",
+   "tcgdex": "sv09-098",
+   "legal": true,
+   "en": {
+    "name": "N's Zoroark ex",
+    "hp": 280,
+    "stage": "Stage1",
+    "evolveFrom": "N's Zorua",
+    "retreat": 2,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Darkness"
+    ],
+    "attacks": [
+     {
+      "name": "Night Joker",
+      "cost": [
+       "Darkness",
+       "Darkness"
+      ],
+      "effect": "Choose 1 of your Benched N's Pokémon's attacks and use it as this attack."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Trade",
+      "type": "Ability",
+      "effect": "You must discard a card from your hand in order to use this Ability. Once during your turn, you may draw 2 cards."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Grass",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv09/098"
+   },
+   "es": {
+    "name": "Zoroark ex de N",
+    "hp": 280,
+    "stage": "Fase 1",
+    "evolveFrom": "Zorua de N",
+    "retreat": 2,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Oscura"
+    ],
+    "attacks": [
+     {
+      "name": "Bromista Nocturno",
+      "cost": [
+       "Oscura",
+       "Oscura"
+      ],
+      "effect": "Elige uno de los ataques de tus Pokémon de N en Banca y úsalo para este ataque."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Intercambiar",
+      "type": "Habilidad",
+      "effect": "Debes descartar 1 carta de tu mano para poder usar esta habilidad. Una vez durante tu turno, puedes robar 2 cartas."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Planta",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv09/098"
+   },
+   "set": "Journey Together",
+   "number": "098/159"
+  },
+  "MEE 10": {
+   "category": "energy",
+   "tcgdex": "mee-010",
+   "legal": true,
+   "en": {
+    "name": "Basic Fire Energy",
+    "energyType": "Normal",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/sv/sv03/230"
+   },
+   "es": {
+    "name": "Energía Fuego Básica",
+    "energyType": "Básico",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/sv/sv03/230"
+   },
+   "set": "Mega Evolution Energy",
+   "number": "010/16",
+   "imageFrom": "sv03-230"
+  },
+  "MEE 11": {
+   "category": "energy",
+   "tcgdex": "mee-011",
+   "legal": true,
+   "en": {
+    "name": "Basic Water Energy",
+    "energyType": "Normal",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/sv/sv02/279"
+   },
+   "es": {
+    "name": "Energía Agua Básica",
+    "energyType": "Básico",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/sv/sv02/279"
+   },
+   "set": "Mega Evolution Energy",
+   "number": "011/16",
+   "imageFrom": "sv02-279"
+  },
+  "MEE 12": {
+   "category": "energy",
+   "tcgdex": "mee-012",
+   "legal": true,
+   "en": {
+    "name": "Basic Lightning Energy",
+    "energyType": "Normal",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/sv/sv01/257"
+   },
+   "es": {
+    "name": "Energía Rayo Básica",
+    "energyType": "Básico",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/sv/sv01/257"
+   },
+   "set": "Mega Evolution Energy",
+   "number": "012/16",
+   "imageFrom": "sv01-257"
+  },
+  "MEE 13": {
+   "category": "energy",
+   "tcgdex": "mee-013",
+   "legal": true,
+   "en": {
+    "name": "Basic Psychic Energy",
+    "energyType": "Normal",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/sv/sv03.5/207"
+   },
+   "es": {
+    "name": "Energía Psíquica Básica",
+    "energyType": "Básico",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/sv/sv03.5/207"
+   },
+   "set": "Mega Evolution Energy",
+   "number": "013/16",
+   "imageFrom": "sv03.5-207"
+  },
+  "MEE 14": {
+   "category": "energy",
+   "tcgdex": "mee-014",
+   "legal": true,
+   "en": {
+    "name": "Basic Fighting Energy",
+    "energyType": "Normal",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/sv/sv01/258"
+   },
+   "es": {
+    "name": "Energía Lucha Básica",
+    "energyType": "Básico",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/sv/sv01/258"
+   },
+   "set": "Mega Evolution Energy",
+   "number": "014/16",
+   "imageFrom": "sv01-258"
+  },
+  "MEE 15": {
+   "category": "energy",
+   "tcgdex": "mee-015",
+   "legal": true,
+   "en": {
+    "name": "Basic Darkness Energy",
+    "energyType": "Normal",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/sv/sv06.5/098"
+   },
+   "es": {
+    "name": "Energía Oscura Básica",
+    "energyType": "Básico",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/sv/sv06.5/098"
+   },
+   "set": "Mega Evolution Energy",
+   "number": "015/16",
+   "imageFrom": "sv06.5-098"
+  },
+  "MEE 9": {
+   "category": "energy",
+   "tcgdex": "mee-009",
+   "legal": true,
+   "en": {
+    "name": "Basic Grass Energy",
+    "energyType": "Normal",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/sv/sv02/278"
+   },
+   "es": {
+    "name": "Energía Planta Básica",
+    "energyType": "Básico",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/sv/sv02/278"
+   },
+   "set": "Mega Evolution Energy",
+   "number": "009/16",
+   "imageFrom": "sv02-278"
+  },
+  "MEG 10": {
+   "category": "pokemon",
+   "tcgdex": "me01-010",
+   "legal": true,
+   "en": {
+    "name": "Meganium",
+    "hp": 160,
+    "stage": "Stage2",
+    "evolveFrom": "Bayleef",
+    "retreat": 2,
+    "rarity": "Rare",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Solar Beam",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 140
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Wild Growth",
+      "type": "Ability",
+      "effect": "Each Basic {G} Energy attached to all of your Pokémon provides {G}{G} Energy. The effect of Wild Growth doesn't stack."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me01/010"
+   },
+   "es": {
+    "name": "Meganium",
+    "hp": 160,
+    "stage": "Fase 2",
+    "evolveFrom": "Bayleef",
+    "retreat": 2,
+    "rarity": "Rara",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Rayo Solar",
+      "cost": [
+       "Planta",
+       "Planta",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 140
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Desarrollo Descontrolado",
+      "type": "Habilidad",
+      "effect": "Cada Energía {G} Básica unida a cada uno de tus Pokémon proporciona 2 Energías {G}. El efecto de Desarrollo Descontrolado no se acumula."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me01/010"
+   },
+   "set": "Mega Evolution",
+   "number": "010/132"
+  },
+  "MEG 104": {
+   "category": "pokemon",
+   "tcgdex": "me01-104",
+   "legal": true,
+   "en": {
+    "name": "Mega Kangaskhan ex",
+    "hp": 300,
+    "stage": "Basic",
+    "retreat": 3,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Rapid-Fire Combo",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": "200+",
+      "effect": "Flip a coin until you get tails. This attack does 50 more damage for each heads."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Run Errand",
+      "type": "Ability",
+      "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Draw 2 cards. You can't use more than 1 Run Errand Ability each turn."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me01/104"
+   },
+   "es": {
+    "name": "Mega-Kangaskhan ex",
+    "hp": 300,
+    "stage": "Básico",
+    "retreat": 3,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Incolora"
+    ],
+    "attacks": [
+     {
+      "name": "Combo Ráfaga",
+      "cost": [
+       "Incolora",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": "200+",
+      "effect": "Lanza 1 moneda hasta que salga cruz. Este ataque hace 50 puntos de daño más por cada cara."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Recado",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, si este Pokémon está en el Puesto Activo, puedes usar esta habilidad. Roba 2 cartas. No puedes usar más de una habilidad Recado en cada turno."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me01/104"
+   },
+   "set": "Mega Evolution",
+   "number": "104/132"
+  },
+  "MEG 114": {
+   "category": "trainer",
+   "tcgdex": "me01-114",
+   "legal": true,
+   "en": {
+    "name": "Boss's Orders",
+    "trainerType": "Supporter",
+    "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me01/114"
+   },
+   "es": {
+    "name": "Órdenes de Jefes",
+    "trainerType": "Partidario",
+    "effect": "Cambia 1 de los Pokémon en Banca de tu rival por el Pokémon que esté en el Puesto Activo.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me01/114"
+   },
+   "set": "Mega Evolution",
+   "number": "114/132"
+  },
+  "MEG 115": {
+   "category": "trainer",
+   "tcgdex": "me01-115",
+   "legal": true,
+   "en": {
+    "name": "Energy Switch",
+    "trainerType": "Item",
+    "effect": "Move a Basic Energy from 1 of your Pokémon to another of your Pokémon.",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/me/me01/115"
+   },
+   "es": {
+    "name": "Interruptor de Energía",
+    "trainerType": "Objeto",
+    "effect": "Mueve 1 Energía Básica de uno de tus Pokémon a otro de tus Pokémon.",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/me/me01/115"
+   },
+   "set": "Mega Evolution",
+   "number": "115/132"
+  },
+  "MEG 117": {
+   "category": "trainer",
+   "tcgdex": "me01-117",
+   "legal": true,
+   "en": {
+    "name": "Forest of Vitality",
+    "trainerType": "Stadium",
+    "effect": "Each player's {G} Pokémon can evolve into {G} Pokémon during the turn they play those Pokémon, except during their first turn.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me01/117"
+   },
+   "es": {
+    "name": "Bosque Vitalidad",
+    "trainerType": "Estadio",
+    "effect": "Los Pokémon {G} de cada jugador pueden evolucionar a Pokémon {G} durante el turno en que cada jugador los ponga en juego, excepto durante su primer turno.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me01/117"
+   },
+   "set": "Mega Evolution",
+   "number": "117/132"
+  },
+  "MEG 119": {
+   "category": "trainer",
+   "tcgdex": "me01-119",
+   "legal": true,
+   "en": {
+    "name": "Lillie's Determination",
+    "trainerType": "Supporter",
+    "effect": "Shuffle your hand into your deck. Then, draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me01/119"
+   },
+   "es": {
+    "name": "Determinación de Lylia",
+    "trainerType": "Partidario",
+    "effect": "Pon las cartas de tu mano en tu baraja y barájalas todas. Después, roba 6 cartas. Si te quedan exactamente 6 cartas de Premio, roba 8 cartas en vez de 6.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me01/119"
+   },
+   "set": "Mega Evolution",
+   "number": "119/132"
+  },
+  "MEG 12": {
+   "category": "pokemon",
+   "tcgdex": "me01-012",
+   "legal": true,
+   "en": {
+    "name": "Celebi",
+    "hp": 80,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Traverse Time",
+      "cost": [
+       "Grass"
+      ],
+      "effect": "Search your deck for up to 3 in any combination of {G} Pokémon and Stadium cards, reveal them, and put them into your hand. Then, shuffle your deck."
+     },
+     {
+      "name": "Solar Cutter",
+      "cost": [
+       "Grass"
+      ],
+      "damage": 30
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me01/012"
+   },
+   "es": {
+    "name": "Celebi",
+    "hp": 80,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Viaje Transtemporal",
+      "cost": [
+       "Planta"
+      ],
+      "effect": "Busca en tu baraja, en cualquier combinación, hasta 3 cartas de Pokémon {G} y de Estadio, enséñalas y ponlas en tu mano. Después, baraja las cartas de tu baraja."
+     },
+     {
+      "name": "Corte Solar",
+      "cost": [
+       "Planta"
+      ],
+      "damage": 30
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me01/012"
+   },
+   "set": "Mega Evolution",
+   "number": "012/132"
+  },
+  "MEG 125": {
+   "category": "trainer",
+   "tcgdex": "me01-125",
+   "legal": true,
+   "en": {
+    "name": "Rare Candy",
+    "trainerType": "Item",
+    "effect": "Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card onto the Basic Pokémon to evolve it, skipping the Stage 1. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn.",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/me/me01/125"
+   },
+   "es": {
+    "name": "Caramelo Raro",
+    "trainerType": "Objeto",
+    "effect": "Elige 1 de tus Pokémon Básicos en juego. Si tienes en tu mano una carta de Fase 2 que evolucione de ese Pokémon, pon esa carta sobre el Pokémon Básico para hacerlo evolucionar, saltándote la Fase 1. No puedes usar esta carta durante tu primer turno ni sobre un Pokémon Básico que se haya puesto en juego en este turno.",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/me/me01/125"
+   },
+   "set": "Mega Evolution",
+   "number": "125/132"
+  },
+  "MEG 127": {
+   "category": "trainer",
+   "tcgdex": "me01-127",
+   "legal": true,
+   "en": {
+    "name": "Risky Ruins",
+    "trainerType": "Stadium",
+    "effect": "Whenever any player puts a Basic non-{D} Pokémon onto their Bench during their turn, place 2 damage counters on that Pokémon.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me01/127"
+   },
+   "es": {
+    "name": "Ruinas Peligrosas",
+    "trainerType": "Estadio",
+    "effect": "Cada vez que algún jugador ponga 1 Pokémon Básico que no sea de tipo {D} en su Banca durante su turno, pon 2 contadores de daño en ese Pokémon.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me01/127"
+   },
+   "set": "Mega Evolution",
+   "number": "127/132"
+  },
+  "MEG 130": {
+   "category": "trainer",
+   "tcgdex": "me01-130",
+   "legal": true,
+   "en": {
+    "name": "Switch",
+    "trainerType": "Item",
+    "effect": "Switch your Active Pokémon with 1 of your Benched Pokémon.",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/me/me01/130"
+   },
+   "es": {
+    "name": "Cambio",
+    "trainerType": "Objeto",
+    "effect": "Cambia tu Pokémon Activo por uno de tus Pokémon en Banca.",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/me/me01/130"
+   },
+   "set": "Mega Evolution",
+   "number": "130/132"
+  },
+  "MEG 131": {
+   "category": "trainer",
+   "tcgdex": "me01-131",
+   "legal": true,
+   "en": {
+    "name": "Ultra Ball",
+    "trainerType": "Item",
+    "effect": "You can use this card only if you discard 2 other cards from your hand.\n\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/me/me01/131"
+   },
+   "es": {
+    "name": "Ultra Ball",
+    "trainerType": "Objeto",
+    "effect": "Puedes usar esta carta solo si descartas otras 2 cartas de tu mano.\n\nBusca en tu baraja 1 Pokémon, enséñalo y ponlo en tu mano. Después, baraja las cartas de tu baraja.",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/me/me01/131"
+   },
+   "set": "Mega Evolution",
+   "number": "131/132"
+  },
+  "MEG 54": {
+   "category": "pokemon",
+   "tcgdex": "me01-054",
+   "legal": true,
+   "en": {
+    "name": "Abra",
+    "hp": 50,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Teleportation Attack",
+      "cost": [
+       "Psychic"
+      ],
+      "damage": 10,
+      "effect": "Switch this Pokémon with 1 of your Benched Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me01/054"
+   },
+   "es": {
+    "name": "Abra",
+    "hp": 50,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Ataque Teleportador",
+      "cost": [
+       "Psíquico"
+      ],
+      "damage": 10,
+      "effect": "Cambia este Pokémon por uno de tus Pokémon en Banca."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Oscura",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me01/054"
+   },
+   "set": "Mega Evolution",
+   "number": "054/132"
+  },
+  "MEG 55": {
+   "category": "pokemon",
+   "tcgdex": "me01-055",
+   "legal": true,
+   "en": {
+    "name": "Kadabra",
+    "hp": 80,
+    "stage": "Stage1",
+    "evolveFrom": "Abra",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Super Psy Bolt",
+      "cost": [
+       "Psychic"
+      ],
+      "damage": 30
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Psychic Draw",
+      "type": "Ability",
+      "effect": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Draw 2 cards."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me01/055"
+   },
+   "es": {
+    "name": "Kadabra",
+    "hp": 80,
+    "stage": "Fase 1",
+    "evolveFrom": "Abra",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Superrayo Psi",
+      "cost": [
+       "Psíquico"
+      ],
+      "damage": 30
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Robo Psíquico",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, cuando juegas este Pokémon de tu mano para hacer evolucionar a uno de tus Pokémon, puedes usar esta habilidad. Roba 2 cartas."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Oscura",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me01/055"
+   },
+   "set": "Mega Evolution",
+   "number": "055/132"
+  },
+  "MEG 56": {
+   "category": "pokemon",
+   "tcgdex": "me01-056",
+   "legal": true,
+   "en": {
+    "name": "Alakazam",
+    "hp": 140,
+    "stage": "Stage2",
+    "evolveFrom": "Kadabra",
+    "retreat": 1,
+    "rarity": "Rare",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Powerful Hand",
+      "cost": [
+       "Psychic"
+      ],
+      "effect": "Place 2 damage counters on your opponent's Active Pokémon for each card in your hand."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Psychic Draw",
+      "type": "Ability",
+      "effect": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Draw 3 cards."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me01/056"
+   },
+   "es": {
+    "name": "Alakazam",
+    "hp": 140,
+    "stage": "Fase 2",
+    "evolveFrom": "Kadabra",
+    "retreat": 1,
+    "rarity": "Rara",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Mano Poderosa",
+      "cost": [
+       "Psíquico"
+      ],
+      "effect": "Pon 2 contadores de daño en el Pokémon Activo de tu rival por cada carta en tu mano."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Robo Psíquico",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, cuando juegas este Pokémon de tu mano para hacer evolucionar a uno de tus Pokémon, puedes usar esta habilidad. Roba 3 cartas."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Oscura",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me01/056"
+   },
+   "set": "Mega Evolution",
+   "number": "056/132"
+  },
+  "MEG 8": {
+   "category": "pokemon",
+   "tcgdex": "me01-008",
+   "legal": true,
+   "en": {
+    "name": "Chikorita",
+    "hp": 70,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Razor Leaf",
+      "cost": [
+       "Grass"
+      ],
+      "damage": 20
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me01/008"
+   },
+   "es": {
+    "name": "Chikorita",
+    "hp": 70,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Hoja Afilada",
+      "cost": [
+       "Planta"
+      ],
+      "damage": 20
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me01/008"
+   },
+   "set": "Mega Evolution",
+   "number": "008/132"
+  },
+  "MEG 9": {
+   "category": "pokemon",
+   "tcgdex": "me01-009",
+   "legal": true,
+   "en": {
+    "name": "Bayleef",
+    "hp": 110,
+    "stage": "Stage1",
+    "evolveFrom": "Chikorita",
+    "retreat": 2,
+    "rarity": "Common",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Push Down",
+      "cost": [
+       "Grass",
+       "Colorless"
+      ],
+      "damage": 50,
+      "effect": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me01/009"
+   },
+   "es": {
+    "name": "Bayleef",
+    "hp": 110,
+    "stage": "Fase 1",
+    "evolveFrom": "Chikorita",
+    "retreat": 2,
+    "rarity": "Común",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Oprimir",
+      "cost": [
+       "Planta",
+       "Incolora"
+      ],
+      "damage": 50,
+      "effect": "Mueve el Pokémon Activo de tu rival a la Banca. (Tu rival elige el nuevo Pokémon Activo)."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me01/009"
+   },
+   "set": "Mega Evolution",
+   "number": "009/132"
+  },
+  "PBL 78": {
+   "category": "trainer",
+   "tcgdex": "me05-078",
+   "legal": true,
+   "en": {
+    "name": "Gwynn",
+    "trainerType": "Supporter",
+    "effect": "Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me05/078"
+   },
+   "es": {
+    "name": "Inma",
+    "trainerType": "Partidario",
+    "effect": "Descarta hasta 2 Pokémon que no tengan un recuadro de regla de tu mano y roba 3 cartas por cada carta que hayas descartado de esta manera. (Los Pokémon ex, Pokémon V, etc., tienen recuadros de regla).",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me05/078"
+   },
+   "set": "Pitch Black",
+   "number": "078/84"
+  },
+  "PFL 14": {
+   "category": "pokemon",
+   "tcgdex": "me02-014",
+   "legal": true,
+   "en": {
+    "name": "Moltres",
+    "hp": 120,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Rare",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Fighting Wings",
+      "cost": [
+       "Fire"
+      ],
+      "damage": "20+",
+      "effect": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 90 more damage."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Water",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me02/014"
+   },
+   "es": {
+    "name": "Moltres",
+    "hp": 120,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara",
+    "types": [
+     "Fuego"
+    ],
+    "attacks": [
+     {
+      "name": "Alas Luchadoras",
+      "cost": [
+       "Fuego"
+      ],
+      "damage": "20+",
+      "effect": "Si el Pokémon Activo de tu rival es un Pokémon ex, este ataque hace 90 puntos de daño más."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Agua",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me02/014"
+   },
+   "set": "Phantasmal Flames",
+   "number": "014/94"
+  },
+  "PFL 85": {
+   "category": "trainer",
+   "tcgdex": "me02-085",
+   "legal": true,
+   "en": {
+    "name": "Battle Cage",
+    "trainerType": "Stadium",
+    "effect": "Prevent all damage counters from being placed on Benched Pokémon (both yours and your opponent's) by effects of attacks and Abilities from the opponent's Pokémon. (Damage from attacks is still taken.)",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me02/085"
+   },
+   "es": {
+    "name": "Jaula de Combate",
+    "trainerType": "Estadio",
+    "effect": "Se evita que los Pokémon en Banca (tanto tuyos como de tu rival) reciban contadores de daño por los efectos de los ataques y las habilidades de los Pokémon del rival. (Se siguen aplicando los puntos de daño de los ataques).",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me02/085"
+   },
+   "set": "Phantasmal Flames",
+   "number": "085/94"
+  },
+  "PFL 86": {
+   "category": "trainer",
+   "tcgdex": "me02-086",
+   "legal": true,
+   "en": {
+    "name": "Blowtorch",
+    "trainerType": "Item",
+    "effect": "You can use this card only if you discard a Basic {R} Energy card from your hand.\n\nDiscard a Pokémon Tool or Special Energy card from 1 of your opponent's Pokémon, or discard a Stadium in play.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me02/086"
+   },
+   "es": {
+    "name": "Soplete",
+    "trainerType": "Objeto",
+    "effect": "Puedes usar esta carta solo si descartas una carta de Energía {R} Básica de tu mano.\n\nDescarta 1 carta de Herramienta Pokémon o de Energía Especial de uno de los Pokémon de tu rival, o descarta 1 Estadio en juego.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me02/086"
+   },
+   "set": "Phantasmal Flames",
+   "number": "086/94"
+  },
+  "PFL 87": {
+   "category": "trainer",
+   "tcgdex": "me02-087",
+   "legal": true,
+   "en": {
+    "name": "Dawn",
+    "trainerType": "Supporter",
+    "effect": "Search your deck for a Basic Pokémon, a Stage 1 Pokémon, and a Stage 2 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me02/087"
+   },
+   "es": {
+    "name": "Maya",
+    "trainerType": "Partidario",
+    "effect": "Busca en tu baraja 1 Pokémon Básico, 1 Pokémon de Fase 1 y 1 Pokémon de Fase 2, enséñalos y ponlos en tu mano. Después, baraja las cartas de tu baraja.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me02/087"
+   },
+   "set": "Phantasmal Flames",
+   "number": "087/94"
+  },
+  "PFL 94": {
+   "category": "trainer",
+   "tcgdex": "me02-094",
+   "legal": true,
+   "en": {
+    "name": "Wondrous Patch",
+    "trainerType": "Item",
+    "effect": "Attach a Basic {P} Energy card from your discard pile to 1 of your Benched {P} Pokémon.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me02/094"
+   },
+   "es": {
+    "name": "Refuerzo Prodigioso",
+    "trainerType": "Objeto",
+    "effect": "Une 1 carta de Energía {P} Básica de tu pila de descartes a uno de tus Pokémon {P} en Banca.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me02/094"
+   },
+   "set": "Phantasmal Flames",
+   "number": "094/94"
+  },
+  "POR 62": {
+   "category": "pokemon",
+   "tcgdex": "me03-062",
+   "legal": true,
+   "en": {
+    "name": "Meowth ex",
+    "hp": 170,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Tuck Tail",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 60,
+      "effect": "Put this Pokémon and all attached cards into your hand."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Last-Ditch Catch",
+      "type": "Ability",
+      "effect": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. You can't use more than 1 Ability that has \"Last-Ditch\" in its name each turn."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me03/062"
+   },
+   "es": {
+    "name": "Meowth ex",
+    "hp": 170,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Incolora"
+    ],
+    "attacks": [
+     {
+      "name": "Cola Asustadiza",
+      "cost": [
+       "Incolora",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 60,
+      "effect": "Pon este Pokémon y todas las cartas unidas a él en tu mano."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Captura a la Desesperada",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, cuando juegas este Pokémon de tu mano a tu Banca, puedes usar esta habilidad. Busca en tu baraja 1 carta de Partidario, enséñala y ponla en tu mano. Después, baraja las cartas de tu baraja. No puedes usar más de una habilidad que tenga \"a la Desesperada\" en su nombre en cada turno."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me03/062"
+   },
+   "set": "Perfect Order",
+   "number": "062/88"
+  },
+  "POR 71": {
+   "category": "trainer",
+   "tcgdex": "me03-071",
+   "legal": true,
+   "en": {
+    "name": "Crushing Hammer",
+    "trainerType": "Item",
+    "effect": "Flip a coin. If heads, discard an Energy from 1 of your opponent's Pokémon.",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/me/me03/071"
+   },
+   "es": {
+    "name": "Martillo Demoledor",
+    "trainerType": "Objeto",
+    "effect": "Lanza 1 moneda. Si sale cara, descarta 1 Energía de uno de los Pokémon de tu rival.",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/me/me03/071"
+   },
+   "set": "Perfect Order",
+   "number": "071/88"
+  },
+  "POR 72": {
+   "category": "trainer",
+   "tcgdex": "me03-072",
+   "legal": true,
+   "en": {
+    "name": "Energy Search",
+    "trainerType": "Item",
+    "effect": "Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/me/me03/072"
+   },
+   "es": {
+    "name": "Búsqueda de Energía",
+    "trainerType": "Objeto",
+    "effect": "Busca en tu baraja 1 carta de Energía Básica, enséñala y ponla en tu mano. Después, baraja las cartas de tu baraja.",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/me/me03/072"
+   },
+   "set": "Perfect Order",
+   "number": "072/88"
+  },
+  "POR 76": {
+   "category": "trainer",
+   "tcgdex": "me03-076",
+   "legal": true,
+   "en": {
+    "name": "Judge",
+    "trainerType": "Supporter",
+    "effect": "Each player shuffles their hand into their deck and draws 4 cards.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me03/076"
+   },
+   "es": {
+    "name": "Juez",
+    "trainerType": "Partidario",
+    "effect": "Cada jugador pone las cartas de su mano en su baraja, las baraja todas y roba 4 cartas.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me03/076"
+   },
+   "set": "Perfect Order",
+   "number": "076/88"
+  },
+  "POR 81": {
+   "category": "trainer",
+   "tcgdex": "me03-081",
+   "legal": true,
+   "en": {
+    "name": "Poké Pad",
+    "trainerType": "Item",
+    "effect": "Search your deck for a Pokémon that doesn't have a Rule Box, reveal it, and put it into your hand. Then, shuffle your deck. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me03/081"
+   },
+   "es": {
+    "name": "Pokétableta",
+    "trainerType": "Objeto",
+    "effect": "Busca en tu baraja 1 Pokémon que no tenga un recuadro de regla, enséñalo y ponlo en tu mano. Después, baraja las cartas de tu baraja. (Los Pokémon ex, Pokémon V, etc., tienen recuadros de regla).",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me03/081"
+   },
+   "set": "Perfect Order",
+   "number": "081/88"
+  },
+  "POR 84": {
+   "category": "trainer",
+   "tcgdex": "me03-084",
+   "legal": true,
+   "en": {
+    "name": "Rosa's Encouragement",
+    "trainerType": "Supporter",
+    "effect": "You can use this card only if you have more Prize cards remaining than your opponent.\n\nAttach up to 2 Basic Energy cards from your discard pile to 1 of your Stage 2 Pokémon.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/me/me03/084"
+   },
+   "es": {
+    "name": "Apoyo de Nanci",
+    "trainerType": "Partidario",
+    "effect": "Puedes usar esta carta solo si te quedan más cartas de Premio que a tu rival.\n\nUne hasta 2 cartas de Energía Básica de tu pila de descartes a uno de tus Pokémon de Fase 2.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/me/me03/084"
+   },
+   "set": "Perfect Order",
+   "number": "084/88"
+  },
+  "POR 88": {
+   "category": "energy",
+   "tcgdex": "me03-088",
+   "legal": true,
+   "en": {
+    "name": "Telepathic Psychic Energy",
+    "energyType": "Normal",
+    "effect": "As long as this card is attached to a Pokémon, it provides {P} Energy.\nWhen you attach this card from your hand to a {P} Pokémon, search your deck for up to 2 Basic {P} Pokémon and put them onto your Bench. Then, shuffle your deck.",
+    "rarity": "Rare",
+    "image": "https://assets.tcgdex.net/en/me/me03/088"
+   },
+   "es": {
+    "name": "Energía Psychic Telepática",
+    "energyType": "Básico",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {P}.\n\nCuando unas esta carta de tu mano a un Pokémon {P}, busca en tu baraja hasta 2 Pokémon {P} Básicos y ponlos en tu Banca. Después, baraja las cartas de tu baraja.",
+    "rarity": "Rara",
+    "image": "https://assets.tcgdex.net/es/me/me03/088"
+   },
+   "set": "Perfect Order",
+   "number": "088/88"
+  },
+  "PRE 116": {
+   "category": "trainer",
+   "tcgdex": "sv08.5-116",
+   "legal": true,
+   "en": {
+    "name": "Max Rod",
+    "trainerType": "Item",
+    "effect": "Put up to 5 in any combination of Pokémon and Basic Energy cards from your discard pile into your hand.",
+    "rarity": "ACE SPEC Rare",
+    "image": "https://assets.tcgdex.net/en/sv/sv08.5/116"
+   },
+   "es": {
+    "name": "Maxicaña",
+    "trainerType": "Objeto",
+    "effect": "Pon, en cualquier combinación, hasta 5 cartas de Energía Básica y Pokémon de tu pila de descartes en tu mano.",
+    "rarity": "Rara AS TÁCTICO",
+    "image": "https://assets.tcgdex.net/es/sv/sv08.5/116"
+   },
+   "set": "Prismatic Evolutions",
+   "number": "116/131"
+  },
+  "PRE 35": {
+   "category": "pokemon",
+   "tcgdex": "sv08.5-035",
+   "legal": true,
+   "en": {
+    "name": "Duskull",
+    "hp": 60,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Come and Get You",
+      "cost": [
+       "Psychic"
+      ],
+      "effect": "Put up to 3 Duskull from your discard pile onto your Bench."
+     },
+     {
+      "name": "Mumble",
+      "cost": [
+       "Psychic",
+       "Psychic"
+      ],
+      "damage": 30
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv08.5/035"
+   },
+   "es": {
+    "name": "Duskull",
+    "hp": 60,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Voy a por Ti",
+      "cost": [
+       "Psíquico"
+      ],
+      "effect": "Pon hasta 3 Duskull de tu pila de descartes en tu Banca."
+     },
+     {
+      "name": "Farfullar",
+      "cost": [
+       "Psíquico",
+       "Psíquico"
+      ],
+      "damage": 30
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Oscura",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv08.5/035"
+   },
+   "set": "Prismatic Evolutions",
+   "number": "035/131"
+  },
+  "PRE 36": {
+   "category": "pokemon",
+   "tcgdex": "sv08.5-036",
+   "legal": true,
+   "en": {
+    "name": "Dusclops",
+    "hp": 90,
+    "stage": "Stage1",
+    "evolveFrom": "Duskull",
+    "retreat": 2,
+    "rarity": "Common",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Will-O-Wisp",
+      "cost": [
+       "Psychic",
+       "Psychic"
+      ],
+      "damage": 50
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Cursed Blast",
+      "type": "Ability",
+      "effect": "Once during your turn, you may put 5 damage counters on 1 of your opponent's Pokémon. If you use this Ability, this Pokémon is Knocked Out."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv08.5/036"
+   },
+   "es": {
+    "name": "Dusclops",
+    "hp": 90,
+    "stage": "Fase 1",
+    "evolveFrom": "Duskull",
+    "retreat": 2,
+    "rarity": "Común",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Fuego Fatuo",
+      "cost": [
+       "Psíquico",
+       "Psíquico"
+      ],
+      "damage": 50
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Estallido Maldito",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, puedes poner 5 contadores de daño en uno de los Pokémon de tu rival. Si usas esta habilidad, este Pokémon queda Fuera de Combate."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Oscura",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv08.5/036"
+   },
+   "set": "Prismatic Evolutions",
+   "number": "036/131"
+  },
+  "PRE 37": {
+   "category": "pokemon",
+   "tcgdex": "sv08.5-037",
+   "legal": true,
+   "en": {
+    "name": "Dusknoir",
+    "hp": 160,
+    "stage": "Stage2",
+    "evolveFrom": "Dusclops",
+    "retreat": 3,
+    "rarity": "Rare",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Shadow Bind",
+      "cost": [
+       "Psychic",
+       "Psychic",
+       "Colorless"
+      ],
+      "damage": 150,
+      "effect": "During your opponent's next turn, the Defending Pokémon can't retreat."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Cursed Blast",
+      "type": "Ability",
+      "effect": "Once during your turn, you may put 13 damage counters on 1 of your opponent's Pokémon. If you use this Ability, this Pokémon is Knocked Out."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv08.5/037"
+   },
+   "es": {
+    "name": "Dusknoir",
+    "hp": 160,
+    "stage": "Fase 2",
+    "evolveFrom": "Dusclops",
+    "retreat": 3,
+    "rarity": "Rara",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Atadura Sombría",
+      "cost": [
+       "Psíquico",
+       "Psíquico",
+       "Incolora"
+      ],
+      "damage": 150,
+      "effect": "Durante el próximo turno de tu rival, el Pokémon Defensor no puede retirarse."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Estallido Maldito",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, puedes poner 13 contadores de daño en uno de los Pokémon de tu rival. Si usas esta habilidad, este Pokémon queda Fuera de Combate."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Oscura",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv08.5/037"
+   },
+   "set": "Prismatic Evolutions",
+   "number": "037/131"
+  },
+  "SCR 131": {
+   "category": "trainer",
+   "tcgdex": "sv07-131",
+   "legal": true,
+   "en": {
+    "name": "Area Zero Underdepths",
+    "trainerType": "Stadium",
+    "effect": "Each player who has any Tera Pokémon in play can have up to 8 Pokémon on their Bench.\n\nIf a player no longer has any Tera Pokémon in play, that player discards Pokémon from their Bench until they have 5. When this card leaves play, both players discard Pokémon from their Bench until they have 5, and the player who played this card discards first.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv07/131"
+   },
+   "es": {
+    "name": "Caverna Abisal Cero",
+    "trainerType": "Estadio",
+    "effect": "Cada jugador que tenga algún Pokémon Teracristal en juego puede tener hasta 8 Pokémon en su Banca.\n\nSi un jugador ya no tiene ningún Pokémon Teracristal en juego, ese jugador descarta Pokémon de su Banca hasta que tenga 5. Cuando esta carta ya no esté en juego, cada jugador descarta Pokémon de su Banca hasta que tenga 5, y el jugador que haya jugado esta carta descarta en primer lugar.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv07/131"
+   },
+   "set": "Stellar Crown",
+   "number": "131/142"
+  },
+  "SCR 132": {
+   "category": "trainer",
+   "tcgdex": "sv07-132",
+   "legal": true,
+   "en": {
+    "name": "Briar",
+    "trainerType": "Supporter",
+    "effect": "You can use this card only if your opponent has exactly 2 Prize cards remaining.\n\nDuring this turn, if your opponent's Active Pokémon is Knocked Out by damage from an attack used by your Tera Pokémon, take 1 more Prize card.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv07/132"
+   },
+   "es": {
+    "name": "Brie",
+    "trainerType": "Partidario",
+    "effect": "Puedes usar esta carta solo si a tu rival le quedan exactamente 2 cartas de Premio.\n\nDurante este turno, si el Pokémon Activo de tu rival queda Fuera de Combate por el daño de un ataque usado por tus Pokémon Teracristal, coge 1 carta de Premio más.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv07/132"
+   },
+   "set": "Stellar Crown",
+   "number": "132/142"
+  },
+  "SCR 133": {
+   "category": "trainer",
+   "tcgdex": "sv07-133",
+   "legal": true,
+   "en": {
+    "name": "Crispin",
+    "trainerType": "Supporter",
+    "effect": "Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv07/133"
+   },
+   "es": {
+    "name": "Denis",
+    "trainerType": "Partidario",
+    "effect": "Busca en tu baraja hasta 2 cartas de Energía Básica de diferentes tipos, enséñalas y pon 1 de ellas en tu mano. Une la otra a uno de tus Pokémon. Después, baraja las cartas de tu baraja.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv07/133"
+   },
+   "set": "Stellar Crown",
+   "number": "133/142"
+  },
+  "SCR 135": {
+   "category": "trainer",
+   "tcgdex": "sv07-135",
+   "legal": true,
+   "en": {
+    "name": "Glass Trumpet",
+    "trainerType": "Item",
+    "effect": "You can use this card only if you have any Tera Pokémon in play.\n\nChoose up to 2 of your Benched {C} Pokémon and attach a Basic Energy card from your discard pile to each of them.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv07/135"
+   },
+   "es": {
+    "name": "Trompeta de Cristal",
+    "trainerType": "Objeto",
+    "effect": "Puedes usar esta carta solo si tienes algún Pokémon Teracristal en juego.\n\nElige hasta 2 de tus Pokémon {C} en Banca y une 1 carta de Energía Básica de tu pila de descartes a cada uno de ellos.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv07/135"
+   },
+   "set": "Stellar Crown",
+   "number": "135/142"
+  },
+  "SCR 14": {
+   "category": "pokemon",
+   "tcgdex": "sv07-014",
+   "legal": true,
+   "en": {
+    "name": "Hydrapple ex",
+    "hp": 330,
+    "stage": "Stage2",
+    "evolveFrom": "Dipplin",
+    "retreat": 3,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Syrup Storm",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": "30+",
+      "effect": "This attack does 30 more damage for each {G} Energy attached to all of your Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Ripening Charge",
+      "type": "Ability",
+      "effect": "Once during your turn, you may attach a Basic {G} Energy card from your hand to 1 of your Pokémon. If you attached Energy to a Pokémon in this way, heal 30 damage from that Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv07/014"
+   },
+   "es": {
+    "name": "Hydrapple ex",
+    "hp": 330,
+    "stage": "Fase 2",
+    "evolveFrom": "Dipplin",
+    "retreat": 3,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Tormenta en Almíbar",
+      "cost": [
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": "30+",
+      "effect": "Este ataque hace 30 puntos de daño más por cada Energía {G} unida a cada uno de tus Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Carga Maduración",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, puedes unir 1 carta de Energía {G} Básica de tu mano a uno de tus Pokémon. Si has unido Energía a un Pokémon de esta manera, cura 30 puntos de daño a ese Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv07/014"
+   },
+   "set": "Stellar Crown",
+   "number": "014/142"
+  },
+  "SFA 40": {
+   "category": "pokemon",
+   "tcgdex": "sv06.5-040",
+   "legal": true,
+   "en": {
+    "name": "Genesect",
+    "hp": 110,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Metal"
+    ],
+    "attacks": [
+     {
+      "name": "Magnetic Blast",
+      "cost": [
+       "Metal",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 100
+     }
+    ],
+    "abilities": [
+     {
+      "name": "ACE Nullifier",
+      "type": "Ability",
+      "effect": "If this Pokémon has a Pokémon Tool attached, your opponent can't play any ACE SPEC cards from their hand."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Grass",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06.5/040"
+   },
+   "es": {
+    "name": "Genesect",
+    "hp": 110,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Metálica"
+    ],
+    "attacks": [
+     {
+      "name": "Explosión Magnética",
+      "cost": [
+       "Metálica",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 100
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Inhibidor AS",
+      "type": "Habilidad",
+      "effect": "Si este Pokémon tiene una Herramienta Pokémon unida, tu rival no puede jugar ninguna carta de AS TÁCTICO de su mano."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Planta",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06.5/040"
+   },
+   "set": "Shrouded Fable",
+   "number": "040/64"
+  },
+  "SSP 170": {
+   "category": "trainer",
+   "tcgdex": "sv08-170",
+   "legal": true,
+   "en": {
+    "name": "Cyrano",
+    "trainerType": "Supporter",
+    "effect": "Search your deck for up to 3 Pokémon ex, reveal them, and put them into your hand. Then, shuffle your deck.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv08/170"
+   },
+   "es": {
+    "name": "Mirtilo",
+    "trainerType": "Partidario",
+    "effect": "Busca en tu baraja hasta 3 Pokémon ex, enséñalos y ponlos en tu mano. Después, baraja las cartas de tu baraja.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv08/170"
+   },
+   "set": "Surging Sparks",
+   "number": "170/191"
+  },
+  "SSP 175": {
+   "category": "trainer",
+   "tcgdex": "sv08-175",
+   "legal": true,
+   "en": {
+    "name": "Dusk Ball",
+    "trainerType": "Item",
+    "effect": "Look at the bottom 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv08/175"
+   },
+   "es": {
+    "name": "Ocaso Ball",
+    "trainerType": "Objeto",
+    "effect": "Mira las 7 últimas cartas de tu baraja. Puedes enseñar 1 Pokémon que encuentres entre ellas y ponerlo en tu mano. Pon el resto de las cartas de nuevo en tu baraja y barájalas todas.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv08/175"
+   },
+   "set": "Surging Sparks",
+   "number": "175/191"
+  },
+  "SSP 177": {
+   "category": "trainer",
+   "tcgdex": "sv08-177",
+   "legal": true,
+   "en": {
+    "name": "Gravity Mountain",
+    "trainerType": "Stadium",
+    "effect": "Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv08/177"
+   },
+   "es": {
+    "name": "Montaña Gravedad",
+    "trainerType": "Estadio",
+    "effect": "Cada Pokémon de Fase 2 en juego (tanto tuyos como de tu rival) tiene 30 PS menos.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv08/177"
+   },
+   "set": "Surging Sparks",
+   "number": "177/191"
+  },
+  "SSP 19": {
+   "category": "pokemon",
+   "tcgdex": "sv08-019",
+   "legal": true,
+   "en": {
+    "name": "Ho-Oh",
+    "hp": 130,
+    "stage": "Basic",
+    "retreat": 2,
+    "rarity": "Uncommon",
+    "types": [
+     "Fire"
+    ],
+    "attacks": [
+     {
+      "name": "Flap",
+      "cost": [
+       "Fire",
+       "Colorless"
+      ],
+      "damage": 50
+     },
+     {
+      "name": "Shining Blaze",
+      "cost": [
+       "Fire",
+       "Fire",
+       "Colorless"
+      ],
+      "damage": "100+",
+      "effect": "If you have any Tera Pokémon on your Bench, this attack does 100 more damage."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv08/019"
+   },
+   "es": {
+    "name": "Ho-Oh",
+    "hp": 130,
+    "stage": "Básico",
+    "retreat": 2,
+    "rarity": "Uncommon",
+    "types": [
+     "Fuego"
+    ],
+    "attacks": [
+     {
+      "name": "Aleteo",
+      "cost": [
+       "Fuego",
+       "Incolora"
+      ],
+      "damage": 50
+     },
+     {
+      "name": "Llamarada Radiante",
+      "cost": [
+       "Fuego",
+       "Fuego",
+       "Incolora"
+      ],
+      "damage": "100+",
+      "effect": "Si tienes algún Pokémon Teracristal en tu Banca, este ataque hace 100 puntos de daño más."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Rayo",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv08/019"
+   },
+   "set": "Surging Sparks",
+   "number": "019/191"
+  },
+  "SSP 191": {
+   "category": "energy",
+   "tcgdex": "sv08-191",
+   "legal": true,
+   "en": {
+    "name": "Enriching Energy",
+    "energyType": "Special",
+    "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nWhen you attach this card from your hand to a Pokémon, draw 4 cards.",
+    "rarity": "ACE SPEC Rare",
+    "image": "https://assets.tcgdex.net/en/sv/sv08/191"
+   },
+   "es": {
+    "name": "Energía Enriquecedora",
+    "energyType": "Especial",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\n\nCuando unas esta carta de tu mano a un Pokémon, roba 4 cartas.",
+    "rarity": "Rara AS TÁCTICO",
+    "image": "https://assets.tcgdex.net/es/sv/sv08/191"
+   },
+   "set": "Surging Sparks",
+   "number": "191/191"
+  },
+  "SSP 56": {
+   "category": "pokemon",
+   "tcgdex": "sv08-056",
+   "legal": true,
+   "en": {
+    "name": "Chien-Pao",
+    "hp": 120,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Rare",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Icicle Loop",
+      "cost": [
+       "Water",
+       "Water",
+       "Colorless"
+      ],
+      "damage": 120,
+      "effect": "Put an Energy attached to this Pokémon into your hand."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Snow Sink",
+      "type": "Ability",
+      "effect": "When you play this Pokémon from your hand onto your Bench during your turn, you may discard a Stadium in play."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv08/056"
+   },
+   "es": {
+    "name": "Chien-Pao",
+    "hp": 120,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara",
+    "types": [
+     "Agua"
+    ],
+    "attacks": [
+     {
+      "name": "Bucle Témpano",
+      "cost": [
+       "Agua",
+       "Agua",
+       "Incolora"
+      ],
+      "damage": 120,
+      "effect": "Pon 1 Energía unida a este Pokémon en tu mano."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Hundimiento Nieve",
+      "type": "Habilidad",
+      "effect": "Cuando juegas este Pokémon de tu mano a tu Banca durante tu turno, puedes descartar un Estadio en juego."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Metálica",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv08/056"
+   },
+   "set": "Surging Sparks",
+   "number": "056/191"
+  },
+  "SSP 76": {
+   "category": "pokemon",
+   "tcgdex": "sv08-076",
+   "legal": true,
+   "en": {
+    "name": "Latias ex",
+    "hp": 210,
+    "stage": "Basic",
+    "retreat": 2,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Eon Blade",
+      "cost": [
+       "Psychic",
+       "Psychic",
+       "Colorless"
+      ],
+      "damage": 200,
+      "effect": "During your next turn, this Pokémon can't attack."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Skyliner",
+      "type": "Ability",
+      "effect": "Your Basic Pokémon in play have no Retreat Cost."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv08/076"
+   },
+   "es": {
+    "name": "Latias ex",
+    "hp": 210,
+    "stage": "Básico",
+    "retreat": 2,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Tajo Eón",
+      "cost": [
+       "Psíquico",
+       "Psíquico",
+       "Incolora"
+      ],
+      "damage": 200,
+      "effect": "Durante tu próximo turno, este Pokémon no puede atacar."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Estela",
+      "type": "Habilidad",
+      "effect": "Tus Pokémon Básicos en juego no tienen ningún Coste de Retirada."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Oscura",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv08/076"
+   },
+   "set": "Surging Sparks",
+   "number": "076/191"
+  },
+  "SVI 186": {
+   "category": "trainer",
+   "tcgdex": "sv01-186",
+   "legal": false,
+   "en": {
+    "name": "Pokégear 3.0",
+    "trainerType": "Item",
+    "effect": "Look at the top 7 cards of your deck. You may reveal a Supporter card you find there and put it into your hand. Shuffle the other cards back into your deck.",
+    "rarity": "Common",
+    "image": "https://assets.tcgdex.net/en/sv/sv01/186"
+   },
+   "es": {
+    "name": "Pokégear 3.0",
+    "trainerType": "Objeto",
+    "effect": "Mira las 7 primeras cartas de tu baraja. Puedes enseñar 1 carta de Partidario que encuentres entre ellas y ponerla en tu mano. Pon el resto de las cartas de nuevo en tu baraja y barájalas todas.",
+    "rarity": "Común",
+    "image": "https://assets.tcgdex.net/es/sv/sv01/186"
+   },
+   "set": "Scarlet & Violet",
+   "number": "186/198"
+  },
+  "TEF 123": {
+   "category": "pokemon",
+   "tcgdex": "sv05-123",
+   "legal": true,
+   "en": {
+    "name": "Raging Bolt ex",
+    "hp": 240,
+    "stage": "Basic",
+    "retreat": 3,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Dragon"
+    ],
+    "attacks": [
+     {
+      "name": "Burst Roar",
+      "cost": [
+       "Colorless"
+      ],
+      "effect": "Discard your hand and draw 6 cards."
+     },
+     {
+      "name": "Bellowing Thunder",
+      "cost": [
+       "Lightning",
+       "Fighting"
+      ],
+      "damage": "70×",
+      "effect": "You may discard any amount of Basic Energy from your Pokémon. This attack does 70 damage for each card you discarded in this way."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv05/123"
+   },
+   "es": {
+    "name": "Electrofuria ex",
+    "hp": 240,
+    "stage": "Básico",
+    "retreat": 3,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Dragón"
+    ],
+    "attacks": [
+     {
+      "name": "Rugido Explosivo",
+      "cost": [
+       "Incolora"
+      ],
+      "effect": "Descarta las cartas de tu mano y roba 6 cartas."
+     },
+     {
+      "name": "Bramido Atronador",
+      "cost": [
+       "Rayo",
+       "Lucha"
+      ],
+      "damage": "70×",
+      "effect": "Puedes descartar cualquier cantidad de Energías Básicas de tus Pokémon. Este ataque hace 70 puntos de daño por cada carta que hayas descartado de esta manera."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv05/123"
+   },
+   "set": "Temporal Forces",
+   "number": "123/162"
+  },
+  "TEF 128": {
+   "category": "pokemon",
+   "tcgdex": "sv05-128",
+   "legal": true,
+   "en": {
+    "name": "Dunsparce",
+    "hp": 60,
+    "stage": "Basic",
+    "retreat": 0,
+    "rarity": "Common",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Gnaw",
+      "cost": [
+       "Colorless"
+      ],
+      "damage": 10
+     },
+     {
+      "name": "Dig",
+      "cost": [
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 30,
+      "effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv05/128"
+   },
+   "es": {
+    "name": "Dunsparce",
+    "hp": 60,
+    "stage": "Básico",
+    "retreat": 0,
+    "rarity": "Común",
+    "types": [
+     "Incolora"
+    ],
+    "attacks": [
+     {
+      "name": "Roer",
+      "cost": [
+       "Incolora"
+      ],
+      "damage": 10
+     },
+     {
+      "name": "Excavar",
+      "cost": [
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 30,
+      "effect": "Lanza 1 moneda. Si sale cara, durante el próximo turno de tu rival, se evitan todo el daño y todos los efectos de los ataques infligidos a este Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv05/128"
+   },
+   "set": "Temporal Forces",
+   "number": "128/162"
+  },
+  "TEF 129": {
+   "category": "pokemon",
+   "tcgdex": "sv05-129",
+   "legal": true,
+   "en": {
+    "name": "Dudunsparce",
+    "hp": 140,
+    "stage": "Stage1",
+    "evolveFrom": "Dunsparce",
+    "retreat": 3,
+    "rarity": "Rare",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Land Crush",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 90
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Run Away Draw",
+      "type": "Ability",
+      "effect": "Once during your turn, you may draw 3 cards. If you drew any cards in this way, shuffle this Pokémon and all attached cards into your deck."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv05/129"
+   },
+   "es": {
+    "name": "Dudunsparce",
+    "hp": 140,
+    "stage": "Fase 1",
+    "evolveFrom": "Dunsparce",
+    "retreat": 3,
+    "rarity": "Rara",
+    "types": [
+     "Incolora"
+    ],
+    "attacks": [
+     {
+      "name": "Aterrizaje",
+      "cost": [
+       "Incolora",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 90
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Robo a la Fuga",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, puedes robar 3 cartas. Si has robado alguna carta de esta manera, pon este Pokémon y todas las cartas unidas a él en tu baraja, y baraja todas las cartas."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv05/129"
+   },
+   "set": "Temporal Forces",
+   "number": "129/162"
+  },
+  "TEF 144": {
+   "category": "trainer",
+   "tcgdex": "sv05-144",
+   "legal": true,
+   "en": {
+    "name": "Buddy-Buddy Poffin",
+    "trainerType": "Item",
+    "effect": "Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv05/144"
+   },
+   "es": {
+    "name": "Pokochos Gemelos",
+    "trainerType": "Objeto",
+    "effect": "Busca en tu baraja hasta 2 Pokémon Básicos con 70 PS o menos y ponlos en tu Banca. Después, baraja las cartas de tu baraja.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv05/144"
+   },
+   "set": "Temporal Forces",
+   "number": "144/162"
+  },
+  "TEF 145": {
+   "category": "trainer",
+   "tcgdex": "sv05-145",
+   "legal": true,
+   "en": {
+    "name": "Ciphermaniac's Codebreaking",
+    "trainerType": "Supporter",
+    "effect": "Search your deck for 2 cards, shuffle your deck, then put those cards on top of it in any order.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv05/145"
+   },
+   "es": {
+    "name": "Ciberentusiasta Descifracódigos",
+    "trainerType": "Partidario",
+    "effect": "Busca en tu baraja 2 cartas, baraja las cartas de tu baraja y, luego, pon esas cartas en la parte superior de tu baraja en el orden que quieras.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv05/145"
+   },
+   "set": "Temporal Forces",
+   "number": "145/162"
+  },
+  "TEF 157": {
+   "category": "trainer",
+   "tcgdex": "sv05-157",
+   "legal": true,
+   "en": {
+    "name": "Prime Catcher",
+    "trainerType": "Item",
+    "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, switch your Active Pokémon with 1 of your Benched Pokémon.",
+    "rarity": "ACE SPEC Rare",
+    "image": "https://assets.tcgdex.net/en/sv/sv05/157"
+   },
+   "es": {
+    "name": "Capturador Supremo",
+    "trainerType": "Objeto",
+    "effect": "Cambia 1 de los Pokémon en Banca de tu rival por el Pokémon que esté en el Puesto Activo. Si lo haces, cambia tu Pokémon Activo por uno de tus Pokémon en Banca.",
+    "rarity": "Rara AS TÁCTICO",
+    "image": "https://assets.tcgdex.net/es/sv/sv05/157"
+   },
+   "set": "Temporal Forces",
+   "number": "157/162"
+  },
+  "TEF 161": {
+   "category": "energy",
+   "tcgdex": "sv05-161",
+   "legal": true,
+   "en": {
+    "name": "Mist Energy",
+    "energyType": "Special",
+    "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nPrevent all effects of attacks used by your opponent's Pokémon done to the Pokémon this card is attached to. (Existing effects are not removed. Damage is not an effect.)",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv05/161"
+   },
+   "es": {
+    "name": "Energía Neblina",
+    "energyType": "Especial",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\n\nSe evitan todos los efectos de los ataques usados por los Pokémon de tu rival e infligidos al Pokémon al que esté unida esta carta. (No se eliminan los efectos ya existentes. El daño no es un efecto).",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv05/161"
+   },
+   "set": "Temporal Forces",
+   "number": "161/162"
+  },
+  "TEF 162": {
+   "category": "energy",
+   "tcgdex": "sv05-162",
+   "legal": true,
+   "en": {
+    "name": "Neo Upper Energy",
+    "energyType": "Special",
+    "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to a Stage 2 Pokémon, this card provides every type of Energy but provides only 2 Energy at a time.",
+    "rarity": "ACE SPEC Rare",
+    "image": "https://assets.tcgdex.net/en/sv/sv05/162"
+   },
+   "es": {
+    "name": "Energía Neosuperior",
+    "energyType": "Especial",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\nSi esta carta está unida a un Pokémon de Fase 2, esta carta proporciona cualquier tipo de Energía, pero proporciona solo 2 Energías a la vez.",
+    "rarity": "Rara AS TÁCTICO",
+    "image": "https://assets.tcgdex.net/es/sv/sv05/162"
+   },
+   "set": "Temporal Forces",
+   "number": "162/162"
+  },
+  "TEF 25": {
+   "category": "pokemon",
+   "tcgdex": "sv05-025",
+   "legal": true,
+   "en": {
+    "name": "Iron Leaves ex",
+    "hp": 220,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Prism Edge",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Colorless"
+      ],
+      "damage": 180,
+      "effect": "During your next turn, this Pokémon can't attack."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Rapid Vernier",
+      "type": "Ability",
+      "effect": "When you play this Pokémon from your hand onto your Bench during your turn, you may switch it with your Active Pokémon. If you do, you may move any amount of Energy from your other Pokémon to this Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv05/025"
+   },
+   "es": {
+    "name": "Ferroverdor ex",
+    "hp": 220,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Filo Prisma",
+      "cost": [
+       "Planta",
+       "Planta",
+       "Incolora"
+      ],
+      "damage": 180,
+      "effect": "Durante tu próximo turno, este Pokémon no puede atacar."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Propulsor Vernier",
+      "type": "Habilidad",
+      "effect": "Cuando juegas este Pokémon de tu mano a tu Banca durante tu turno, puedes cambiarlo por tu Pokémon Activo. Si lo haces, puedes mover cualquier cantidad de Energías de tus otros Pokémon a este Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv05/025"
+   },
+   "set": "Temporal Forces",
+   "number": "025/162"
+  },
+  "TEF 78": {
+   "category": "pokemon",
+   "tcgdex": "sv05-078",
+   "legal": true,
+   "en": {
+    "name": "Flutter Mane",
+    "hp": 90,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Rare",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Hex Hurl",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 90,
+      "effect": "Put 2 damage counters on your opponent's Benched Pokémon in any way you like."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Midnight Fluttering",
+      "type": "Ability",
+      "effect": "As long as this Pokémon is in the Active Spot, your opponent's Active Pokémon has no Abilities, except for Midnight Fluttering."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv05/078"
+   },
+   "es": {
+    "name": "Melenaleteo",
+    "hp": 90,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Lanzamiento Maléfico",
+      "cost": [
+       "Incolora",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 90,
+      "effect": "Pon 2 contadores de daño en los Pokémon en Banca de tu rival de la manera que desees."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Aleteo de Medianoche",
+      "type": "Habilidad",
+      "effect": "Mientras este Pokémon esté en el Puesto Activo, el Pokémon Activo de tu rival no tiene ninguna habilidad, excepto Aleteo de Medianoche."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Metálica",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv05/078"
+   },
+   "set": "Temporal Forces",
+   "number": "078/162"
+  },
+  "TWM 128": {
+   "category": "pokemon",
+   "tcgdex": "sv06-128",
+   "legal": true,
+   "en": {
+    "name": "Dreepy",
+    "hp": 70,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Dragon"
+    ],
+    "attacks": [
+     {
+      "name": "Petty Grudge",
+      "cost": [
+       "Psychic"
+      ],
+      "damage": 10
+     },
+     {
+      "name": "Bite",
+      "cost": [
+       "Fire",
+       "Psychic"
+      ],
+      "damage": 40
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/128"
+   },
+   "es": {
+    "name": "Dreepy",
+    "hp": 70,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Dragón"
+    ],
+    "attacks": [
+     {
+      "name": "Rencor Ruin",
+      "cost": [
+       "Psíquico"
+      ],
+      "damage": 10
+     },
+     {
+      "name": "Mordisco",
+      "cost": [
+       "Fuego",
+       "Psíquico"
+      ],
+      "damage": 40
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/128"
+   },
+   "set": "Twilight Masquerade",
+   "number": "128/167"
+  },
+  "TWM 129": {
+   "category": "pokemon",
+   "tcgdex": "sv06-129",
+   "legal": true,
+   "en": {
+    "name": "Drakloak",
+    "hp": 90,
+    "stage": "Stage1",
+    "evolveFrom": "Dreepy",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Dragon"
+    ],
+    "attacks": [
+     {
+      "name": "Dragon Headbutt",
+      "cost": [
+       "Fire",
+       "Psychic"
+      ],
+      "damage": 70
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Recon Directive",
+      "type": "Ability",
+      "effect": "Once during your turn, you may look at the top 2 cards of your deck and put 1 of them into your hand. Put the other card on the bottom of your deck."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/129"
+   },
+   "es": {
+    "name": "Drakloak",
+    "hp": 90,
+    "stage": "Fase 1",
+    "evolveFrom": "Dreepy",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Dragón"
+    ],
+    "attacks": [
+     {
+      "name": "Cabezazo Dragón",
+      "cost": [
+       "Fuego",
+       "Psíquico"
+      ],
+      "damage": 70
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Orden de Búsqueda",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, puedes mirar las 2 primeras cartas de tu baraja y poner 1 de ellas en tu mano. Pon la otra carta en la parte inferior de tu baraja."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/129"
+   },
+   "set": "Twilight Masquerade",
+   "number": "129/167"
+  },
+  "TWM 130": {
+   "category": "pokemon",
+   "tcgdex": "sv06-130",
+   "legal": true,
+   "en": {
+    "name": "Dragapult ex",
+    "hp": 320,
+    "stage": "Stage2",
+    "evolveFrom": "Drakloak",
+    "retreat": 1,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Dragon"
+    ],
+    "attacks": [
+     {
+      "name": "Jet Headbutt",
+      "cost": [
+       "Colorless"
+      ],
+      "damage": 70
+     },
+     {
+      "name": "Phantom Dive",
+      "cost": [
+       "Fire",
+       "Psychic"
+      ],
+      "damage": 200,
+      "effect": "Put 6 damage counters on your opponent's Benched Pokémon in any way you like."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/130"
+   },
+   "es": {
+    "name": "Dragapult ex",
+    "hp": 320,
+    "stage": "Fase 2",
+    "evolveFrom": "Drakloak",
+    "retreat": 1,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Dragón"
+    ],
+    "attacks": [
+     {
+      "name": "Turbocabezazo",
+      "cost": [
+       "Incolora"
+      ],
+      "damage": 70
+     },
+     {
+      "name": "Picado Fantasma",
+      "cost": [
+       "Fuego",
+       "Psíquico"
+      ],
+      "damage": 200,
+      "effect": "Pon 6 contadores de daño en los Pokémon en Banca de tu rival de la manera que desees."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/130"
+   },
+   "set": "Twilight Masquerade",
+   "number": "130/167"
+  },
+  "TWM 131": {
+   "category": "pokemon",
+   "tcgdex": "sv06-131",
+   "legal": true,
+   "en": {
+    "name": "Tatsugiri",
+    "hp": 70,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Dragon"
+    ],
+    "attacks": [
+     {
+      "name": "Surf",
+      "cost": [
+       "Fire",
+       "Water"
+      ],
+      "damage": 50
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Attract Customers",
+      "type": "Ability",
+      "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may look at the top 6 cards of your deck, reveal a Supporter card you find there, and put it into your hand. Shuffle the other cards back into your deck."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/131"
+   },
+   "es": {
+    "name": "Tatsugiri",
+    "hp": 70,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Uncommon",
+    "types": [
+     "Dragón"
+    ],
+    "attacks": [
+     {
+      "name": "Surf",
+      "cost": [
+       "Fuego",
+       "Agua"
+      ],
+      "damage": 50
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Atraer a la Clientela",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, si este Pokémon está en el Puesto Activo, puedes mirar las 6 primeras cartas de tu baraja, enseñar 1 carta de Partidario que encuentres entre ellas y ponerla en tu mano. Pon el resto de las cartas de nuevo en tu baraja y barájalas todas."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/131"
+   },
+   "set": "Twilight Masquerade",
+   "number": "131/167"
+  },
+  "TWM 141": {
+   "category": "pokemon",
+   "tcgdex": "sv06-141",
+   "legal": true,
+   "en": {
+    "name": "Bloodmoon Ursaluna ex",
+    "hp": 260,
+    "stage": "Basic",
+    "retreat": 3,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Colorless"
+    ],
+    "attacks": [
+     {
+      "name": "Blood Moon",
+      "cost": [
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 240,
+      "effect": "During your next turn, this Pokémon can't attack."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Seasoned Skill",
+      "type": "Ability",
+      "effect": "Blood Moon used by this Pokémon costs {C} less for each Prize card your opponent has taken."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/141"
+   },
+   "es": {
+    "name": "Ursaluna Luna Carmesí ex",
+    "hp": 260,
+    "stage": "Básico",
+    "retreat": 3,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Incolora"
+    ],
+    "attacks": [
+     {
+      "name": "Luna Roja",
+      "cost": [
+       "Incolora",
+       "Incolora",
+       "Incolora",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 240,
+      "effect": "Durante tu próximo turno, este Pokémon no puede atacar."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Habilidad Demostrada",
+      "type": "Habilidad",
+      "effect": "El ataque Luna Roja usado por este Pokémon cuesta {C} menos por cada carta de Premio que haya cogido tu rival."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/141"
+   },
+   "set": "Twilight Masquerade",
+   "number": "141/167"
+  },
+  "TWM 143": {
+   "category": "trainer",
+   "tcgdex": "sv06-143",
+   "legal": true,
+   "en": {
+    "name": "Bug Catching Set",
+    "trainerType": "Item",
+    "effect": "Look at the top 7 cards of your deck. You may reveal up to 2 in any combination of {G} Pokémon and Basic {G} Energy cards you find there and put them into your hand. Shuffle the other cards back into your deck.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv06/143"
+   },
+   "es": {
+    "name": "Kit Capturabichos",
+    "trainerType": "Objeto",
+    "effect": "Mira las 7 primeras cartas de tu baraja. Puedes enseñar, en cualquier combinación, hasta 2 cartas de Energía {G} Básica y Pokémon {G} que encuentres entre ellas y ponerlas en tu mano. Pon el resto de las cartas de nuevo en tu baraja y barájalas todas.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv06/143"
+   },
+   "set": "Twilight Masquerade",
+   "number": "143/167"
+  },
+  "TWM 150": {
+   "category": "trainer",
+   "tcgdex": "sv06-150",
+   "legal": true,
+   "en": {
+    "name": "Handheld Fan",
+    "trainerType": "Tool",
+    "effect": "If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), move an Energy from the Attacking Pokémon to 1 of your opponent's Benched Pokémon.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv06/150"
+   },
+   "es": {
+    "name": "Ventilador de Mano",
+    "trainerType": "Herramienta",
+    "effect": "Si el Pokémon al que está unida esta carta está en el Puesto Activo y resulta dañado por un ataque de los Pokémon de tu rival (incluso si queda Fuera de Combate), mueve 1 Energía del Pokémon Atacante a uno de los Pokémon en Banca de tu rival.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv06/150"
+   },
+   "set": "Twilight Masquerade",
+   "number": "150/167"
+  },
+  "TWM 153": {
+   "category": "trainer",
+   "tcgdex": "sv06-153",
+   "legal": true,
+   "en": {
+    "name": "Jamming Tower",
+    "trainerType": "Stadium",
+    "effect": "Pokémon Tools attached to each Pokémon (both yours and your opponent's) have no effect.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv06/153"
+   },
+   "es": {
+    "name": "Torre de Interferencia",
+    "trainerType": "Estadio",
+    "effect": "Las Herramientas Pokémon unidas a cada Pokémon (tanto tuyos como de tu rival) no tienen ningún efecto.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv06/153"
+   },
+   "set": "Twilight Masquerade",
+   "number": "153/167"
+  },
+  "TWM 155": {
+   "category": "trainer",
+   "tcgdex": "sv06-155",
+   "legal": true,
+   "en": {
+    "name": "Lana's Aid",
+    "trainerType": "Supporter",
+    "effect": "Put up to 3 in any combination of Pokémon that don't have a Rule Box and Basic Energy cards from your discard pile into your hand. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv06/155"
+   },
+   "es": {
+    "name": "Ayuda de Nereida",
+    "trainerType": "Partidario",
+    "effect": "Pon, en cualquier combinación, hasta 3 cartas de Energía Básica y Pokémon que no tengan un recuadro de regla de tu pila de descartes en tu mano. (Pokémon ex, Pokémon V, etc. tienen recuadros de regla).",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv06/155"
+   },
+   "set": "Twilight Masquerade",
+   "number": "155/167"
+  },
+  "TWM 163": {
+   "category": "trainer",
+   "tcgdex": "sv06-163",
+   "legal": true,
+   "en": {
+    "name": "Secret Box",
+    "trainerType": "Item",
+    "effect": "You can use this card only if you discard 3 other cards from your hand.\n\nSearch your deck for an Item card, a Pokémon Tool card, a Supporter card, and a Stadium card, reveal them, and put them into your hand. Then, shuffle your deck.",
+    "rarity": "ACE SPEC Rare",
+    "image": "https://assets.tcgdex.net/en/sv/sv06/163"
+   },
+   "es": {
+    "name": "Caja Secreta",
+    "trainerType": "Objeto",
+    "effect": "Puedes usar esta carta solo si descartas otras 3 cartas de tu mano.\nBusca en tu baraja 1 carta de Objeto, 1 carta de Herramienta Pokémon, 1 carta de Partidario y 1 carta de Estadio, enséñalas y ponlas en tu mano. Después, baraja las cartas de tu baraja.",
+    "rarity": "Rara AS TÁCTICO",
+    "image": "https://assets.tcgdex.net/es/sv/sv06/163"
+   },
+   "set": "Twilight Masquerade",
+   "number": "163/167"
+  },
+  "TWM 165": {
+   "category": "trainer",
+   "tcgdex": "sv06-165",
+   "legal": true,
+   "en": {
+    "name": "Unfair Stamp",
+    "trainerType": "Item",
+    "effect": "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nEach player shuffles their hand into their deck. Then, you draw 5 cards, and your opponent draws 2 cards.",
+    "rarity": "ACE SPEC Rare",
+    "image": "https://assets.tcgdex.net/en/sv/sv06/165"
+   },
+   "es": {
+    "name": "Sello Injusto",
+    "trainerType": "Objeto",
+    "effect": "Puedes usar esta carta solo si alguno de tus Pokémon quedó Fuera de Combate durante el último turno de tu rival.\nCada jugador pone las cartas de su mano en su baraja y las baraja todas. Después, robas 5 cartas, y tu rival roba 2 cartas.",
+    "rarity": "Rara AS TÁCTICO",
+    "image": "https://assets.tcgdex.net/es/sv/sv06/165"
+   },
+   "set": "Twilight Masquerade",
+   "number": "165/167"
+  },
+  "TWM 17": {
+   "category": "pokemon",
+   "tcgdex": "sv06-017",
+   "legal": true,
+   "en": {
+    "name": "Applin",
+    "hp": 40,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Tumbling Attack",
+      "cost": [
+       "Grass"
+      ],
+      "damage": "10+",
+      "effect": "Flip a coin. If heads, this attack does 20 more damage."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/017"
+   },
+   "es": {
+    "name": "Applin",
+    "hp": 40,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Ataque Tambaleante",
+      "cost": [
+       "Planta"
+      ],
+      "damage": "10+",
+      "effect": "Lanza 1 moneda. Si sale cara, este ataque hace 20 puntos de daño más."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/017"
+   },
+   "set": "Twilight Masquerade",
+   "number": "017/167"
+  },
+  "TWM 18": {
+   "category": "pokemon",
+   "tcgdex": "sv06-018",
+   "legal": true,
+   "en": {
+    "name": "Dipplin",
+    "hp": 80,
+    "stage": "Stage1",
+    "evolveFrom": "Applin",
+    "retreat": 2,
+    "rarity": "Uncommon",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Do the Wave",
+      "cost": [
+       "Grass"
+      ],
+      "damage": "20×",
+      "effect": "This attack does 20 damage for each of your Benched Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Festival Lead",
+      "type": "Ability",
+      "effect": "If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/018"
+   },
+   "es": {
+    "name": "Dipplin",
+    "hp": 80,
+    "stage": "Fase 1",
+    "evolveFrom": "Applin",
+    "retreat": 2,
+    "rarity": "Uncommon",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Hacer la Ola",
+      "cost": [
+       "Planta"
+      ],
+      "damage": "20×",
+      "effect": "Este ataque hace 20 puntos de daño por cada uno de tus Pokémon en Banca."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Líder del Festival",
+      "type": "Habilidad",
+      "effect": "Si Recinto del Festival está en juego, este Pokémon puede atacar dos veces usando los ataques que tenga. Si el primer ataque deja Fuera de Combate al Pokémon Activo de tu rival, puedes atacar otra vez después de que tu rival elija un nuevo Pokémon Activo."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/018"
+   },
+   "set": "Twilight Masquerade",
+   "number": "018/167"
+  },
+  "TWM 25": {
+   "category": "pokemon",
+   "tcgdex": "sv06-025",
+   "legal": true,
+   "en": {
+    "name": "Teal Mask Ogerpon ex",
+    "hp": 210,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Grass"
+    ],
+    "attacks": [
+     {
+      "name": "Myriad Leaf Shower",
+      "cost": [
+       "Grass",
+       "Grass",
+       "Grass"
+      ],
+      "damage": "30+",
+      "effect": "This attack does 30 more damage for each Energy attached to both Active Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Teal Dance",
+      "type": "Ability",
+      "effect": "Once during your turn, you may attach a Basic {G} Energy card from your hand to this Pokémon. If you attached Energy to a Pokémon in this way, draw a card."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fire",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/025"
+   },
+   "es": {
+    "name": "Ogerpon Máscara Turquesa ex",
+    "hp": 210,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Planta"
+    ],
+    "attacks": [
+     {
+      "name": "Lluvia de Hojas",
+      "cost": [
+       "Planta",
+       "Planta",
+       "Planta"
+      ],
+      "damage": "30+",
+      "effect": "Este ataque hace 30 puntos de daño más por cada Energía unida a ambos Pokémon Activos."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Danza Turquesa",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, puedes unir 1 carta de Energía {G} Básica de tu mano a este Pokémon. Si has unido Energía a un Pokémon de esta manera, roba 1 carta."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fuego",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/025"
+   },
+   "set": "Twilight Masquerade",
+   "number": "025/167"
+  },
+  "TWM 53": {
+   "category": "pokemon",
+   "tcgdex": "sv06-053",
+   "legal": true,
+   "en": {
+    "name": "Froslass",
+    "hp": 90,
+    "stage": "Stage1",
+    "evolveFrom": "Snorunt",
+    "retreat": 1,
+    "rarity": "Rare",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Frost Smash",
+      "cost": [
+       "Water",
+       "Colorless"
+      ],
+      "damage": 60
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Freezing Shroud",
+      "type": "Ability",
+      "effect": "During Pokémon Checkup, put 1 damage counter on each Pokémon that has an Ability (both yours and your opponent's), except any Froslass."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Metal",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/053"
+   },
+   "es": {
+    "name": "Froslass",
+    "hp": 90,
+    "stage": "Fase 1",
+    "evolveFrom": "Snorunt",
+    "retreat": 1,
+    "rarity": "Rara",
+    "types": [
+     "Agua"
+    ],
+    "attacks": [
+     {
+      "name": "Golpe Gélido",
+      "cost": [
+       "Agua",
+       "Incolora"
+      ],
+      "damage": 60
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Manto Helador",
+      "type": "Habilidad",
+      "effect": "Durante el Chequeo Pokémon, pon 1 contador de daño en cada Pokémon que tenga una habilidad (tanto tuyos como de tu rival), excepto en los Froslass."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Metálica",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/053"
+   },
+   "set": "Twilight Masquerade",
+   "number": "053/167"
+  },
+  "TWM 64": {
+   "category": "pokemon",
+   "tcgdex": "sv06-064",
+   "legal": true,
+   "en": {
+    "name": "Wellspring Mask Ogerpon ex",
+    "hp": 210,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Water"
+    ],
+    "attacks": [
+     {
+      "name": "Sob",
+      "cost": [
+       "Colorless"
+      ],
+      "damage": 20,
+      "effect": "During your opponent's next turn, the Defending Pokémon can't retreat."
+     },
+     {
+      "name": "Torrential Pump",
+      "cost": [
+       "Water",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 100,
+      "effect": "You may shuffle 3 Energy attached to this Pokémon into your deck. If you do, this attack also does 120 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lightning",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/064"
+   },
+   "es": {
+    "name": "Ogerpon Máscara Fuente ex",
+    "hp": 210,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Agua"
+    ],
+    "attacks": [
+     {
+      "name": "Sollozar",
+      "cost": [
+       "Incolora"
+      ],
+      "damage": 20,
+      "effect": "Durante el próximo turno de tu rival, el Pokémon Defensor no puede retirarse."
+     },
+     {
+      "name": "Bomba Torrencial",
+      "cost": [
+       "Agua",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 100,
+      "effect": "Puedes poner 3 Energías unidas a este Pokémon en tu baraja y barajar todas las cartas. Si lo haces, este ataque también hace 120 puntos de daño a uno de los Pokémon en Banca de tu rival. (No apliques Debilidad y Resistencia a los Pokémon en Banca)."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Rayo",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/064"
+   },
+   "set": "Twilight Masquerade",
+   "number": "064/167"
+  },
+  "TWM 77": {
+   "category": "pokemon",
+   "tcgdex": "sv06-077",
+   "legal": true,
+   "en": {
+    "name": "Iron Thorns ex",
+    "hp": 230,
+    "stage": "Basic",
+    "retreat": 4,
+    "rarity": "Double rare",
+    "suffix": "ex",
+    "types": [
+     "Lightning"
+    ],
+    "attacks": [
+     {
+      "name": "Volt Cyclone",
+      "cost": [
+       "Lightning",
+       "Colorless",
+       "Colorless"
+      ],
+      "damage": 140,
+      "effect": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Initialization",
+      "type": "Ability",
+      "effect": "As long as this Pokémon is in the Active Spot, Pokémon with a Rule Box in play (both yours and your opponent's) have no Abilities, except for Future Pokémon. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)"
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Fighting",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/077"
+   },
+   "es": {
+    "name": "Ferropúas ex",
+    "hp": 230,
+    "stage": "Básico",
+    "retreat": 4,
+    "rarity": "Rara Doble",
+    "suffix": "ex",
+    "types": [
+     "Rayo"
+    ],
+    "attacks": [
+     {
+      "name": "Ciclón Voltio",
+      "cost": [
+       "Rayo",
+       "Incolora",
+       "Incolora"
+      ],
+      "damage": 140,
+      "effect": "Mueve 1 Energía de este Pokémon a uno de tus Pokémon en Banca."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Inicialización",
+      "type": "Habilidad",
+      "effect": "Mientras este Pokémon esté en el Puesto Activo, los Pokémon con un recuadro de regla en juego (tanto tuyos como de tu rival) no tienen ninguna habilidad, excepto los Pokémon del futuro. (Pokémon ex, Pokémon V, etc. tienen recuadros de regla)."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Lucha",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/077"
+   },
+   "set": "Twilight Masquerade",
+   "number": "077/167"
+  },
+  "TWM 80": {
+   "category": "pokemon",
+   "tcgdex": "sv06-080",
+   "legal": true,
+   "en": {
+    "name": "Abra",
+    "hp": 40,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Common",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Beam",
+      "cost": [
+       "Psychic"
+      ],
+      "damage": 10
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Teleporter",
+      "type": "Ability",
+      "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may shuffle it and all attached cards into your deck."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/080"
+   },
+   "es": {
+    "name": "Abra",
+    "hp": 40,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Común",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Transmisión",
+      "cost": [
+       "Psíquico"
+      ],
+      "damage": 10
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Teletransportador",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, si este Pokémon está en el Puesto Activo, puedes poner este Pokémon y todas las cartas unidas a él en tu baraja y barajarlas todas."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Oscura",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/080"
+   },
+   "set": "Twilight Masquerade",
+   "number": "080/167"
+  },
+  "TWM 95": {
+   "category": "pokemon",
+   "tcgdex": "sv06-095",
+   "legal": true,
+   "en": {
+    "name": "Munkidori",
+    "hp": 110,
+    "stage": "Basic",
+    "retreat": 1,
+    "rarity": "Rare",
+    "types": [
+     "Psychic"
+    ],
+    "attacks": [
+     {
+      "name": "Mind Bend",
+      "cost": [
+       "Psychic",
+       "Colorless"
+      ],
+      "damage": 60,
+      "effect": "Your opponent's Active Pokémon is now Confused."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Adrena-Brain",
+      "type": "Ability",
+      "effect": "Once during your turn, if this Pokémon has any {D} Energy attached, you may move up to 3 damage counters from 1 of your Pokémon to 1 of your opponent's Pokémon."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Darkness",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Fighting",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/095"
+   },
+   "es": {
+    "name": "Munkidori",
+    "hp": 110,
+    "stage": "Básico",
+    "retreat": 1,
+    "rarity": "Rara",
+    "types": [
+     "Psíquico"
+    ],
+    "attacks": [
+     {
+      "name": "Fusión Mental",
+      "cost": [
+       "Psíquico",
+       "Incolora"
+      ],
+      "damage": 60,
+      "effect": "El Pokémon Activo de tu rival pasa a estar Confundido."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Adrenalina Mental",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, si este Pokémon tiene alguna Energía {D} unida, puedes mover hasta 3 contadores de daño de uno de tus Pokémon a uno de los Pokémon de tu rival."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "Oscura",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "Lucha",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/095"
+   },
+   "set": "Twilight Masquerade",
+   "number": "095/167"
+  },
+  "WHT 84": {
+   "category": "trainer",
+   "tcgdex": "sv10.5w-084",
+   "legal": true,
+   "en": {
+    "name": "Hilda",
+    "trainerType": "Supporter",
+    "effect": "Search your deck for an Evolution Pokémon and an Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv10.5w/084"
+   },
+   "es": {
+    "name": "Liza",
+    "trainerType": "Partidario",
+    "effect": "Busca en tu baraja 1 carta de Pokémon Evolución y 1 carta de Energía, enséñalas y ponlas en tu mano. Después, baraja las cartas de tu baraja.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv10.5w/084"
+   },
+   "set": "White Flare",
+   "number": "084/86"
+  },
+  "WHT 86": {
+   "category": "energy",
+   "tcgdex": "sv10.5w-086",
+   "legal": true,
+   "en": {
+    "name": "Ignition Energy",
+    "energyType": "Normal",
+    "effect": "If this card is attached to 1 of your Pokémon, discard it at the end of your turn.\n\nAs long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to an Evolution Pokémon, it provides {C}{C}{C} Energy instead.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/en/sv/sv10.5w/086"
+   },
+   "es": {
+    "name": "Energía Ignición",
+    "energyType": "Básico",
+    "effect": "Si esta carta está unida a uno de tus Pokémon, descártala al final de tu turno.\n\nMientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\n\nSi esta carta está unida a un Pokémon Evolución, proporciona 3 Energías {C} en vez de una.",
+    "rarity": "Uncommon",
+    "image": "https://assets.tcgdex.net/es/sv/sv10.5w/086"
+   },
+   "set": "White Flare",
+   "number": "086/86"
+  }
+ }
+}

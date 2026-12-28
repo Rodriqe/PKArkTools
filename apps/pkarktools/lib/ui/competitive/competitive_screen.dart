@@ -6,6 +6,8 @@ import 'package:pkcore/pkcore.dart';
 import '../../data/update/champions_update.dart';
 import '../../theme/app_theme.dart';
 import '../common/format.dart';
+import 'cards/combat_mode.dart';
+import 'cards/tcg_cards_view.dart';
 
 /// Pestaña «Competitivo»: todo lo de Pokémon Champions con la regulación
 /// vigente (formato oficial, calculadoras, equipos y Showdown).
@@ -19,6 +21,7 @@ class CompetitiveScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Se reconstruye cuando llegan datos nuevos del formato.
     ref.watch(championsDataProvider);
+    final mode = ref.watch(combatModeProvider);
     final l10n = context.l10n;
     final compact = MediaQuery.sizeOf(context).width < 720;
     final pad = compact ? 16.0 : 32.0;
@@ -83,26 +86,41 @@ class CompetitiveScreen extends ConsumerWidget {
               padding: EdgeInsets.fromLTRB(pad, compact ? 20 : 36, pad, 32),
               children: [
                 Text(l10n.navCompetitive, style: compact ? context.text.displaySmall : context.text.displayMedium),
-                const SizedBox(height: 6),
-                Text(
-                  l10n.compSubtitle(ChampionsFormat.formatName),
-                  key: const ValueKey('comp-format-name'),
-                  style: context.text.bodyLarge!.copyWith(color: context.tokens.muted),
-                ),
                 const SizedBox(height: 12),
-                const RegulationNotice(),
-                const SizedBox(height: 18),
-                LayoutBuilder(
-                  builder: (context, c) {
-                    final cols = c.maxWidth >= 640 ? 2 : 1;
-                    final w = (c.maxWidth - (cols - 1) * 12) / cols;
-                    return Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: [for (final s in sections) SizedBox(width: w, child: s)],
-                    );
-                  },
+                SegmentedButton<CombatMode>(
+                  key: const ValueKey('combat-mode'),
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(value: CombatMode.game, label: Text(l10n.tcgModeGame, key: const ValueKey('combat-mode-game'))),
+                    ButtonSegment(value: CombatMode.cards, label: Text(l10n.tcgModeCards, key: const ValueKey('combat-mode-cards'))),
+                  ],
+                  selected: {mode},
+                  onSelectionChanged: (s) => ref.read(combatModeProvider.notifier).set(s.first),
                 ),
+                const SizedBox(height: 14),
+                if (mode == CombatMode.cards)
+                  const TcgCardsView()
+                else ...[
+                  Text(
+                    l10n.compSubtitle(ChampionsFormat.formatName),
+                    key: const ValueKey('comp-format-name'),
+                    style: context.text.bodyLarge!.copyWith(color: context.tokens.muted),
+                  ),
+                  const SizedBox(height: 12),
+                  const RegulationNotice(),
+                  const SizedBox(height: 18),
+                  LayoutBuilder(
+                    builder: (context, c) {
+                      final cols = c.maxWidth >= 640 ? 2 : 1;
+                      final w = (c.maxWidth - (cols - 1) * 12) / cols;
+                      return Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        children: [for (final s in sections) SizedBox(width: w, child: s)],
+                      );
+                    },
+                  ),
+                ],
               ],
             ),
           ),

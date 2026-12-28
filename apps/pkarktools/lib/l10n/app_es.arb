@@ -6122,5 +6122,240 @@
   "rngBlockWild4": "Es un salvaje de Gen 4: PKHeX comprueba que el fotograma encaje con la ranura y el nivel del encuentro y eso no se puede reproducir. Los fijos y regalos de Gen 4 y todos los de Gen 3 sí.",
   "wevAlready": "Ya está así",
   "compBoosterEnergy": "Energía Potenciadora",
-  "compSlowStart": "Inicio Lento activo"
+  "compSlowStart": "Inicio Lento activo",
+  "tcgModeGame": "Videojuego",
+  "tcgModeCards": "Cartas",
+  "tcgModeLabel": "Tipo de combate",
+  "tcgTabTop": "Top",
+  "tcgTabWinners": "Ganadores",
+  "tcgTournaments": "{count, plural, =1{1 torneo} other{{count} torneos}}",
+  "@tcgTournaments": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tcgDecks": "{count, plural, =1{1 mazo} other{{count} mazos}}",
+  "@tcgDecks": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tcgPlayers": "{count, plural, =1{1 jugador} other{{count} jugadores}}",
+  "@tcgPlayers": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tcgCards": "{count, plural, =1{1 carta} other{{count} cartas}}",
+  "@tcgCards": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tcgHeaderLine": "Estándar · {tournaments}, {range} · {decks}",
+  "@tcgHeaderLine": {
+    "placeholders": {
+      "tournaments": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      },
+      "decks": {
+        "type": "String"
+      }
+    }
+  },
+  "tcgSourceLine": "Fuente: Limitless · Cartas: TCGdex · Torneos de {minPlayers} jugadores o más",
+  "@tcgSourceLine": {
+    "placeholders": {
+      "minPlayers": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tcgUpdated": "Datos del {date}",
+  "@tcgUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tcgUpdateFailed": "No se pudo actualizar: se muestran los últimos datos.",
+  "tcgDeckStats": "{decks} · gana {win}",
+  "@tcgDeckStats": {
+    "placeholders": {
+      "decks": {
+        "type": "String"
+      },
+      "win": {
+        "type": "String"
+      }
+    }
+  },
+  "tcgNoList": "Sin lista reciente",
+  "tcgViewAll": "Ver todos",
+  "tcgViewLess": "Ver menos",
+  "tcgWinnersIntro": "Torneos recientes y el mazo que ganó cada uno.",
+  "tcgWinnerMeta": "{players} · {date} · récord {record}",
+  "@tcgWinnerMeta": {
+    "placeholders": {
+      "players": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "record": {
+        "type": "String"
+      }
+    }
+  },
+  "tcgNoData": "Aún no hay datos de mazos. Se descargan solos cuando hay conexión.",
+  "tcgDeckNotFound": "Este mazo ya no está en los datos.",
+  "tcgRecordFull": "{wins, plural, =1{1 ganada} other{{wins} ganadas}}, {losses, plural, =1{1 perdida} other{{losses} perdidas}}, {ties, plural, =1{1 empate} other{{ties} empates}}",
+  "@tcgRecordFull": {
+    "placeholders": {
+      "wins": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "losses": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "ties": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tcgPlacingOf": "{place} de {players}",
+  "@tcgPlacingOf": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "players": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tcgLegalStandard": "Legal en Estándar · {total}",
+  "@tcgLegalStandard": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tcgNotLegal": "No legal en Estándar · {total}",
+  "@tcgNotLegal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tcgSectionPokemon": "Pokémon",
+  "tcgSectionTrainer": "Entrenador",
+  "tcgSectionEnergy": "Energía",
+  "tcgCopyList": "Copiar lista",
+  "tcgCopyHint": "En el formato de texto que importa TCG Live (nombres en inglés).",
+  "tcgListCopied": "Lista copiada: pégala en TCG Live (Importar mazo).",
+  "tcgCardCopies": "{count, plural, =1{1 copia} other{{count} copias}}",
+  "@tcgCardCopies": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tcgCardLabel": "{name}, {copies}",
+  "@tcgCardLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "copies": {
+        "type": "String"
+      }
+    }
+  },
+  "tcgImageLoading": "Cargando imagen",
+  "tcgImageOffline": "Sin conexión",
+  "tcgImageMissing": "Sin imagen",
+  "tcgImageRetry": "Reintentar",
+  "tcgImageOtherPrint": "Imagen de otra impresión de esta carta.",
+  "tcgImageOfflineHint": "Las imágenes se descargan al verlas: sin conexión no se pueden mostrar.",
+  "tcgCardClose": "Cerrar",
+  "tcgHp": "PS {hp}",
+  "@tcgHp": {
+    "placeholders": {
+      "hp": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tcgAttacks": "Ataques",
+  "tcgAbilities": "Habilidades",
+  "tcgWeakness": "Debilidad",
+  "tcgResistance": "Resistencia",
+  "tcgRetreat": "Coste de retirada",
+  "tcgEvolvesFrom": "Evoluciona de {name}",
+  "@tcgEvolvesFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tcgSetNumber": "{set} · {number}",
+  "@tcgSetNumber": {
+    "placeholders": {
+      "set": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tcgCredits": "Torneos y mazos: Limitless (play.limitlesstcg.com), datos públicos de torneos de la comunidad. Cartas e imágenes: TCGdex (tcgdex.dev); las imágenes se descargan al verlas y se guardan en la caché del dispositivo, nunca se incluyen en la app. Las cartas son © Nintendo / Creatures / GAME FREAK / The Pokémon Company.",
+  "tcgCreditsTitle": "Cartas (Top de mazos)",
+  "tcgDeckSemantics": "{rank}. {name}, {stats}, uso {usage}",
+  "@tcgDeckSemantics": {
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "name": {
+        "type": "String"
+      },
+      "stats": {
+        "type": "String"
+      },
+      "usage": {
+        "type": "String"
+      }
+    }
+  }
 }

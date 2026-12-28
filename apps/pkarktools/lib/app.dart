@@ -38,6 +38,7 @@ import 'ui/competitive/speed_screen.dart';
 import 'ui/competitive/showdown_screen.dart';
 import 'ui/competitive/stats_screen.dart';
 import 'ui/competitive/teams_screen.dart';
+import 'ui/competitive/cards/tcg_deck_screen.dart';
 import 'ui/competitive/top_screen.dart';
 import 'ui/tools/champions_screen.dart';
 
@@ -148,6 +149,14 @@ GoRouter buildRouter({String initialLocation = '/arca', ValueNotifier<ArcaSetup>
                   GoRoute(path: 'equipos', builder: (_, _) => const TeamsScreen()),
                   GoRoute(path: 'showdown', builder: (_, _) => const ShowdownScreen()),
                   GoRoute(path: 'top', builder: (_, _) => const TopScreen()),
+                  GoRoute(
+                    path: 'cartas/mazo/:id',
+                    builder: (_, state) => TcgDeckScreen.deck(key: ValueKey(state.uri.toString()), deckId: state.pathParameters['id']!),
+                  ),
+                  GoRoute(
+                    path: 'cartas/torneo/:id',
+                    builder: (_, state) => TcgDeckScreen.tournament(key: ValueKey(state.uri.toString()), tournamentId: state.pathParameters['id']!),
+                  ),
                 ],
               ),
             ]),

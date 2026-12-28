@@ -12865,6 +12865,312 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Inicio Lento activo'**
   String get compSlowStart;
+
+  /// No description provided for @tcgModeGame.
+  ///
+  /// In es, this message translates to:
+  /// **'Videojuego'**
+  String get tcgModeGame;
+
+  /// No description provided for @tcgModeCards.
+  ///
+  /// In es, this message translates to:
+  /// **'Cartas'**
+  String get tcgModeCards;
+
+  /// No description provided for @tcgModeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de combate'**
+  String get tcgModeLabel;
+
+  /// No description provided for @tcgTabTop.
+  ///
+  /// In es, this message translates to:
+  /// **'Top'**
+  String get tcgTabTop;
+
+  /// No description provided for @tcgTabWinners.
+  ///
+  /// In es, this message translates to:
+  /// **'Ganadores'**
+  String get tcgTabWinners;
+
+  /// No description provided for @tcgTournaments.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 torneo} other{{count} torneos}}'**
+  String tcgTournaments(int count);
+
+  /// No description provided for @tcgDecks.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 mazo} other{{count} mazos}}'**
+  String tcgDecks(int count);
+
+  /// No description provided for @tcgPlayers.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 jugador} other{{count} jugadores}}'**
+  String tcgPlayers(int count);
+
+  /// No description provided for @tcgCards.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 carta} other{{count} cartas}}'**
+  String tcgCards(int count);
+
+  /// No description provided for @tcgHeaderLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Estándar · {tournaments}, {range} · {decks}'**
+  String tcgHeaderLine(String tournaments, String range, String decks);
+
+  /// No description provided for @tcgSourceLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuente: Limitless · Cartas: TCGdex · Torneos de {minPlayers} jugadores o más'**
+  String tcgSourceLine(int minPlayers);
+
+  /// No description provided for @tcgUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos del {date}'**
+  String tcgUpdated(String date);
+
+  /// No description provided for @tcgUpdateFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo actualizar: se muestran los últimos datos.'**
+  String get tcgUpdateFailed;
+
+  /// No description provided for @tcgDeckStats.
+  ///
+  /// In es, this message translates to:
+  /// **'{decks} · gana {win}'**
+  String tcgDeckStats(String decks, String win);
+
+  /// No description provided for @tcgNoList.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin lista reciente'**
+  String get tcgNoList;
+
+  /// No description provided for @tcgViewAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver todos'**
+  String get tcgViewAll;
+
+  /// No description provided for @tcgViewLess.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver menos'**
+  String get tcgViewLess;
+
+  /// No description provided for @tcgWinnersIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Torneos recientes y el mazo que ganó cada uno.'**
+  String get tcgWinnersIntro;
+
+  /// No description provided for @tcgWinnerMeta.
+  ///
+  /// In es, this message translates to:
+  /// **'{players} · {date} · récord {record}'**
+  String tcgWinnerMeta(String players, String date, String record);
+
+  /// No description provided for @tcgNoData.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay datos de mazos. Se descargan solos cuando hay conexión.'**
+  String get tcgNoData;
+
+  /// No description provided for @tcgDeckNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mazo ya no está en los datos.'**
+  String get tcgDeckNotFound;
+
+  /// No description provided for @tcgRecordFull.
+  ///
+  /// In es, this message translates to:
+  /// **'{wins, plural, =1{1 ganada} other{{wins} ganadas}}, {losses, plural, =1{1 perdida} other{{losses} perdidas}}, {ties, plural, =1{1 empate} other{{ties} empates}}'**
+  String tcgRecordFull(int wins, int losses, int ties);
+
+  /// No description provided for @tcgPlacingOf.
+  ///
+  /// In es, this message translates to:
+  /// **'{place} de {players}'**
+  String tcgPlacingOf(String place, int players);
+
+  /// No description provided for @tcgLegalStandard.
+  ///
+  /// In es, this message translates to:
+  /// **'Legal en Estándar · {total}'**
+  String tcgLegalStandard(String total);
+
+  /// No description provided for @tcgNotLegal.
+  ///
+  /// In es, this message translates to:
+  /// **'No legal en Estándar · {total}'**
+  String tcgNotLegal(String total);
+
+  /// No description provided for @tcgSectionPokemon.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokémon'**
+  String get tcgSectionPokemon;
+
+  /// No description provided for @tcgSectionTrainer.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenador'**
+  String get tcgSectionTrainer;
+
+  /// No description provided for @tcgSectionEnergy.
+  ///
+  /// In es, this message translates to:
+  /// **'Energía'**
+  String get tcgSectionEnergy;
+
+  /// No description provided for @tcgCopyList.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar lista'**
+  String get tcgCopyList;
+
+  /// No description provided for @tcgCopyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'En el formato de texto que importa TCG Live (nombres en inglés).'**
+  String get tcgCopyHint;
+
+  /// No description provided for @tcgListCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Lista copiada: pégala en TCG Live (Importar mazo).'**
+  String get tcgListCopied;
+
+  /// No description provided for @tcgCardCopies.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 copia} other{{count} copias}}'**
+  String tcgCardCopies(int count);
+
+  /// No description provided for @tcgCardLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}, {copies}'**
+  String tcgCardLabel(String name, String copies);
+
+  /// No description provided for @tcgImageLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando imagen'**
+  String get tcgImageLoading;
+
+  /// No description provided for @tcgImageOffline.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin conexión'**
+  String get tcgImageOffline;
+
+  /// No description provided for @tcgImageMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin imagen'**
+  String get tcgImageMissing;
+
+  /// No description provided for @tcgImageRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get tcgImageRetry;
+
+  /// No description provided for @tcgImageOtherPrint.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen de otra impresión de esta carta.'**
+  String get tcgImageOtherPrint;
+
+  /// No description provided for @tcgImageOfflineHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Las imágenes se descargan al verlas: sin conexión no se pueden mostrar.'**
+  String get tcgImageOfflineHint;
+
+  /// No description provided for @tcgCardClose.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get tcgCardClose;
+
+  /// No description provided for @tcgHp.
+  ///
+  /// In es, this message translates to:
+  /// **'PS {hp}'**
+  String tcgHp(int hp);
+
+  /// No description provided for @tcgAttacks.
+  ///
+  /// In es, this message translates to:
+  /// **'Ataques'**
+  String get tcgAttacks;
+
+  /// No description provided for @tcgAbilities.
+  ///
+  /// In es, this message translates to:
+  /// **'Habilidades'**
+  String get tcgAbilities;
+
+  /// No description provided for @tcgWeakness.
+  ///
+  /// In es, this message translates to:
+  /// **'Debilidad'**
+  String get tcgWeakness;
+
+  /// No description provided for @tcgResistance.
+  ///
+  /// In es, this message translates to:
+  /// **'Resistencia'**
+  String get tcgResistance;
+
+  /// No description provided for @tcgRetreat.
+  ///
+  /// In es, this message translates to:
+  /// **'Coste de retirada'**
+  String get tcgRetreat;
+
+  /// No description provided for @tcgEvolvesFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'Evoluciona de {name}'**
+  String tcgEvolvesFrom(String name);
+
+  /// No description provided for @tcgSetNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'{set} · {number}'**
+  String tcgSetNumber(String set, String number);
+
+  /// No description provided for @tcgCredits.
+  ///
+  /// In es, this message translates to:
+  /// **'Torneos y mazos: Limitless (play.limitlesstcg.com), datos públicos de torneos de la comunidad. Cartas e imágenes: TCGdex (tcgdex.dev); las imágenes se descargan al verlas y se guardan en la caché del dispositivo, nunca se incluyen en la app. Las cartas son © Nintendo / Creatures / GAME FREAK / The Pokémon Company.'**
+  String get tcgCredits;
+
+  /// No description provided for @tcgCreditsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cartas (Top de mazos)'**
+  String get tcgCreditsTitle;
+
+  /// No description provided for @tcgDeckSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'{rank}. {name}, {stats}, uso {usage}'**
+  String tcgDeckSemantics(int rank, String name, String stats, String usage);
 }
 
 class _AppLocalizationsDelegate

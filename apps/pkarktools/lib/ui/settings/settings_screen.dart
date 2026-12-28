@@ -162,6 +162,12 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                         style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
                       ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.tcgCredits,
+                        key: const ValueKey('about-tcg-credits'),
+                        style: context.text.bodySmall!.copyWith(color: context.tokens.muted),
+                      ),
                       const SizedBox(height: 4),
                       TextButton(
                         onPressed: () => showLicensePage(

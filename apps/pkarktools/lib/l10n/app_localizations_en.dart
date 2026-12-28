@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1441,8 +1442,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           'Your $count current backups will be copied to the chosen folder and verified one by one.',
-      one:
-          'Your current backup will be copied to the chosen folder and verified.',
+      one: 'Your current backup will be copied to the chosen folder and verified.',
     );
     return '$_temp0';
   }
@@ -8002,4 +8002,299 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compSlowStart => 'Slow Start active';
+
+  @override
+  String get tcgModeGame => 'Video game';
+
+  @override
+  String get tcgModeCards => 'Cards';
+
+  @override
+  String get tcgModeLabel => 'Battle type';
+
+  @override
+  String get tcgTabTop => 'Top';
+
+  @override
+  String get tcgTabWinners => 'Winners';
+
+  @override
+  String tcgTournaments(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString tournaments',
+      one: '1 tournament',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tcgDecks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString decks',
+      one: '1 deck',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tcgPlayers(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString players',
+      one: '1 player',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tcgCards(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString cards',
+      one: '1 card',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tcgHeaderLine(String tournaments, String range, String decks) {
+    return 'Standard · $tournaments, $range · $decks';
+  }
+
+  @override
+  String tcgSourceLine(int minPlayers) {
+    final intl.NumberFormat minPlayersNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minPlayersString = minPlayersNumberFormat.format(minPlayers);
+
+    return 'Source: Limitless · Cards: TCGdex · Tournaments with $minPlayersString or more players';
+  }
+
+  @override
+  String tcgUpdated(String date) {
+    return 'Data from $date';
+  }
+
+  @override
+  String get tcgUpdateFailed => 'Couldn\'t update: showing the latest data.';
+
+  @override
+  String tcgDeckStats(String decks, String win) {
+    return '$decks · wins $win';
+  }
+
+  @override
+  String get tcgNoList => 'No recent list';
+
+  @override
+  String get tcgViewAll => 'View all';
+
+  @override
+  String get tcgViewLess => 'Show fewer';
+
+  @override
+  String get tcgWinnersIntro =>
+      'Recent tournaments and the deck that won each one.';
+
+  @override
+  String tcgWinnerMeta(String players, String date, String record) {
+    return '$players · $date · record $record';
+  }
+
+  @override
+  String get tcgNoData =>
+      'No deck data yet. It downloads by itself when you are online.';
+
+  @override
+  String get tcgDeckNotFound => 'This deck is no longer in the data.';
+
+  @override
+  String tcgRecordFull(int wins, int losses, int ties) {
+    final intl.NumberFormat winsNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String winsString = winsNumberFormat.format(wins);
+    final intl.NumberFormat lossesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String lossesString = lossesNumberFormat.format(losses);
+    final intl.NumberFormat tiesNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String tiesString = tiesNumberFormat.format(ties);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      wins,
+      locale: localeName,
+      other: '$winsString wins',
+      one: '1 win',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      losses,
+      locale: localeName,
+      other: '$lossesString losses',
+      one: '1 loss',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      ties,
+      locale: localeName,
+      other: '$tiesString ties',
+      one: '1 tie',
+    );
+    return '$_temp0, $_temp1, $_temp2';
+  }
+
+  @override
+  String tcgPlacingOf(String place, int players) {
+    final intl.NumberFormat playersNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String playersString = playersNumberFormat.format(players);
+
+    return '$place of $playersString';
+  }
+
+  @override
+  String tcgLegalStandard(String total) {
+    return 'Standard legal · $total';
+  }
+
+  @override
+  String tcgNotLegal(String total) {
+    return 'Not Standard legal · $total';
+  }
+
+  @override
+  String get tcgSectionPokemon => 'Pokémon';
+
+  @override
+  String get tcgSectionTrainer => 'Trainer';
+
+  @override
+  String get tcgSectionEnergy => 'Energy';
+
+  @override
+  String get tcgCopyList => 'Copy list';
+
+  @override
+  String get tcgCopyHint =>
+      'In the text format TCG Live imports (English names).';
+
+  @override
+  String get tcgListCopied =>
+      'List copied: paste it in TCG Live (Import Deck).';
+
+  @override
+  String tcgCardCopies(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString copies',
+      one: '1 copy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tcgCardLabel(String name, String copies) {
+    return '$name, $copies';
+  }
+
+  @override
+  String get tcgImageLoading => 'Loading image';
+
+  @override
+  String get tcgImageOffline => 'Offline';
+
+  @override
+  String get tcgImageMissing => 'No image';
+
+  @override
+  String get tcgImageRetry => 'Retry';
+
+  @override
+  String get tcgImageOtherPrint => 'Image from another printing of this card.';
+
+  @override
+  String get tcgImageOfflineHint =>
+      'Images are downloaded when you view them: they can\'t be shown offline.';
+
+  @override
+  String get tcgCardClose => 'Close';
+
+  @override
+  String tcgHp(int hp) {
+    final intl.NumberFormat hpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String hpString = hpNumberFormat.format(hp);
+
+    return 'HP $hpString';
+  }
+
+  @override
+  String get tcgAttacks => 'Attacks';
+
+  @override
+  String get tcgAbilities => 'Abilities';
+
+  @override
+  String get tcgWeakness => 'Weakness';
+
+  @override
+  String get tcgResistance => 'Resistance';
+
+  @override
+  String get tcgRetreat => 'Retreat cost';
+
+  @override
+  String tcgEvolvesFrom(String name) {
+    return 'Evolves from $name';
+  }
+
+  @override
+  String tcgSetNumber(String set, String number) {
+    return '$set · $number';
+  }
+
+  @override
+  String get tcgCredits =>
+      'Tournaments and decks: Limitless (play.limitlesstcg.com), public community tournament data. Cards and images: TCGdex (tcgdex.dev); images are downloaded when you view them and kept in the device cache, never bundled in the app. Cards are © Nintendo / Creatures / GAME FREAK / The Pokémon Company.';
+
+  @override
+  String get tcgCreditsTitle => 'Cards (deck Top)';
+
+  @override
+  String tcgDeckSemantics(int rank, String name, String stats, String usage) {
+    final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rankString = rankNumberFormat.format(rank);
+
+    return '$rankString. $name, $stats, usage $usage';
+  }
 }

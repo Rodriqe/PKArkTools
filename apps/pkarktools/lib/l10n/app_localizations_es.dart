@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1579,8 +1580,7 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           '$count archivos omitidos (temporales, parciales o copias de conflicto de la nube).',
-      one:
-          '1 archivo omitido (temporal, parcial o copia de conflicto de la nube).',
+      one: '1 archivo omitido (temporal, parcial o copia de conflicto de la nube).',
     );
     return '$_temp0';
   }
@@ -8050,4 +8050,300 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get compSlowStart => 'Inicio Lento activo';
+
+  @override
+  String get tcgModeGame => 'Videojuego';
+
+  @override
+  String get tcgModeCards => 'Cartas';
+
+  @override
+  String get tcgModeLabel => 'Tipo de combate';
+
+  @override
+  String get tcgTabTop => 'Top';
+
+  @override
+  String get tcgTabWinners => 'Ganadores';
+
+  @override
+  String tcgTournaments(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString torneos',
+      one: '1 torneo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tcgDecks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString mazos',
+      one: '1 mazo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tcgPlayers(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString jugadores',
+      one: '1 jugador',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tcgCards(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString cartas',
+      one: '1 carta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tcgHeaderLine(String tournaments, String range, String decks) {
+    return 'Estándar · $tournaments, $range · $decks';
+  }
+
+  @override
+  String tcgSourceLine(int minPlayers) {
+    final intl.NumberFormat minPlayersNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minPlayersString = minPlayersNumberFormat.format(minPlayers);
+
+    return 'Fuente: Limitless · Cartas: TCGdex · Torneos de $minPlayersString jugadores o más';
+  }
+
+  @override
+  String tcgUpdated(String date) {
+    return 'Datos del $date';
+  }
+
+  @override
+  String get tcgUpdateFailed =>
+      'No se pudo actualizar: se muestran los últimos datos.';
+
+  @override
+  String tcgDeckStats(String decks, String win) {
+    return '$decks · gana $win';
+  }
+
+  @override
+  String get tcgNoList => 'Sin lista reciente';
+
+  @override
+  String get tcgViewAll => 'Ver todos';
+
+  @override
+  String get tcgViewLess => 'Ver menos';
+
+  @override
+  String get tcgWinnersIntro =>
+      'Torneos recientes y el mazo que ganó cada uno.';
+
+  @override
+  String tcgWinnerMeta(String players, String date, String record) {
+    return '$players · $date · récord $record';
+  }
+
+  @override
+  String get tcgNoData =>
+      'Aún no hay datos de mazos. Se descargan solos cuando hay conexión.';
+
+  @override
+  String get tcgDeckNotFound => 'Este mazo ya no está en los datos.';
+
+  @override
+  String tcgRecordFull(int wins, int losses, int ties) {
+    final intl.NumberFormat winsNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String winsString = winsNumberFormat.format(wins);
+    final intl.NumberFormat lossesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String lossesString = lossesNumberFormat.format(losses);
+    final intl.NumberFormat tiesNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String tiesString = tiesNumberFormat.format(ties);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      wins,
+      locale: localeName,
+      other: '$winsString ganadas',
+      one: '1 ganada',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      losses,
+      locale: localeName,
+      other: '$lossesString perdidas',
+      one: '1 perdida',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      ties,
+      locale: localeName,
+      other: '$tiesString empates',
+      one: '1 empate',
+    );
+    return '$_temp0, $_temp1, $_temp2';
+  }
+
+  @override
+  String tcgPlacingOf(String place, int players) {
+    final intl.NumberFormat playersNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String playersString = playersNumberFormat.format(players);
+
+    return '$place de $playersString';
+  }
+
+  @override
+  String tcgLegalStandard(String total) {
+    return 'Legal en Estándar · $total';
+  }
+
+  @override
+  String tcgNotLegal(String total) {
+    return 'No legal en Estándar · $total';
+  }
+
+  @override
+  String get tcgSectionPokemon => 'Pokémon';
+
+  @override
+  String get tcgSectionTrainer => 'Entrenador';
+
+  @override
+  String get tcgSectionEnergy => 'Energía';
+
+  @override
+  String get tcgCopyList => 'Copiar lista';
+
+  @override
+  String get tcgCopyHint =>
+      'En el formato de texto que importa TCG Live (nombres en inglés).';
+
+  @override
+  String get tcgListCopied =>
+      'Lista copiada: pégala en TCG Live (Importar mazo).';
+
+  @override
+  String tcgCardCopies(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString copias',
+      one: '1 copia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tcgCardLabel(String name, String copies) {
+    return '$name, $copies';
+  }
+
+  @override
+  String get tcgImageLoading => 'Cargando imagen';
+
+  @override
+  String get tcgImageOffline => 'Sin conexión';
+
+  @override
+  String get tcgImageMissing => 'Sin imagen';
+
+  @override
+  String get tcgImageRetry => 'Reintentar';
+
+  @override
+  String get tcgImageOtherPrint => 'Imagen de otra impresión de esta carta.';
+
+  @override
+  String get tcgImageOfflineHint =>
+      'Las imágenes se descargan al verlas: sin conexión no se pueden mostrar.';
+
+  @override
+  String get tcgCardClose => 'Cerrar';
+
+  @override
+  String tcgHp(int hp) {
+    final intl.NumberFormat hpNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String hpString = hpNumberFormat.format(hp);
+
+    return 'PS $hpString';
+  }
+
+  @override
+  String get tcgAttacks => 'Ataques';
+
+  @override
+  String get tcgAbilities => 'Habilidades';
+
+  @override
+  String get tcgWeakness => 'Debilidad';
+
+  @override
+  String get tcgResistance => 'Resistencia';
+
+  @override
+  String get tcgRetreat => 'Coste de retirada';
+
+  @override
+  String tcgEvolvesFrom(String name) {
+    return 'Evoluciona de $name';
+  }
+
+  @override
+  String tcgSetNumber(String set, String number) {
+    return '$set · $number';
+  }
+
+  @override
+  String get tcgCredits =>
+      'Torneos y mazos: Limitless (play.limitlesstcg.com), datos públicos de torneos de la comunidad. Cartas e imágenes: TCGdex (tcgdex.dev); las imágenes se descargan al verlas y se guardan en la caché del dispositivo, nunca se incluyen en la app. Las cartas son © Nintendo / Creatures / GAME FREAK / The Pokémon Company.';
+
+  @override
+  String get tcgCreditsTitle => 'Cartas (Top de mazos)';
+
+  @override
+  String tcgDeckSemantics(int rank, String name, String stats, String usage) {
+    final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rankString = rankNumberFormat.format(rank);
+
+    return '$rankString. $name, $stats, uso $usage';
+  }
 }
