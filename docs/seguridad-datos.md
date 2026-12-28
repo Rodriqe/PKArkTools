@@ -63,7 +63,7 @@
     GitHub ve, como cualquier servidor web, tu dirección IP y la hora. Los
     iconos se guardan en la caché de la app. Sin red, la app funciona igual, con las
     teselas de color sin icono.
-  * **Cartas (Combate → Cartas).** Los datos de torneos y mazos salen de
+  * **TCG (Combate → TCG).** Los datos de torneos y mazos salen de
     `https://raw.githubusercontent.com/Rodriqe/PKArkTools/main/data/tcg/meta.json`
     (un GET anónimo, como mucho cada 24 h, sin cabeceras propias; la app no
     llama a Limitless ni a la API de TCGdex). Las imágenes de las cartas se

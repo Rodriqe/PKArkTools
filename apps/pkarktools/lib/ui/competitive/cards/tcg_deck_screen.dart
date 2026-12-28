@@ -38,7 +38,7 @@ class TcgDeckScreen extends ConsumerWidget {
       }
     }
     return Scaffold(
-      appBar: AppBar(title: Text(title ?? context.l10n.tcgModeCards)),
+      appBar: AppBar(title: Text(title ?? context.l10n.tcgModeTcgFull)),
       body: SafeArea(
         bottom: false,
         child: Center(

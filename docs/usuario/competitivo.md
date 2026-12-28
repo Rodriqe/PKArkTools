@@ -12,8 +12,8 @@ inferior del teléfono) reúne todo lo del juego competitivo oficial, que desde
 * **Mis equipos**, guardados en tu Arca, con su cobertura y debilidades.
 * **Showdown**: comprobar un equipo pegado y exportar el de una partida.
 * **Top**: lo más usado, los mejores equipos y los equipos ganadores de los últimos torneos de la regulación vigente.
-* **Cartas**: el Top de mazos y los mazos ganadores del Pokémon TCG (cartas
-  físicas / TCG Live) en Estándar; ver [Cartas](#cartas-jcc-pokémon).
+* **TCG**: el Top de mazos y los mazos ganadores del Pokémon TCG (cartas
+  físicas / TCG Live) en Estándar; ver [TCG](#tcg-jcc-pokémon).
 
 **Siempre la regulación vigente.** No hay selector de regulaciones: todo usa
 la que vale hoy (los datos se actualizan solos, ver
@@ -24,11 +24,12 @@ En el teléfono, **Actividad** ya no está en la barra inferior (seis entradas
 no caben a 320 puntos de ancho): se abre con el botón 🕘 de la cabecera del
 Arca. En la barra lateral del escritorio sigue en su sitio.
 
-## Videojuego / Cartas
+## Champions / TCG
 
-Arriba hay un selector **Videojuego / Cartas** que recuerda tu última
-elección. **Videojuego** es todo lo de Pokémon Champions descrito en esta
-página. **Cartas** es el Pokémon TCG (ver [Cartas](#cartas-jcc-pokémon)).
+Arriba hay un selector **Champions / TCG** (es el mismo en español e inglés)
+que recuerda tu última elección. **Champions** es todo lo de Pokémon Champions
+descrito en esta página. **TCG** es el Pokémon TCG (ver [TCG](#tcg-jcc-pokémon)).
+Un lector de pantalla los anuncia como «Pokémon Champions» y «Pokémon TCG».
 
 ## Calculadora de estadísticas
 
@@ -245,9 +246,9 @@ GET anónimo, sin identificadores) y se guardan; sin conexión se usa la última
 copia. Cada pestaña dice de dónde salen («Datos: Smogon usage stats, 2026-10»,
 «Torneo: …, fecha»). Fuentes y condiciones: [datos del Top](../datos-top.md).
 
-## Cartas (JCC Pokémon)
+## TCG (JCC Pokémon)
 
-Elige **Cartas** en el selector de arriba. Dos pestañas, siempre con el
+Elige **TCG** en el selector de arriba. Dos pestañas, siempre con el
 formato **Estándar** vigente:
 
 * **Top**: los mazos más jugados de los torneos recientes. Cada fila lleva su

@@ -63,6 +63,7 @@ void main() {
     // Iguales en los dos idiomas a propósito: nombres propios, siglas o plantillas.
     const sameOnPurpose = {
       'tcgTabTop', 'tcgSectionPokemon', 'tcgCardLabel', 'tcgSetNumber', 'tcgHeaderLine',
+      'tcgModeChampions', 'tcgModeChampionsFull', 'tcgModeTcg', 'tcgModeTcgFull',
     };
     for (final k in tcg) {
       if (sameOnPurpose.contains(k)) continue;
@@ -76,6 +77,15 @@ void main() {
         expect(prev, isNull, reason: '$k repite el texto de $prev');
         seen[map[k]!] = k;
       }
+    }
+  });
+
+  test('selector de Combate: «Champions» / «TCG», igual en es y en, con el nombre completo para accesibilidad', () {
+    for (final map in [es, en]) {
+      expect(map['tcgModeChampions'], 'Champions');
+      expect(map['tcgModeTcg'], 'TCG');
+      expect(map['tcgModeChampionsFull'], 'Pokémon Champions');
+      expect(map['tcgModeTcgFull'], 'Pokémon TCG');
     }
   });
 

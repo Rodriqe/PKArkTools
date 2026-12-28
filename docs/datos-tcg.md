@@ -1,4 +1,4 @@
-# Datos de «Combate → Cartas» (Top de mazos y mazos ganadores)
+# Datos de «Combate → TCG» (Top de mazos y mazos ganadores)
 
 `data/tcg/meta.json` lo regenera `tool/gen_tcg_meta.py` cada día
 (`.github/workflows/tcg-meta.yml`, 03:45 UTC) y solo se sube a `main` si

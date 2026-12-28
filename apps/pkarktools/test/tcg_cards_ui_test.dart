@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -113,8 +114,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
   }
 
-  group('selector Videojuego / Cartas', () {
-    testWidgets('Videojuego sigue igual: secciones de siempre y sin pestañas de cartas', (tester) async {
+  group('selector Champions / TCG', () {
+    testWidgets('Champions sigue igual: secciones de siempre y sin pestañas de cartas', (tester) async {
       await pumpApp(tester);
       expect(find.byType(CompetitiveScreen), findsOneWidget);
       for (final k in ['comp-format', 'comp-stats', 'comp-damage', 'comp-speed', 'comp-teams', 'comp-showdown', 'comp-top']) {
@@ -127,7 +128,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Cartas: pestañas Top y Ganadores (sin «Mis mazos»), y se recuerda la elección', (tester) async {
+    testWidgets('TCG: pestañas Top y Ganadores (sin «Mis mazos»), y se recuerda la elección', (tester) async {
       await pumpApp(tester);
       await openCards(tester);
       expect(find.byKey(const ValueKey('tcg-tabs')), findsOneWidget);
@@ -137,16 +138,76 @@ void main() {
       expect(text('A Mis mazos'), findsNothing);
       expect(find.byKey(const ValueKey('comp-format')), findsNothing);
       expect(await repo.getSetting(CombatModeNotifier.key), 'cards');
-      // Otra «sesión»: sigue en Cartas.
+      // Otra «sesión»: sigue en TCG.
       await tester.pumpWidget(const SizedBox());
       await pumpApp(tester);
       expect(find.byKey(const ValueKey('tcg-tabs')), findsOneWidget);
-      // Y volver a Videojuego también se recuerda.
+      // Y volver a Champions también se recuerda.
       await tester.tap(find.byKey(const ValueKey('combat-mode-game')));
       await settle(tester);
       expect(find.byKey(const ValueKey('comp-format')), findsOneWidget);
       expect(await repo.getSetting(CombatModeNotifier.key), 'game');
     });
+
+    testWidgets('textos del selector: «Champions» / «TCG» en es y en, con el nombre completo para el lector de pantalla', (tester) async {
+      for (final lang in ['es', 'en']) {
+        await pumpApp(tester, lang: lang);
+        final handle = tester.ensureSemantics();
+        expect(find.descendant(of: find.byKey(const ValueKey('combat-mode')), matching: find.text('Champions')), findsOneWidget, reason: lang);
+        expect(find.descendant(of: find.byKey(const ValueKey('combat-mode')), matching: find.text('TCG')), findsOneWidget, reason: lang);
+        expect(find.text('Videojuego'), findsNothing);
+        expect(find.text('Video game'), findsNothing);
+        expect(find.text('Cartas'), findsNothing);
+        expect(find.text('Cards'), findsNothing);
+        // El lector de pantalla dice el nombre completo, no «Champions» / «TCG» sueltos.
+        for (final full in ['Pokémon Champions', 'Pokémon TCG']) {
+          expect(find.bySemanticsLabel(full), findsOneWidget, reason: '$lang $full');
+          final data = tester.getSemantics(find.bySemanticsLabel(full)).getSemanticsData();
+          expect(data.label, full, reason: '$lang $full');
+          expect(data.hasAction(SemanticsAction.tap), isTrue, reason: '$lang $full es un botón');
+        }
+        expect(find.bySemanticsLabel('Champions'), findsNothing, reason: lang);
+        expect(find.bySemanticsLabel('TCG'), findsNothing, reason: lang);
+        expect(find.bySemanticsLabel(lang == 'es' ? 'Tipo de combate' : 'Battle type'), findsOneWidget, reason: lang);
+        handle.dispose();
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
+    testWidgets('la elección ya guardada («cards» / «game») sigue valiendo', (tester) async {
+      await repo.setSetting(CombatModeNotifier.key, 'cards');
+      await pumpApp(tester);
+      expect(find.byKey(const ValueKey('tcg-tabs')), findsOneWidget);
+      expect(await repo.getSetting(CombatModeNotifier.key), 'cards');
+      await tester.pumpWidget(const SizedBox());
+      await repo.setSetting(CombatModeNotifier.key, 'game');
+      await pumpApp(tester);
+      expect(find.byKey(const ValueKey('comp-format')), findsOneWidget);
+      expect(find.byKey(const ValueKey('tcg-tabs')), findsNothing);
+      // El valor guardado no cambia de nombre.
+      expect(CombatMode.game.name, 'game');
+      expect(CombatMode.cards.name, 'cards');
+    });
+
+    for (final lang in ['es', 'en']) {
+      for (final dark in [true, false]) {
+        testWidgets('selector a 360 dp, texto ×2 ($lang, ${dark ? 'oscuro' : 'claro'}): cabe sin desbordes y los dos segmentos se pulsan', (tester) async {
+          await pumpApp(tester, lang: lang, dark: dark, textScale: 2.0);
+          final bar = tester.getRect(find.byKey(const ValueKey('combat-mode')));
+          expect(bar.left, greaterThanOrEqualTo(0));
+          expect(bar.right, lessThanOrEqualTo(360));
+          expect(tester.takeException(), isNull);
+          await tester.tap(find.byKey(const ValueKey('combat-mode-cards')));
+          await settle(tester);
+          expect(find.byKey(const ValueKey('tcg-tabs')), findsOneWidget);
+          expect(tester.takeException(), isNull);
+          await tester.tap(find.byKey(const ValueKey('combat-mode-game')));
+          await settle(tester);
+          expect(find.byKey(const ValueKey('comp-format')), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
   });
 
   group('Top', () {

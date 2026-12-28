@@ -8052,10 +8052,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get compSlowStart => 'Inicio Lento activo';
 
   @override
-  String get tcgModeGame => 'Videojuego';
+  String get tcgModeChampions => 'Champions';
 
   @override
-  String get tcgModeCards => 'Cartas';
+  String get tcgModeChampionsFull => 'Pokémon Champions';
+
+  @override
+  String get tcgModeTcg => 'TCG';
+
+  @override
+  String get tcgModeTcgFull => 'Pokémon TCG';
 
   @override
   String get tcgModeLabel => 'Tipo de combate';

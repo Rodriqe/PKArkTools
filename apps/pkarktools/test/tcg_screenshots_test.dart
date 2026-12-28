@@ -27,7 +27,7 @@ import 'arca_folder_test.dart' show memoryDb;
 import 'arca_screen_test.dart' show settle;
 import 'phone_layout_test.dart' show loadAppFonts;
 
-/// Capturas offscreen de Combate → Cartas con los datos reales de la app
+/// Capturas offscreen de Combate → TCG con los datos reales de la app
 /// (assets/tcg/meta.json), las imágenes reales de TCGdex y los sprites reales:
 /// `.scratch/out/shots/`. Necesita red (descarga a `.scratch/`).
 ///
@@ -125,7 +125,7 @@ void main() {
   }
 
   for (final lang in ['es', 'en']) {
-    testWidgets('capturas Combate → Cartas ($lang)', skip: !_enabled, timeout: const Timeout(Duration(minutes: 15)), (tester) async {
+    testWidgets('capturas Combate → TCG ($lang)', skip: !_enabled, timeout: const Timeout(Duration(minutes: 15)), (tester) async {
       HttpOverrides.global = null;
       final cards = Directory('../../.scratch/tcg-image-cache')..createSync(recursive: true);
       TcgImageCache.instance = TcgImageCache(directory: () async => cards);
@@ -186,6 +186,12 @@ void main() {
       }
       await shoot(tester, name: 'tcg-11-kyurem-texto2x', lang: lang, size: const Size(360, 2400), textScale: 2.0, script: () => bigCard('SFA 47'));
       await shoot(tester, name: 'tcg-12-talonflame-desktop-light', lang: lang, size: const Size(1100, 860), dark: false, script: () => bigCard('DLR 88'));
+      // Selector «Champions / TCG» a 360 dp con texto ×2, oscuro y claro, en las dos secciones.
+      for (final dark in [true, false]) {
+        final theme = dark ? 'oscuro' : 'claro';
+        await shoot(tester, name: 'tcg-13-selector-champions-x2-$theme', lang: lang, size: const Size(360, 1500), dark: dark, textScale: 2.0, script: () async {});
+        await shoot(tester, name: 'tcg-14-selector-tcg-x2-$theme', lang: lang, size: const Size(360, 1500), dark: dark, textScale: 2.0, script: toCards);
+      }
       // Escritorio, tema claro.
       await shoot(tester, name: 'tcg-5-top-desktop-light', lang: lang, size: const Size(1100, 860), dark: false, script: toCards);
       await shoot(tester, name: 'tcg-6-detail-desktop-light', lang: lang, size: const Size(1100, 1200), dark: false, script: () async {

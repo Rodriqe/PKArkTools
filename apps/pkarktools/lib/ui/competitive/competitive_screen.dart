@@ -87,15 +87,35 @@ class CompetitiveScreen extends ConsumerWidget {
               children: [
                 Text(l10n.navCompetitive, style: compact ? context.text.displaySmall : context.text.displayMedium),
                 const SizedBox(height: 12),
-                SegmentedButton<CombatMode>(
-                  key: const ValueKey('combat-mode'),
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(value: CombatMode.game, label: Text(l10n.tcgModeGame, key: const ValueKey('combat-mode-game'))),
-                    ButtonSegment(value: CombatMode.cards, label: Text(l10n.tcgModeCards, key: const ValueKey('combat-mode-cards'))),
-                  ],
-                  selected: {mode},
-                  onSelectionChanged: (s) => ref.read(combatModeProvider.notifier).set(s.first),
+                Semantics(
+                  container: true,
+                  label: l10n.tcgModeLabel,
+                  child: SegmentedButton<CombatMode>(
+                    key: const ValueKey('combat-mode'),
+                    showSelectedIcon: false,
+                    segments: [
+                      // Se muestra «Champions» / «TCG»; el lector de pantalla dice el nombre completo.
+                      // Los valores guardados siguen siendo `game` y `cards` (ver combat_mode.dart).
+                      ButtonSegment(
+                        value: CombatMode.game,
+                        label: Semantics(
+                          label: l10n.tcgModeChampionsFull,
+                          excludeSemantics: true,
+                          child: Text(l10n.tcgModeChampions, key: const ValueKey('combat-mode-game')),
+                        ),
+                      ),
+                      ButtonSegment(
+                        value: CombatMode.cards,
+                        label: Semantics(
+                          label: l10n.tcgModeTcgFull,
+                          excludeSemantics: true,
+                          child: Text(l10n.tcgModeTcg, key: const ValueKey('combat-mode-cards')),
+                        ),
+                      ),
+                    ],
+                    selected: {mode},
+                    onSelectionChanged: (s) => ref.read(combatModeProvider.notifier).set(s.first),
+                  ),
                 ),
                 const SizedBox(height: 14),
                 if (mode == CombatMode.cards)

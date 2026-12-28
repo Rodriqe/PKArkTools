@@ -12866,17 +12866,29 @@ abstract class AppLocalizations {
   /// **'Inicio Lento activo'**
   String get compSlowStart;
 
-  /// No description provided for @tcgModeGame.
+  /// No description provided for @tcgModeChampions.
   ///
   /// In es, this message translates to:
-  /// **'Videojuego'**
-  String get tcgModeGame;
+  /// **'Champions'**
+  String get tcgModeChampions;
 
-  /// No description provided for @tcgModeCards.
+  /// No description provided for @tcgModeChampionsFull.
   ///
   /// In es, this message translates to:
-  /// **'Cartas'**
-  String get tcgModeCards;
+  /// **'Pokémon Champions'**
+  String get tcgModeChampionsFull;
+
+  /// No description provided for @tcgModeTcg.
+  ///
+  /// In es, this message translates to:
+  /// **'TCG'**
+  String get tcgModeTcg;
+
+  /// No description provided for @tcgModeTcgFull.
+  ///
+  /// In es, this message translates to:
+  /// **'Pokémon TCG'**
+  String get tcgModeTcgFull;
 
   /// No description provided for @tcgModeLabel.
   ///

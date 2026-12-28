@@ -13,7 +13,7 @@ import 'tcg_images.dart';
 String tcgDeckRoute(String deckId) => '/competitivo/cartas/mazo/${Uri.encodeComponent(deckId)}';
 String tcgTournamentRoute(String tournamentId) => '/competitivo/cartas/torneo/${Uri.encodeComponent(tournamentId)}';
 
-/// Combate → Cartas: «Top» de mazos y «Ganadores» del Estándar del JCC Pokémon
+/// Combate → TCG: «Top» de mazos y «Ganadores» del Estándar del JCC Pokémon
 /// (datos de Limitless; docs/datos-tcg.md).
 class TcgCardsView extends ConsumerStatefulWidget {
   const TcgCardsView({super.key});

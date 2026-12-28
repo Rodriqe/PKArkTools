@@ -63,7 +63,7 @@ para comparar resultados en desarrollo. No forma parte de la app.
 | SQLite (vía `sqlite3`/`drift_flutter`) | Dominio público | Índice local |
 | Fuentes Manrope y Bricolage Grotesque | SIL Open Font License 1.1 | `apps/pkarktools/assets/fonts/OFL-*.txt` |
 
-## Cartas del JCC Pokémon (Combate → Cartas)
+## Cartas del JCC Pokémon (Combate → TCG)
 
 Los datos de torneos y mazos son públicos y salen de la API de
 [Limitless](https://play.limitlesstcg.com/) (sin clave, con atribución y

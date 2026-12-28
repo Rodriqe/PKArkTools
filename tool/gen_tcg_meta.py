@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Genera data/tcg/meta.json: el «Top de mazos» y los «Ganadores» del Pokémon
-TCG (cartas físicas / TCG Live) en formato Estándar, para Combate → Cartas.
+TCG (cartas físicas / TCG Live) en formato Estándar, para Combate → TCG.
 
   python3 tool/gen_tcg_meta.py                  # descarga y escribe
   python3 tool/gen_tcg_meta.py --validate FILE  # solo valida un meta.json

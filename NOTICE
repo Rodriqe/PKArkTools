@@ -56,7 +56,7 @@ caché. Son © Nintendo / Game Freak / The Pokémon Company.
       canonical/home, src/champions y src/previews/gen9).
     - Objetos, Balls, tipos y cintas: recursos de PKHeX (PKHeX.Drawing.*).
 
-Cartas del JCC Pokémon (Combate → Cartas): datos de torneos de Limitless
+Cartas del JCC Pokémon (Combate → TCG): datos de torneos de Limitless
 (https://play.limitlesstcg.com/) y datos e imágenes de cartas de TCGdex
 (https://tcgdex.dev/). Las imágenes NO se distribuyen con PKArkTools: la app las
 descarga al verlas y las guarda en su caché. Las cartas son © Nintendo /
