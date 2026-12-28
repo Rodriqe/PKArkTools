@@ -1,0 +1,228 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pkarktools/data/tcg/tcg_meta.dart';
+import 'package:pkarktools/l10n/app_localizations.dart';
+import 'package:pkarktools/ui/competitive/cards/tcg_symbols.dart';
+
+/// Calidad del JSON REAL que lleva la app (assets/tcg/meta.json = data/tcg/meta.json),
+/// comprobada aquí aparte de las comprobaciones del generador (tool/gen_tcg_meta.py).
+final _enWords = RegExp(r'\b(Psychic|Darkness|Metal|Fighting|Lightning|Grass|Fire|Water|Colorless|Fairy|Dragon)\b');
+final _enLeftovers = RegExp(r'\b(Basic|Energy|Trainer|Supporter|Stadium|Stage|Item|Tool|the|your|you|this|that|attached|damage|opponent|Pokemon)\b');
+final _basicEnergy = RegExp(r'^Basic (Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy$');
+
+Iterable<String> _texts(TcgCardText t) sync* {
+  yield t.name;
+  yield t.effect;
+  for (final a in t.attacks) {
+    yield a.name;
+    yield a.effect;
+  }
+  for (final a in t.abilities) {
+    yield a.name;
+    yield a.effect;
+  }
+}
+
+void main() {
+  final raw = File('assets/tcg/meta.json').readAsStringSync();
+  final meta = TcgMeta.parse(raw);
+  final json = (jsonDecode(raw) as Map).cast<String, Object?>();
+  final cards = meta.cards.values.toList();
+
+  test('la copia integrada y la del repositorio son idénticas', () {
+    expect(File('../../data/tcg/meta.json').readAsStringSync(), raw);
+  });
+
+  test('ningún texto en español con palabras de tipo o restos en inglés', () {
+    final bad = <String>[];
+    for (final c in cards) {
+      final es = c.es;
+      if (es == null) continue;
+      for (final t in _texts(es)) {
+        if (_enWords.hasMatch(t) || _enLeftovers.hasMatch(t)) bad.add('${c.key}: $t');
+      }
+    }
+    expect(bad, isEmpty);
+  });
+
+  test('ningún efecto en inglés escribe un tipo con palabras donde la carta lleva el símbolo', () {
+    final symbolWord = RegExp(r'\b(Psychic|Darkness|Metal|Fighting|Lightning|Grass|Fire|Water|Colorless|Fairy|Dragon) (Mega Evolution )?(Pok[eé]mon|Energy)\b');
+    final bad = <String>[];
+    for (final c in cards) {
+      final en = c.en;
+      for (final t in [en.effect, for (final a in en.attacks) a.effect, for (final a in en.abilities) a.effect]) {
+        if (symbolWord.hasMatch(t)) bad.add('${c.key}: $t');
+      }
+    }
+    expect(bad, isEmpty);
+    expect(meta.cards['DLR 88']!.en.abilities.first.effect, contains('any {C} Mega Evolution Pokémon ex in play'));
+    expect(meta.cards['DLR 75']!.en.abilities.first.effect, contains('to your {N} Pokémon'));
+  });
+
+  test('ningún texto lleva HTML, «Normal», «Stage1» ni la rareza sin traducir', () {
+    final text = jsonEncode(json['cards']);
+    for (final bad in ['<span', '<p>', '<em>', 'Stage1', 'Stage2', '"Normal"', 'Uncommon', 'energyType', '"rarity"']) {
+      expect(text.contains(bad), isFalse, reason: bad);
+    }
+  });
+
+  test('todo código de energía de los textos y todo tipo, coste y debilidad tiene símbolo', () {
+    final codes = RegExp(r'\{([^}]*)\}');
+    final seen = <String>{};
+    for (final c in cards) {
+      for (final t in [c.en, if (c.es != null) c.es!]) {
+        for (final s in _texts(t)) {
+          for (final m in codes.allMatches(s)) {
+            seen.add(m.group(1)!);
+            expect(TcgType.fromCode(m.group(1)!), isNotNull, reason: '${c.key}: {${m.group(1)}}');
+          }
+        }
+        for (final code in [
+          ...t.types,
+          for (final a in t.attacks) ...a.cost,
+          for (final w in [...t.weakness, ...t.resistance]) w.type,
+        ]) {
+          expect(TcgType.fromCode(code), isNotNull, reason: '${c.key}: $code');
+        }
+      }
+    }
+    expect(seen, containsAll(['C', 'N', 'R', 'L']));
+  });
+
+  test('el español y el inglés tienen los mismos símbolos (tipos, costes, debilidad, resistencia)', () {
+    for (final c in cards) {
+      final es = c.es;
+      if (es == null) continue;
+      expect(es.types, c.en.types, reason: c.key);
+      expect([for (final a in es.attacks) a.cost], [for (final a in c.en.attacks) a.cost], reason: c.key);
+      expect([for (final w in es.weakness) '${w.type}${w.value}'], [for (final w in c.en.weakness) '${w.type}${w.value}'], reason: c.key);
+      expect([for (final w in es.resistance) '${w.type}${w.value}'], [for (final w in c.en.resistance) '${w.type}${w.value}'], reason: c.key);
+    }
+  });
+
+  test('ninguna Energía Especial figura como básica (ni al revés)', () {
+    var energies = 0, special = 0;
+    for (final c in cards.where((c) => c.category == TcgSection.energy)) {
+      energies++;
+      final basic = _basicEnergy.hasMatch(c.en.name);
+      expect(c.energy, basic ? TcgEnergyKind.basic : TcgEnergyKind.special, reason: '${c.key} ${c.en.name}');
+      if (!basic) special++;
+    }
+    expect(energies, greaterThan(20));
+    expect(special, greaterThan(10));
+    // Las que TCGdex daba como «Normal» y en la carta son Especiales.
+    for (final k in ['ASC 216', 'CRI 84', 'CRI 85', 'PBL 83', 'PBL 84', 'POR 86', 'POR 87', 'POR 88', 'WHT 86']) {
+      expect(meta.cards[k]!.energy, TcgEnergyKind.special, reason: k);
+    }
+    for (final c in cards.where((c) => c.category != TcgSection.energy)) {
+      expect(c.energy, isNull, reason: c.key);
+    }
+  });
+
+  test('los nombres de las energías especiales mezcladas se arreglan con la palabra oficial de tipo', () {
+    const want = {
+      'POR 86': 'Energía Planta Creciente',
+      'POR 87': 'Energía Lucha Rocosa',
+      'POR 88': 'Energía Psíquica Telepática',
+      'CRI 84': 'Energía Agua Burbujeante',
+      'CRI 85': 'Energía Metálica Magnética',
+      'PBL 83': 'Energía Oscura Sombría',
+      'PBL 84': 'Energía Rayo Voltaica',
+    };
+    want.forEach((k, name) => expect(meta.cards[k]!.es!.name, name, reason: k));
+  });
+
+  test('fase coherente con «Evoluciona de» en todas las cartas Pokémon; las corregidas están bien', () {
+    var pokemon = 0;
+    for (final c in cards.where((c) => c.category == TcgSection.pokemon)) {
+      pokemon++;
+      final evolves = c.en.evolveFrom.isNotEmpty;
+      if (c.stage == null) {
+        expect(evolves, isFalse, reason: '${c.key}: sin fase confirmada no se muestra «Evoluciona de»');
+        continue;
+      }
+      expect(c.stage != TcgStage.basic, evolves, reason: '${c.key} ${c.en.name}');
+      if (c.es != null) expect(c.es!.evolveFrom.isNotEmpty, evolves, reason: c.key);
+    }
+    expect(pokemon, greaterThan(200));
+    void check(String key, TcgStage stage, String from) {
+      final c = meta.cards[key]!;
+      expect(c.stage, stage, reason: key);
+      expect(c.en.evolveFrom, from, reason: key);
+      expect(c.es!.evolveFrom, from, reason: key);
+    }
+
+    check('DLR 88', TcgStage.stage2, 'Fletchinder'); // Talonflame ex: en TCGdex salía Básico
+    check('DLR 75', TcgStage.stage2, 'Hakamo-o'); // Kommo-o: faltaba «Evoluciona de»
+    check('DLR 11', TcgStage.stage1, 'Wimpod');
+    check('DLR 69', TcgStage.stage1, 'Inkay');
+    check('30C 90', TcgStage.stage2, 'Haunter');
+    expect(meta.cards['SFA 47']!.stage, TcgStage.basic); // Kyurem
+  });
+
+  test('las cartas de ejemplo de los textos con símbolos llevan el código, no la palabra', () {
+    expect(meta.cards['DLR 75']!.es!.abilities.first.effect, contains('Pokémon {N}'));
+    expect(meta.cards['DLR 88']!.es!.abilities.first.effect, contains('Megaevolución {C}'));
+    expect(meta.cards['SFA 47']!.es!.abilities.first.effect, contains('por {C}.'));
+    expect(meta.cards['DLR 84']!.es!.attacks.first.effect, contains('Energía {R} y cada Energía {L}'));
+  });
+
+  group('símbolos', () {
+    Future<List<int>> render(WidgetTester tester, TcgType t, {required bool inline}) async {
+      // Pinta el símbolo en 96×96 sobre blanco y devuelve los píxeles.
+      final rec = ui.PictureRecorder();
+      final canvas = Canvas(rec);
+      canvas.drawRect(const Rect.fromLTWH(0, 0, 96, 96), Paint()..color = Colors.white);
+      TcgSymbolPainter(t, inline: inline, ink: Colors.black).paint(canvas, const Size(96, 96));
+      final image = await rec.endRecording().toImage(96, 96);
+      final data = (await image.toByteData())!;
+      return data.buffer.asUint8List().toList();
+    }
+
+    testWidgets('los diez tipos se dibujan, son distintos y no están en blanco', (tester) async {
+      final seen = <String>{};
+      await tester.runAsync(() async {
+        for (final t in TcgType.values) {
+          for (final inline in [false, true]) {
+            final px = await render(tester, t, inline: inline);
+            var ink = 0;
+            for (var i = 0; i < px.length; i += 4) {
+              if (px[i] < (inline ? 200 : 246) || px[i + 1] < (inline ? 200 : 246) || px[i + 2] < (inline ? 200 : 246)) ink++;
+            }
+            final cover = ink / (96 * 96);
+            expect(cover, inInclusiveRange(inline ? 0.08 : 0.5, inline ? 0.8 : 0.85), reason: '${t.name} inline=$inline');
+            expect(seen.add('${inline ? 'i' : 'b'}${px.hashCode}'), isTrue, reason: '${t.name} repetido');
+          }
+        }
+      });
+      expect(TcgType.values, hasLength(10));
+    });
+
+    testWidgets('el texto de TODAS las cartas (es y en) se pinta sin dejar ningún {código} en crudo', (tester) async {
+      tester.view.physicalSize = const Size(900, 60000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final texts = <String>[
+        for (final c in cards) ...[
+          for (final t in [c.en, if (c.es != null) c.es!]) ...[for (final s in _texts(t)) if (s.contains('{')) s],
+        ],
+      ];
+      expect(texts.length, greaterThan(50));
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('es'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: SingleChildScrollView(child: Column(children: [for (final t in texts.take(400)) TcgRichText(t)]))),
+        ),
+      );
+      expect(find.textContaining('{', findRichText: true), findsNothing);
+      expect(find.textContaining('}', findRichText: true), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  });
+}

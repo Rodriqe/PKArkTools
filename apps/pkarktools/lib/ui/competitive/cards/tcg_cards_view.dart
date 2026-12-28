@@ -96,7 +96,7 @@ class _Header extends StatelessWidget {
         Text(l10n.tcgSourceLine(meta.minPlayers), key: const ValueKey('tcg-source-line'), style: muted),
         const SizedBox(height: 2),
         Text(
-          status.failed ? '${l10n.tcgUpdated(formatDate(context, meta.generatedAt.toLocal()))} · ${l10n.tcgUpdateFailed}' : l10n.tcgUpdated(formatDate(context, meta.generatedAt.toLocal())),
+          status.failed ? '${l10n.tcgUpdated(tcgNbsp(formatDate(context, meta.generatedAt.toLocal())))} · ${l10n.tcgUpdateFailed}' : l10n.tcgUpdated(tcgNbsp(formatDate(context, meta.generatedAt.toLocal()))),
           key: const ValueKey('tcg-updated'),
           style: muted,
         ),
@@ -162,6 +162,7 @@ class _DeckTile extends StatelessWidget {
     final stats = win == null ? l10n.tcgDecks(deck.count) : l10n.tcgDeckStats(l10n.tcgDecks(deck.count), tcgPercent(context, win));
     final usageText = tcgPercent(context, usage);
     final hasList = deck.listId != null;
+    final usageStyle = context.text.titleSmall!.copyWith(color: context.colors.primary);
     return Semantics(
       container: true,
       button: hasList,
@@ -196,7 +197,12 @@ class _DeckTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                Text(usageText, style: context.text.titleSmall!.copyWith(color: context.colors.primary)),
+                // Ancho fijo (el del porcentaje más ancho posible): así la barra de uso
+                // mide lo mismo en todas las filas, sea cual sea el texto.
+                SizedBox(
+                  width: _percentWidth(context, usageStyle),
+                  child: Text(usageText, textAlign: TextAlign.end, maxLines: 1, style: usageStyle),
+                ),
               ],
             ),
           ),
@@ -293,4 +299,20 @@ class _WinnerTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Ancho del porcentaje más ancho que puede salir («100,0 %» u «88,8 %») con
+/// el estilo y el tamaño de texto actuales.
+double _percentWidth(BuildContext context, TextStyle style) {
+  double widest = 0;
+  for (final v in const [100.0, 88.8, 80.0, 99.9]) {
+    final tp = TextPainter(
+      text: TextSpan(text: tcgPercent(context, v), style: style),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    if (tp.width > widest) widest = tp.width;
+  }
+  return widest.ceilToDouble() + 1;
 }

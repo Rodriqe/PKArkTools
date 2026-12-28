@@ -1,0 +1,11 @@
+{
+ "_comment": "Fase y «Evoluciona de» comprobadas a mano contra la carta IMPRESA (imagen de TCGdex en español) cuando TCGdex se contradice con la línea evolutiva oficial (PokeAPI). Clave: «nombre en inglés|PS». Solo se aplican si el generador detecta el conflicto; si TCGdex lo corrige, manda TCGdex. Fecha de la comprobación: 2026-12-28.",
+ "confirmed": {
+  "Gengar ex|280": {"stage": "stage2", "evolveFrom": "Haunter", "evidence": "30C 90, carta impresa: «Fase 2 · Evoluciona de Haunter»"},
+  "Mega Golisopod ex|340": {"stage": "stage1", "evolveFrom": "Wimpod", "evidence": "DLR 11, carta impresa: «Fase 1 · Evoluciona de Wimpod»"},
+  "Mega Malamar ex|320": {"stage": "stage1", "evolveFrom": "Inkay", "evidence": "DLR 69, carta impresa: «Fase 1 · Evoluciona de Inkay»"},
+  "Talonflame ex|280": {"stage": "stage2", "evolveFrom": "Fletchinder", "evidence": "DLR 88, carta impresa: «Fase 2 · Evoluciona de Fletchinder»"},
+  "Bloodmoon Ursaluna|150": {"stage": "basic", "evidence": "PRE 54, carta impresa: «Básico» (en el JCC no evoluciona de Ursaring)"},
+  "Bloodmoon Ursaluna ex|260": {"stage": "basic", "evidence": "TWM 141, carta impresa: «Básico»"}
+ }
+}

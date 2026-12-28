@@ -35,7 +35,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data/tcg/meta.json'
-SCHEMA = 1
+SCHEMA = 2
 UA = 'pkarktools-data/1.0'
 
 LIMITLESS = 'https://play.limitlesstcg.com/api'
@@ -66,6 +66,9 @@ class MetaError(Exception):
 
 # ---- HTTP ----------------------------------------------------------------
 
+_MISS = object()
+
+
 class Http:
     """GET con reintentos y, opcionalmente, caché en disco (solo para pruebas
     locales: `TCG_CACHE_DIR`; en la Action no se usa)."""
@@ -77,6 +80,22 @@ class Http:
 
     def _path(self, url: str, method: str) -> Path:
         return self.cache / (hashlib.sha1(f'{method} {url}'.encode()).hexdigest() + '.json')
+
+    def _read(self, url: str, method: str):
+        if not self.cache:
+            return _MISS
+        try:
+            return json.loads(self._path(url, method).read_text())
+        except (OSError, ValueError):
+            return _MISS
+
+    def _write(self, url: str, method: str, data) -> None:
+        if not self.cache:
+            return
+        p = self._path(url, method)
+        tmp = p.with_name(f'{p.name}.{os.getpid()}.{threading.get_ident()}.tmp')
+        tmp.write_text(json.dumps(data))
+        os.replace(tmp, p)  # atómico: otro hilo nunca lee un archivo a medias
 
     def request(self, url: str, method: str = 'GET'):
         """→ (status, headers dict en minúsculas, cuerpo bytes). No lanza por 4xx."""
@@ -100,8 +119,9 @@ class Http:
 
     def json(self, url: str):
         """→ JSON o None si 404."""
-        if self.cache and self._path(url, 'GET').exists():
-            return json.loads(self._path(url, 'GET').read_text())
+        cached = self._read(url, 'GET')
+        if cached is not _MISS:
+            return cached
         status, _, body = self.request(url)
         if status == 404:
             data = None
@@ -109,19 +129,18 @@ class Http:
             raise MetaError(f'{url}: HTTP {status}')
         else:
             data = json.loads(body)
-        if self.cache:
-            self._path(url, 'GET').write_text(json.dumps(data))
+        self._write(url, 'GET', data)
         return data
 
     def exists(self, url: str) -> bool:
-        if self.cache and self._path(url, 'HEAD').exists():
-            return json.loads(self._path(url, 'HEAD').read_text())
+        cached = self._read(url, 'HEAD')
+        if cached is not _MISS:
+            return cached
         status, _, _ = self.request(url, 'HEAD')
         if status not in (200, 404, 403):
             raise MetaError(f'{url}: HTTP {status}')
         ok = status == 200
-        if self.cache:
-            self._path(url, 'HEAD').write_text(json.dumps(ok))
+        self._write(url, 'HEAD', ok)
         return ok
 
 
@@ -181,6 +200,7 @@ class TcgDex:
         self._cards: dict[tuple[str, str], dict | None] = {}
         self._img: dict[str, bool] = {}
         self._name_legal: dict[str, bool] = {}
+        self.species = Species(http)
 
     def _cached(self, store: dict, key, fn):
         with self._lock:
@@ -243,46 +263,113 @@ class TcgDex:
 
 # ---- cartas --------------------------------------------------------------
 
+# Tipos de energía del JCC: nombre de TCGdex → símbolo (el que sale en el texto
+# como `{R}`). En la carta impresa son siempre símbolos, nunca palabras.
+TYPE_CODES = {'Grass': 'G', 'Fire': 'R', 'Water': 'W', 'Lightning': 'L', 'Psychic': 'P', 'Fighting': 'F',
+              'Darkness': 'D', 'Metal': 'M', 'Dragon': 'N', 'Colorless': 'C', 'Fairy': 'Y'}
+ES_TYPE_CODES = {'Planta': 'G', 'Fuego': 'R', 'Agua': 'W', 'Rayo': 'L', 'Psíquico': 'P', 'Psíquica': 'P',
+                 'Lucha': 'F', 'Oscuro': 'D', 'Oscura': 'D', 'Metálico': 'M', 'Metálica': 'M',
+                 'Dragón': 'N', 'Incoloro': 'C', 'Incolora': 'C', 'Hada': 'Y'}
+CODES = frozenset(TYPE_CODES.values()) - {'Y'}  # Hada ya no existe en el JCC actual: sin símbolo, no se publica
+# Palabra de tipo de las Energías Básicas oficiales en español («Energía Psíquica
+# Básica»): sustituye a la inglesa que TCGdex deja en algunos nombres.
+ES_ENERGY_WORD = {'G': 'Planta', 'R': 'Fuego', 'W': 'Agua', 'L': 'Rayo', 'P': 'Psíquica', 'F': 'Lucha',
+                  'D': 'Oscura', 'M': 'Metálica', 'C': 'Incolora', 'Y': 'Hada', 'N': 'Dragón'}
+EN_TYPE_WORDS = re.compile(r'\b(' + '|'.join(TYPE_CODES) + r')\b')
+# En inglés una palabra de tipo es un símbolo en la carta cuando califica a un Pokémon o una Energía
+# («Dragon Pokémon», «Colorless Mega Evolution Pokémon ex»); «Metal Saucer» es un nombre de carta.
+EN_TYPE_SYMBOL = re.compile(r'\b(' + '|'.join(TYPE_CODES) + r')\b(?= (?:Mega Evolution )?(?:Pok[eé]mon|Energy)\b)')
+# Otras palabras inglesas que no deben quedar en un texto español.
+EN_LEFTOVERS = re.compile(
+    r'\b(Basic|Energy|Trainer|Supporter|Stadium|Stage|Item|Tool|the|your|you|this|that|attached|damage|opponent|'
+    r'Pokemon)\b')
+BASIC_ENERGY = re.compile(r'^Basic (' + '|'.join(TYPE_CODES) + r') Energy$')
+STAGES = {'Basic': 'basic', 'Stage1': 'stage1', 'Stage2': 'stage2'}
+ES_STAGES = {'Básico': 'basic', 'Fase 1': 'stage1', 'Fase 2': 'stage2'}
+FIXES_FILE = Path(__file__).resolve().parent / 'tcg_stage_fixes.json'
+
+
 def plain_text(s):
-    """Texto de TCGdex sin marcas HTML (`<p>`, `<em>`, `<span title="Fuego">Fire</span>`):
-    de un `span` se queda con su `title` (en el idioma de la carta) y, si no
-    lo tiene, con su contenido; los párrafos se separan con una línea en blanco."""
+    """Texto de TCGdex sin marcas HTML (`<p>`, `<em>`, `<span class="energy-symbol
+    Fire" title="Fuego">Fire</span>`): el `span` de un tipo pasa a su símbolo
+    `{R}` (como en la carta impresa); los párrafos se separan con una línea en blanco."""
     if not isinstance(s, str) or '<' not in s:
         return s
-    s = re.sub(r'<span\b[^>]*\btitle="([^"]*)"[^>]*>.*?</span>', r'\1', s, flags=re.S)
+
+    def symbol(m):
+        for word in re.findall(r'[A-Za-z]+', m.group(1)):
+            if word in TYPE_CODES:
+                return '{' + TYPE_CODES[word] + '}'
+        return m.group(2)
+
+    s = re.sub(r'<span\b[^>]*\bclass="([^"]*)"[^>]*>(.*?)</span>', symbol, s, flags=re.S)
     s = re.sub(r'</p>\s*<p[^>]*>', '\n\n', s)
     s = re.sub(r'<br\s*/?>', '\n', s)
     s = re.sub(r'<[^>]+>', '', s)
     return re.sub(r'[ \t]+', ' ', s).strip()
 
 
-def trim_card(c: dict) -> dict:
-    """Los campos de una carta de TCGdex que enseña la app (nunca precios).
-    No se guarda la rareza: TCGdex la deja sin traducir en muchas cartas
-    españolas («Uncommon»)."""
+def symbolize(s, lang: str):
+    """Texto de una carta con los tipos como símbolos `{X}`. En español, las
+    palabras de tipo inglesas que TCGdex deja sin traducir («Pokémon Dragon»,
+    «por Colorless») son en la carta símbolos: se sustituyen por su código."""
+    s = plain_text(s)
+    if isinstance(s, str):
+        rule = EN_TYPE_WORDS if lang == 'es' else EN_TYPE_SYMBOL
+        s = rule.sub(lambda m: '{' + TYPE_CODES[m.group(1)] + '}', s)
+    return s
+
+
+def type_code(name: str, lang: str):
+    return (ES_TYPE_CODES if lang == 'es' else TYPE_CODES).get(name)
+
+
+def type_codes(names, lang: str, warn=None) -> list:
+    out = []
+    for n in names or []:
+        c = type_code(n, lang)
+        if c is None:
+            if warn:
+                warn(f'tipo desconocido «{n}» ({lang})')
+            continue
+        out.append(c)
+    return out
+
+
+def trim_card(c: dict, lang: str = 'en', warn=None) -> dict:
+    """Los campos de una carta de TCGdex que enseña la app (nunca precios). Los
+    tipos (de la carta, costes, debilidad, resistencia) pasan a símbolos. No se
+    guardan la rareza (TCGdex la deja sin traducir en muchas cartas españolas)
+    ni la fase ni el tipo de energía (se calculan aparte, ver `classify`)."""
     out: dict = {'name': c.get('name', '')}
-    for k in ('hp', 'stage', 'evolveFrom', 'trainerType', 'energyType', 'retreat', 'suffix'):
+    for k in ('hp', 'evolveFrom', 'trainerType', 'retreat', 'suffix'):
         if c.get(k) not in (None, '', []):
             out[k] = c[k]
+    for k in ('stage', 'energyType'):  # solo para `classify`
+        if c.get(k) not in (None, ''):
+            out['_' + k] = c[k]
     if c.get('effect'):
-        out['effect'] = plain_text(c['effect'])
+        out['effect'] = symbolize(c['effect'], lang)
     if (c.get('set') or {}).get('name'):
         out['set'] = c['set']['name']
     if c.get('types'):
-        out['types'] = c['types']
+        out['types'] = type_codes(c['types'], lang, warn)
     if c.get('attacks'):
-        out['attacks'] = [
-            {k: (plain_text(a[k]) if k == 'effect' else a[k]) for k in ('name', 'cost', 'damage', 'effect') if a.get(k) not in (None, '', [])}
-            for a in c['attacks']
-        ]
+        atks = []
+        for a in c['attacks']:
+            o = {k: (symbolize(a[k], lang) if k == 'effect' else a[k]) for k in ('name', 'damage', 'effect')
+                 if a.get(k) not in (None, '', [])}
+            o['cost'] = type_codes(a.get('cost'), lang, warn)
+            atks.append({k: o[k] for k in ('name', 'cost', 'damage', 'effect') if k in o})
+        out['attacks'] = atks
     if c.get('abilities'):
         out['abilities'] = [
-            {k: (plain_text(a[k]) if k == 'effect' else a[k]) for k in ('name', 'type', 'effect') if a.get(k) not in (None, '')}
+            {k: (symbolize(a[k], lang) if k == 'effect' else a[k]) for k in ('name', 'type', 'effect') if a.get(k) not in (None, '')}
             for a in c['abilities']
         ]
     for src, dst in (('weaknesses', 'weakness'), ('resistances', 'resistance')):
         if c.get(src):
-            out[dst] = [{'type': w['type'], 'value': w.get('value', '')} for w in c[src]]
+            out[dst] = [{'type': type_code(w['type'], lang) or w['type'], 'value': w.get('value', '')} for w in c[src]]
     return out
 
 
@@ -300,18 +387,210 @@ def merge_es(en: dict, es: dict) -> dict:
     return out
 
 
-# Palabras inglesas de tipo que TCGdex deja a veces dentro de un nombre español
-# («Energía Psychic Telepática»). No se corrigen (sin fuente oficial): se avisa.
-EN_TYPE_WORDS = re.compile(r'\b(Psychic|Darkness|Metal|Fighting|Lightning|Grass|Fire|Water|Colorless|Fairy|Dragon|Basic)\b')
-
-
 def mixed_language(name_es: str, name_en: str) -> bool:
     """El nombre español mezcla palabras inglesas de tipo que el nombre inglés
     no tiene en esa posición (p. ej. «Energía Psychic Telepática»)."""
     return bool(EN_TYPE_WORDS.search(name_es)) and name_es != name_en
 
 
-def resolve_card(dex: TcgDex, code: str, number: str, name: str, section: str, warnings: list[str]) -> dict:
+def fix_energy_name(name_es: str):
+    """«Energía Psychic Telepática» → «Energía Psíquica Telepática»: en la carta
+    impresa ese hueco es el SÍMBOLO del tipo; se pone la palabra de tipo que
+    usan las Energías Básicas oficiales. → (nombre, ¿cambió?)."""
+    new = EN_TYPE_WORDS.sub(lambda m: ES_ENERGY_WORD[TYPE_CODES[m.group(1)]], name_es)
+    return new, new != name_es
+
+
+def _same_codes(a, b):
+    return list(a or []) == list(b or [])
+
+
+def cross_language(rec: dict, warn) -> None:
+    """Los símbolos (tipos, costes, debilidad, resistencia) no dependen del
+    idioma: si el español no coincide con el inglés, manda el inglés."""
+    en, es = rec['en'], rec['es']
+    if not _same_codes(en.get('types'), es.get('types')):
+        warn('tipos distintos en inglés y español (TCGdex): se usan los ingleses')
+        es['types'] = en.get('types', [])
+    for ea, sa in zip(en.get('attacks') or [], es.get('attacks') or []):
+        if not _same_codes(ea.get('cost'), sa.get('cost')):
+            warn(f"coste de «{ea['name']}» distinto en inglés y español (TCGdex): se usa el inglés")
+            sa['cost'] = ea['cost']
+    for key in ('weakness', 'resistance'):
+        if [w['type'] for w in en.get(key, [])] != [w['type'] for w in es.get(key, [])]:
+            warn(f'{key} distinta en inglés y español (TCGdex): se usa la inglesa')
+            es[key] = en.get(key, [])
+        else:
+            for ew, sw in zip(en.get(key, []), es.get(key, [])):
+                sw['value'] = ew['value']
+
+
+# ---- fase y evolución -----------------------------------------------------
+
+class Species:
+    """Línea evolutiva oficial (PokeAPI, BSD-3) para comprobar la fase y «Evoluciona de»."""
+
+    API = 'https://pokeapi.co/api/v2/pokemon-species'
+
+    def __init__(self, http: Http):
+        self.http = http
+        self._lock = threading.Lock()
+        self._by_slug: dict[str, dict | None] = {}
+
+    @staticmethod
+    def slug(name: str) -> str:
+        s = name.lower().replace('é', 'e').replace('’', "'").replace('♀', '-f').replace('♂', '-m')
+        s = re.sub(r"[.']", '', s)
+        return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+    @staticmethod
+    def base_name(card_name: str) -> str:
+        """«Mega Golisopod ex» → «Golisopod»; «Hop's Trevenant» → «Trevenant»."""
+        n = re.sub(r"^.+?['’]s ", '', card_name)
+        n = re.sub(r'^(Mega|Bloodmoon|Paldean|Hisuian|Galarian|Alolan|Cornerstone Mask|Teal Mask|Wellspring Mask) ', '', n)
+        n = re.sub(r' (ex|EX|V|VMAX|VSTAR|BREAK)$', '', n)
+        n = re.sub(r' [XYZ]$', '', n) if re.match(r'^(Charizard|Mewtwo|Garchomp|Absol|Lucario) [XYZ]$', n) else n
+        return n.strip()
+
+    def get(self, slug: str) -> dict | None:
+        with self._lock:
+            if slug in self._by_slug:
+                return self._by_slug[slug]
+        raw = self.http.json(f'{self.API}/{slug}')
+        info = None
+        if raw:
+            names = {n['language']['name']: n['name'] for n in raw.get('names', [])}
+            pre = (raw.get('evolves_from_species') or {}).get('name')
+            info = {'slug': slug, 'en': names.get('en'), 'es': names.get('es'), 'baby': bool(raw.get('is_baby')),
+                    'pre': pre}
+        with self._lock:
+            self._by_slug[slug] = info
+        return info
+
+    def lookup(self, card_name: str) -> dict | None:
+        base = self.base_name(card_name)
+        words = base.split()
+        for cand in dict.fromkeys([base, words[-1] if words else base]):
+            info = self.get(self.slug(cand))
+            if info:
+                return info
+        return None
+
+    def options(self, info: dict) -> list[tuple[int, dict | None]]:
+        """Fases posibles en el JCC: (fase, especie de la que evoluciona). El JCC
+        salta a veces el Pokémon bebé (Budew→Roselia→Roserade es Básico→Fase 1)."""
+        anc: list[dict] = []
+        cur = info
+        while cur and cur.get('pre'):
+            p = self.get(cur['pre'])
+            if not p:
+                break
+            anc.append(p)
+            cur = p
+        direct = (len(anc), anc[0] if anc else None)
+        no_baby = (len([a for a in anc if not a['baby']]), anc[0] if anc and not anc[0]['baby'] else None)
+        return [direct] if direct[0] == no_baby[0] and direct[1] == no_baby[1] else [direct, no_baby]
+
+
+def load_fixes() -> dict:
+    """Fase/«Evoluciona de» comprobadas a mano contra la carta impresa (clave «nombre|PS»)."""
+    try:
+        return json.loads(FIXES_FILE.read_text(encoding='utf-8')).get('confirmed', {})
+    except FileNotFoundError:
+        return {}
+
+
+def stage_of(dex: 'TcgDex', rec: dict, warn) -> None:
+    """Fija `rec['stage']` (basic|stage1|stage2) y `evolveFrom` por idioma de una
+    carta Pokémon, cruzando inglés/español, «Evoluciona de» y la línea evolutiva
+    oficial. Lo que se contradice y no está confirmado a mano contra la carta
+    impresa (tcg_stage_fixes.json) no se muestra."""
+    en, es = rec['en'], rec.get('es') or rec['en']
+    s_en, s_es = en.pop('_stage', None), es.pop('_stage', None)
+    if s_es is None and 'es' not in rec:
+        s_es = s_en
+    code_en = STAGES.get(s_en) if s_en else None
+    code_es = ES_STAGES.get(s_es) if (s_es and 'es' in rec) else code_en
+    ef_en, ef_es = en.get('evolveFrom'), es.get('evolveFrom')
+    if code_en is None and s_en:
+        warn(f"fase desconocida «{s_en}»: {en['name']} (no se muestra)")
+        for e in (en, es):
+            e.pop('evolveFrom', None)
+        return
+    info = dex.species.lookup(en['name'])
+    label = f"{rec.get('tcgdex', '?')} {en['name']}"
+    fixes = load_fixes()
+    key = f"{en['name']}|{en.get('hp', '')}"
+    ef_core = re.sub(r"^.+?['’]s ", '', ef_en) if ef_en else None
+    verdict = None  # 'ok' | 'conflict' | 'unverified'
+    derived = None
+    if info is None:
+        verdict = 'unverified'
+    else:
+        opts = dex.species.options(info)
+        by_depth = ['basic', 'stage1', 'stage2']
+
+        def fits(d, p):
+            if code_en != by_depth[min(d, 2)]:
+                return False
+            return bool(p) and Species.slug(ef_core) == p['slug'] if ef_core else True
+
+        match = [(d, p) for d, p in opts if fits(d, p)]
+        if code_en and match and code_es in (None, code_en):
+            verdict = 'ok'
+            if code_en != 'basic' and not ef_en:
+                # Falta «Evoluciona de» y la línea evolutiva lo dice sin ambigüedad.
+                pre = match[0][1]
+                if pre and pre.get('en'):
+                    derived = pre
+        else:
+            verdict = 'conflict'
+    if verdict == 'unverified':
+        if code_en and code_es in (None, code_en):
+            warn(f'fase sin verificar (especie no encontrada): {label}')
+        else:
+            code_en = None
+    elif verdict == 'conflict':
+        fx = fixes.get(key)
+        if fx:
+            code_en = fx['stage']
+            for e in (en, es):
+                e.pop('evolveFrom', None)
+            if fx.get('evolveFrom'):
+                pre = dex.species.lookup(fx['evolveFrom'])
+                if not pre or not pre.get('en'):
+                    raise MetaError(f'tcg_stage_fixes.json: especie «{fx["evolveFrom"]}» sin datos')
+                derived = pre
+        else:
+            warn(f'fase sin confirmar (TCGdex se contradice con la línea evolutiva o el español): {label} '
+                 f'fase={s_en}/{s_es} evoluciona de={ef_en}; no se muestra')
+            for e in (en, es):
+                e.pop('evolveFrom', None)
+            code_en = None
+    if code_en:
+        rec['stage'] = code_en
+    if derived:
+        en['evolveFrom'] = derived['en']
+        es['evolveFrom'] = derived.get('es') or derived['en']
+
+
+def classify_energy(rec: dict, warn) -> None:
+    """Energía Básica de verdad solo la «Basic X Energy»; TCGdex marca como
+    «Normal» (básica) varias Energías Especiales y así lo corregimos."""
+    en, es = rec['en'], rec.get('es') or rec['en']
+    t_en = en.pop('_energyType', None)
+    es.pop('_energyType', None)
+    basic = bool(BASIC_ENERGY.match(en['name']))
+    rec['energy'] = 'basic' if basic else 'special'
+    if basic and t_en == 'Special':
+        warn(f"energía básica marcada como especial por TCGdex: {en['name']}")
+    if 'es' in rec:
+        new, changed = fix_energy_name(es['name'])
+        if changed:
+            es['name'] = new
+
+
+def resolve_card(dex: 'TcgDex', code: str, number: str, name: str, section: str, warnings: list[str]) -> dict:
     """Registro de la app para una carta de Limitless (set, número, nombre)."""
     rec: dict = {'category': section}
     cid = dex.find_id(code, number)
@@ -321,16 +600,34 @@ def resolve_card(dex: TcgDex, code: str, number: str, name: str, section: str, w
         rec['en'] = {'name': name}
         return rec
     rec['tcgdex'] = cid
+    where = f'{code} {number}'
+
+    def warn(msg):
+        warnings.append(f'{msg}: {where}')
+
     rec['legal'] = bool((en.get('legal') or {}).get('standard'))
-    rec['en'] = trim_card(en)
+    rec['en'] = trim_card(en, 'en', warn)
     es = dex.card('es', cid)
     if es:
-        rec['es'] = merge_es(rec['en'], trim_card(es))
-        if mixed_language(rec['es']['name'], rec['en']['name']):
-            warnings.append(f"nombre español con palabras inglesas (TCGdex): {code} {number} «{rec['es']['name']}»")
+        rec['es'] = merge_es(rec['en'], trim_card(es, 'es', warn))
+        cross_language(rec, warn)
+        name_es = rec['es']['name']
     num = en.get('localId', number)
     official = (en.get('set') or {}).get('cardCount', {}).get('official')
     rec['number'] = f'{num}/{official}' if official else num
+    # Fase / energía (neutras al idioma) y limpieza de los textos en español.
+    if section == 'energy' or en.get('category') == 'Energy':
+        classify_energy(rec, warn)
+    elif en.get('category') == 'Pokemon':
+        stage_of(dex, rec, warn)
+    for e in (rec['en'], rec.get('es') or {}):
+        e.pop('_stage', None)
+        e.pop('_energyType', None)
+    if 'es' in rec:
+        if mixed_language(rec['es']['name'], rec['en']['name']):
+            warn(f"nombre español con palabras inglesas (TCGdex) «{rec['es']['name']}»")
+        for left in spanish_leftovers(rec['es']):
+            warn(f'texto español con palabras inglesas sin resolver «{left}»')
     # Imágenes (base sin extensión; la app añade low/high.webp). El español usa
     # la suya si existe; si no, la inglesa: nunca otro idioma.
     if dex.image_ok(en.get('image')):
@@ -347,6 +644,28 @@ def resolve_card(dex: TcgDex, code: str, number: str, name: str, section: str, w
             elif 'es' in rec:
                 rec['es'].pop('image', None)
     return rec
+
+
+def spanish_texts(es: dict):
+    """Todos los textos de una carta en español: nombre, efecto, ataques y habilidades."""
+    yield es.get('name', '')
+    yield es.get('effect') or ''
+    for a in es.get('attacks') or []:
+        yield a.get('name', '')
+        yield a.get('effect') or ''
+    for a in es.get('abilities') or []:
+        yield a.get('name', '')
+        yield a.get('effect') or ''
+    yield es.get('trainerType') or ''
+
+
+def spanish_leftovers(es: dict) -> list[str]:
+    """Palabras inglesas que quedan en un texto español (tipos ya resueltos)."""
+    out = []
+    for t in spanish_texts(es):
+        for m in list(EN_TYPE_WORDS.finditer(t)) + list(EN_LEFTOVERS.finditer(t)):
+            out.append(t[max(0, m.start() - 25):m.end() + 15].replace('\n', ' '))
+    return out
 
 
 def alternate_print(dex: TcgDex, rec: dict, en: dict, es: dict | None) -> dict | None:
@@ -631,10 +950,63 @@ def validate(doc: dict) -> None:
         for code, number, count, section in l['cards']:
             need(section in SECTIONS and count >= 1, f'{lid}: carta no válida')
             need(f'{code} {norm_number(number)}' in cards, f'{lid}: carta {code} {number} sin datos')
+    for key, c in cards.items():
+        validate_card(key, c, need)
     # Nunca datos de jugadores.
     text = json.dumps(doc)
     for banned in ('"player"', '"country"', '"username"'):
         need(banned not in text, f'dato de jugador en el documento ({banned})')
+
+
+def card_texts(c: dict):
+    """Todos los textos de una carta (ambos idiomas): (idioma, texto, ¿es un nombre?)."""
+    for lang in ('en', 'es'):
+        b = c.get(lang)
+        if not b:
+            continue
+        yield lang, b.get('name', ''), True
+        yield lang, b.get('effect') or '', False
+        for a in (b.get('attacks') or []) + (b.get('abilities') or []):
+            yield lang, a.get('name', ''), True
+            yield lang, a.get('effect') or '', False
+
+
+def validate_card(key: str, c: dict, need) -> None:
+    """Coherencia de una carta publicada (los fallos impiden publicar el JSON)."""
+    en, es = c.get('en') or {}, c.get('es')
+    need(en.get('name'), f'{key}: sin nombre')
+    for lang, t, is_name in card_texts(c):
+        for code in re.findall(r'\{([^}]*)\}', t):
+            need(code in CODES, f'{key}: símbolo «{{{code}}}» sin dibujo ({lang})')
+        need('<' not in t, f'{key}: HTML en el texto ({lang})')
+        need(lang != 'en' or is_name or not EN_TYPE_SYMBOL.search(t), f'{key}: tipo escrito con palabras en el texto inglés')
+    for lang in ('en', 'es'):
+        b = c.get(lang)
+        if not b:
+            continue
+        for t in b.get('types') or []:
+            need(t in CODES, f'{key}: tipo «{t}» sin símbolo')
+        for a in b.get('attacks') or []:
+            for t in a.get('cost') or []:
+                need(t in CODES, f'{key}: coste «{t}» sin símbolo')
+        for w in (b.get('weakness') or []) + (b.get('resistance') or []):
+            need(w['type'] in CODES, f'{key}: debilidad «{w["type"]}» sin símbolo')
+        need('stage' not in b and 'energyType' not in b, f'{key}: campos antiguos')
+    if es:
+        need(not spanish_leftovers(es), f'{key}: texto español con palabras inglesas {spanish_leftovers(es)[:1]}')
+    if c['category'] == 'energy':
+        basic = bool(BASIC_ENERGY.match(en['name']))
+        need(c.get('energy') == ('basic' if basic else 'special'), f'{key}: tipo de energía incoherente ({en["name"]})')
+        need('stage' not in c, f'{key}: fase en una energía')
+    elif c['category'] == 'pokemon':
+        need('energy' not in c, f'{key}: tipo de energía en un Pokémon')
+        stage = c.get('stage')
+        need(stage in (None, 'basic', 'stage1', 'stage2'), f'{key}: fase desconocida')
+        for b in (en, es or {}):
+            need(not (b.get('evolveFrom') and stage in (None, 'basic')), f'{key}: «Evoluciona de» sin ser evolución')
+        need(stage not in ('stage1', 'stage2') or en.get('evolveFrom'), f'{key}: evolución sin «Evoluciona de»')
+    else:
+        need('stage' not in c and 'energy' not in c, f'{key}: campos de otra categoría')
 
 
 def commit_message(doc: dict) -> str:

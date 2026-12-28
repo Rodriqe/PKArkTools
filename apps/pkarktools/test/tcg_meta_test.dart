@@ -36,8 +36,8 @@ void main() {
       expect(m.decks.first.icons, ['kangaskhan-mega', 'clefairy']);
       expect(m.totalDecks, 79);
       expect(m.minPlayers, 50);
-      expect(m.from, DateTime.parse('2026-12-26'));
-      expect(m.to, DateTime.parse('2026-12-27'));
+      expect(m.from, DateTime.parse('2026-12-27'));
+      expect(m.to, DateTime.parse('2026-12-28'));
       final l = m.listOf(m.decks.first)!;
       expect(l.total, 60);
       expect(l.legal, isTrue);
@@ -52,8 +52,8 @@ void main() {
     test('% de uso y de victorias con la fórmula documentada', () {
       final m = sample();
       final d = m.decks.first;
-      expect(m.usagePct(d), closeTo(100 * 17 / 79, 1e-9));
-      expect(d.winRate, closeTo(100 * 52 / (52 + 31 + 3), 1e-9));
+      expect(m.usagePct(d), closeTo(100 * 16 / 79, 1e-9));
+      expect(d.winRate, closeTo(100 * 52 / (52 + 29 + 3), 1e-9));
       expect(winRatePct(0, 0, 0), isNull);
       expect(winRatePct(1, 1, 2), 25);
       expect(winRatePct(3, 0, 0), 100);

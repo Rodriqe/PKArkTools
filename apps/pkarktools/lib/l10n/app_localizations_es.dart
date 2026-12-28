@@ -8075,8 +8075,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString torneos',
-      one: '1 torneo',
+      other: '$countString torneos',
+      one: '1 torneo',
     );
     return '$_temp0';
   }
@@ -8090,8 +8090,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString mazos',
-      one: '1 mazo',
+      other: '$countString mazos',
+      one: '1 mazo',
     );
     return '$_temp0';
   }
@@ -8105,8 +8105,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString jugadores',
-      one: '1 jugador',
+      other: '$countString jugadores',
+      one: '1 jugador',
     );
     return '$_temp0';
   }
@@ -8120,8 +8120,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString cartas',
-      one: '1 carta',
+      other: '$countString cartas',
+      one: '1 carta',
     );
     return '$_temp0';
   }
@@ -8142,7 +8142,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String tcgUpdated(String date) {
-    return 'Datos del $date';
+    return 'Datos del $date';
   }
 
   @override
@@ -8151,7 +8151,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String tcgDeckStats(String decks, String win) {
-    return '$decks · gana $win';
+    return '$decks · gana $win';
   }
 
   @override
@@ -8169,7 +8169,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String tcgWinnerMeta(String players, String date, String record) {
-    return '$players · $date · récord $record';
+    return '$players · $date · récord $record';
   }
 
   @override
@@ -8196,20 +8196,20 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       wins,
       locale: localeName,
-      other: '$winsString ganadas',
-      one: '1 ganada',
+      other: '$winsString ganadas',
+      one: '1 ganada',
     );
     String _temp1 = intl.Intl.pluralLogic(
       losses,
       locale: localeName,
-      other: '$lossesString perdidas',
-      one: '1 perdida',
+      other: '$lossesString perdidas',
+      one: '1 perdida',
     );
     String _temp2 = intl.Intl.pluralLogic(
       ties,
       locale: localeName,
-      other: '$tiesString empates',
-      one: '1 empate',
+      other: '$tiesString empates',
+      one: '1 empate',
     );
     return '$_temp0, $_temp1, $_temp2';
   }
@@ -8220,7 +8220,7 @@ class AppLocalizationsEs extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String playersString = playersNumberFormat.format(players);
 
-    return '$place de $playersString';
+    return '$place de $playersString';
   }
 
   @override
@@ -8262,8 +8262,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString copias',
-      one: '1 copia',
+      other: '$countString copias',
+      one: '1 copia',
     );
     return '$_temp0';
   }
@@ -8302,7 +8302,7 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     final String hpString = hpNumberFormat.format(hp);
 
-    return 'PS $hpString';
+    return 'PS $hpString';
   }
 
   @override
@@ -8328,6 +8328,70 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String tcgSetNumber(String set, String number) {
     return '$set · $number';
+  }
+
+  @override
+  String get tcgTypeGrass => 'Planta';
+
+  @override
+  String get tcgTypeFire => 'Fuego';
+
+  @override
+  String get tcgTypeWater => 'Agua';
+
+  @override
+  String get tcgTypeLightning => 'Rayo';
+
+  @override
+  String get tcgTypePsychic => 'Psíquico';
+
+  @override
+  String get tcgTypeFighting => 'Lucha';
+
+  @override
+  String get tcgTypeDarkness => 'Oscuro';
+
+  @override
+  String get tcgTypeMetal => 'Metálico';
+
+  @override
+  String get tcgTypeDragon => 'Dragón';
+
+  @override
+  String get tcgTypeColorless => 'Incoloro';
+
+  @override
+  String get tcgStageBasic => 'Básico';
+
+  @override
+  String get tcgStage1 => 'Fase 1';
+
+  @override
+  String get tcgStage2 => 'Fase 2';
+
+  @override
+  String get tcgEnergyBasic => 'Energía Básica';
+
+  @override
+  String get tcgEnergySpecial => 'Energía Especial';
+
+  @override
+  String tcgAttackCost(String types) {
+    return 'Coste: $types';
+  }
+
+  @override
+  String get tcgRetreatNone => 'Sin coste';
+
+  @override
+  String tcgRetreatCost(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Energías Incoloras',
+      one: '1 Energía Incolora',
+    );
+    return '$_temp0';
   }
 
   @override

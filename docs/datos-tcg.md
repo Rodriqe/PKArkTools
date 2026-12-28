@@ -22,6 +22,7 @@ sin commit).
 | Fuente | Qué da | Condiciones |
 |---|---|---|
 | **Limitless** (`play.limitlesstcg.com/api`) | Torneos de PTCG en formato `STANDARD` (`/tournaments?game=PTCG&format=STANDARD&limit=500`), sus detalles (`/details`: `specialRules`, `bannedCards`) y su clasificación (`/standings`: mazo, récord, puesto y lista). | API pública sin clave; límite de 50 peticiones cada 5 min (cabecera `ratelimit: "50-in-5min"; r=<restantes>; t=<s>`): el generador espera lo que indican las cabeceras (y ante un 429). Una ejecución hace ~65 peticiones (~10 min). Sin cabeceras de usuario. |
+| **PokeAPI** (`pokeapi.co/api/v2/pokemon-species`) | Solo la línea evolutiva (de quién evoluciona cada especie, si es bebé) y el nombre de la especie en es/en, para comprobar la fase de las cartas. | API pública, BSD-3 (ver `docs/licencias.md`); unas 300 peticiones por ejecución. |
 | **TCGdex** (`api.tcgdex.net/v2/{en,es}`, imágenes `assets.tcgdex.net`) | Datos de cada carta (nombre, ataques, texto…), legalidad en Estándar y la imagen. | API abierta, sin clave. Las imágenes **no** se guardan en el repo ni van en la app: se descargan al verlas. |
 
 ## Criterios del generador
@@ -71,18 +72,49 @@ sin commit).
   español; lo que le falte ya viene completado con el inglés). La app muestra
   el español si el idioma es español y existe, y si no, el inglés. Nunca otro
   idioma. Los nombres de mazo se dejan como vienen (inglés).
-* **Limpieza de textos de TCGdex**: se quita el HTML de los textos de efecto
-  (`<p>`, `<em>`, y los `<span class="energy-symbol" title="Fuego">` se
-  sustituyen por su `title`) y no se guarda la rareza (TCGdex la deja en inglés
-  en parte de las cartas en español: «Uncommon»).
-* **Nombres en español mezclados con inglés (datos de TCGdex, sin corregir)**:
-  el generador avisa de ellos («nombre español con palabras inglesas») pero no
-  los traduce: no hay una fuente oficial fiable que lo confirme y no se
-  inventan traducciones. Conocidos a 2026-12-28: CRI 84 «Energía Water
-  Burbujeante», CRI 85 «Energía Metal Magnética», PBL 83 «Energía Darkness
-  Sombría», PBL 84 «Energía Lightning Voltaica», POR 86 «Energía Grass
-  Creciente», POR 87 «Energía Fighting Rocosa» y POR 88 «Energía Psychic
-  Telepática». Si TCGdex los corrige, el siguiente día se actualizan solos.
+* **Símbolos de energía** (la carta impresa nunca escribe el tipo: dibuja un
+  símbolo). Los textos llevan el código de la carta (`{R}` Fuego, `{W}` Agua,
+  `{G}` Planta, `{L}` Rayo, `{P}` Psíquico, `{F}` Lucha, `{D}` Oscuro,
+  `{M}` Metálico, `{N}` Dragón, `{C}` Incoloro) y el tipo de la carta, los
+  costes, la debilidad y la resistencia se guardan como esos mismos códigos,
+  iguales en los dos idiomas (si el español no coincide con el inglés, manda el
+  inglés). La app los dibuja en vectores (ver `docs/licencias.md`). Se
+  convierten a código: los `<span class="energy-symbol Fire" title="Fuego">` de
+  TCGdex y las palabras de tipo en inglés que TCGdex deja dentro de textos en
+  español («Pokémon Dragon», «Megaevolución Colorless», «por Colorless»).
+* **Revisión del español**: el generador revisa todos los textos en español
+  (nombre, habilidades, ataques, efectos) y avisa por stderr de cualquier
+  palabra inglesa que no sepa resolver («texto español con palabras inglesas
+  sin resolver»); además, `--validate` (y el workflow antes de publicar) rechaza
+  un JSON con un código sin símbolo, un tipo sin símbolo o restos en inglés.
+  Se quita también el HTML (`<p>`, `<em>`) y no se guarda la rareza (TCGdex la
+  deja en inglés en parte de las cartas en español: «Uncommon»).
+* **Nombres de Energías Especiales**: en la carta impresa el hueco del nombre
+  («Energía ⬤ Telepática») es el símbolo del tipo, y TCGdex deja ahí la palabra
+  inglesa. Regla del generador (vale para cartas futuras): se sustituye por la
+  palabra de las Energías Básicas oficiales (Planta, Fuego, Agua, Rayo,
+  Psíquica, Lucha, Oscura, Metálica): POR 86 «Energía Planta Creciente», POR 87
+  «Energía Lucha Rocosa», POR 88 «Energía Psíquica Telepática», CRI 84 «Energía
+  Agua Burbujeante», CRI 85 «Energía Metálica Magnética», PBL 83 «Energía Oscura
+  Sombría», PBL 84 «Energía Rayo Voltaica». Comprobadas con la carta impresa.
+* **Energía Básica o Especial** (`energy`: `basic` | `special`): es básica solo
+  la «Basic <tipo> Energy». TCGdex marca como «Normal» (básica) varias
+  Especiales (ASC 216, CRI 84 y 85, PBL 83 y 84, POR 86, 87 y 88, WHT 86), así
+  que el generador **no usa** su `energyType`. La app muestra «Energía
+  Básica»/«Energía Especial» y «Basic Energy»/«Special Energy».
+* **Fase y «Evoluciona de»** (`stage`: `basic` | `stage1` | `stage2`; la app
+  muestra «Básico»/«Fase 1»/«Fase 2» y «Basic»/«Stage 1»/«Stage 2»). TCGdex
+  falla a veces (Talonflame ex de DLR 88 sale «Básico» y es Fase 2 ← Fletchinder;
+  a Kommo-o le falta «Evoluciona de»). El generador cruza la fase y «Evoluciona
+  de» de TCGdex (inglés y español) con la **línea evolutiva oficial de PokeAPI**
+  (el JCC puede saltarse el Pokémon bebé: Roselia es Básico aunque venga de
+  Budew). Si coinciden, se publica (y si falta «Evoluciona de», sale de la
+  línea evolutiva). Si se contradicen, la fase se corrige solo con una entrada
+  de `tool/tcg_stage_fixes.json` (clave «nombre|PS»), **comprobada a mano contra
+  la carta impresa**; sin esa entrada, la fase y «Evoluciona de» **no se
+  publican ni se muestran** y el generador avisa («fase sin confirmar»). Si la
+  especie no se encuentra en PokeAPI, se deja lo de TCGdex solo si inglés y
+  español coinciden, y se avisa («fase sin verificar»).
 * **Imágenes**: `en.image` / `es.image` son la base de TCGdex (la app añade
   `/low.webp` o `/high.webp`). El generador comprueba con un `HEAD` que cada
   imagen responde. Las **Energías Básicas** de MEE (y SVE) no tienen imagen en
@@ -97,7 +129,7 @@ sin commit).
 * **Caché de imágenes** de la app: memoria + disco (`tcg_cards/` dentro de la
   caché de la app), máximo 200 MB (al pasarlo se borran las menos usadas).
 
-## Esquema (`schemaVersion` 1)
+## Esquema (`schemaVersion` 2)
 
 `generatedAt`, `format`, `source` (Limitless y TCGdex con URL, `from`/`to`,
 `tournaments`, `decks`, `minPlayers`, `windowDays`, `minDeckCount`), `decks`
@@ -105,7 +137,7 @@ sin commit).
 `tournaments` (`id`, `name`, `date`, `players`, `url`, `winner`), `lists`
 (`tournament`, `placing`, `players`, `date`, `record`, `cards`
 `[set, número, copias, sección]`, `total`, `legal`) y `cards` (clave
-«MEG 54»: `category`, `tcgdex`, `legal`, `en`, `es`, `number`, `imageFrom`).
+«MEG 54»: `category`, `tcgdex`, `legal`, `stage` (Pokémon), `energy` (Energías), `en`, `es`, `number`, `imageFrom`). Los códigos de tipo son los de arriba.
 
 ## Sprites de los mazos
 

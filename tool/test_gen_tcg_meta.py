@@ -221,7 +221,7 @@ class CardsTest(unittest.TestCase):
         self.assertTrue(mee)
         for k, c in mee:
             self.assertIn('imageFrom', c, k)
-            self.assertEqual(c['en']['energyType'], 'Normal')
+            self.assertEqual(c['energy'], 'basic')
 
     def test_language_fallback_never_other_language(self):
         en = {'name': 'Abra', 'hp': 50, 'attacks': [{'name': 'Hit', 'effect': 'Do it.', 'damage': 10}]}
@@ -263,36 +263,289 @@ class CardsTest(unittest.TestCase):
         self.assertTrue(warnings and 'ZZZ 1' in warnings[0])
 
 
+def resolve(code, number, section=None, http=None, warnings=None):
+    """Una carta real de la fixture (lista `extra`), con los avisos que da."""
+    w = [] if warnings is None else warnings
+    section = section or ('energy' if code in ('POR', 'CRI', 'PBL', 'ASC', 'WHT', 'MEE') else 'pokemon')
+    return g.resolve_card(g.TcgDex(http or FakeHttp()), code, number, 'x', section, w), w
+
+
 class TextCleanTest(unittest.TestCase):
-    def test_html_is_removed_keeping_the_card_language(self):
+    def test_html_is_removed_and_types_become_symbols(self):
         s = '<p>Busca <span class="energy-symbol Fire" title="Fuego">Fire</span> y <em>(sin Debilidad)</em>.</p><p>Fin</p>'
-        self.assertEqual(g.plain_text(s), 'Busca Fuego y (sin Debilidad).\n\nFin')
+        self.assertEqual(g.plain_text(s), 'Busca {R} y (sin Debilidad).\n\nFin')
+        self.assertEqual(g.plain_text('<span class="energy-symbol Lightning" title="Rayo">Lightning</span>'), '{L}')
         self.assertEqual(g.plain_text('Sin marcas'), 'Sin marcas')
         self.assertIsNone(g.plain_text(None))
 
-    def test_no_html_and_no_rarity_in_the_document(self):
-        text = json.dumps(DOC['cards'])
-        self.assertNotIn('<span', text)
-        self.assertNotIn('<em>', text)
-        self.assertNotIn('<p>', text)
-        self.assertNotIn('"rarity"', text)
+    def test_english_type_words_in_spanish_become_symbols(self):
+        sy = lambda t: g.symbolize(t, 'es')  # noqa: E731
+        self.assertEqual(sy('a tus Pokémon Dragon de la manera'), 'a tus Pokémon {N} de la manera')
+        self.assertEqual(sy('Megaevolución Colorless en juego'), 'Megaevolución {C} en juego')
+        self.assertEqual(sy('el ataque Triple Escarcha por Colorless.'), 'el ataque Triple Escarcha por {C}.')
+        self.assertEqual(sy('Energía Fire y cada Energía Lightning'), 'Energía {R} y cada Energía {L}')
+        # El español correcto no se toca, ni el inglés se convierte en otra cosa.
+        self.assertEqual(sy('Pokémon Dragón con Energía Psíquica'), 'Pokémon Dragón con Energía Psíquica')
+        # En inglés solo cuando la palabra califica a un Pokémon o una Energía; «Metal Saucer» es una carta.
+        self.assertEqual(g.symbolize('Your Dragon Pokémon', 'en'), 'Your {N} Pokémon')
+        self.assertEqual(g.symbolize('any Colorless Mega Evolution Pokémon ex in play', 'en'), 'any {C} Mega Evolution Pokémon ex in play')
+        self.assertEqual(g.symbolize('Attach a Metal Saucer. Fire Blast does 10.', 'en'), 'Attach a Metal Saucer. Fire Blast does 10.')
 
-    def test_mixed_language_names_are_reported_not_invented(self):
-        self.assertTrue(g.mixed_language('Energía Psychic Telepática', 'Telepathic Psychic Energy'))
-        self.assertTrue(g.mixed_language('Energía Water Burbujeante', 'Bubbling Water Energy'))
-        self.assertFalse(g.mixed_language('Energía Psíquica Básica', 'Basic Psychic Energy'))
-        self.assertFalse(g.mixed_language('Dreepy', 'Dreepy'))
+    def test_energy_names_use_the_official_type_word(self):
+        for bad, good in (('Energía Grass Creciente', 'Energía Planta Creciente'),
+                          ('Energía Fighting Rocosa', 'Energía Lucha Rocosa'),
+                          ('Energía Psychic Telepática', 'Energía Psíquica Telepática'),
+                          ('Energía Water Burbujeante', 'Energía Agua Burbujeante'),
+                          ('Energía Metal Magnética', 'Energía Metálica Magnética'),
+                          ('Energía Darkness Sombría', 'Energía Oscura Sombría'),
+                          ('Energía Lightning Voltaica', 'Energía Rayo Voltaica'),
+                          ('Energía Fire Ardiente', 'Energía Fuego Ardiente')):
+            self.assertEqual(g.fix_energy_name(bad), (good, True))
+        self.assertEqual(g.fix_energy_name('Energía Prisma'), ('Energía Prisma', False))
+        self.assertEqual(g.fix_energy_name('Energía Psíquica Básica'), ('Energía Psíquica Básica', False))
 
+    def test_real_cards_with_mixed_names_are_fixed(self):
+        want = {('POR', '86'): 'Energía Planta Creciente', ('POR', '87'): 'Energía Lucha Rocosa',
+                ('POR', '88'): 'Energía Psíquica Telepática', ('CRI', '84'): 'Energía Agua Burbujeante',
+                ('CRI', '85'): 'Energía Metálica Magnética', ('PBL', '83'): 'Energía Oscura Sombría',
+                ('PBL', '84'): 'Energía Rayo Voltaica'}
+        for (code, num), name in want.items():
+            rec, w = resolve(code, num)
+            self.assertEqual(rec['es']['name'], name)
+            self.assertEqual(w, [], (code, num))
+
+    def test_real_cards_with_english_types_in_the_text(self):
+        rec, w = resolve('DLR', '75')
+        self.assertIn('a tus Pokémon {N} de la manera', rec['es']['abilities'][0]['effect'])
+        rec, w = resolve('DLR', '88')
+        self.assertIn('Megaevolución {C} en juego', rec['es']['abilities'][0]['effect'])
+        self.assertIn('any {C} Mega Evolution Pokémon ex in play', rec['en']['abilities'][0]['effect'])
+        rec, w = resolve('DLR', '75')
+        self.assertIn('to your {N} Pokémon in any way', rec['en']['abilities'][0]['effect'])
+        rec, w = resolve('SFA', '47')
+        self.assertIn('por {C}.', rec['es']['abilities'][0]['effect'])
+        rec, w = resolve('DLR', '84')
+        self.assertIn('Energía {R} y cada Energía {L}', rec['es']['attacks'][0]['effect'])
+        self.assertEqual(rec['en']['attacks'][0]['cost'], ['R', 'L', 'C'])
+
+    def test_a_leftover_is_reported_when_it_cannot_be_resolved(self):
         class H(FakeHttp):
             def json(self, url):
                 v = super().json(url)
-                if v and '/es/cards/' in url and v.get('id') == 'mee-013':
-                    v['name'] = 'Energía Psychic Básica'
+                if v and '/es/cards/' in url and v.get('id') == 'me06-075':
+                    v['abilities'][0]['effect'] += ' Attach it to the Pokémon.'
                 return v
-        warnings = []
-        rec = g.resolve_card(g.TcgDex(H()), 'MEE', '13', 'x', 'energy', warnings)
-        self.assertEqual(rec['es']['name'], 'Energía Psychic Básica')  # se deja como viene
-        self.assertTrue(any('palabras inglesas' in w and 'MEE 13' in w for w in warnings))
+        rec, w = resolve('DLR', '75', http=H())
+        self.assertTrue(any('sin resolver' in x and 'DLR 75' in x for x in w), w)
+
+    def test_no_html_no_rarity_no_type_words_in_the_document(self):
+        text = json.dumps(DOC['cards'])
+        for bad in ('<span', '<em>', '<p>', '"rarity"', '"energyType"', '"_stage"'):
+            self.assertNotIn(bad, text)
+        for k, c in DOC['cards'].items():
+            if 'es' in c:
+                self.assertEqual(g.spanish_leftovers(c['es']), [], k)
+
+
+class SymbolsTest(unittest.TestCase):
+    def test_types_costs_weakness_are_codes_equal_in_both_languages(self):
+        for code, num in FIX['extra']:
+            rec, w = resolve(code, num)
+            for lang in ('en', 'es'):
+                c = rec[lang]
+                for t in c.get('types', []):
+                    self.assertIn(t, g.CODES)
+                for a in c.get('attacks', []):
+                    for t in a['cost']:
+                        self.assertIn(t, g.CODES)
+                for key in ('weakness', 'resistance'):
+                    for x in c.get(key, []):
+                        self.assertIn(x['type'], g.CODES)
+            self.assertEqual(rec['en'].get('types'), rec['es'].get('types'))
+            self.assertEqual([a['cost'] for a in rec['en'].get('attacks', [])],
+                             [a['cost'] for a in rec['es'].get('attacks', [])])
+
+    def test_known_values(self):
+        rec, _ = resolve('SFA', '47')
+        self.assertEqual(rec['en']['attacks'][0]['cost'], ['W', 'W', 'M', 'M', 'C'])
+        self.assertEqual(rec['en']['types'], ['N'])
+        rec, _ = resolve('DLR', '88')
+        self.assertEqual(rec['en']['weakness'], [{'type': 'L', 'value': '×2'}])
+        self.assertEqual(rec['es']['resistance'], [{'type': 'F', 'value': '-30'}])
+
+    def test_disagreeing_spanish_costs_use_the_english_ones(self):
+        class H(FakeHttp):
+            def json(self, url):
+                v = super().json(url)
+                if v and '/es/cards/' in url and v.get('id') == 'sv06.5-047':
+                    v['attacks'][0]['cost'] = ['Agua', 'Fuego']
+                return v
+        rec, w = resolve('SFA', '47', http=H())
+        self.assertEqual(rec['es']['attacks'][0]['cost'], ['W', 'W', 'M', 'M', 'C'])
+        self.assertTrue(any('coste' in x for x in w), w)
+
+
+class EnergyKindTest(unittest.TestCase):
+    def test_only_real_basic_energy_is_basic(self):
+        for code, num in (('POR', '86'), ('POR', '87'), ('POR', '88'), ('CRI', '84'), ('CRI', '85'),
+                          ('PBL', '83'), ('PBL', '84'), ('ASC', '216'), ('WHT', '86')):
+            rec, _ = resolve(code, num)
+            self.assertEqual(rec['energy'], 'special', (code, num))
+        for num in ('9', '13'):
+            rec, _ = resolve('MEE', num)
+            self.assertEqual(rec['energy'], 'basic')
+        self.assertTrue(all(c['energy'] in ('basic', 'special') for c in DOC['cards'].values() if c['category'] == 'energy'))
+
+
+class StageTest(unittest.TestCase):
+    def test_wrong_stage_is_corrected_with_the_confirmed_card(self):
+        for (code, num), (stage, pre_en, pre_es) in {
+                ('DLR', '88'): ('stage2', 'Fletchinder', 'Fletchinder'),
+                ('DLR', '11'): ('stage1', 'Wimpod', 'Wimpod'),
+                ('DLR', '69'): ('stage1', 'Inkay', 'Inkay'),
+                ('30C', '90'): ('stage2', 'Haunter', 'Haunter')}.items():
+            rec, w = resolve(code, num)
+            self.assertEqual(rec['stage'], stage, (code, num))
+            self.assertEqual((rec['en']['evolveFrom'], rec['es']['evolveFrom']), (pre_en, pre_es))
+            self.assertEqual(w, [])
+            self.assertNotIn('stage', rec['en'])
+
+    def test_missing_evolves_from_comes_from_the_evolution_line(self):
+        for code, num, stage, pre in (('DLR', '75', 'stage2', 'Hakamo-o'), ('30C', '96', 'stage1', 'Zorua'),
+                                      ('DLR', '5', 'stage1', 'Cacnea')):
+            rec, w = resolve(code, num)
+            self.assertEqual((rec['stage'], rec['en']['evolveFrom'], rec['es']['evolveFrom']), (stage, pre, pre))
+            self.assertEqual(w, [])
+
+    def test_the_tcg_can_skip_the_baby_or_have_basic_exceptions(self):
+        # Roselia es Básico en el JCC (Budew es bebé), Roserade es Fase 1.
+        rec, w = resolve('DRI', '7')
+        self.assertEqual(rec['stage'], 'basic')
+        rec, w = resolve('DRI', '8')
+        self.assertEqual((rec['stage'], rec['es']['evolveFrom'], w), ('stage1', 'Roselia de Cintia', []))
+        rec, w = resolve('JTG', '117')  # Snorlax de Paul: Básico (sin Munchlax)
+        self.assertEqual((rec['stage'], w), ('basic', []))
+        rec, w = resolve('SSP', '57')   # Pikachu ex: Básico (sin Pichu)
+        self.assertEqual((rec['stage'], w), ('basic', []))
+        rec, w = resolve('PRE', '54')   # Bloodmoon Ursaluna: Básico confirmado en la carta
+        self.assertEqual((rec['stage'], w), ('basic', []))
+        rec, w = resolve('DRI', '127')  # «Team Rocket's Murkrow»: la especie sale sin el prefijo
+        self.assertEqual((rec['stage'], w), ('basic', []))
+        rec, w = resolve('SCR', '118')  # «Fan Rotom»: forma de Rotom
+        self.assertEqual((rec['stage'], w), ('basic', []))
+
+    def test_unconfirmed_conflicts_are_hidden_and_reported(self):
+        saved = g.load_fixes
+        g.load_fixes = lambda: {}
+        try:
+            rec, w = resolve('DLR', '88')
+        finally:
+            g.load_fixes = saved
+        self.assertNotIn('stage', rec)
+        self.assertNotIn('evolveFrom', rec['en'])
+        self.assertNotIn('evolveFrom', rec['es'])
+        self.assertTrue(any('sin confirmar' in x and 'Talonflame' in x for x in w), w)
+
+    def test_english_and_spanish_must_agree(self):
+        class H(FakeHttp):
+            def json(self, url):
+                v = super().json(url)
+                if v and '/es/cards/' in url and v.get('id') == 'me06-075':
+                    v['stage'] = 'Fase 1'
+                return v
+        saved = g.load_fixes
+        g.load_fixes = lambda: {}
+        try:
+            rec, w = resolve('DLR', '75', http=H())
+        finally:
+            g.load_fixes = saved
+        self.assertNotIn('stage', rec)
+        self.assertTrue(any('sin confirmar' in x for x in w), w)
+
+    def test_unknown_species_is_unverified_but_kept(self):
+        class H(FakeHttp):
+            def json(self, url):
+                return None if 'pokeapi.co' in url else super().json(url)
+        rec, w = resolve('DLR', '75', http=H())
+        self.assertEqual(rec['stage'], 'stage2')
+        self.assertTrue(any('sin verificar' in x for x in w), w)
+
+    def test_every_card_of_the_document_has_a_coherent_stage(self):
+        for k, c in DOC['cards'].items():
+            if c['category'] != 'pokemon':
+                continue
+            if 'stage' in c:
+                has = bool(c['en'].get('evolveFrom'))
+                self.assertEqual(c['stage'] != 'basic', has, k)
+            else:
+                self.assertNotIn('evolveFrom', c['en'], k)
+
+
+class ValidateCardsTest(unittest.TestCase):
+    """`validate` rechaza un documento con símbolos sin dibujo, restos en inglés,
+    energías mal clasificadas o fases incoherentes."""
+
+    def doc_with(self, mutate):
+        doc = copy.deepcopy({k: v for k, v in DOC.items() if not k.startswith('_')})
+        extra, _ = resolve('DLR', '88')
+        doc['cards']['DLR 88'] = extra
+        key = next(k for k, c in doc['cards'].items() if c['category'] == 'pokemon' and c.get('es'))
+        mutate(doc, doc['cards'][key])
+        return doc
+
+    def fails(self, mutate, text):
+        with self.assertRaises(g.MetaError) as cm:
+            g.validate(self.doc_with(mutate))
+        self.assertIn(text, str(cm.exception))
+
+    def test_the_real_document_passes(self):
+        g.validate({k: v for k, v in DOC.items() if not k.startswith('_')})
+
+    def test_unknown_symbol_code(self):
+        self.fails(lambda d, c: c['es'].__setitem__('effect', 'Hace daño por {Z}.'), 'sin dibujo')
+        self.fails(lambda d, c: c['en'].__setitem__('types', ['Y']), 'sin símbolo')
+        self.fails(lambda d, c: c['en'].__setitem__('weakness', [{'type': 'Fire', 'value': '×2'}]), 'sin símbolo')
+
+    def test_english_leftovers_html_and_old_fields(self):
+        self.fails(lambda d, c: c['es'].__setitem__('effect', 'Un Pokémon Dragon.'), 'palabras inglesas')
+        self.fails(lambda d, c: c['es'].__setitem__('effect', '<p>Hola</p>'), 'HTML')
+        self.fails(lambda d, c: c['es'].__setitem__('stage', 'Básico'), 'campos antiguos')
+        self.fails(lambda d, c: c['en'].__setitem__('energyType', 'Normal'), 'campos antiguos')
+
+    def test_energy_kind_must_match_the_card(self):
+        def special_as_basic(d, c):
+            d['cards']['POR 86'] = resolve('POR', '86')[0]
+            d['cards']['POR 86']['energy'] = 'basic'
+        self.fails(special_as_basic, 'energía')
+
+        def basic_as_special(d, c):
+            d['cards']['MEE 9'] = resolve('MEE', '9')[0]
+            d['cards']['MEE 9']['energy'] = 'special'
+        self.fails(basic_as_special, 'energía')
+
+    def test_stage_must_match_evolves_from(self):
+        self.fails(lambda d, c: d['cards']['DLR 88'].pop('stage'), '«Evoluciona de» sin ser evolución')
+        self.fails(lambda d, c: d['cards']['DLR 88'].__setitem__('stage', 'basic'), '«Evoluciona de» sin ser evolución')
+
+        def no_from(d, c):
+            d['cards']['DLR 88']['en'].pop('evolveFrom')
+            d['cards']['DLR 88']['es'].pop('evolveFrom')
+        self.fails(no_from, 'sin «Evoluciona de»')
+
+
+class HttpCacheTest(unittest.TestCase):
+    def test_a_corrupt_cache_file_is_refetched_and_writes_are_atomic(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            h = g.Http(tmp)
+            calls = []
+            h.request = lambda url, method='GET': (calls.append(url) or (200, {}, b'{"a": 1}'))
+            self.assertEqual(h.json('https://x/y'), {'a': 1})
+            self.assertEqual(h.json('https://x/y'), {'a': 1})
+            self.assertEqual(len(calls), 1)  # la segunda sale del disco
+            h._path('https://x/y', 'GET').write_text('{"a": ')  # archivo a medias
+            self.assertEqual(h.json('https://x/y'), {'a': 1})
+            self.assertEqual(len(calls), 2)
+            self.assertEqual([p.name for p in Path(tmp).glob('*.tmp')], [])
 
 
 class RateLimitTest(unittest.TestCase):

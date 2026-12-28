@@ -22,6 +22,7 @@ import 'package:pkarktools/ui/competitive/cards/tcg_card_viewer.dart';
 import 'package:pkarktools/ui/competitive/cards/tcg_cards_view.dart';
 import 'package:pkarktools/ui/competitive/cards/tcg_deck_screen.dart';
 import 'package:pkarktools/ui/competitive/cards/tcg_images.dart';
+import 'package:pkarktools/ui/competitive/cards/tcg_symbols.dart';
 import 'package:pkarktools/ui/competitive/competitive_screen.dart';
 
 import 'arca_folder_test.dart' show memoryDb;
@@ -153,15 +154,15 @@ void main() {
       await pumpApp(tester);
       await openCards(tester);
       final header = tester.widget<Text>(find.byKey(const ValueKey('tcg-header-line'))).data!;
-      expect(header, 'Estándar · 4 torneos, 26–27 dic · 79 mazos');
+      expect(header, 'Estándar · 4\u00a0torneos, 27–28\u00a0dic · 79\u00a0mazos');
       expect(text('Fuente: Limitless · Cartas: TCGdex'), findsOneWidget);
       expect(find.byKey(const ValueKey('tcg-updated')), findsOneWidget);
       final tile = find.byKey(const ValueKey('tcg-deck-basic-box-m'));
       expect(tile, findsOneWidget);
       expect(find.descendant(of: tile, matching: find.text('Basic Box')), findsOneWidget);
-      // 17 de 79 mazos = 21,5 %; gana 52 de 86 = 60,5 %.
-      expect(find.descendant(of: tile, matching: find.text('21,5\u00a0%')), findsOneWidget);
-      expect(find.descendant(of: tile, matching: find.textContaining('17 mazos · gana 60,5\u00a0%')), findsOneWidget);
+      // 16 de 79 mazos = 20,3 %; gana 52 de 84 = 61,9 %.
+      expect(find.descendant(of: tile, matching: find.text('20,3\u00a0%')), findsOneWidget);
+      expect(find.descendant(of: tile, matching: find.textContaining('16\u00a0mazos · gana\u00a061,9\u00a0%')), findsOneWidget);
       expect(find.descendant(of: tile, matching: find.byType(LinearProgressIndicator)), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -169,10 +170,24 @@ void main() {
     testWidgets('en inglés: formato y plurales', (tester) async {
       await pumpApp(tester, lang: 'en');
       await openCards(tester);
-      expect(tester.widget<Text>(find.byKey(const ValueKey('tcg-header-line'))).data, 'Standard · 4 tournaments, Dec 26–27 · 79 decks');
-      expect(find.descendant(of: find.byKey(const ValueKey('tcg-deck-basic-box-m')), matching: find.textContaining('17 decks · wins 60.5%')), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('tcg-header-line'))).data, 'Standard · 4\u00a0tournaments, Dec\u00a027–28 · 79\u00a0decks');
+      expect(find.descendant(of: find.byKey(const ValueKey('tcg-deck-basic-box-m')), matching: find.textContaining('16\u00a0decks · wins\u00a061.9%')), findsOneWidget);
       expect(text('Source: Limitless · Cards: TCGdex'), findsOneWidget);
     });
+
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('la barra de uso mide lo mismo en todas las filas, sea cual sea el texto del porcentaje (×$scale)', (tester) async {
+        await pumpApp(tester, textScale: scale);
+        await openCards(tester);
+        final bars = find.descendant(of: find.byKey(const ValueKey('tcg-top-list')).evaluate().isEmpty ? find.byType(ListView) : find.byKey(const ValueKey('tcg-top-list')), matching: find.byType(LinearProgressIndicator));
+        expect(bars, findsAtLeastNWidgets(5));
+        final widths = {for (final e in bars.evaluate()) tester.getSize(find.byWidget(e.widget)).width.toStringAsFixed(2)};
+        expect(widths, hasLength(1), reason: 'anchos distintos: $widths');
+        // Y los porcentajes son de distinta longitud («20,3 %» y «6,3 %»…): la prueba vale algo.
+        final pct = {for (final t in tester.widgetList<Text>(find.textContaining(RegExp(r'^\d+,\d\u00a0%$')))) t.data!.length};
+        expect(pct.length, greaterThanOrEqualTo(2));
+      });
+    }
 
     testWidgets('«Ver todos» muestra el resto y «Ver menos» lo oculta', (tester) async {
       // Con 12 mazos: 10 y el resto.
@@ -195,7 +210,7 @@ void main() {
     testWidgets('un mazo sin lista no se abre y lo dice', (tester) async {
       await pumpApp(tester);
       await openCards(tester);
-      final tile = find.byKey(const ValueKey('tcg-deck-mega-excadrill-ex'));
+      final tile = find.byKey(const ValueKey('tcg-deck-ogerpon-meganium-hydrapple'));
       await reveal(tester, tile);
       expect(find.descendant(of: tile, matching: find.textContaining('Sin lista reciente')), findsOneWidget);
       await tester.tap(tile);
@@ -249,7 +264,7 @@ void main() {
       expect(t, findsOneWidget);
       expect(find.descendant(of: t, matching: find.text('Talonflame Dusknoir')), findsOneWidget);
       expect(find.descendant(of: t, matching: find.text('Top Deck Trainer Trials #9')), findsOneWidget);
-      expect(find.descendant(of: t, matching: find.textContaining('118 jugadores · 27 dic · récord 9-0-1')), findsOneWidget);
+      expect(find.descendant(of: t, matching: find.textContaining('118\u00a0jugadores · 27\u00a0dic · récord\u00a09-0-1')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -258,11 +273,11 @@ void main() {
       await openCards(tester);
       await tester.tap(find.byKey(const ValueKey('tcg-tab-winners')));
       await settle(tester);
-      expect(text('118 players · Dec 27 · record 9-0-1'), findsOneWidget);
+      expect(text('118\u00a0players · Dec\u00a027 · record\u00a09-0-1'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('tcg-winner-6b2968eeef9304f9b97aaa0c')));
       await settle(tester);
       expect(find.byType(TcgDeckScreen), findsOneWidget);
-      expect(text('1st of 118'), findsOneWidget);
+      expect(text('1st\u00a0of\u00a0118'), findsOneWidget);
       expect(find.byKey(const ValueKey('tcg-list-tournament')), findsOneWidget);
     });
   });
@@ -279,7 +294,7 @@ void main() {
       await openFirstDeck(tester);
       expect(find.byType(TcgDeckScreen), findsOneWidget);
       expect(find.byKey(const ValueKey('tcg-list-result')), findsOneWidget);
-      expect(tester.widget<Text>(find.byKey(const ValueKey('tcg-list-legal')).evaluate().isEmpty ? find.byType(Text).first : find.descendant(of: find.byKey(const ValueKey('tcg-list-legal')), matching: find.byType(Text))).data, 'Legal en Estándar · 60 cartas');
+      expect(tester.widget<Text>(find.byKey(const ValueKey('tcg-list-legal')).evaluate().isEmpty ? find.byType(Text).first : find.descendant(of: find.byKey(const ValueKey('tcg-list-legal')), matching: find.byType(Text))).data, 'Legal en Estándar · 60\u00a0cartas');
       final m = TcgMeta.parse(sampleText());
       final l = m.listOf(m.decks.first)!;
       for (final s in TcgSection.values) {
@@ -378,6 +393,116 @@ void main() {
       expect(find.byKey(const ValueKey('tcg-viewer-otherprint')), findsOneWidget);
       expect(text('Image from another printing'), findsOneWidget);
     });
+
+    Future<void> openCard(WidgetTester tester, String key) async {
+      final cell = find.byKey(ValueKey('tcg-card-$key'));
+      await reveal(tester, cell);
+      await tester.tap(cell);
+      await settle(tester);
+      expect(find.byKey(const ValueKey('tcg-viewer')), findsOneWidget, reason: key);
+    }
+
+    Future<void> closeCard(WidgetTester tester) async {
+      await tester.tap(find.byKey(const ValueKey('tcg-viewer-close')));
+      await settle(tester);
+    }
+
+    String viewerText(WidgetTester tester) => tester
+        .widgetList<RichText>(find.descendant(of: find.byKey(const ValueKey('tcg-viewer')), matching: find.byType(RichText)))
+        .map((r) => r.text.toPlainText())
+        .join('\n');
+
+    testWidgets('carta grande: los códigos {X} salen como símbolos de energía, nunca en crudo (es)', (tester) async {
+      final sem = tester.ensureSemantics();
+      await openFirstDeck(tester);
+      // Kyurem: coste con 5 símbolos y habilidad con «por {C}».
+      await openCard(tester, 'SFA 47');
+      final plain = viewerText(tester);
+      expect(plain, isNot(contains('{')));
+      expect(plain, isNot(contains('Colorless')));
+      expect(find.descendant(of: find.byKey(const ValueKey('tcg-attack-cost')), matching: find.byType(TcgSymbol)), findsNWidgets(5));
+      expect(find.byKey(const ValueKey('tcg-symbol-C-inline')), findsOneWidget); // «por {C}.»
+      expect(plain, contains('por '));
+      expect(find.bySemanticsLabel('Coste: Agua, Agua, Metálico, Metálico, Incoloro'), findsOneWidget);
+      expect(find.bySemanticsLabel('Dragón'), findsWidgets); // tipo de la carta
+      expect(find.byKey(const ValueKey('tcg-retreat-cost')), findsOneWidget); // retirada 2: dos símbolos incoloros
+      expect(find.descendant(of: find.byKey(const ValueKey('tcg-retreat-cost')), matching: find.byType(TcgSymbol)), findsNWidgets(2));
+      expect(find.text('Básico'), findsOneWidget);
+      await closeCard(tester);
+      // Talonflame ex: Fase 2 · Evoluciona de Fletchinder; debilidad Rayo ×2, resistencia Lucha -30, retirada 0.
+      await openCard(tester, 'DLR 88');
+      expect(find.text('Fase 2 · Evoluciona de Fletchinder'), findsOneWidget);
+      expect(viewerText(tester), isNot(contains('{')));
+      expect(viewerText(tester), contains('Megaevolución '));
+      expect(find.bySemanticsLabel('Debilidad: Rayo ×2'), findsOneWidget);
+      expect(find.bySemanticsLabel('Resistencia: Lucha -30'), findsOneWidget);
+      expect(find.bySemanticsLabel('Coste de retirada: Sin coste'), findsOneWidget);
+      expect(find.byKey(const ValueKey('tcg-symbol-L')), findsWidgets);
+      expect(find.byKey(const ValueKey('tcg-symbol-F')), findsWidgets);
+      await closeCard(tester);
+      // Kommo-o: Fase 2, Evoluciona de Hakamo-o (faltaba en TCGdex) y «Pokémon {N}» en el texto.
+      await openCard(tester, 'DLR 75');
+      expect(find.text('Fase 2 · Evoluciona de Hakamo-o'), findsOneWidget);
+      expect(find.byKey(const ValueKey('tcg-symbol-N-inline')), findsOneWidget);
+      expect(viewerText(tester), isNot(contains('Dragon ')));
+      expect(tester.takeException(), isNull);
+      sem.dispose();
+    });
+
+    testWidgets('carta grande: Energía Especial y Básica con su nombre y tipo, en español y en inglés', (tester) async {
+      await openFirstDeck(tester);
+      await openCard(tester, 'POR 86');
+      expect(tester.widget<Text>(find.byKey(const ValueKey('tcg-viewer-name'))).data, 'Energía Planta Creciente');
+      expect(find.text('Energía Especial'), findsOneWidget);
+      expect(find.textContaining('Normal'), findsNothing);
+      expect(find.byKey(const ValueKey('tcg-symbol-G-inline')), findsWidgets); // «proporciona 1 Energía {G}»
+      expect(viewerText(tester), isNot(contains('{')));
+      await closeCard(tester);
+      await openCard(tester, 'CRI 85');
+      expect(tester.widget<Text>(find.byKey(const ValueKey('tcg-viewer-name'))).data, 'Energía Metálica Magnética');
+      expect(find.text('Energía Especial'), findsOneWidget);
+      await closeCard(tester);
+      await openCard(tester, 'MEE 13');
+      expect(find.text('Energía Básica'), findsOneWidget);
+      expect(find.text('Energía Especial'), findsNothing);
+    });
+
+    testWidgets('carta grande en inglés: Stage 2, Special Energy, Basic Energy, símbolos', (tester) async {
+      final sem = tester.ensureSemantics();
+      await openFirstDeck(tester, lang: 'en');
+      await openCard(tester, 'DLR 88');
+      expect(find.text('Stage 2 · Evolves from Fletchinder'), findsOneWidget);
+      expect(find.textContaining('Stage2'), findsNothing);
+      expect(viewerText(tester), isNot(contains('{')));
+      await closeCard(tester);
+      await openCard(tester, 'POR 86');
+      expect(tester.widget<Text>(find.byKey(const ValueKey('tcg-viewer-name'))).data, 'Growing Grass Energy');
+      expect(find.text('Special Energy'), findsOneWidget);
+      await closeCard(tester);
+      await openCard(tester, 'MEE 13');
+      expect(find.text('Basic Energy'), findsOneWidget);
+      await closeCard(tester);
+      await openCard(tester, 'SFA 47');
+      expect(find.text('Basic'), findsOneWidget);
+      expect(find.bySemanticsLabel('Cost: Water, Water, Metal, Metal, Colorless'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('tcg-attack-cost')), matching: find.byType(TcgSymbol)), findsNWidgets(5));
+      sem.dispose();
+    });
+
+    for (final dark in [true, false]) {
+      testWidgets('cartas con símbolos a texto ×2.0 en 360 dp (${dark ? 'oscuro' : 'claro'}, es y en): sin desbordes', (tester) async {
+        for (final lang in ['es', 'en']) {
+          await openFirstDeck(tester, lang: lang, dark: dark, scale: 2.0);
+          for (final k in ['SFA 47', 'DLR 88', 'DLR 75', 'POR 86', 'CRI 85', 'MEE 13']) {
+            await openCard(tester, k);
+            expect(tester.takeException(), isNull, reason: '$lang $k');
+            await closeCard(tester);
+          }
+          await tester.pumpWidget(const SizedBox());
+          await tester.pump(const Duration(seconds: 1));
+        }
+      });
+    }
 
     testWidgets('mazo desconocido en la ruta: mensaje claro', (tester) async {
       await pumpApp(tester, initial: '/competitivo/cartas/mazo/no-existe');

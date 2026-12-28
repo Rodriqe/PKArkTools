@@ -44,10 +44,8 @@ class TcgCardText {
   const TcgCardText({
     required this.name,
     this.hp,
-    this.stage = '',
     this.evolveFrom = '',
     this.trainerType = '',
-    this.energyType = '',
     this.effect = '',
     this.retreat,
     this.set = '',
@@ -66,10 +64,8 @@ class TcgCardText {
     return TcgCardText(
       name: j['name']! as String,
       hp: (j['hp'] as num?)?.toInt(),
-      stage: (j['stage'] as String?) ?? '',
       evolveFrom: (j['evolveFrom'] as String?) ?? '',
       trainerType: (j['trainerType'] as String?) ?? '',
-      energyType: (j['energyType'] as String?) ?? '',
       effect: (j['effect'] as String?) ?? '',
       retreat: (j['retreat'] as num?)?.toInt(),
       set: (j['set'] as String?) ?? '',
@@ -82,11 +78,13 @@ class TcgCardText {
     );
   }
 
-  final String name, stage, evolveFrom, trainerType, energyType, effect;
+  final String name, evolveFrom, trainerType, effect;
 
   /// Nombre del set en este idioma.
   final String set;
   final int? hp, retreat;
+  /// Símbolos de tipo («G», «R», «W», «L», «P», «F», «D», «M», «N», «C»): no
+  /// dependen del idioma (la app los dibuja, ver `tcg_symbols.dart`).
   final List<String> types;
   final List<TcgAttack> attacks;
   final List<TcgAbility> abilities;
@@ -95,6 +93,13 @@ class TcgCardText {
   /// URL base de la imagen en TCGdex (sin calidad ni extensión).
   final String? image;
 }
+
+/// Fase de una carta Pokémon (el generador solo la publica si la ha podido
+/// confirmar con la línea evolutiva o la carta impresa).
+enum TcgStage { basic, stage1, stage2 }
+
+/// Energía Básica de verdad, o Energía Especial.
+enum TcgEnergyKind { basic, special }
 
 /// Sección de una lista de mazo.
 enum TcgSection { pokemon, trainer, energy }
@@ -112,6 +117,8 @@ class TcgCard {
     this.legal = false,
     this.number = '',
     this.imageFrom,
+    this.stage,
+    this.energy,
   });
 
   factory TcgCard.fromJson(String key, Map<String, Object?> j) => TcgCard(
@@ -123,6 +130,8 @@ class TcgCard {
     legal: j['legal'] == true,
     number: (j['number'] as String?) ?? '',
     imageFrom: j['imageFrom'] as String?,
+    stage: _byName(TcgStage.values, j['stage']),
+    energy: _byName(TcgEnergyKind.values, j['energy']),
   );
 
   final String key;
@@ -140,11 +149,22 @@ class TcgCard {
   /// existe en TCGdex (Energías Básicas de MEE/SVE).
   final String? imageFrom;
 
+  /// Fase (solo Pokémon, y solo si está confirmada) y tipo de energía (solo Energías).
+  final TcgStage? stage;
+  final TcgEnergyKind? energy;
+
   /// Datos en el idioma de la app; sin la carta en español, los ingleses.
   TcgCardText text({required bool spanish}) => spanish ? (es ?? en) : en;
 
   /// Imagen en el idioma de la app; sin la española, la inglesa.
   String? imageBase({required bool spanish}) => (spanish ? es?.image : null) ?? en.image;
+}
+
+T? _byName<T extends Enum>(List<T> values, Object? name) {
+  for (final v in values) {
+    if (v.name == name) return v;
+  }
+  return null;
 }
 
 /// Una línea de una lista: carta (por clave), copias y sección.
@@ -330,7 +350,7 @@ class TcgMeta {
     required this.cards,
   });
 
-  static const schemaVersion = 1;
+  static const schemaVersion = 2;
 
   final DateTime generatedAt;
 
@@ -373,6 +393,7 @@ class TcgMeta {
       final j = (jsonDecode(text) as Map).cast<String, Object?>();
       final v = j['schemaVersion'];
       if (v is! int) throw TcgMetaException('schemaVersion');
+      if (v < schemaVersion) throw TcgMetaException('older schema');
       if (v > schemaVersion) throw TcgMetaException('newer schema', futureSchema: v);
       if ((j['format'] as Map?)?['id'] != 'STANDARD') throw TcgMetaException('format');
       final src = (j['source']! as Map).cast<String, Object?>();

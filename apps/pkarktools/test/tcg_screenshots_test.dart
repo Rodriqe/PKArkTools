@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io' hide Platform;
 import 'dart:io' as io show Platform;
 import 'dart:typed_data';
@@ -20,6 +21,7 @@ import 'package:pkarktools/data/tcg/tcg_meta.dart';
 import 'package:pkarktools/data/tcg/tcg_sprites.dart';
 import 'package:pkarktools/data/update/app_update.dart' show MemoryUpdateStore;
 import 'package:pkarktools/data/update/tcg_meta_update.dart';
+import 'package:pkarktools/ui/competitive/cards/tcg_card_viewer.dart';
 
 import 'arca_folder_test.dart' show memoryDb;
 import 'arca_screen_test.dart' show settle;
@@ -69,14 +71,17 @@ void main() {
     required Size size,
     required Future<void> Function() script,
     bool dark = true,
+    double textScale = 1.0,
     String initial = '/competitivo',
   }) async {
     tester.view.physicalSize = size * 2;
     tester.view.devicePixelRatio = 2;
     tester.platformDispatcher.localesTestValue = [Locale(lang)];
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
     tester.platformDispatcher.platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     final key = GlobalKey();
     final store = MemoryUpdateStore()..values[TcgMetaUpdater.keyCheckedAt] = DateTime.now().toUtc().toIso8601String();
@@ -168,6 +173,19 @@ void main() {
         await tester.tap(find.byKey(ValueKey('tcg-card-${attacker.key}')));
         await settle(tester);
       });
+      // Cartas con datos corregidos y símbolos: Talonflame ex (Fase 2), Kyurem, una Energía Especial y una Básica.
+      Future<void> bigCard(String key) async {
+        await toCards();
+        final ctx = tester.element(find.byType(Scaffold).first);
+        unawaited(showTcgCardViewer(ctx, meta.cards[key]!, copies: 1));
+        await settle(tester);
+      }
+
+      for (final (name, key) in [('tcg-7-talonflame', 'DLR 88'), ('tcg-8-kyurem', 'SFA 47'), ('tcg-9-energia-especial', 'POR 86'), ('tcg-10-energia-basica', 'MEE 13')]) {
+        await shoot(tester, name: name, lang: lang, size: const Size(360, 800), script: () => bigCard(key));
+      }
+      await shoot(tester, name: 'tcg-11-kyurem-texto2x', lang: lang, size: const Size(360, 2400), textScale: 2.0, script: () => bigCard('SFA 47'));
+      await shoot(tester, name: 'tcg-12-talonflame-desktop-light', lang: lang, size: const Size(1100, 860), dark: false, script: () => bigCard('DLR 88'));
       // Escritorio, tema claro.
       await shoot(tester, name: 'tcg-5-top-desktop-light', lang: lang, size: const Size(1100, 860), dark: false, script: toCards);
       await shoot(tester, name: 'tcg-6-detail-desktop-light', lang: lang, size: const Size(1100, 1200), dark: false, script: () async {

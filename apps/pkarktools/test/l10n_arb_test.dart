@@ -95,7 +95,7 @@ void main() {
     expect(es['tcgWeakness'], 'Debilidad');
     expect(es['tcgResistance'], 'Resistencia');
     expect(es['tcgRetreat'], 'Coste de retirada');
-    expect(es['tcgHp'], startsWith('PS '));
+    expect(es['tcgHp'], startsWith('PS\u00a0'));
     expect(es['tcgAbilities'], 'Habilidades');
     expect(es['tcgAttacks'], 'Ataques');
   });

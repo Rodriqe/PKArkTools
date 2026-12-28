@@ -12899,25 +12899,25 @@ abstract class AppLocalizations {
   /// No description provided for @tcgTournaments.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{1 torneo} other{{count} torneos}}'**
+  /// **'{count, plural, =1{1 torneo} other{{count} torneos}}'**
   String tcgTournaments(int count);
 
   /// No description provided for @tcgDecks.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{1 mazo} other{{count} mazos}}'**
+  /// **'{count, plural, =1{1 mazo} other{{count} mazos}}'**
   String tcgDecks(int count);
 
   /// No description provided for @tcgPlayers.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{1 jugador} other{{count} jugadores}}'**
+  /// **'{count, plural, =1{1 jugador} other{{count} jugadores}}'**
   String tcgPlayers(int count);
 
   /// No description provided for @tcgCards.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{1 carta} other{{count} cartas}}'**
+  /// **'{count, plural, =1{1 carta} other{{count} cartas}}'**
   String tcgCards(int count);
 
   /// No description provided for @tcgHeaderLine.
@@ -12935,7 +12935,7 @@ abstract class AppLocalizations {
   /// No description provided for @tcgUpdated.
   ///
   /// In es, this message translates to:
-  /// **'Datos del {date}'**
+  /// **'Datos del {date}'**
   String tcgUpdated(String date);
 
   /// No description provided for @tcgUpdateFailed.
@@ -12947,7 +12947,7 @@ abstract class AppLocalizations {
   /// No description provided for @tcgDeckStats.
   ///
   /// In es, this message translates to:
-  /// **'{decks} · gana {win}'**
+  /// **'{decks} · gana {win}'**
   String tcgDeckStats(String decks, String win);
 
   /// No description provided for @tcgNoList.
@@ -12977,7 +12977,7 @@ abstract class AppLocalizations {
   /// No description provided for @tcgWinnerMeta.
   ///
   /// In es, this message translates to:
-  /// **'{players} · {date} · récord {record}'**
+  /// **'{players} · {date} · récord {record}'**
   String tcgWinnerMeta(String players, String date, String record);
 
   /// No description provided for @tcgNoData.
@@ -12995,13 +12995,13 @@ abstract class AppLocalizations {
   /// No description provided for @tcgRecordFull.
   ///
   /// In es, this message translates to:
-  /// **'{wins, plural, =1{1 ganada} other{{wins} ganadas}}, {losses, plural, =1{1 perdida} other{{losses} perdidas}}, {ties, plural, =1{1 empate} other{{ties} empates}}'**
+  /// **'{wins, plural, =1{1 ganada} other{{wins} ganadas}}, {losses, plural, =1{1 perdida} other{{losses} perdidas}}, {ties, plural, =1{1 empate} other{{ties} empates}}'**
   String tcgRecordFull(int wins, int losses, int ties);
 
   /// No description provided for @tcgPlacingOf.
   ///
   /// In es, this message translates to:
-  /// **'{place} de {players}'**
+  /// **'{place} de {players}'**
   String tcgPlacingOf(String place, int players);
 
   /// No description provided for @tcgLegalStandard.
@@ -13055,7 +13055,7 @@ abstract class AppLocalizations {
   /// No description provided for @tcgCardCopies.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{1 copia} other{{count} copias}}'**
+  /// **'{count, plural, =1{1 copia} other{{count} copias}}'**
   String tcgCardCopies(int count);
 
   /// No description provided for @tcgCardLabel.
@@ -13109,7 +13109,7 @@ abstract class AppLocalizations {
   /// No description provided for @tcgHp.
   ///
   /// In es, this message translates to:
-  /// **'PS {hp}'**
+  /// **'PS {hp}'**
   String tcgHp(int hp);
 
   /// No description provided for @tcgAttacks.
@@ -13153,6 +13153,114 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{set} · {number}'**
   String tcgSetNumber(String set, String number);
+
+  /// No description provided for @tcgTypeGrass.
+  ///
+  /// In es, this message translates to:
+  /// **'Planta'**
+  String get tcgTypeGrass;
+
+  /// No description provided for @tcgTypeFire.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuego'**
+  String get tcgTypeFire;
+
+  /// No description provided for @tcgTypeWater.
+  ///
+  /// In es, this message translates to:
+  /// **'Agua'**
+  String get tcgTypeWater;
+
+  /// No description provided for @tcgTypeLightning.
+  ///
+  /// In es, this message translates to:
+  /// **'Rayo'**
+  String get tcgTypeLightning;
+
+  /// No description provided for @tcgTypePsychic.
+  ///
+  /// In es, this message translates to:
+  /// **'Psíquico'**
+  String get tcgTypePsychic;
+
+  /// No description provided for @tcgTypeFighting.
+  ///
+  /// In es, this message translates to:
+  /// **'Lucha'**
+  String get tcgTypeFighting;
+
+  /// No description provided for @tcgTypeDarkness.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro'**
+  String get tcgTypeDarkness;
+
+  /// No description provided for @tcgTypeMetal.
+  ///
+  /// In es, this message translates to:
+  /// **'Metálico'**
+  String get tcgTypeMetal;
+
+  /// No description provided for @tcgTypeDragon.
+  ///
+  /// In es, this message translates to:
+  /// **'Dragón'**
+  String get tcgTypeDragon;
+
+  /// No description provided for @tcgTypeColorless.
+  ///
+  /// In es, this message translates to:
+  /// **'Incoloro'**
+  String get tcgTypeColorless;
+
+  /// No description provided for @tcgStageBasic.
+  ///
+  /// In es, this message translates to:
+  /// **'Básico'**
+  String get tcgStageBasic;
+
+  /// No description provided for @tcgStage1.
+  ///
+  /// In es, this message translates to:
+  /// **'Fase 1'**
+  String get tcgStage1;
+
+  /// No description provided for @tcgStage2.
+  ///
+  /// In es, this message translates to:
+  /// **'Fase 2'**
+  String get tcgStage2;
+
+  /// No description provided for @tcgEnergyBasic.
+  ///
+  /// In es, this message translates to:
+  /// **'Energía Básica'**
+  String get tcgEnergyBasic;
+
+  /// No description provided for @tcgEnergySpecial.
+  ///
+  /// In es, this message translates to:
+  /// **'Energía Especial'**
+  String get tcgEnergySpecial;
+
+  /// No description provided for @tcgAttackCost.
+  ///
+  /// In es, this message translates to:
+  /// **'Coste: {types}'**
+  String tcgAttackCost(String types);
+
+  /// No description provided for @tcgRetreatNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin coste'**
+  String get tcgRetreatNone;
+
+  /// No description provided for @tcgRetreatCost.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 Energía Incolora} other{{count} Energías Incoloras}}'**
+  String tcgRetreatCost(int count);
 
   /// No description provided for @tcgCredits.
   ///

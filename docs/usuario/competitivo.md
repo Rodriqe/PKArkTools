@@ -267,6 +267,13 @@ grande con sus datos (ataques, texto…). **Copiar lista** deja la lista en el
 portapapeles en el formato de texto que importa **Pokémon TCG Live** (nombres
 en inglés, código de set y número).
 
+En la carta en grande, los tipos de energía se ven como **símbolos** (en el coste
+de los ataques, la debilidad, la resistencia, el coste de retirada, el tipo de la
+carta y dentro del texto), como en la carta impresa, y los lectores de pantalla
+dicen el nombre del tipo. También indica la **fase** (Básico, Fase 1, Fase 2) y
+«Evoluciona de», y si una energía es **Básica** o **Especial**; si no se ha
+podido confirmar la fase de una carta, no se muestra.
+
 Las cartas salen en **español** si tu app está en español y TCGdex la tiene en
 español; si no, en inglés (nunca otro idioma). Los nombres de los mazos se dejan
 como vienen (en inglés). Las **imágenes se descargan al verlas** y se guardan en

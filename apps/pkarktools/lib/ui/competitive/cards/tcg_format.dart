@@ -25,8 +25,13 @@ String tcgOrdinal(BuildContext context, int n) {
   return '$n$suffix';
 }
 
+/// Espacios duros: una fecha («23 dic») no se parte en dos líneas.
+String tcgNbsp(String s) => s.replaceAll(' ', '\u00a0');
+
 /// «23–27 dic» / «Dec 23–27»; con meses distintos «30 nov–2 dic».
-String tcgDateRange(BuildContext context, DateTime from, DateTime to) {
+String tcgDateRange(BuildContext context, DateTime from, DateTime to) => tcgNbsp(_dateRange(context, from, to));
+
+String _dateRange(BuildContext context, DateTime from, DateTime to) {
   final locale = Localizations.localeOf(context).toLanguageTag();
   final f = DateFormat.MMMd(locale);
   if (from.year == to.year && from.month == to.month && from.day == to.day) return f.format(from);
@@ -48,7 +53,7 @@ String tcgRecordShort(int wins, int losses, int ties) => '$wins-$losses-$ties';
 
 /// Fecha corta de un torneo («27 dic»): en la zona horaria del dispositivo.
 String tcgShortDate(BuildContext context, DateTime d) =>
-    DateFormat.MMMd(Localizations.localeOf(context).toLanguageTag()).format(d.toLocal());
+    tcgNbsp(DateFormat.MMMd(Localizations.localeOf(context).toLanguageTag()).format(d.toLocal()));
 
 /// Nombre de una sección en el idioma de la app.
 extension TcgSectionLabel on TcgSection {

@@ -60,7 +60,12 @@ Cartas del JCC Pokémon (Combate → Cartas): datos de torneos de Limitless
 (https://play.limitlesstcg.com/) y datos e imágenes de cartas de TCGdex
 (https://tcgdex.dev/). Las imágenes NO se distribuyen con PKArkTools: la app las
 descarga al verlas y las guarda en su caché. Las cartas son © Nintendo /
-Creatures / GAME FREAK / The Pokémon Company.
+Creatures / GAME FREAK / The Pokémon Company. Los símbolos de energía que se
+ven en las cartas (costes, reglas, debilidad…) están redibujados en vectores en
+el propio código (no se ha encontrado un juego de símbolos con licencia
+compatible; su diseño es © de los mismos titulares). La fase de cada carta se
+comprueba con la línea evolutiva de PokeAPI (BSD-3-Clause,
+https://github.com/PokeAPI/pokeapi).
 
 Logo
 ----

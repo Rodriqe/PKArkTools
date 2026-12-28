@@ -6128,7 +6128,7 @@
   "tcgModeLabel": "Tipo de combate",
   "tcgTabTop": "Top",
   "tcgTabWinners": "Ganadores",
-  "tcgTournaments": "{count, plural, =1{1 torneo} other{{count} torneos}}",
+  "tcgTournaments": "{count, plural, =1{1 torneo} other{{count} torneos}}",
   "@tcgTournaments": {
     "placeholders": {
       "count": {
@@ -6137,7 +6137,7 @@
       }
     }
   },
-  "tcgDecks": "{count, plural, =1{1 mazo} other{{count} mazos}}",
+  "tcgDecks": "{count, plural, =1{1 mazo} other{{count} mazos}}",
   "@tcgDecks": {
     "placeholders": {
       "count": {
@@ -6146,7 +6146,7 @@
       }
     }
   },
-  "tcgPlayers": "{count, plural, =1{1 jugador} other{{count} jugadores}}",
+  "tcgPlayers": "{count, plural, =1{1 jugador} other{{count} jugadores}}",
   "@tcgPlayers": {
     "placeholders": {
       "count": {
@@ -6155,7 +6155,7 @@
       }
     }
   },
-  "tcgCards": "{count, plural, =1{1 carta} other{{count} cartas}}",
+  "tcgCards": "{count, plural, =1{1 carta} other{{count} cartas}}",
   "@tcgCards": {
     "placeholders": {
       "count": {
@@ -6187,7 +6187,7 @@
       }
     }
   },
-  "tcgUpdated": "Datos del {date}",
+  "tcgUpdated": "Datos del {date}",
   "@tcgUpdated": {
     "placeholders": {
       "date": {
@@ -6196,7 +6196,7 @@
     }
   },
   "tcgUpdateFailed": "No se pudo actualizar: se muestran los últimos datos.",
-  "tcgDeckStats": "{decks} · gana {win}",
+  "tcgDeckStats": "{decks} · gana {win}",
   "@tcgDeckStats": {
     "placeholders": {
       "decks": {
@@ -6211,7 +6211,7 @@
   "tcgViewAll": "Ver todos",
   "tcgViewLess": "Ver menos",
   "tcgWinnersIntro": "Torneos recientes y el mazo que ganó cada uno.",
-  "tcgWinnerMeta": "{players} · {date} · récord {record}",
+  "tcgWinnerMeta": "{players} · {date} · récord {record}",
   "@tcgWinnerMeta": {
     "placeholders": {
       "players": {
@@ -6227,7 +6227,7 @@
   },
   "tcgNoData": "Aún no hay datos de mazos. Se descargan solos cuando hay conexión.",
   "tcgDeckNotFound": "Este mazo ya no está en los datos.",
-  "tcgRecordFull": "{wins, plural, =1{1 ganada} other{{wins} ganadas}}, {losses, plural, =1{1 perdida} other{{losses} perdidas}}, {ties, plural, =1{1 empate} other{{ties} empates}}",
+  "tcgRecordFull": "{wins, plural, =1{1 ganada} other{{wins} ganadas}}, {losses, plural, =1{1 perdida} other{{losses} perdidas}}, {ties, plural, =1{1 empate} other{{ties} empates}}",
   "@tcgRecordFull": {
     "placeholders": {
       "wins": {
@@ -6244,7 +6244,7 @@
       }
     }
   },
-  "tcgPlacingOf": "{place} de {players}",
+  "tcgPlacingOf": "{place} de {players}",
   "@tcgPlacingOf": {
     "placeholders": {
       "place": {
@@ -6278,7 +6278,7 @@
   "tcgCopyList": "Copiar lista",
   "tcgCopyHint": "En el formato de texto que importa TCG Live (nombres en inglés).",
   "tcgListCopied": "Lista copiada: pégala en TCG Live (Importar mazo).",
-  "tcgCardCopies": "{count, plural, =1{1 copia} other{{count} copias}}",
+  "tcgCardCopies": "{count, plural, =1{1 copia} other{{count} copias}}",
   "@tcgCardCopies": {
     "placeholders": {
       "count": {
@@ -6305,7 +6305,7 @@
   "tcgImageOtherPrint": "Imagen de otra impresión de esta carta.",
   "tcgImageOfflineHint": "Las imágenes se descargan al verlas: sin conexión no se pueden mostrar.",
   "tcgCardClose": "Cerrar",
-  "tcgHp": "PS {hp}",
+  "tcgHp": "PS {hp}",
   "@tcgHp": {
     "placeholders": {
       "hp": {
@@ -6338,6 +6338,26 @@
       }
     }
   },
+  "tcgTypeGrass": "Planta",
+  "tcgTypeFire": "Fuego",
+  "tcgTypeWater": "Agua",
+  "tcgTypeLightning": "Rayo",
+  "tcgTypePsychic": "Psíquico",
+  "tcgTypeFighting": "Lucha",
+  "tcgTypeDarkness": "Oscuro",
+  "tcgTypeMetal": "Metálico",
+  "tcgTypeDragon": "Dragón",
+  "tcgTypeColorless": "Incoloro",
+  "tcgStageBasic": "Básico",
+  "tcgStage1": "Fase 1",
+  "tcgStage2": "Fase 2",
+  "tcgEnergyBasic": "Energía Básica",
+  "tcgEnergySpecial": "Energía Especial",
+  "tcgAttackCost": "Coste: {types}",
+  "tcgRetreatNone": "Sin coste",
+  "tcgRetreatCost": "{count, plural, =1{1 Energía Incolora} other{{count} Energías Incoloras}}",
+  "@tcgAttackCost": {"placeholders": {"types": {"type": "String"}}},
+  "@tcgRetreatCost": {"placeholders": {"count": {"type": "int"}}},
   "tcgCredits": "Torneos y mazos: Limitless (play.limitlesstcg.com), datos públicos de torneos de la comunidad. Cartas e imágenes: TCGdex (tcgdex.dev); las imágenes se descargan al verlas y se guardan en la caché del dispositivo, nunca se incluyen en la app. Las cartas son © Nintendo / Creatures / GAME FREAK / The Pokémon Company.",
   "tcgDeckSemantics": "{rank}. {name}, {stats}, uso {usage}",
   "@tcgDeckSemantics": {
