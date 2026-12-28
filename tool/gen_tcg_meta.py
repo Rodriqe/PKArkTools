@@ -243,24 +243,42 @@ class TcgDex:
 
 # ---- cartas --------------------------------------------------------------
 
+def plain_text(s):
+    """Texto de TCGdex sin marcas HTML (`<p>`, `<em>`, `<span title="Fuego">Fire</span>`):
+    de un `span` se queda con su `title` (en el idioma de la carta) y, si no
+    lo tiene, con su contenido; los párrafos se separan con una línea en blanco."""
+    if not isinstance(s, str) or '<' not in s:
+        return s
+    s = re.sub(r'<span\b[^>]*\btitle="([^"]*)"[^>]*>.*?</span>', r'\1', s, flags=re.S)
+    s = re.sub(r'</p>\s*<p[^>]*>', '\n\n', s)
+    s = re.sub(r'<br\s*/?>', '\n', s)
+    s = re.sub(r'<[^>]+>', '', s)
+    return re.sub(r'[ \t]+', ' ', s).strip()
+
+
 def trim_card(c: dict) -> dict:
-    """Los campos de una carta de TCGdex que enseña la app (nunca precios)."""
+    """Los campos de una carta de TCGdex que enseña la app (nunca precios).
+    No se guarda la rareza: TCGdex la deja sin traducir en muchas cartas
+    españolas («Uncommon»)."""
     out: dict = {'name': c.get('name', '')}
-    for k in ('hp', 'stage', 'evolveFrom', 'trainerType', 'energyType', 'effect', 'retreat', 'rarity', 'suffix'):
+    for k in ('hp', 'stage', 'evolveFrom', 'trainerType', 'energyType', 'retreat', 'suffix'):
         if c.get(k) not in (None, '', []):
             out[k] = c[k]
+    if c.get('effect'):
+        out['effect'] = plain_text(c['effect'])
     if (c.get('set') or {}).get('name'):
         out['set'] = c['set']['name']
     if c.get('types'):
         out['types'] = c['types']
     if c.get('attacks'):
         out['attacks'] = [
-            {k: a[k] for k in ('name', 'cost', 'damage', 'effect') if a.get(k) not in (None, '', [])}
+            {k: (plain_text(a[k]) if k == 'effect' else a[k]) for k in ('name', 'cost', 'damage', 'effect') if a.get(k) not in (None, '', [])}
             for a in c['attacks']
         ]
     if c.get('abilities'):
         out['abilities'] = [
-            {k: a[k] for k in ('name', 'type', 'effect') if a.get(k) not in (None, '')} for a in c['abilities']
+            {k: (plain_text(a[k]) if k == 'effect' else a[k]) for k in ('name', 'type', 'effect') if a.get(k) not in (None, '')}
+            for a in c['abilities']
         ]
     for src, dst in (('weaknesses', 'weakness'), ('resistances', 'resistance')):
         if c.get(src):
@@ -282,6 +300,17 @@ def merge_es(en: dict, es: dict) -> dict:
     return out
 
 
+# Palabras inglesas de tipo que TCGdex deja a veces dentro de un nombre español
+# («Energía Psychic Telepática»). No se corrigen (sin fuente oficial): se avisa.
+EN_TYPE_WORDS = re.compile(r'\b(Psychic|Darkness|Metal|Fighting|Lightning|Grass|Fire|Water|Colorless|Fairy|Dragon|Basic)\b')
+
+
+def mixed_language(name_es: str, name_en: str) -> bool:
+    """El nombre español mezcla palabras inglesas de tipo que el nombre inglés
+    no tiene en esa posición (p. ej. «Energía Psychic Telepática»)."""
+    return bool(EN_TYPE_WORDS.search(name_es)) and name_es != name_en
+
+
 def resolve_card(dex: TcgDex, code: str, number: str, name: str, section: str, warnings: list[str]) -> dict:
     """Registro de la app para una carta de Limitless (set, número, nombre)."""
     rec: dict = {'category': section}
@@ -297,6 +326,8 @@ def resolve_card(dex: TcgDex, code: str, number: str, name: str, section: str, w
     es = dex.card('es', cid)
     if es:
         rec['es'] = merge_es(rec['en'], trim_card(es))
+        if mixed_language(rec['es']['name'], rec['en']['name']):
+            warnings.append(f"nombre español con palabras inglesas (TCGdex): {code} {number} «{rec['es']['name']}»")
     num = en.get('localId', number)
     official = (en.get('set') or {}).get('cardCount', {}).get('official')
     rec['number'] = f'{num}/{official}' if official else num

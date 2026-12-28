@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1442,7 +1441,8 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           'Your $count current backups will be copied to the chosen folder and verified one by one.',
-      one: 'Your current backup will be copied to the chosen folder and verified.',
+      one:
+          'Your current backup will be copied to the chosen folder and verified.',
     );
     return '$_temp0';
   }
@@ -8284,9 +8284,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tcgCredits =>
       'Tournaments and decks: Limitless (play.limitlesstcg.com), public community tournament data. Cards and images: TCGdex (tcgdex.dev); images are downloaded when you view them and kept in the device cache, never bundled in the app. Cards are © Nintendo / Creatures / GAME FREAK / The Pokémon Company.';
-
-  @override
-  String get tcgCreditsTitle => 'Cards (deck Top)';
 
   @override
   String tcgDeckSemantics(int rank, String name, String stats, String usage) {

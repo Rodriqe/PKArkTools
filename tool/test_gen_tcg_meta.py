@@ -76,7 +76,10 @@ class SetMappingTest(unittest.TestCase):
         for key, c in DOC['cards'].items():
             self.assertIn('tcgdex', c, key)
             self.assertTrue(c['legal'] or c.get('legal') is False)
-        self.assertEqual(DOC['_warnings'], [])
+        # Único aviso esperado: nombres españoles de TCGdex con palabras inglesas
+        # (datos reales de la fixture; no se corrigen sin fuente oficial).
+        self.assertTrue(all('palabras inglesas' in w for w in DOC['_warnings']), DOC['_warnings'])
+        self.assertFalse(any('sin imagen' in w for w in DOC['_warnings']))
 
 
 class TournamentsTest(unittest.TestCase):
@@ -258,6 +261,38 @@ class CardsTest(unittest.TestCase):
         self.assertNotIn('tcgdex', rec)
         self.assertEqual(rec['en'], {'name': 'Mystery Card'})
         self.assertTrue(warnings and 'ZZZ 1' in warnings[0])
+
+
+class TextCleanTest(unittest.TestCase):
+    def test_html_is_removed_keeping_the_card_language(self):
+        s = '<p>Busca <span class="energy-symbol Fire" title="Fuego">Fire</span> y <em>(sin Debilidad)</em>.</p><p>Fin</p>'
+        self.assertEqual(g.plain_text(s), 'Busca Fuego y (sin Debilidad).\n\nFin')
+        self.assertEqual(g.plain_text('Sin marcas'), 'Sin marcas')
+        self.assertIsNone(g.plain_text(None))
+
+    def test_no_html_and_no_rarity_in_the_document(self):
+        text = json.dumps(DOC['cards'])
+        self.assertNotIn('<span', text)
+        self.assertNotIn('<em>', text)
+        self.assertNotIn('<p>', text)
+        self.assertNotIn('"rarity"', text)
+
+    def test_mixed_language_names_are_reported_not_invented(self):
+        self.assertTrue(g.mixed_language('Energía Psychic Telepática', 'Telepathic Psychic Energy'))
+        self.assertTrue(g.mixed_language('Energía Water Burbujeante', 'Bubbling Water Energy'))
+        self.assertFalse(g.mixed_language('Energía Psíquica Básica', 'Basic Psychic Energy'))
+        self.assertFalse(g.mixed_language('Dreepy', 'Dreepy'))
+
+        class H(FakeHttp):
+            def json(self, url):
+                v = super().json(url)
+                if v and '/es/cards/' in url and v.get('id') == 'mee-013':
+                    v['name'] = 'Energía Psychic Básica'
+                return v
+        warnings = []
+        rec = g.resolve_card(g.TcgDex(H()), 'MEE', '13', 'x', 'energy', warnings)
+        self.assertEqual(rec['es']['name'], 'Energía Psychic Básica')  # se deja como viene
+        self.assertTrue(any('palabras inglesas' in w and 'MEE 13' in w for w in warnings))
 
 
 class RateLimitTest(unittest.TestCase):

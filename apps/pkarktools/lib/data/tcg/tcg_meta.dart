@@ -50,7 +50,6 @@ class TcgCardText {
     this.energyType = '',
     this.effect = '',
     this.retreat,
-    this.rarity = '',
     this.set = '',
     this.types = const [],
     this.attacks = const [],
@@ -73,7 +72,6 @@ class TcgCardText {
       energyType: (j['energyType'] as String?) ?? '',
       effect: (j['effect'] as String?) ?? '',
       retreat: (j['retreat'] as num?)?.toInt(),
-      rarity: (j['rarity'] as String?) ?? '',
       set: (j['set'] as String?) ?? '',
       types: [for (final t in (j['types'] as List?) ?? const []) t as String],
       attacks: [for (final a in (j['attacks'] as List?) ?? const []) TcgAttack.fromJson((a as Map).cast())],
@@ -84,7 +82,7 @@ class TcgCardText {
     );
   }
 
-  final String name, stage, evolveFrom, trainerType, energyType, effect, rarity;
+  final String name, stage, evolveFrom, trainerType, energyType, effect;
 
   /// Nombre del set en este idioma.
   final String set;

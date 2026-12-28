@@ -71,6 +71,18 @@ sin commit).
   español; lo que le falte ya viene completado con el inglés). La app muestra
   el español si el idioma es español y existe, y si no, el inglés. Nunca otro
   idioma. Los nombres de mazo se dejan como vienen (inglés).
+* **Limpieza de textos de TCGdex**: se quita el HTML de los textos de efecto
+  (`<p>`, `<em>`, y los `<span class="energy-symbol" title="Fuego">` se
+  sustituyen por su `title`) y no se guarda la rareza (TCGdex la deja en inglés
+  en parte de las cartas en español: «Uncommon»).
+* **Nombres en español mezclados con inglés (datos de TCGdex, sin corregir)**:
+  el generador avisa de ellos («nombre español con palabras inglesas») pero no
+  los traduce: no hay una fuente oficial fiable que lo confirme y no se
+  inventan traducciones. Conocidos a 2026-12-28: CRI 84 «Energía Water
+  Burbujeante», CRI 85 «Energía Metal Magnética», PBL 83 «Energía Darkness
+  Sombría», PBL 84 «Energía Lightning Voltaica», POR 86 «Energía Grass
+  Creciente», POR 87 «Energía Fighting Rocosa» y POR 88 «Energía Psychic
+  Telepática». Si TCGdex los corrige, el siguiente día se actualizan solos.
 * **Imágenes**: `en.image` / `es.image` son la base de TCGdex (la app añade
   `/low.webp` o `/high.webp`). El generador comprueba con un `HEAD` que cada
   imagen responde. Las **Energías Básicas** de MEE (y SVE) no tienen imagen en

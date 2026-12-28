@@ -81,6 +81,7 @@ void main() {
     final key = GlobalKey();
     final store = MemoryUpdateStore()..values[TcgMetaUpdater.keyCheckedAt] = DateTime.now().toUtc().toIso8601String();
     final raw = File('assets/tcg/meta.json').readAsStringSync();
+    await repo.setSetting('themeMode', dark ? 'dark' : 'light');
     await tester.pumpWidget(
       RepaintBoundary(
         key: key,
@@ -101,6 +102,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
       if (find.byKey(const ValueKey('tcg-image-loading')).evaluate().isEmpty && i > 8) break;
     }
+    // La carta grande baja la versión de alta calidad: margen extra para que se decodifique.
+    await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 3)));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+    await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const ValueKey('tcg-image-offline')), findsNothing, reason: 'imágenes sin descargar');
     expect(find.byKey(const ValueKey('tcg-image-missing')), findsNothing);
     final ro = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
@@ -109,7 +115,8 @@ void main() {
       ..parent.createSync(recursive: true)
       ..writeAsBytesSync(png!.buffer.asUint8List());
     await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 1));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.pump(const Duration(seconds: 60));
   }
 
   for (final lang in ['es', 'en']) {
@@ -148,7 +155,7 @@ void main() {
       });
       final first = meta.decks.first;
       final list = meta.listOf(first)!;
-      await shoot(tester, name: 'tcg-3-detail', lang: lang, size: const Size(360, 1900), script: () async {
+      await shoot(tester, name: 'tcg-3-detail', lang: lang, size: const Size(360, 1300), script: () async {
         await toCards();
         await tester.tap(find.byKey(ValueKey('tcg-deck-${first.id}')));
         await settle(tester);

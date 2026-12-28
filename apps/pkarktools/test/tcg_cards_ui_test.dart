@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -75,6 +74,8 @@ void main() {
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     if (images != null) TcgImageCache.instance = images;
     store.values[TcgMetaUpdater.keyCheckedAt] = DateTime.now().toUtc().toIso8601String();
+    // El tema sale del ajuste de la app (por defecto oscuro), no del brillo del sistema.
+    await repo.setSetting('themeMode', dark ? 'dark' : 'light');
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

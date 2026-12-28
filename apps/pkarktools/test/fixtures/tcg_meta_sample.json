@@ -1794,7 +1794,6 @@
     "hp": 230,
     "stage": "Basic",
     "retreat": 2,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Ascended Heroes",
     "types": [
@@ -1834,7 +1833,6 @@
     "hp": 230,
     "stage": "Básico",
     "retreat": 2,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Héroes Ascendentes",
     "types": [
@@ -1880,7 +1878,6 @@
     "hp": 210,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Ascended Heroes",
     "types": [
@@ -1917,7 +1914,6 @@
     "hp": 210,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Héroes Ascendentes",
     "types": [
@@ -1960,7 +1956,6 @@
     "hp": 130,
     "stage": "Basic",
     "retreat": 2,
-    "rarity": "Rare",
     "set": "Ascended Heroes",
     "types": [
      "Dragon"
@@ -1995,7 +1990,6 @@
     "hp": 130,
     "stage": "Básico",
     "retreat": 2,
-    "rarity": "Rara",
     "set": "Héroes Ascendentes",
     "types": [
      "Dragón"
@@ -2036,7 +2030,6 @@
     "hp": 30,
     "stage": "Basic",
     "retreat": 0,
-    "rarity": "Common",
     "set": "Ascended Heroes",
     "types": [
      "Grass"
@@ -2061,7 +2054,6 @@
     "hp": 30,
     "stage": "Básico",
     "retreat": 0,
-    "rarity": "Común",
     "set": "Héroes Ascendentes",
     "types": [
      "Planta"
@@ -2092,7 +2084,6 @@
     "hp": 270,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Ascended Heroes",
     "types": [
@@ -2130,7 +2121,6 @@
     "hp": 270,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Héroes Ascendentes",
     "types": [
@@ -2173,7 +2163,6 @@
     "name": "Air Balloon",
     "trainerType": "Tool",
     "effect": "The Retreat Cost of the Pokémon this card is attached to is {C}{C} less.",
-    "rarity": "Uncommon",
     "set": "Ascended Heroes",
     "image": "https://assets.tcgdex.net/en/me/me02.5/181"
    },
@@ -2181,7 +2170,6 @@
     "name": "Globo Helio",
     "trainerType": "Herramienta",
     "effect": "El Coste de Retirada del Pokémon al que esté unida esta carta es de {C}{C} menos.",
-    "rarity": "Uncommon",
     "set": "Héroes Ascendentes",
     "image": "https://assets.tcgdex.net/es/me/me02.5/181"
    },
@@ -2195,7 +2183,6 @@
     "name": "Night Stretcher",
     "trainerType": "Item",
     "effect": "Put a Pokémon or a Basic Energy card from your discard pile into your hand.",
-    "rarity": "Common",
     "set": "Ascended Heroes",
     "image": "https://assets.tcgdex.net/en/me/me02.5/196"
    },
@@ -2203,7 +2190,6 @@
     "name": "Camilla Nocturna",
     "trainerType": "Objeto",
     "effect": "Pon 1 Pokémon o 1 carta de Energía Básica de tu pila de descartes en tu mano.",
-    "rarity": "Común",
     "set": "Héroes Ascendentes",
     "image": "https://assets.tcgdex.net/es/me/me02.5/196"
    },
@@ -2217,7 +2203,6 @@
     "name": "Nighttime Mine",
     "trainerType": "Stadium",
     "effect": "Attacks used by each Tera Pokémon in play (both yours and your opponent's) cost {C} more.",
-    "rarity": "Uncommon",
     "set": "Ascended Heroes",
     "image": "https://assets.tcgdex.net/en/me/me02.5/197"
    },
@@ -2225,7 +2210,6 @@
     "name": "Mina Nocturna",
     "trainerType": "Estadio",
     "effect": "Los ataques usados por cada Pokémon Teracristal en juego (tanto tuyos como de tu rival) cuestan {C} más.",
-    "rarity": "Uncommon",
     "set": "Héroes Ascendentes",
     "image": "https://assets.tcgdex.net/es/me/me02.5/197"
    },
@@ -2239,7 +2223,6 @@
     "name": "Prism Energy",
     "energyType": "Normal",
     "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to a Basic Pokémon, this card provides every type of Energy but provides only 1 Energy at a time.",
-    "rarity": "Uncommon",
     "set": "Ascended Heroes",
     "image": "https://assets.tcgdex.net/en/me/me02.5/216"
    },
@@ -2247,7 +2230,6 @@
     "name": "Energía Prisma",
     "energyType": "Básico",
     "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\n\nSi esta carta está unida a un Pokémon Básico, esta carta proporciona cualquier tipo de Energía, pero proporciona solo una Energía a la vez.",
-    "rarity": "Uncommon",
     "set": "Héroes Ascendentes",
     "image": "https://assets.tcgdex.net/es/me/me02.5/216"
    },
@@ -2262,7 +2244,6 @@
     "hp": 70,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Ascended Heroes",
     "types": [
      "Water"
@@ -2289,7 +2270,6 @@
     "hp": 70,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Héroes Ascendentes",
     "types": [
      "Agua"
@@ -2322,7 +2302,6 @@
     "hp": 110,
     "stage": "Basic",
     "retreat": 2,
-    "rarity": "Common",
     "set": "Ascended Heroes",
     "types": [
      "Lightning"
@@ -2350,7 +2329,6 @@
     "hp": 110,
     "stage": "Básico",
     "retreat": 2,
-    "rarity": "Común",
     "set": "Héroes Ascendentes",
     "types": [
      "Rayo"
@@ -2383,7 +2361,6 @@
     "name": "Special Red Card",
     "trainerType": "Item",
     "effect": "You can use this card only if your opponent has 3 or fewer Prize cards remaining.\n\nYour opponent shuffles their hand and puts it on the bottom of their deck. If they put any cards on the bottom of their deck in this way, they draw 3 cards.",
-    "rarity": "Uncommon",
     "set": "Chaos Rising",
     "image": "https://assets.tcgdex.net/en/me/me04/082"
    },
@@ -2391,7 +2368,6 @@
     "name": "Tarjeta Roja Especial",
     "trainerType": "Objeto",
     "effect": "Puedes usar esta carta solo si a tu rival le quedan 3 cartas de Premio o menos.\n\nTu rival baraja las cartas de su mano y las pone en la parte inferior de su baraja. Si pone alguna carta en la parte inferior de su baraja de esta manera, tu rival roba 3 cartas.",
-    "rarity": "Uncommon",
     "set": "Caos Creciente",
     "image": "https://assets.tcgdex.net/es/me/me04/082"
    },
@@ -2404,14 +2380,12 @@
    "en": {
     "name": "Zinnia's Trust",
     "trainerType": "Supporter",
-    "rarity": "Uncommon",
     "set": "Delta Reign",
     "image": "https://assets.tcgdex.net/en/me/me06/103"
    },
    "es": {
     "name": "Confianza de Tristana",
     "trainerType": "Partidario",
-    "rarity": "Uncommon",
     "set": "Dominio Delta",
     "image": "https://assets.tcgdex.net/es/me/me06/103"
    },
@@ -2426,7 +2400,6 @@
     "hp": 280,
     "stage": "Basic",
     "retreat": 2,
-    "rarity": "Double rare",
     "suffix": "EX",
     "set": "Delta Reign",
     "types": [
@@ -2441,7 +2414,7 @@
        "Colorless"
       ],
       "damage": "50×",
-      "effect": "This attack does 50 damage for each <span class=\"energy-symbol Fire\" title=\"Fire\">Fire</span> Energy and each <span class=\"energy-symbol Lightning\" title=\"Lightning\">Lightning</span> Energy attached to all of your Pokémon."
+      "effect": "This attack does 50 damage for each Fire Energy and each Lightning Energy attached to all of your Pokémon."
      }
     ],
     "abilities": [
@@ -2470,7 +2443,6 @@
     "hp": 280,
     "stage": "Básico",
     "retreat": 2,
-    "rarity": "Rara Doble",
     "suffix": "EX",
     "set": "Dominio Delta",
     "types": [
@@ -2485,7 +2457,7 @@
        "Incolora"
       ],
       "damage": "50×",
-      "effect": "Este ataque hace 50 puntos de daño por cada Energía <span class=\"energy-symbol Fire\" title=\"Fuego\">Fire</span> y cada Energía <span class=\"energy-symbol Lightning\" title=\"Rayo\">Lightning</span> unidas a todos tus Pokémon."
+      "effect": "Este ataque hace 50 puntos de daño por cada Energía Fuego y cada Energía Rayo unidas a todos tus Pokémon."
      }
     ],
     "abilities": [
@@ -2520,7 +2492,6 @@
     "hp": 280,
     "stage": "Basic",
     "retreat": 0,
-    "rarity": "Double rare",
     "suffix": "EX",
     "set": "Delta Reign",
     "types": [
@@ -2563,7 +2534,6 @@
     "hp": 280,
     "stage": "Básico",
     "retreat": 0,
-    "rarity": "Rara Doble",
     "suffix": "EX",
     "set": "Dominio Delta",
     "types": [
@@ -2610,14 +2580,12 @@
    "en": {
     "name": "Aarune",
     "trainerType": "Supporter",
-    "rarity": "Uncommon",
     "set": "Delta Reign",
     "image": "https://assets.tcgdex.net/en/me/me06/089"
    },
    "es": {
     "name": "Perico",
     "trainerType": "Partidario",
-    "rarity": "Uncommon",
     "set": "Dominio Delta",
     "image": "https://assets.tcgdex.net/es/me/me06/089"
    },
@@ -2630,14 +2598,12 @@
    "en": {
     "name": "Legendary Pyroduct",
     "trainerType": "Stadium",
-    "rarity": "Uncommon",
     "set": "Delta Reign",
     "image": "https://assets.tcgdex.net/en/me/me06/094"
    },
    "es": {
     "name": "Piroducto Legendario",
     "trainerType": "Estadio",
-    "rarity": "Uncommon",
     "set": "Dominio Delta",
     "image": "https://assets.tcgdex.net/es/me/me06/094"
    },
@@ -2650,14 +2616,12 @@
    "en": {
     "name": "Legendary Pyroduct",
     "trainerType": "Stadium",
-    "rarity": "Uncommon",
     "set": "Delta Reign",
     "image": "https://assets.tcgdex.net/en/me/me06/095"
    },
    "es": {
     "name": "Piroducto Legendario",
     "trainerType": "Estadio",
-    "rarity": "Uncommon",
     "set": "Dominio Delta",
     "image": "https://assets.tcgdex.net/es/me/me06/095"
    },
@@ -2672,7 +2636,6 @@
     "hp": 80,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Destined Rivals",
     "types": [
      "Grass"
@@ -2707,7 +2670,6 @@
     "hp": 80,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Rivales Predestinados",
     "types": [
      "Planta"
@@ -2748,7 +2710,6 @@
     "hp": 70,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Destined Rivals",
     "types": [
      "Darkness"
@@ -2782,7 +2743,6 @@
     "hp": 70,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Rivales Predestinados",
     "types": [
      "Oscura"
@@ -2823,7 +2783,6 @@
     "stage": "Stage1",
     "evolveFrom": "Marnie's Impidimp",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Destined Rivals",
     "types": [
      "Darkness"
@@ -2852,7 +2811,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Impidimp de Roxy",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Rivales Predestinados",
     "types": [
      "Oscura"
@@ -2887,7 +2845,6 @@
     "stage": "Stage2",
     "evolveFrom": "Marnie's Morgrem",
     "retreat": 2,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Destined Rivals",
     "types": [
@@ -2925,7 +2882,6 @@
     "stage": "Fase 2",
     "evolveFrom": "Morgrem de Roxy",
     "retreat": 2,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Rivales Predestinados",
     "types": [
@@ -2967,7 +2923,6 @@
     "name": "Sacred Ash",
     "trainerType": "Item",
     "effect": "Shuffle up to 5 Pokémon from your discard pile into your deck.",
-    "rarity": "Uncommon",
     "set": "Destined Rivals",
     "image": "https://assets.tcgdex.net/en/sv/sv10/168"
    },
@@ -2975,7 +2930,6 @@
     "name": "Ceniza Sagrada",
     "trainerType": "Objeto",
     "effect": "Pon hasta 5 Pokémon de tu pila de descartes en tu baraja y baraja todas las cartas.",
-    "rarity": "Uncommon",
     "set": "Rivales Predestinados",
     "image": "https://assets.tcgdex.net/es/sv/sv10/168"
    },
@@ -2989,7 +2943,6 @@
     "name": "Spikemuth Gym",
     "trainerType": "Stadium",
     "effect": "Once during each player's turn, that player may search their deck for a Marnie's Pokémon, reveal it, and put it into their hand. Then, that player shuffles their deck.",
-    "rarity": "Uncommon",
     "set": "Destined Rivals",
     "image": "https://assets.tcgdex.net/en/sv/sv10/169"
    },
@@ -2997,7 +2950,6 @@
     "name": "Gimnasio de Pueblo Crampón",
     "trainerType": "Estadio",
     "effect": "Una vez durante el turno de cada jugador, ese jugador puede buscar en su baraja 1 Pokémon de Roxy, enseñarlo y ponerlo en su mano. Después, ese jugador baraja las cartas de su baraja.",
-    "rarity": "Uncommon",
     "set": "Rivales Predestinados",
     "image": "https://assets.tcgdex.net/es/sv/sv10/169"
    },
@@ -3011,7 +2963,6 @@
     "name": "Team Rocket's Petrel",
     "trainerType": "Supporter",
     "effect": "Search your deck for a Trainer card, reveal it, and put it into your hand. Then, shuffle your deck.",
-    "rarity": "Uncommon",
     "set": "Destined Rivals",
     "image": "https://assets.tcgdex.net/en/sv/sv10/176"
    },
@@ -3019,7 +2970,6 @@
     "name": "Petrel del Team Rocket",
     "trainerType": "Partidario",
     "effect": "Busca en tu baraja 1 carta de Entrenador, enséñala y ponla en tu mano. Después, baraja las cartas de tu baraja.",
-    "rarity": "Uncommon",
     "set": "Rivales Predestinados",
     "image": "https://assets.tcgdex.net/es/sv/sv10/176"
    },
@@ -3034,7 +2984,6 @@
     "hp": 230,
     "stage": "Basic",
     "retreat": 2,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Destined Rivals",
     "types": [
@@ -3073,7 +3022,6 @@
     "hp": 230,
     "stage": "Básico",
     "retreat": 2,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Rivales Predestinados",
     "types": [
@@ -3118,7 +3066,6 @@
     "hp": 70,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Destined Rivals",
     "types": [
      "Fire"
@@ -3152,7 +3099,6 @@
     "hp": 70,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Rivales Predestinados",
     "types": [
      "Fuego"
@@ -3193,7 +3139,6 @@
     "stage": "Stage1",
     "evolveFrom": "Torchic",
     "retreat": 2,
-    "rarity": "Common",
     "set": "Destined Rivals",
     "types": [
      "Fire"
@@ -3230,7 +3175,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Torchic",
     "retreat": 2,
-    "rarity": "Común",
     "set": "Rivales Predestinados",
     "types": [
      "Fuego"
@@ -3272,7 +3216,6 @@
     "hp": 70,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Journey Together",
     "types": [
      "Colorless"
@@ -3307,7 +3250,6 @@
     "hp": 70,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Juntos de Aventuras",
     "types": [
      "Incolora"
@@ -3349,7 +3291,6 @@
     "stage": "Stage1",
     "evolveFrom": "Dunsparce",
     "retreat": 3,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Journey Together",
     "types": [
@@ -3389,7 +3330,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Dunsparce",
     "retreat": 3,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Juntos de Aventuras",
     "types": [
@@ -3433,7 +3373,6 @@
     "name": "Black Belt's Training",
     "trainerType": "Supporter",
     "effect": "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
-    "rarity": "Common",
     "set": "Journey Together",
     "image": "https://assets.tcgdex.net/en/sv/sv09/143"
    },
@@ -3441,7 +3380,6 @@
     "name": "Entrenamiento de Karateka",
     "trainerType": "Partidario",
     "effect": "Durante este turno, los ataques usados por tus Pokémon hacen 40 puntos de daño más al Pokémon ex Activo de tu rival (antes de aplicar Debilidad y Resistencia).",
-    "rarity": "Común",
     "set": "Juntos de Aventuras",
     "image": "https://assets.tcgdex.net/es/sv/sv09/143"
    },
@@ -3455,7 +3393,6 @@
     "name": "Lillie's Pearl",
     "trainerType": "Tool",
     "effect": "If the Lillie's Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card.",
-    "rarity": "Uncommon",
     "set": "Journey Together",
     "image": "https://assets.tcgdex.net/en/sv/sv09/151"
    },
@@ -3463,7 +3400,6 @@
     "name": "Perla de Lylia",
     "trainerType": "Herramienta",
     "effect": "Si el Pokémon de Lylia al que está unida esta carta queda Fuera de Combate por el daño de un ataque de los Pokémon de tu rival, ese jugador coge 1 carta de Premio menos.",
-    "rarity": "Uncommon",
     "set": "Juntos de Aventuras",
     "image": "https://assets.tcgdex.net/es/sv/sv09/151"
    },
@@ -3479,7 +3415,6 @@
     "stage": "Stage2",
     "evolveFrom": "Combusken",
     "retreat": 2,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Journey Together",
     "types": [
@@ -3517,7 +3452,6 @@
     "stage": "Fase 2",
     "evolveFrom": "Combusken",
     "retreat": 2,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Juntos de Aventuras",
     "types": [
@@ -3560,7 +3494,6 @@
     "hp": 200,
     "stage": "Basic",
     "retreat": 0,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Journey Together",
     "types": [
@@ -3590,7 +3523,6 @@
     "hp": 200,
     "stage": "Básico",
     "retreat": 0,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Juntos de Aventuras",
     "types": [
@@ -3626,7 +3558,6 @@
     "hp": 190,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Journey Together",
     "types": [
@@ -3663,7 +3594,6 @@
     "hp": 190,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Juntos de Aventuras",
     "types": [
@@ -3706,7 +3636,6 @@
     "hp": 70,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Journey Together",
     "types": [
      "Darkness"
@@ -3733,7 +3662,6 @@
     "hp": 70,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Juntos de Aventuras",
     "types": [
      "Oscura"
@@ -3767,7 +3695,6 @@
     "stage": "Stage1",
     "evolveFrom": "N's Zorua",
     "retreat": 2,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Journey Together",
     "types": [
@@ -3804,7 +3731,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Zorua de N",
     "retreat": 2,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Juntos de Aventuras",
     "types": [
@@ -3844,14 +3770,12 @@
    "en": {
     "name": "Basic Fire Energy",
     "energyType": "Normal",
-    "rarity": "Common",
     "set": "Mega Evolution Energy",
     "image": "https://assets.tcgdex.net/en/sv/sv03/230"
    },
    "es": {
     "name": "Energía Fuego Básica",
     "energyType": "Básico",
-    "rarity": "Común",
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv03/230"
    },
@@ -3865,14 +3789,12 @@
    "en": {
     "name": "Basic Water Energy",
     "energyType": "Normal",
-    "rarity": "Common",
     "set": "Mega Evolution Energy",
     "image": "https://assets.tcgdex.net/en/sv/sv02/279"
    },
    "es": {
     "name": "Energía Agua Básica",
     "energyType": "Básico",
-    "rarity": "Común",
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv02/279"
    },
@@ -3886,14 +3808,12 @@
    "en": {
     "name": "Basic Lightning Energy",
     "energyType": "Normal",
-    "rarity": "Common",
     "set": "Mega Evolution Energy",
     "image": "https://assets.tcgdex.net/en/sv/sv01/257"
    },
    "es": {
     "name": "Energía Rayo Básica",
     "energyType": "Básico",
-    "rarity": "Común",
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv01/257"
    },
@@ -3907,14 +3827,12 @@
    "en": {
     "name": "Basic Psychic Energy",
     "energyType": "Normal",
-    "rarity": "Common",
     "set": "Mega Evolution Energy",
     "image": "https://assets.tcgdex.net/en/sv/sv03.5/207"
    },
    "es": {
     "name": "Energía Psíquica Básica",
     "energyType": "Básico",
-    "rarity": "Común",
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv03.5/207"
    },
@@ -3928,14 +3846,12 @@
    "en": {
     "name": "Basic Fighting Energy",
     "energyType": "Normal",
-    "rarity": "Common",
     "set": "Mega Evolution Energy",
     "image": "https://assets.tcgdex.net/en/sv/sv01/258"
    },
    "es": {
     "name": "Energía Lucha Básica",
     "energyType": "Básico",
-    "rarity": "Común",
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv01/258"
    },
@@ -3949,14 +3865,12 @@
    "en": {
     "name": "Basic Darkness Energy",
     "energyType": "Normal",
-    "rarity": "Common",
     "set": "Mega Evolution Energy",
     "image": "https://assets.tcgdex.net/en/sv/sv06.5/098"
    },
    "es": {
     "name": "Energía Oscura Básica",
     "energyType": "Básico",
-    "rarity": "Común",
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv06.5/098"
    },
@@ -3970,14 +3884,12 @@
    "en": {
     "name": "Basic Grass Energy",
     "energyType": "Normal",
-    "rarity": "Common",
     "set": "Mega Evolution Energy",
     "image": "https://assets.tcgdex.net/en/sv/sv02/278"
    },
    "es": {
     "name": "Energía Planta Básica",
     "energyType": "Básico",
-    "rarity": "Común",
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv02/278"
    },
@@ -3994,7 +3906,6 @@
     "stage": "Stage2",
     "evolveFrom": "Bayleef",
     "retreat": 2,
-    "rarity": "Rare",
     "set": "Mega Evolution",
     "types": [
      "Grass"
@@ -4032,7 +3943,6 @@
     "stage": "Fase 2",
     "evolveFrom": "Bayleef",
     "retreat": 2,
-    "rarity": "Rara",
     "set": "Megaevolución",
     "types": [
      "Planta"
@@ -4075,7 +3985,6 @@
     "hp": 300,
     "stage": "Basic",
     "retreat": 3,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Mega Evolution",
     "types": [
@@ -4113,7 +4022,6 @@
     "hp": 300,
     "stage": "Básico",
     "retreat": 3,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Megaevolución",
     "types": [
@@ -4156,7 +4064,6 @@
     "name": "Boss's Orders",
     "trainerType": "Supporter",
     "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
-    "rarity": "Uncommon",
     "set": "Mega Evolution",
     "image": "https://assets.tcgdex.net/en/me/me01/114"
    },
@@ -4164,7 +4071,6 @@
     "name": "Órdenes de Jefes",
     "trainerType": "Partidario",
     "effect": "Cambia 1 de los Pokémon en Banca de tu rival por el Pokémon que esté en el Puesto Activo.",
-    "rarity": "Uncommon",
     "set": "Megaevolución",
     "image": "https://assets.tcgdex.net/es/me/me01/114"
    },
@@ -4178,7 +4084,6 @@
     "name": "Energy Switch",
     "trainerType": "Item",
     "effect": "Move a Basic Energy from 1 of your Pokémon to another of your Pokémon.",
-    "rarity": "Common",
     "set": "Mega Evolution",
     "image": "https://assets.tcgdex.net/en/me/me01/115"
    },
@@ -4186,7 +4091,6 @@
     "name": "Interruptor de Energía",
     "trainerType": "Objeto",
     "effect": "Mueve 1 Energía Básica de uno de tus Pokémon a otro de tus Pokémon.",
-    "rarity": "Común",
     "set": "Megaevolución",
     "image": "https://assets.tcgdex.net/es/me/me01/115"
    },
@@ -4200,7 +4104,6 @@
     "name": "Forest of Vitality",
     "trainerType": "Stadium",
     "effect": "Each player's {G} Pokémon can evolve into {G} Pokémon during the turn they play those Pokémon, except during their first turn.",
-    "rarity": "Uncommon",
     "set": "Mega Evolution",
     "image": "https://assets.tcgdex.net/en/me/me01/117"
    },
@@ -4208,7 +4111,6 @@
     "name": "Bosque Vitalidad",
     "trainerType": "Estadio",
     "effect": "Los Pokémon {G} de cada jugador pueden evolucionar a Pokémon {G} durante el turno en que cada jugador los ponga en juego, excepto durante su primer turno.",
-    "rarity": "Uncommon",
     "set": "Megaevolución",
     "image": "https://assets.tcgdex.net/es/me/me01/117"
    },
@@ -4222,7 +4124,6 @@
     "name": "Lillie's Determination",
     "trainerType": "Supporter",
     "effect": "Shuffle your hand into your deck. Then, draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead.",
-    "rarity": "Uncommon",
     "set": "Mega Evolution",
     "image": "https://assets.tcgdex.net/en/me/me01/119"
    },
@@ -4230,7 +4131,6 @@
     "name": "Determinación de Lylia",
     "trainerType": "Partidario",
     "effect": "Pon las cartas de tu mano en tu baraja y barájalas todas. Después, roba 6 cartas. Si te quedan exactamente 6 cartas de Premio, roba 8 cartas en vez de 6.",
-    "rarity": "Uncommon",
     "set": "Megaevolución",
     "image": "https://assets.tcgdex.net/es/me/me01/119"
    },
@@ -4245,7 +4145,6 @@
     "hp": 80,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Mega Evolution",
     "types": [
      "Grass"
@@ -4279,7 +4178,6 @@
     "hp": 80,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Megaevolución",
     "types": [
      "Planta"
@@ -4318,7 +4216,6 @@
     "name": "Rare Candy",
     "trainerType": "Item",
     "effect": "Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card onto the Basic Pokémon to evolve it, skipping the Stage 1. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn.",
-    "rarity": "Common",
     "set": "Mega Evolution",
     "image": "https://assets.tcgdex.net/en/me/me01/125"
    },
@@ -4326,7 +4223,6 @@
     "name": "Caramelo Raro",
     "trainerType": "Objeto",
     "effect": "Elige 1 de tus Pokémon Básicos en juego. Si tienes en tu mano una carta de Fase 2 que evolucione de ese Pokémon, pon esa carta sobre el Pokémon Básico para hacerlo evolucionar, saltándote la Fase 1. No puedes usar esta carta durante tu primer turno ni sobre un Pokémon Básico que se haya puesto en juego en este turno.",
-    "rarity": "Común",
     "set": "Megaevolución",
     "image": "https://assets.tcgdex.net/es/me/me01/125"
    },
@@ -4340,7 +4236,6 @@
     "name": "Risky Ruins",
     "trainerType": "Stadium",
     "effect": "Whenever any player puts a Basic non-{D} Pokémon onto their Bench during their turn, place 2 damage counters on that Pokémon.",
-    "rarity": "Uncommon",
     "set": "Mega Evolution",
     "image": "https://assets.tcgdex.net/en/me/me01/127"
    },
@@ -4348,7 +4243,6 @@
     "name": "Ruinas Peligrosas",
     "trainerType": "Estadio",
     "effect": "Cada vez que algún jugador ponga 1 Pokémon Básico que no sea de tipo {D} en su Banca durante su turno, pon 2 contadores de daño en ese Pokémon.",
-    "rarity": "Uncommon",
     "set": "Megaevolución",
     "image": "https://assets.tcgdex.net/es/me/me01/127"
    },
@@ -4362,7 +4256,6 @@
     "name": "Switch",
     "trainerType": "Item",
     "effect": "Switch your Active Pokémon with 1 of your Benched Pokémon.",
-    "rarity": "Common",
     "set": "Mega Evolution",
     "image": "https://assets.tcgdex.net/en/me/me01/130"
    },
@@ -4370,7 +4263,6 @@
     "name": "Cambio",
     "trainerType": "Objeto",
     "effect": "Cambia tu Pokémon Activo por uno de tus Pokémon en Banca.",
-    "rarity": "Común",
     "set": "Megaevolución",
     "image": "https://assets.tcgdex.net/es/me/me01/130"
    },
@@ -4384,7 +4276,6 @@
     "name": "Ultra Ball",
     "trainerType": "Item",
     "effect": "You can use this card only if you discard 2 other cards from your hand.\n\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
-    "rarity": "Common",
     "set": "Mega Evolution",
     "image": "https://assets.tcgdex.net/en/me/me01/131"
    },
@@ -4392,7 +4283,6 @@
     "name": "Ultra Ball",
     "trainerType": "Objeto",
     "effect": "Puedes usar esta carta solo si descartas otras 2 cartas de tu mano.\n\nBusca en tu baraja 1 Pokémon, enséñalo y ponlo en tu mano. Después, baraja las cartas de tu baraja.",
-    "rarity": "Común",
     "set": "Megaevolución",
     "image": "https://assets.tcgdex.net/es/me/me01/131"
    },
@@ -4407,7 +4297,6 @@
     "hp": 50,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Mega Evolution",
     "types": [
      "Psychic"
@@ -4441,7 +4330,6 @@
     "hp": 50,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Megaevolución",
     "types": [
      "Psíquico"
@@ -4482,7 +4370,6 @@
     "stage": "Stage1",
     "evolveFrom": "Abra",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Mega Evolution",
     "types": [
      "Psychic"
@@ -4523,7 +4410,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Abra",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Megaevolución",
     "types": [
      "Psíquico"
@@ -4570,7 +4456,6 @@
     "stage": "Stage2",
     "evolveFrom": "Kadabra",
     "retreat": 1,
-    "rarity": "Rare",
     "set": "Mega Evolution",
     "types": [
      "Psychic"
@@ -4611,7 +4496,6 @@
     "stage": "Fase 2",
     "evolveFrom": "Kadabra",
     "retreat": 1,
-    "rarity": "Rara",
     "set": "Megaevolución",
     "types": [
      "Psíquico"
@@ -4657,7 +4541,6 @@
     "hp": 70,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Mega Evolution",
     "types": [
      "Grass"
@@ -4684,7 +4567,6 @@
     "hp": 70,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Megaevolución",
     "types": [
      "Planta"
@@ -4718,7 +4600,6 @@
     "stage": "Stage1",
     "evolveFrom": "Chikorita",
     "retreat": 2,
-    "rarity": "Common",
     "set": "Mega Evolution",
     "types": [
      "Grass"
@@ -4748,7 +4629,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Chikorita",
     "retreat": 2,
-    "rarity": "Común",
     "set": "Megaevolución",
     "types": [
      "Planta"
@@ -4782,7 +4662,6 @@
     "name": "Gwynn",
     "trainerType": "Supporter",
     "effect": "Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
-    "rarity": "Uncommon",
     "set": "Pitch Black",
     "image": "https://assets.tcgdex.net/en/me/me05/078"
    },
@@ -4790,7 +4669,6 @@
     "name": "Inma",
     "trainerType": "Partidario",
     "effect": "Descarta hasta 2 Pokémon que no tengan un recuadro de regla de tu mano y roba 3 cartas por cada carta que hayas descartado de esta manera. (Los Pokémon ex, Pokémon V, etc., tienen recuadros de regla).",
-    "rarity": "Uncommon",
     "set": "Oscuridad Absoluta",
     "image": "https://assets.tcgdex.net/es/me/me05/078"
    },
@@ -4805,7 +4683,6 @@
     "hp": 120,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Rare",
     "set": "Phantasmal Flames",
     "types": [
      "Fire"
@@ -4833,7 +4710,6 @@
     "hp": 120,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara",
     "set": "Fuegos Fantasmales",
     "types": [
      "Fuego"
@@ -4866,7 +4742,6 @@
     "name": "Battle Cage",
     "trainerType": "Stadium",
     "effect": "Prevent all damage counters from being placed on Benched Pokémon (both yours and your opponent's) by effects of attacks and Abilities from the opponent's Pokémon. (Damage from attacks is still taken.)",
-    "rarity": "Uncommon",
     "set": "Phantasmal Flames",
     "image": "https://assets.tcgdex.net/en/me/me02/085"
    },
@@ -4874,7 +4749,6 @@
     "name": "Jaula de Combate",
     "trainerType": "Estadio",
     "effect": "Se evita que los Pokémon en Banca (tanto tuyos como de tu rival) reciban contadores de daño por los efectos de los ataques y las habilidades de los Pokémon del rival. (Se siguen aplicando los puntos de daño de los ataques).",
-    "rarity": "Uncommon",
     "set": "Fuegos Fantasmales",
     "image": "https://assets.tcgdex.net/es/me/me02/085"
    },
@@ -4888,7 +4762,6 @@
     "name": "Blowtorch",
     "trainerType": "Item",
     "effect": "You can use this card only if you discard a Basic {R} Energy card from your hand.\n\nDiscard a Pokémon Tool or Special Energy card from 1 of your opponent's Pokémon, or discard a Stadium in play.",
-    "rarity": "Uncommon",
     "set": "Phantasmal Flames",
     "image": "https://assets.tcgdex.net/en/me/me02/086"
    },
@@ -4896,7 +4769,6 @@
     "name": "Soplete",
     "trainerType": "Objeto",
     "effect": "Puedes usar esta carta solo si descartas una carta de Energía {R} Básica de tu mano.\n\nDescarta 1 carta de Herramienta Pokémon o de Energía Especial de uno de los Pokémon de tu rival, o descarta 1 Estadio en juego.",
-    "rarity": "Uncommon",
     "set": "Fuegos Fantasmales",
     "image": "https://assets.tcgdex.net/es/me/me02/086"
    },
@@ -4910,7 +4782,6 @@
     "name": "Dawn",
     "trainerType": "Supporter",
     "effect": "Search your deck for a Basic Pokémon, a Stage 1 Pokémon, and a Stage 2 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
-    "rarity": "Uncommon",
     "set": "Phantasmal Flames",
     "image": "https://assets.tcgdex.net/en/me/me02/087"
    },
@@ -4918,7 +4789,6 @@
     "name": "Maya",
     "trainerType": "Partidario",
     "effect": "Busca en tu baraja 1 Pokémon Básico, 1 Pokémon de Fase 1 y 1 Pokémon de Fase 2, enséñalos y ponlos en tu mano. Después, baraja las cartas de tu baraja.",
-    "rarity": "Uncommon",
     "set": "Fuegos Fantasmales",
     "image": "https://assets.tcgdex.net/es/me/me02/087"
    },
@@ -4932,7 +4802,6 @@
     "name": "Wondrous Patch",
     "trainerType": "Item",
     "effect": "Attach a Basic {P} Energy card from your discard pile to 1 of your Benched {P} Pokémon.",
-    "rarity": "Uncommon",
     "set": "Phantasmal Flames",
     "image": "https://assets.tcgdex.net/en/me/me02/094"
    },
@@ -4940,7 +4809,6 @@
     "name": "Refuerzo Prodigioso",
     "trainerType": "Objeto",
     "effect": "Une 1 carta de Energía {P} Básica de tu pila de descartes a uno de tus Pokémon {P} en Banca.",
-    "rarity": "Uncommon",
     "set": "Fuegos Fantasmales",
     "image": "https://assets.tcgdex.net/es/me/me02/094"
    },
@@ -4955,7 +4823,6 @@
     "hp": 170,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Perfect Order",
     "types": [
@@ -4993,7 +4860,6 @@
     "hp": 170,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Equilibrio Perfecto",
     "types": [
@@ -5036,7 +4902,6 @@
     "name": "Crushing Hammer",
     "trainerType": "Item",
     "effect": "Flip a coin. If heads, discard an Energy from 1 of your opponent's Pokémon.",
-    "rarity": "Common",
     "set": "Perfect Order",
     "image": "https://assets.tcgdex.net/en/me/me03/071"
    },
@@ -5044,7 +4909,6 @@
     "name": "Martillo Demoledor",
     "trainerType": "Objeto",
     "effect": "Lanza 1 moneda. Si sale cara, descarta 1 Energía de uno de los Pokémon de tu rival.",
-    "rarity": "Común",
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/071"
    },
@@ -5058,7 +4922,6 @@
     "name": "Energy Search",
     "trainerType": "Item",
     "effect": "Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.",
-    "rarity": "Common",
     "set": "Perfect Order",
     "image": "https://assets.tcgdex.net/en/me/me03/072"
    },
@@ -5066,7 +4929,6 @@
     "name": "Búsqueda de Energía",
     "trainerType": "Objeto",
     "effect": "Busca en tu baraja 1 carta de Energía Básica, enséñala y ponla en tu mano. Después, baraja las cartas de tu baraja.",
-    "rarity": "Común",
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/072"
    },
@@ -5080,7 +4942,6 @@
     "name": "Judge",
     "trainerType": "Supporter",
     "effect": "Each player shuffles their hand into their deck and draws 4 cards.",
-    "rarity": "Uncommon",
     "set": "Perfect Order",
     "image": "https://assets.tcgdex.net/en/me/me03/076"
    },
@@ -5088,7 +4949,6 @@
     "name": "Juez",
     "trainerType": "Partidario",
     "effect": "Cada jugador pone las cartas de su mano en su baraja, las baraja todas y roba 4 cartas.",
-    "rarity": "Uncommon",
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/076"
    },
@@ -5102,7 +4962,6 @@
     "name": "Poké Pad",
     "trainerType": "Item",
     "effect": "Search your deck for a Pokémon that doesn't have a Rule Box, reveal it, and put it into your hand. Then, shuffle your deck. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
-    "rarity": "Uncommon",
     "set": "Perfect Order",
     "image": "https://assets.tcgdex.net/en/me/me03/081"
    },
@@ -5110,7 +4969,6 @@
     "name": "Pokétableta",
     "trainerType": "Objeto",
     "effect": "Busca en tu baraja 1 Pokémon que no tenga un recuadro de regla, enséñalo y ponlo en tu mano. Después, baraja las cartas de tu baraja. (Los Pokémon ex, Pokémon V, etc., tienen recuadros de regla).",
-    "rarity": "Uncommon",
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/081"
    },
@@ -5124,7 +4982,6 @@
     "name": "Rosa's Encouragement",
     "trainerType": "Supporter",
     "effect": "You can use this card only if you have more Prize cards remaining than your opponent.\n\nAttach up to 2 Basic Energy cards from your discard pile to 1 of your Stage 2 Pokémon.",
-    "rarity": "Uncommon",
     "set": "Perfect Order",
     "image": "https://assets.tcgdex.net/en/me/me03/084"
    },
@@ -5132,7 +4989,6 @@
     "name": "Apoyo de Nanci",
     "trainerType": "Partidario",
     "effect": "Puedes usar esta carta solo si te quedan más cartas de Premio que a tu rival.\n\nUne hasta 2 cartas de Energía Básica de tu pila de descartes a uno de tus Pokémon de Fase 2.",
-    "rarity": "Uncommon",
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/084"
    },
@@ -5146,7 +5002,6 @@
     "name": "Telepathic Psychic Energy",
     "energyType": "Normal",
     "effect": "As long as this card is attached to a Pokémon, it provides {P} Energy.\nWhen you attach this card from your hand to a {P} Pokémon, search your deck for up to 2 Basic {P} Pokémon and put them onto your Bench. Then, shuffle your deck.",
-    "rarity": "Rare",
     "set": "Perfect Order",
     "image": "https://assets.tcgdex.net/en/me/me03/088"
    },
@@ -5154,7 +5009,6 @@
     "name": "Energía Psychic Telepática",
     "energyType": "Básico",
     "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {P}.\n\nCuando unas esta carta de tu mano a un Pokémon {P}, busca en tu baraja hasta 2 Pokémon {P} Básicos y ponlos en tu Banca. Después, baraja las cartas de tu baraja.",
-    "rarity": "Rara",
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/088"
    },
@@ -5168,7 +5022,6 @@
     "name": "Max Rod",
     "trainerType": "Item",
     "effect": "Put up to 5 in any combination of Pokémon and Basic Energy cards from your discard pile into your hand.",
-    "rarity": "ACE SPEC Rare",
     "set": "Prismatic Evolutions",
     "image": "https://assets.tcgdex.net/en/sv/sv08.5/116"
    },
@@ -5176,7 +5029,6 @@
     "name": "Maxicaña",
     "trainerType": "Objeto",
     "effect": "Pon, en cualquier combinación, hasta 5 cartas de Energía Básica y Pokémon de tu pila de descartes en tu mano.",
-    "rarity": "Rara AS TÁCTICO",
     "set": "Evoluciones Prismáticas",
     "image": "https://assets.tcgdex.net/es/sv/sv08.5/116"
    },
@@ -5191,7 +5043,6 @@
     "hp": 60,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Prismatic Evolutions",
     "types": [
      "Psychic"
@@ -5232,7 +5083,6 @@
     "hp": 60,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Evoluciones Prismáticas",
     "types": [
      "Psíquico"
@@ -5280,7 +5130,6 @@
     "stage": "Stage1",
     "evolveFrom": "Duskull",
     "retreat": 2,
-    "rarity": "Common",
     "set": "Prismatic Evolutions",
     "types": [
      "Psychic"
@@ -5322,7 +5171,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Duskull",
     "retreat": 2,
-    "rarity": "Común",
     "set": "Evoluciones Prismáticas",
     "types": [
      "Psíquico"
@@ -5370,7 +5218,6 @@
     "stage": "Stage2",
     "evolveFrom": "Dusclops",
     "retreat": 3,
-    "rarity": "Rare",
     "set": "Prismatic Evolutions",
     "types": [
      "Psychic"
@@ -5414,7 +5261,6 @@
     "stage": "Fase 2",
     "evolveFrom": "Dusclops",
     "retreat": 3,
-    "rarity": "Rara",
     "set": "Evoluciones Prismáticas",
     "types": [
      "Psíquico"
@@ -5462,7 +5308,6 @@
     "name": "Area Zero Underdepths",
     "trainerType": "Stadium",
     "effect": "Each player who has any Tera Pokémon in play can have up to 8 Pokémon on their Bench.\n\nIf a player no longer has any Tera Pokémon in play, that player discards Pokémon from their Bench until they have 5. When this card leaves play, both players discard Pokémon from their Bench until they have 5, and the player who played this card discards first.",
-    "rarity": "Uncommon",
     "set": "Stellar Crown",
     "image": "https://assets.tcgdex.net/en/sv/sv07/131"
    },
@@ -5470,7 +5315,6 @@
     "name": "Caverna Abisal Cero",
     "trainerType": "Estadio",
     "effect": "Cada jugador que tenga algún Pokémon Teracristal en juego puede tener hasta 8 Pokémon en su Banca.\n\nSi un jugador ya no tiene ningún Pokémon Teracristal en juego, ese jugador descarta Pokémon de su Banca hasta que tenga 5. Cuando esta carta ya no esté en juego, cada jugador descarta Pokémon de su Banca hasta que tenga 5, y el jugador que haya jugado esta carta descarta en primer lugar.",
-    "rarity": "Uncommon",
     "set": "Corona Astral",
     "image": "https://assets.tcgdex.net/es/sv/sv07/131"
    },
@@ -5484,7 +5328,6 @@
     "name": "Briar",
     "trainerType": "Supporter",
     "effect": "You can use this card only if your opponent has exactly 2 Prize cards remaining.\n\nDuring this turn, if your opponent's Active Pokémon is Knocked Out by damage from an attack used by your Tera Pokémon, take 1 more Prize card.",
-    "rarity": "Uncommon",
     "set": "Stellar Crown",
     "image": "https://assets.tcgdex.net/en/sv/sv07/132"
    },
@@ -5492,7 +5335,6 @@
     "name": "Brie",
     "trainerType": "Partidario",
     "effect": "Puedes usar esta carta solo si a tu rival le quedan exactamente 2 cartas de Premio.\n\nDurante este turno, si el Pokémon Activo de tu rival queda Fuera de Combate por el daño de un ataque usado por tus Pokémon Teracristal, coge 1 carta de Premio más.",
-    "rarity": "Uncommon",
     "set": "Corona Astral",
     "image": "https://assets.tcgdex.net/es/sv/sv07/132"
    },
@@ -5506,7 +5348,6 @@
     "name": "Crispin",
     "trainerType": "Supporter",
     "effect": "Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck.",
-    "rarity": "Uncommon",
     "set": "Stellar Crown",
     "image": "https://assets.tcgdex.net/en/sv/sv07/133"
    },
@@ -5514,7 +5355,6 @@
     "name": "Denis",
     "trainerType": "Partidario",
     "effect": "Busca en tu baraja hasta 2 cartas de Energía Básica de diferentes tipos, enséñalas y pon 1 de ellas en tu mano. Une la otra a uno de tus Pokémon. Después, baraja las cartas de tu baraja.",
-    "rarity": "Uncommon",
     "set": "Corona Astral",
     "image": "https://assets.tcgdex.net/es/sv/sv07/133"
    },
@@ -5528,7 +5368,6 @@
     "name": "Glass Trumpet",
     "trainerType": "Item",
     "effect": "You can use this card only if you have any Tera Pokémon in play.\n\nChoose up to 2 of your Benched {C} Pokémon and attach a Basic Energy card from your discard pile to each of them.",
-    "rarity": "Uncommon",
     "set": "Stellar Crown",
     "image": "https://assets.tcgdex.net/en/sv/sv07/135"
    },
@@ -5536,7 +5375,6 @@
     "name": "Trompeta de Cristal",
     "trainerType": "Objeto",
     "effect": "Puedes usar esta carta solo si tienes algún Pokémon Teracristal en juego.\n\nElige hasta 2 de tus Pokémon {C} en Banca y une 1 carta de Energía Básica de tu pila de descartes a cada uno de ellos.",
-    "rarity": "Uncommon",
     "set": "Corona Astral",
     "image": "https://assets.tcgdex.net/es/sv/sv07/135"
    },
@@ -5552,7 +5390,6 @@
     "stage": "Stage2",
     "evolveFrom": "Dipplin",
     "retreat": 3,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Stellar Crown",
     "types": [
@@ -5590,7 +5427,6 @@
     "stage": "Fase 2",
     "evolveFrom": "Dipplin",
     "retreat": 3,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Corona Astral",
     "types": [
@@ -5633,7 +5469,6 @@
     "hp": 110,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Shrouded Fable",
     "types": [
      "Metal"
@@ -5675,7 +5510,6 @@
     "hp": 110,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Fabula Sombría",
     "types": [
      "Metálica"
@@ -5722,7 +5556,6 @@
     "name": "Cyrano",
     "trainerType": "Supporter",
     "effect": "Search your deck for up to 3 Pokémon ex, reveal them, and put them into your hand. Then, shuffle your deck.",
-    "rarity": "Uncommon",
     "set": "Surging Sparks",
     "image": "https://assets.tcgdex.net/en/sv/sv08/170"
    },
@@ -5730,7 +5563,6 @@
     "name": "Mirtilo",
     "trainerType": "Partidario",
     "effect": "Busca en tu baraja hasta 3 Pokémon ex, enséñalos y ponlos en tu mano. Después, baraja las cartas de tu baraja.",
-    "rarity": "Uncommon",
     "set": "Chispas Fulgurantes",
     "image": "https://assets.tcgdex.net/es/sv/sv08/170"
    },
@@ -5744,7 +5576,6 @@
     "name": "Dusk Ball",
     "trainerType": "Item",
     "effect": "Look at the bottom 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
-    "rarity": "Uncommon",
     "set": "Surging Sparks",
     "image": "https://assets.tcgdex.net/en/sv/sv08/175"
    },
@@ -5752,7 +5583,6 @@
     "name": "Ocaso Ball",
     "trainerType": "Objeto",
     "effect": "Mira las 7 últimas cartas de tu baraja. Puedes enseñar 1 Pokémon que encuentres entre ellas y ponerlo en tu mano. Pon el resto de las cartas de nuevo en tu baraja y barájalas todas.",
-    "rarity": "Uncommon",
     "set": "Chispas Fulgurantes",
     "image": "https://assets.tcgdex.net/es/sv/sv08/175"
    },
@@ -5766,7 +5596,6 @@
     "name": "Gravity Mountain",
     "trainerType": "Stadium",
     "effect": "Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP.",
-    "rarity": "Uncommon",
     "set": "Surging Sparks",
     "image": "https://assets.tcgdex.net/en/sv/sv08/177"
    },
@@ -5774,7 +5603,6 @@
     "name": "Montaña Gravedad",
     "trainerType": "Estadio",
     "effect": "Cada Pokémon de Fase 2 en juego (tanto tuyos como de tu rival) tiene 30 PS menos.",
-    "rarity": "Uncommon",
     "set": "Chispas Fulgurantes",
     "image": "https://assets.tcgdex.net/es/sv/sv08/177"
    },
@@ -5789,7 +5617,6 @@
     "hp": 130,
     "stage": "Basic",
     "retreat": 2,
-    "rarity": "Uncommon",
     "set": "Surging Sparks",
     "types": [
      "Fire"
@@ -5833,7 +5660,6 @@
     "hp": 130,
     "stage": "Básico",
     "retreat": 2,
-    "rarity": "Uncommon",
     "set": "Chispas Fulgurantes",
     "types": [
      "Fuego"
@@ -5882,7 +5708,6 @@
     "name": "Enriching Energy",
     "energyType": "Special",
     "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nWhen you attach this card from your hand to a Pokémon, draw 4 cards.",
-    "rarity": "ACE SPEC Rare",
     "set": "Surging Sparks",
     "image": "https://assets.tcgdex.net/en/sv/sv08/191"
    },
@@ -5890,7 +5715,6 @@
     "name": "Energía Enriquecedora",
     "energyType": "Especial",
     "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\n\nCuando unas esta carta de tu mano a un Pokémon, roba 4 cartas.",
-    "rarity": "Rara AS TÁCTICO",
     "set": "Chispas Fulgurantes",
     "image": "https://assets.tcgdex.net/es/sv/sv08/191"
    },
@@ -5905,7 +5729,6 @@
     "hp": 120,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Rare",
     "set": "Surging Sparks",
     "types": [
      "Water"
@@ -5942,7 +5765,6 @@
     "hp": 120,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara",
     "set": "Chispas Fulgurantes",
     "types": [
      "Agua"
@@ -5985,7 +5807,6 @@
     "hp": 210,
     "stage": "Basic",
     "retreat": 2,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Surging Sparks",
     "types": [
@@ -6029,7 +5850,6 @@
     "hp": 210,
     "stage": "Básico",
     "retreat": 2,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Chispas Fulgurantes",
     "types": [
@@ -6078,7 +5898,6 @@
     "name": "Pokégear 3.0",
     "trainerType": "Item",
     "effect": "Look at the top 7 cards of your deck. You may reveal a Supporter card you find there and put it into your hand. Shuffle the other cards back into your deck.",
-    "rarity": "Common",
     "set": "Scarlet & Violet",
     "image": "https://assets.tcgdex.net/en/sv/sv01/186"
    },
@@ -6086,7 +5905,6 @@
     "name": "Pokégear 3.0",
     "trainerType": "Objeto",
     "effect": "Mira las 7 primeras cartas de tu baraja. Puedes enseñar 1 carta de Partidario que encuentres entre ellas y ponerla en tu mano. Pon el resto de las cartas de nuevo en tu baraja y barájalas todas.",
-    "rarity": "Común",
     "set": "Escarlata y Púrpura",
     "image": "https://assets.tcgdex.net/es/sv/sv01/186"
    },
@@ -6101,7 +5919,6 @@
     "hp": 240,
     "stage": "Basic",
     "retreat": 3,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Temporal Forces",
     "types": [
@@ -6132,7 +5949,6 @@
     "hp": 240,
     "stage": "Básico",
     "retreat": 3,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Fuerzas Temporales",
     "types": [
@@ -6169,7 +5985,6 @@
     "hp": 60,
     "stage": "Basic",
     "retreat": 0,
-    "rarity": "Common",
     "set": "Temporal Forces",
     "types": [
      "Colorless"
@@ -6205,7 +6020,6 @@
     "hp": 60,
     "stage": "Básico",
     "retreat": 0,
-    "rarity": "Común",
     "set": "Fuerzas Temporales",
     "types": [
      "Incolora"
@@ -6248,7 +6062,6 @@
     "stage": "Stage1",
     "evolveFrom": "Dunsparce",
     "retreat": 3,
-    "rarity": "Rare",
     "set": "Temporal Forces",
     "types": [
      "Colorless"
@@ -6285,7 +6098,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Dunsparce",
     "retreat": 3,
-    "rarity": "Rara",
     "set": "Fuerzas Temporales",
     "types": [
      "Incolora"
@@ -6326,7 +6138,6 @@
     "name": "Buddy-Buddy Poffin",
     "trainerType": "Item",
     "effect": "Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck.",
-    "rarity": "Uncommon",
     "set": "Temporal Forces",
     "image": "https://assets.tcgdex.net/en/sv/sv05/144"
    },
@@ -6334,7 +6145,6 @@
     "name": "Pokochos Gemelos",
     "trainerType": "Objeto",
     "effect": "Busca en tu baraja hasta 2 Pokémon Básicos con 70 PS o menos y ponlos en tu Banca. Después, baraja las cartas de tu baraja.",
-    "rarity": "Uncommon",
     "set": "Fuerzas Temporales",
     "image": "https://assets.tcgdex.net/es/sv/sv05/144"
    },
@@ -6348,7 +6158,6 @@
     "name": "Ciphermaniac's Codebreaking",
     "trainerType": "Supporter",
     "effect": "Search your deck for 2 cards, shuffle your deck, then put those cards on top of it in any order.",
-    "rarity": "Uncommon",
     "set": "Temporal Forces",
     "image": "https://assets.tcgdex.net/en/sv/sv05/145"
    },
@@ -6356,7 +6165,6 @@
     "name": "Ciberentusiasta Descifracódigos",
     "trainerType": "Partidario",
     "effect": "Busca en tu baraja 2 cartas, baraja las cartas de tu baraja y, luego, pon esas cartas en la parte superior de tu baraja en el orden que quieras.",
-    "rarity": "Uncommon",
     "set": "Fuerzas Temporales",
     "image": "https://assets.tcgdex.net/es/sv/sv05/145"
    },
@@ -6370,7 +6178,6 @@
     "name": "Prime Catcher",
     "trainerType": "Item",
     "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, switch your Active Pokémon with 1 of your Benched Pokémon.",
-    "rarity": "ACE SPEC Rare",
     "set": "Temporal Forces",
     "image": "https://assets.tcgdex.net/en/sv/sv05/157"
    },
@@ -6378,7 +6185,6 @@
     "name": "Capturador Supremo",
     "trainerType": "Objeto",
     "effect": "Cambia 1 de los Pokémon en Banca de tu rival por el Pokémon que esté en el Puesto Activo. Si lo haces, cambia tu Pokémon Activo por uno de tus Pokémon en Banca.",
-    "rarity": "Rara AS TÁCTICO",
     "set": "Fuerzas Temporales",
     "image": "https://assets.tcgdex.net/es/sv/sv05/157"
    },
@@ -6392,7 +6198,6 @@
     "name": "Mist Energy",
     "energyType": "Special",
     "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nPrevent all effects of attacks used by your opponent's Pokémon done to the Pokémon this card is attached to. (Existing effects are not removed. Damage is not an effect.)",
-    "rarity": "Uncommon",
     "set": "Temporal Forces",
     "image": "https://assets.tcgdex.net/en/sv/sv05/161"
    },
@@ -6400,7 +6205,6 @@
     "name": "Energía Neblina",
     "energyType": "Especial",
     "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\n\nSe evitan todos los efectos de los ataques usados por los Pokémon de tu rival e infligidos al Pokémon al que esté unida esta carta. (No se eliminan los efectos ya existentes. El daño no es un efecto).",
-    "rarity": "Uncommon",
     "set": "Fuerzas Temporales",
     "image": "https://assets.tcgdex.net/es/sv/sv05/161"
    },
@@ -6414,7 +6218,6 @@
     "name": "Neo Upper Energy",
     "energyType": "Special",
     "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to a Stage 2 Pokémon, this card provides every type of Energy but provides only 2 Energy at a time.",
-    "rarity": "ACE SPEC Rare",
     "set": "Temporal Forces",
     "image": "https://assets.tcgdex.net/en/sv/sv05/162"
    },
@@ -6422,7 +6225,6 @@
     "name": "Energía Neosuperior",
     "energyType": "Especial",
     "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\nSi esta carta está unida a un Pokémon de Fase 2, esta carta proporciona cualquier tipo de Energía, pero proporciona solo 2 Energías a la vez.",
-    "rarity": "Rara AS TÁCTICO",
     "set": "Fuerzas Temporales",
     "image": "https://assets.tcgdex.net/es/sv/sv05/162"
    },
@@ -6437,7 +6239,6 @@
     "hp": 220,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Temporal Forces",
     "types": [
@@ -6475,7 +6276,6 @@
     "hp": 220,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Fuerzas Temporales",
     "types": [
@@ -6519,7 +6319,6 @@
     "hp": 90,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Rare",
     "set": "Temporal Forces",
     "types": [
      "Psychic"
@@ -6556,7 +6355,6 @@
     "hp": 90,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara",
     "set": "Fuerzas Temporales",
     "types": [
      "Psíquico"
@@ -6599,7 +6397,6 @@
     "hp": 70,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Twilight Masquerade",
     "types": [
      "Dragon"
@@ -6628,7 +6425,6 @@
     "hp": 70,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Mascarada Crepuscular",
     "types": [
      "Dragón"
@@ -6664,7 +6460,6 @@
     "stage": "Stage1",
     "evolveFrom": "Dreepy",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Twilight Masquerade",
     "types": [
      "Dragon"
@@ -6694,7 +6489,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Dreepy",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Mascarada Crepuscular",
     "types": [
      "Dragón"
@@ -6730,7 +6524,6 @@
     "stage": "Stage2",
     "evolveFrom": "Drakloak",
     "retreat": 1,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Twilight Masquerade",
     "types": [
@@ -6762,7 +6555,6 @@
     "stage": "Fase 2",
     "evolveFrom": "Drakloak",
     "retreat": 1,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Mascarada Crepuscular",
     "types": [
@@ -6799,7 +6591,6 @@
     "hp": 70,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Twilight Masquerade",
     "types": [
      "Dragon"
@@ -6828,7 +6619,6 @@
     "hp": 70,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Uncommon",
     "set": "Mascarada Crepuscular",
     "types": [
      "Dragón"
@@ -6863,7 +6653,6 @@
     "hp": 260,
     "stage": "Basic",
     "retreat": 3,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Twilight Masquerade",
     "types": [
@@ -6903,7 +6692,6 @@
     "hp": 260,
     "stage": "Básico",
     "retreat": 3,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Mascarada Crepuscular",
     "types": [
@@ -6948,7 +6736,6 @@
     "name": "Bug Catching Set",
     "trainerType": "Item",
     "effect": "Look at the top 7 cards of your deck. You may reveal up to 2 in any combination of {G} Pokémon and Basic {G} Energy cards you find there and put them into your hand. Shuffle the other cards back into your deck.",
-    "rarity": "Uncommon",
     "set": "Twilight Masquerade",
     "image": "https://assets.tcgdex.net/en/sv/sv06/143"
    },
@@ -6956,7 +6743,6 @@
     "name": "Kit Capturabichos",
     "trainerType": "Objeto",
     "effect": "Mira las 7 primeras cartas de tu baraja. Puedes enseñar, en cualquier combinación, hasta 2 cartas de Energía {G} Básica y Pokémon {G} que encuentres entre ellas y ponerlas en tu mano. Pon el resto de las cartas de nuevo en tu baraja y barájalas todas.",
-    "rarity": "Uncommon",
     "set": "Mascarada Crepuscular",
     "image": "https://assets.tcgdex.net/es/sv/sv06/143"
    },
@@ -6970,7 +6756,6 @@
     "name": "Handheld Fan",
     "trainerType": "Tool",
     "effect": "If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), move an Energy from the Attacking Pokémon to 1 of your opponent's Benched Pokémon.",
-    "rarity": "Uncommon",
     "set": "Twilight Masquerade",
     "image": "https://assets.tcgdex.net/en/sv/sv06/150"
    },
@@ -6978,7 +6763,6 @@
     "name": "Ventilador de Mano",
     "trainerType": "Herramienta",
     "effect": "Si el Pokémon al que está unida esta carta está en el Puesto Activo y resulta dañado por un ataque de los Pokémon de tu rival (incluso si queda Fuera de Combate), mueve 1 Energía del Pokémon Atacante a uno de los Pokémon en Banca de tu rival.",
-    "rarity": "Uncommon",
     "set": "Mascarada Crepuscular",
     "image": "https://assets.tcgdex.net/es/sv/sv06/150"
    },
@@ -6992,7 +6776,6 @@
     "name": "Jamming Tower",
     "trainerType": "Stadium",
     "effect": "Pokémon Tools attached to each Pokémon (both yours and your opponent's) have no effect.",
-    "rarity": "Uncommon",
     "set": "Twilight Masquerade",
     "image": "https://assets.tcgdex.net/en/sv/sv06/153"
    },
@@ -7000,7 +6783,6 @@
     "name": "Torre de Interferencia",
     "trainerType": "Estadio",
     "effect": "Las Herramientas Pokémon unidas a cada Pokémon (tanto tuyos como de tu rival) no tienen ningún efecto.",
-    "rarity": "Uncommon",
     "set": "Mascarada Crepuscular",
     "image": "https://assets.tcgdex.net/es/sv/sv06/153"
    },
@@ -7014,7 +6796,6 @@
     "name": "Lana's Aid",
     "trainerType": "Supporter",
     "effect": "Put up to 3 in any combination of Pokémon that don't have a Rule Box and Basic Energy cards from your discard pile into your hand. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
-    "rarity": "Uncommon",
     "set": "Twilight Masquerade",
     "image": "https://assets.tcgdex.net/en/sv/sv06/155"
    },
@@ -7022,7 +6803,6 @@
     "name": "Ayuda de Nereida",
     "trainerType": "Partidario",
     "effect": "Pon, en cualquier combinación, hasta 3 cartas de Energía Básica y Pokémon que no tengan un recuadro de regla de tu pila de descartes en tu mano. (Pokémon ex, Pokémon V, etc. tienen recuadros de regla).",
-    "rarity": "Uncommon",
     "set": "Mascarada Crepuscular",
     "image": "https://assets.tcgdex.net/es/sv/sv06/155"
    },
@@ -7036,7 +6816,6 @@
     "name": "Secret Box",
     "trainerType": "Item",
     "effect": "You can use this card only if you discard 3 other cards from your hand.\n\nSearch your deck for an Item card, a Pokémon Tool card, a Supporter card, and a Stadium card, reveal them, and put them into your hand. Then, shuffle your deck.",
-    "rarity": "ACE SPEC Rare",
     "set": "Twilight Masquerade",
     "image": "https://assets.tcgdex.net/en/sv/sv06/163"
    },
@@ -7044,7 +6823,6 @@
     "name": "Caja Secreta",
     "trainerType": "Objeto",
     "effect": "Puedes usar esta carta solo si descartas otras 3 cartas de tu mano.\nBusca en tu baraja 1 carta de Objeto, 1 carta de Herramienta Pokémon, 1 carta de Partidario y 1 carta de Estadio, enséñalas y ponlas en tu mano. Después, baraja las cartas de tu baraja.",
-    "rarity": "Rara AS TÁCTICO",
     "set": "Mascarada Crepuscular",
     "image": "https://assets.tcgdex.net/es/sv/sv06/163"
    },
@@ -7058,7 +6836,6 @@
     "name": "Unfair Stamp",
     "trainerType": "Item",
     "effect": "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nEach player shuffles their hand into their deck. Then, you draw 5 cards, and your opponent draws 2 cards.",
-    "rarity": "ACE SPEC Rare",
     "set": "Twilight Masquerade",
     "image": "https://assets.tcgdex.net/en/sv/sv06/165"
    },
@@ -7066,7 +6843,6 @@
     "name": "Sello Injusto",
     "trainerType": "Objeto",
     "effect": "Puedes usar esta carta solo si alguno de tus Pokémon quedó Fuera de Combate durante el último turno de tu rival.\nCada jugador pone las cartas de su mano en su baraja y las baraja todas. Después, robas 5 cartas, y tu rival roba 2 cartas.",
-    "rarity": "Rara AS TÁCTICO",
     "set": "Mascarada Crepuscular",
     "image": "https://assets.tcgdex.net/es/sv/sv06/165"
    },
@@ -7081,7 +6857,6 @@
     "hp": 40,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Twilight Masquerade",
     "types": [
      "Grass"
@@ -7109,7 +6884,6 @@
     "hp": 40,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Mascarada Crepuscular",
     "types": [
      "Planta"
@@ -7144,7 +6918,6 @@
     "stage": "Stage1",
     "evolveFrom": "Applin",
     "retreat": 2,
-    "rarity": "Uncommon",
     "set": "Twilight Masquerade",
     "types": [
      "Grass"
@@ -7180,7 +6953,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Applin",
     "retreat": 2,
-    "rarity": "Uncommon",
     "set": "Mascarada Crepuscular",
     "types": [
      "Planta"
@@ -7221,7 +6993,6 @@
     "hp": 210,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Twilight Masquerade",
     "types": [
@@ -7259,7 +7030,6 @@
     "hp": 210,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Mascarada Crepuscular",
     "types": [
@@ -7304,7 +7074,6 @@
     "stage": "Stage1",
     "evolveFrom": "Snorunt",
     "retreat": 1,
-    "rarity": "Rare",
     "set": "Twilight Masquerade",
     "types": [
      "Water"
@@ -7340,7 +7109,6 @@
     "stage": "Fase 1",
     "evolveFrom": "Snorunt",
     "retreat": 1,
-    "rarity": "Rara",
     "set": "Mascarada Crepuscular",
     "types": [
      "Agua"
@@ -7381,7 +7149,6 @@
     "hp": 210,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Twilight Masquerade",
     "types": [
@@ -7420,7 +7187,6 @@
     "hp": 210,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Mascarada Crepuscular",
     "types": [
@@ -7465,7 +7231,6 @@
     "hp": 230,
     "stage": "Basic",
     "retreat": 4,
-    "rarity": "Double rare",
     "suffix": "ex",
     "set": "Twilight Masquerade",
     "types": [
@@ -7503,7 +7268,6 @@
     "hp": 230,
     "stage": "Básico",
     "retreat": 4,
-    "rarity": "Rara Doble",
     "suffix": "ex",
     "set": "Mascarada Crepuscular",
     "types": [
@@ -7547,7 +7311,6 @@
     "hp": 40,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Common",
     "set": "Twilight Masquerade",
     "types": [
      "Psychic"
@@ -7587,7 +7350,6 @@
     "hp": 40,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Común",
     "set": "Mascarada Crepuscular",
     "types": [
      "Psíquico"
@@ -7633,7 +7395,6 @@
     "hp": 110,
     "stage": "Basic",
     "retreat": 1,
-    "rarity": "Rare",
     "set": "Twilight Masquerade",
     "types": [
      "Psychic"
@@ -7675,7 +7436,6 @@
     "hp": 110,
     "stage": "Básico",
     "retreat": 1,
-    "rarity": "Rara",
     "set": "Mascarada Crepuscular",
     "types": [
      "Psíquico"
@@ -7722,7 +7482,6 @@
     "name": "Hilda",
     "trainerType": "Supporter",
     "effect": "Search your deck for an Evolution Pokémon and an Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
-    "rarity": "Uncommon",
     "set": "White Flare",
     "image": "https://assets.tcgdex.net/en/sv/sv10.5w/084"
    },
@@ -7730,7 +7489,6 @@
     "name": "Liza",
     "trainerType": "Partidario",
     "effect": "Busca en tu baraja 1 carta de Pokémon Evolución y 1 carta de Energía, enséñalas y ponlas en tu mano. Después, baraja las cartas de tu baraja.",
-    "rarity": "Uncommon",
     "set": "Llama Blanca",
     "image": "https://assets.tcgdex.net/es/sv/sv10.5w/084"
    },
@@ -7744,7 +7502,6 @@
     "name": "Ignition Energy",
     "energyType": "Normal",
     "effect": "If this card is attached to 1 of your Pokémon, discard it at the end of your turn.\n\nAs long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to an Evolution Pokémon, it provides {C}{C}{C} Energy instead.",
-    "rarity": "Uncommon",
     "set": "White Flare",
     "image": "https://assets.tcgdex.net/en/sv/sv10.5w/086"
    },
@@ -7752,7 +7509,6 @@
     "name": "Energía Ignición",
     "energyType": "Básico",
     "effect": "Si esta carta está unida a uno de tus Pokémon, descártala al final de tu turno.\n\nMientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\n\nSi esta carta está unida a un Pokémon Evolución, proporciona 3 Energías {C} en vez de una.",
-    "rarity": "Uncommon",
     "set": "Llama Blanca",
     "image": "https://assets.tcgdex.net/es/sv/sv10.5w/086"
    },

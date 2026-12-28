@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1580,7 +1579,8 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other:
           '$count archivos omitidos (temporales, parciales o copias de conflicto de la nube).',
-      one: '1 archivo omitido (temporal, parcial o copia de conflicto de la nube).',
+      one:
+          '1 archivo omitido (temporal, parcial o copia de conflicto de la nube).',
     );
     return '$_temp0';
   }
@@ -8333,9 +8333,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tcgCredits =>
       'Torneos y mazos: Limitless (play.limitlesstcg.com), datos públicos de torneos de la comunidad. Cartas e imágenes: TCGdex (tcgdex.dev); las imágenes se descargan al verlas y se guardan en la caché del dispositivo, nunca se incluyen en la app. Las cartas son © Nintendo / Creatures / GAME FREAK / The Pokémon Company.';
-
-  @override
-  String get tcgCreditsTitle => 'Cartas (Top de mazos)';
 
   @override
   String tcgDeckSemantics(int rank, String name, String stats, String usage) {

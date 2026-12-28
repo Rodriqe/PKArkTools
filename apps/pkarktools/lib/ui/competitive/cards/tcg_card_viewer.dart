@@ -55,7 +55,8 @@ class TcgCardViewer extends StatelessWidget {
         child: Stack(
           children: [
             SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              // En vertical, la carta empieza bajo el botón de cerrar para no taparla.
+              padding: EdgeInsets.fromLTRB(20, wide ? 20 : 56, 20, 20),
               child: wide
                   ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [image, const SizedBox(width: 20), Expanded(child: details)])
                   : Column(crossAxisAlignment: CrossAxisAlignment.center, children: [image, const SizedBox(height: 16), Align(alignment: Alignment.centerLeft, child: details)]),
@@ -95,7 +96,7 @@ class _Details extends StatelessWidget {
       if (text.energyType.isNotEmpty && card.category == TcgSection.energy) text.energyType,
       if (text.evolveFrom.isNotEmpty) l10n.tcgEvolvesFrom(text.evolveFrom),
     ].join(' · ');
-    final printed = [if (text.set.isNotEmpty) l10n.tcgSetNumber(text.set, card.number), if (text.rarity.isNotEmpty) text.rarity].join(' · ');
+    final printed = [if (text.set.isNotEmpty) l10n.tcgSetNumber(text.set, card.number)].join(' · ');
     Widget labeled(String label, String value) => Padding(
       padding: const EdgeInsets.only(right: 16, top: 6),
       child: Column(

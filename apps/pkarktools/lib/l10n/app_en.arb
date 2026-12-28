@@ -2331,6 +2331,5 @@
   "tcgEvolvesFrom": "Evolves from {name}",
   "tcgSetNumber": "{set} · {number}",
   "tcgCredits": "Tournaments and decks: Limitless (play.limitlesstcg.com), public community tournament data. Cards and images: TCGdex (tcgdex.dev); images are downloaded when you view them and kept in the device cache, never bundled in the app. Cards are © Nintendo / Creatures / GAME FREAK / The Pokémon Company.",
-  "tcgCreditsTitle": "Cards (deck Top)",
   "tcgDeckSemantics": "{rank}. {name}, {stats}, usage {usage}"
 }

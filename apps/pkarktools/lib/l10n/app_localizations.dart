@@ -13160,12 +13160,6 @@ abstract class AppLocalizations {
   /// **'Torneos y mazos: Limitless (play.limitlesstcg.com), datos públicos de torneos de la comunidad. Cartas e imágenes: TCGdex (tcgdex.dev); las imágenes se descargan al verlas y se guardan en la caché del dispositivo, nunca se incluyen en la app. Las cartas son © Nintendo / Creatures / GAME FREAK / The Pokémon Company.'**
   String get tcgCredits;
 
-  /// No description provided for @tcgCreditsTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Cartas (Top de mazos)'**
-  String get tcgCreditsTitle;
-
   /// No description provided for @tcgDeckSemantics.
   ///
   /// In es, this message translates to:

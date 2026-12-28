@@ -228,7 +228,7 @@ Total Cards: 7
       final future = jsonEncode(sampleJson()..['schemaVersion'] = 7);
       for (final answer in <Future<String> Function()>[
         () async => throw const SocketException('offline'),
-        () async => throw TimeoutException_(),
+        () async => throw _FakeTimeout(),
         () async => '<html>404</html>',
         () async => '{"schemaVersion":1',
         () async => empty,
@@ -354,7 +354,7 @@ Total Cards: 7
 
     test('un fallo se recuerda un rato y «Reintentar» lo olvida', () async {
       var calls = 0;
-      var now = DateTime(2026, 12, 28, 12);
+      final now = DateTime(2026, 12, 28, 12);
       var online = false;
       final c = TcgImageCache(directory: () async => null, now: () => now, fetcher: (_) async {
         calls++;
@@ -407,4 +407,4 @@ Total Cards: 7
   });
 }
 
-class TimeoutException_ implements Exception {}
+class _FakeTimeout implements Exception {}
