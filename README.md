@@ -61,6 +61,14 @@ file back to your console or emulator.
 No accounts, no servers, no telemetry: put the Ark in iCloud Drive, Google
 Drive, OneDrive, Dropbox or Syncthing and all your devices share it.
 
+## New in 2.6
+
+- **Combat › TCG**: Combat now has a **Champions / TCG** switch (Champions is Combat as it always was). **TCG** shows the Pokémon Trading Card Game in the current Standard format: the **Top** most played decks of the recent tournaments with their win rate and usage, the **Winners** of each tournament, the full list of every deck with its cards, any card in large size with its attacks, text and real energy symbols, and **Copy list** to import the list into Pokémon TCG Live. Refreshed daily from Limitless and TCGdex. [Guide (Spanish)](docs/usuario/competitivo.md#tcg-jcc-pokémon) · [data and sources](docs/datos-tcg.md).
+
+| Top decks | Deck list |
+|---|---|
+| <img src="docs/screenshots/en/v29-1-tcg-top.png" alt="Combat › TCG: the most played decks with their win rate and usage"> | <img src="docs/screenshots/en/v29-2-tcg-mazo.png" alt="A deck list: Pokémon, Trainer and Energy cards with their copies"> |
+
 ## New in 2.5
 
 - **Everyday editing**: select several Pokémon at once (long-press, or Shift/Cmd/Ctrl + click) to move, duplicate, send to another save, export to Showdown, sort, release or evolve them; trade evolutions, bag presets and gym badges. [Guide](docs/usuario/editor.md).
@@ -315,6 +323,9 @@ background and cached, it opens instantly. [Dex guide](docs/usuario/dex.md).
 * **Competitive** tab for Pokémon Champions: Official format, stat calculator
   with Stat Points, damage calculator (exact against Showdown) and teams saved
   in the Ark.
+* **Combat › TCG**: the Pokémon Trading Card Game in the current Standard
+  format: top decks and tournament winners, every deck list with its cards,
+  large card details and **Copy list** for Pokémon TCG Live.
 * Shadow Pokémon for Colosseum and XD.
 * **Your collection**: a Pokémon Bank, linked variants, a Living Dex with what you have and the Hall of Fame; **Game tools**: Day Care and eggs, RNG, teams by QR, Nuzlocke and world events.
 
@@ -451,8 +462,8 @@ reading, writing, legality) and `apps/pkarktools` (Flutter app). See
 Saves never leave your device or your folder; the original file is never
 modified; every copy and export is verified by SHA-256 / re-reading; nothing
 is ever overwritten. The app only makes plain downloads, never uploads: icons,
-the update check against GitHub Releases, and the Official format and event
-data published in this repository. No accounts, no telemetry.
+the update check against GitHub Releases, the Official format, Top, TCG and event
+data published in this repository, and the card images when you open a card. No accounts, no telemetry.
 Read [Data safety and privacy](docs/seguridad-datos.md).
 
 ## Code signing policy
@@ -481,6 +492,7 @@ Full documentation (in Spanish) lives in [`docs/`](docs/README.md):
 [Dex](docs/usuario/dex.md) ·
 [Transfer](docs/usuario/transferir.md) ·
 [Ribbon Hunter](docs/usuario/ribbon-hunter.md) ·
+[Competitive and TCG](docs/usuario/competitivo.md) ·
 [supported formats](docs/formatos.md) ·
 [data safety](docs/seguridad-datos.md) ·
 [architecture](docs/arquitectura.md) ·

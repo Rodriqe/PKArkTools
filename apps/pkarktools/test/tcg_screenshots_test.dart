@@ -165,6 +165,11 @@ void main() {
         await tester.tap(find.byKey(ValueKey('tcg-deck-${first.id}')));
         await settle(tester);
       });
+      await shoot(tester, name: 'tcg-3b-detail-phone', lang: lang, size: const Size(360, 800), script: () async {
+        await toCards();
+        await tester.tap(find.byKey(ValueKey('tcg-deck-${first.id}')));
+        await settle(tester);
+      });
       final attacker = list.section(TcgSection.pokemon).firstWhere((e) => meta.cards[e.key]!.en.attacks.isNotEmpty);
       await shoot(tester, name: 'tcg-4-card', lang: lang, size: const Size(360, 800), script: () async {
         await toCards();

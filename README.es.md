@@ -64,6 +64,14 @@ Sin cuentas, sin servidores, sin telemetría: pon el Arca en iCloud Drive,
 Google Drive, OneDrive, Dropbox o Syncthing y todos tus dispositivos la
 comparten.
 
+## Novedades de la 2.6
+
+- **Combate › TCG**: Combate tiene ahora un selector **Champions / TCG** (Champions es Combate de siempre). **TCG** muestra el Juego de Cartas Coleccionables Pokémon en el formato Estándar vigente: el **Top** de mazos más jugados de los torneos recientes con su porcentaje de victorias y de uso, los **Ganadores** de cada torneo, la lista completa de cada mazo con sus cartas, cualquier carta en grande con sus ataques, su texto y los símbolos de energía reales, y **Copiar lista** para importarla en Pokémon TCG Live. Se actualiza cada día con Limitless y TCGdex. [Guía](docs/usuario/competitivo.md#tcg-jcc-pokémon) · [datos y fuentes](docs/datos-tcg.md).
+
+| Top de mazos | Lista de un mazo |
+|---|---|
+| <img src="docs/screenshots/es/v29-1-tcg-top.png" alt="Combate › TCG: los mazos más jugados con su porcentaje de victorias y de uso"> | <img src="docs/screenshots/es/v29-2-tcg-mazo.png" alt="La lista de un mazo: cartas de Pokémon, Entrenador y Energía con sus copias"> |
+
 ## Novedades de la 2.5
 
 - **Uso diario**: selecciona varios Pokémon a la vez (pulsación larga, o Mayús/Cmd/Ctrl + clic) para moverlos, duplicarlos, enviarlos a otra partida, exportarlos a Showdown, ordenarlos, liberarlos o evolucionarlos; evoluciones por intercambio, atajos de la mochila y medallas. [Guía](docs/usuario/editor.md).
@@ -328,6 +336,10 @@ opcional. Se indexa en segundo plano y se cachea: abre al instante.
 * Pestaña **Competitivo** de Pokémon Champions: formato oficial, calculadora
   de estadísticas con puntos, calculadora de daño (exacta frente a Showdown) y
   equipos guardados en el Arca.
+* **Combate › TCG**: el Juego de Cartas Coleccionables Pokémon en el formato
+  Estándar vigente: mazos más jugados y ganadores de torneos, la lista de cada
+  mazo con sus cartas, detalle de carta en grande y **Copiar lista** para
+  Pokémon TCG Live.
 * Pokémon oscuros de Colosseum y XD.
 * **Tu colección**: Banco de Pokémon, variantes vinculadas, Living Dex con lo que tienes y Salón de la Fama; **herramientas de juego**: Guardería y huevos, RNG, equipos por QR, Nuzlocke y eventos del mundo.
 
@@ -467,8 +479,10 @@ Flutter). Ver [Arquitectura](docs/arquitectura.md) y
 
 Los saves no salen de tu dispositivo ni de tu carpeta; el archivo original no
 se modifica nunca; cada copia y exportación se verifica (SHA-256 / relectura);
-nada se sobrescribe. La única petición de red es la descarga opcional de
-iconos. Lee [Seguridad de datos y privacidad](docs/seguridad-datos.md).
+nada se sobrescribe. La app solo hace descargas simples, nunca sube nada: los
+iconos (opcional), la comprobación de actualizaciones en GitHub Releases, los datos
+de Formato oficial, Top, TCG y eventos publicados en este repositorio y las
+imágenes de las cartas al abrir una carta. Lee [Seguridad de datos y privacidad](docs/seguridad-datos.md).
 
 ## Documentación
 
@@ -477,6 +491,7 @@ Toda la documentación está en [`docs/`](docs/README.md):
 [Dex](docs/usuario/dex.md) ·
 [Transferir](docs/usuario/transferir.md) ·
 [Ribbon Hunter](docs/usuario/ribbon-hunter.md) ·
+[Competitivo y TCG](docs/usuario/competitivo.md) ·
 [formatos soportados](docs/formatos.md) ·
 [seguridad de datos](docs/seguridad-datos.md) ·
 [arquitectura](docs/arquitectura.md) ·

@@ -167,6 +167,6 @@ void main() {
     await open('/arca/save/$xdSlot', const Size(1440, 1500));
     await write('06_shadow_mark');
     await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 60)); // los temporizadores de las actualizaciones de datos
   });
 }

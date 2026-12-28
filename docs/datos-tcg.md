@@ -23,7 +23,7 @@ sin commit).
 |---|---|---|
 | **Limitless** (`play.limitlesstcg.com/api`) | Torneos de PTCG en formato `STANDARD` (`/tournaments?game=PTCG&format=STANDARD&limit=500`), sus detalles (`/details`: `specialRules`, `bannedCards`) y su clasificación (`/standings`: mazo, récord, puesto y lista). | API pública sin clave; límite de 50 peticiones cada 5 min (cabecera `ratelimit: "50-in-5min"; r=<restantes>; t=<s>`): el generador espera lo que indican las cabeceras (y ante un 429). Una ejecución hace ~65 peticiones (~10 min). Sin cabeceras de usuario. |
 | **PokeAPI** (`pokeapi.co/api/v2/pokemon-species`) | Solo la línea evolutiva (de quién evoluciona cada especie, si es bebé) y el nombre de la especie en es/en, para comprobar la fase de las cartas. | API pública, BSD-3 (ver `docs/licencias.md`); unas 300 peticiones por ejecución. |
-| **TCGdex** (`api.tcgdex.net/v2/{en,es}`, imágenes `assets.tcgdex.net`) | Datos de cada carta (nombre, ataques, texto…), legalidad en Estándar y la imagen. | API abierta, sin clave. Las imágenes **no** se guardan en el repo ni van en la app: se descargan al verlas. |
+| **TCGdex** (`api.tcgdex.net/v2/{en,es}`, imágenes `assets.tcgdex.net`) | Datos de cada carta (nombre, ataques, texto…), legalidad en Estándar y la imagen. | API abierta, sin clave. Las imágenes **no** van en la app ni se guardan como datos en el repo: se descargan al verlas (solo hay una captura de pantalla de la app en el README, ver [licencias](licencias.md)). |
 
 ## Criterios del generador
 
@@ -162,13 +162,20 @@ jugadores anonimizados): criterios, reglas especiales, estadísticas
 recalculadas aparte, mejor lista, privacidad, correspondencia de sets,
 respaldo es→en, energías sin imagen, límite de peticiones y validación.
 
+`apps/pkarktools/test/tcg_data_quality_test.dart` comprueba el JSON real de la app
+con reglas que valen para cualquier día (números impresos, fases, símbolos,
+textos). Las cartas concretas que se miran una a una (Talonflame ex, las
+energías especiales…) salen de una copia **fija** de esas cartas
+(`test/fixtures/tcg_cards_checked.json`, datos del 2026-12-28): el JSON real
+cambia cada día y una carta puede dejar de estar en el Top.
+
 ## Símbolos de energía: origen y medida
 
 Los diez símbolos (Planta, Fuego, Agua, Rayo, Psíquico, Lucha, Oscuro,
 Metálico, Dragón, Incoloro) son **trazados vectoriales sacados de las cartas
 impresas**, no dibujos de memoria. Están en
 `apps/pkarktools/lib/ui/competitive/cards/tcg_symbol_paths.dart` (solo
-curvas; **ninguna imagen de carta está en el repositorio**) y se dibujan en el
+curvas; **el código no lleva ninguna imagen de carta**) y se dibujan en el
 marco del disco de la carta (100×100, disco de radio 47). Los huecos (nervios
 de la hoja, brillo de la gota, iris y pupila, separaciones del puño, ojo del
 dragón) se rellenan con la regla par-impar, así que dejan ver el color del

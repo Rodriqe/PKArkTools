@@ -76,6 +76,11 @@ se empaquetan ni están en este repositorio; la app las descarga al verlas de
 repositorio solo contiene texto (nombres, ataques, efectos) y direcciones de
 imagen, y ningún dato de jugadores. Ver [datos de cartas](datos-tcg.md).
 
+Excepción: las **capturas de pantalla de la documentación** (`docs/screenshots/*/v29-2-tcg-mazo.png`, en
+el README) enseñan la app tal como se ve, con las imágenes de cartas que muestra el detalle de un
+mazo. Son capturas ilustrativas de la app, sin licencia propia: las cartas y su arte siguen siendo
+de sus titulares (arriba) y no se ofrecen para otro uso.
+
 **Símbolos de energía.** Los diez símbolos que se ven en los costes, la
 debilidad y el texto de las cartas están **trazados en vectores a partir de las
 cartas impresas** (método y medidas en
