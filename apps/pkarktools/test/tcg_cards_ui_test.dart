@@ -196,6 +196,16 @@ void main() {
           final bar = tester.getRect(find.byKey(const ValueKey('combat-mode')));
           expect(bar.left, greaterThanOrEqualTo(0));
           expect(bar.right, lessThanOrEqualTo(360));
+          // Cada etiqueta en una sola línea (no se parte «Champions»).
+          for (final k in ['combat-mode-game', 'combat-mode-cards']) {
+            final t = tester.widget<Text>(find.descendant(of: find.byKey(ValueKey(k)), matching: find.byType(Text)));
+            expect(t.maxLines, 1, reason: k);
+            expect(t.softWrap, isFalse, reason: k);
+            final r = tester.getRect(find.byKey(ValueKey(k)));
+            expect(r.height, lessThan(40), reason: '$k en una línea');
+            expect(r.left, greaterThanOrEqualTo(bar.left), reason: k);
+            expect(r.right, lessThanOrEqualTo(bar.right), reason: k);
+          }
           expect(tester.takeException(), isNull);
           await tester.tap(find.byKey(const ValueKey('combat-mode-cards')));
           await settle(tester);

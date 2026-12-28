@@ -101,7 +101,7 @@ class CompetitiveScreen extends ConsumerWidget {
                         label: Semantics(
                           label: l10n.tcgModeChampionsFull,
                           excludeSemantics: true,
-                          child: Text(l10n.tcgModeChampions, key: const ValueKey('combat-mode-game')),
+                          child: _ModeLabel(l10n.tcgModeChampions, key: const ValueKey('combat-mode-game')),
                         ),
                       ),
                       ButtonSegment(
@@ -109,7 +109,7 @@ class CompetitiveScreen extends ConsumerWidget {
                         label: Semantics(
                           label: l10n.tcgModeTcgFull,
                           excludeSemantics: true,
-                          child: Text(l10n.tcgModeTcg, key: const ValueKey('combat-mode-cards')),
+                          child: _ModeLabel(l10n.tcgModeTcg, key: const ValueKey('combat-mode-cards')),
                         ),
                       ),
                     ],
@@ -148,6 +148,19 @@ class CompetitiveScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Etiqueta de un segmento del selector: una sola línea; con el texto muy grande
+/// se encoge lo justo en vez de partir la palabra («Champion / s»).
+class _ModeLabel extends StatelessWidget {
+  const _ModeLabel(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Text(text, maxLines: 1, softWrap: false),
+  );
 }
 
 /// Aviso de una línea: «Regulación M-C · hasta el … · siguiente: …».
