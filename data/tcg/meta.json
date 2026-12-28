@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-28T17:00:34Z",
+ "generatedAt": "2026-12-28T18:55:30Z",
  "format": {
   "id": "STANDARD",
   "name": "Standard"
@@ -15,7 +15,7 @@
   "from": "2026-12-21",
   "to": "2026-12-28",
   "tournaments": 29,
-  "decks": 4280,
+  "decks": 4221,
   "minPlayers": 50,
   "windowDays": 7,
   "minDeckCount": 3
@@ -27,10 +27,10 @@
    "icons": [
     "dragapult"
    ],
-   "count": 302,
-   "wins": 749,
-   "losses": 743,
-   "ties": 20,
+   "count": 299,
+   "wins": 739,
+   "losses": 726,
+   "ties": 19,
    "list": "L1"
   },
   {
@@ -40,10 +40,10 @@
     "kangaskhan-mega",
     "clefairy"
    ],
-   "count": 266,
-   "wins": 586,
-   "losses": 638,
-   "ties": 14,
+   "count": 261,
+   "wins": 546,
+   "losses": 625,
+   "ties": 11,
    "list": "L2"
   },
   {
@@ -52,9 +52,9 @@
    "icons": [
     "zoroark"
    ],
-   "count": 203,
-   "wins": 427,
-   "losses": 548,
+   "count": 201,
+   "wins": 415,
+   "losses": 539,
    "ties": 6,
    "list": "L3"
   },
@@ -64,10 +64,10 @@
    "icons": [
     "excadrill-mega"
    ],
-   "count": 196,
-   "wins": 422,
-   "losses": 545,
-   "ties": 4,
+   "count": 197,
+   "wins": 430,
+   "losses": 547,
+   "ties": 5,
    "list": "L4"
   },
   {
@@ -76,10 +76,10 @@
    "icons": [
     "venusaur-mega"
    ],
-   "count": 189,
-   "wins": 442,
-   "losses": 465,
-   "ties": 9,
+   "count": 185,
+   "wins": 428,
+   "losses": 451,
+   "ties": 8,
    "list": "L5"
   },
   {
@@ -88,24 +88,11 @@
    "icons": [
     "slowking"
    ],
-   "count": 184,
-   "wins": 425,
-   "losses": 541,
+   "count": 176,
+   "wins": 420,
+   "losses": 505,
    "ties": 9,
    "list": "L6"
-  },
-  {
-   "id": "alakazam-dudunsparce",
-   "name": "Alakazam Dudunsparce",
-   "icons": [
-    "alakazam",
-    "dudunsparce"
-   ],
-   "count": 176,
-   "wins": 479,
-   "losses": 494,
-   "ties": 12,
-   "list": "L7"
   },
   {
    "id": "mega-rayquaza-ex",
@@ -114,9 +101,22 @@
     "rayquaza-mega"
    ],
    "count": 173,
-   "wins": 324,
-   "losses": 487,
+   "wins": 335,
+   "losses": 489,
    "ties": 3,
+   "list": "L7"
+  },
+  {
+   "id": "alakazam-dudunsparce",
+   "name": "Alakazam Dudunsparce",
+   "icons": [
+    "alakazam",
+    "dudunsparce"
+   ],
+   "count": 172,
+   "wins": 465,
+   "losses": 485,
+   "ties": 11,
    "list": "L8"
   },
   {
@@ -126,10 +126,10 @@
     "lucario-mega",
     "hariyama"
    ],
-   "count": 170,
-   "wins": 415,
-   "losses": 425,
-   "ties": 11,
+   "count": 165,
+   "wins": 396,
+   "losses": 405,
+   "ties": 10,
    "list": "L9"
   },
   {
@@ -139,10 +139,10 @@
     "ogerpon",
     "hydrapple"
    ],
-   "count": 154,
-   "wins": 437,
-   "losses": 381,
-   "ties": 7,
+   "count": 147,
+   "wins": 413,
+   "losses": 363,
+   "ties": 5,
    "list": "L10"
   },
   {
@@ -152,10 +152,10 @@
     "dragapult",
     "blaziken"
    ],
-   "count": 135,
-   "wins": 397,
-   "losses": 312,
-   "ties": 9,
+   "count": 132,
+   "wins": 383,
+   "losses": 307,
+   "ties": 8,
    "list": "L11"
   },
   {
@@ -164,9 +164,9 @@
    "icons": [
     "greninja-mega"
    ],
-   "count": 131,
-   "wins": 240,
-   "losses": 349,
+   "count": 129,
+   "wins": 229,
+   "losses": 335,
    "ties": 1,
    "list": "L12"
   },
@@ -177,9 +177,9 @@
     "honchkrow",
     "porygon2"
    ],
-   "count": 121,
-   "wins": 295,
-   "losses": 311,
+   "count": 117,
+   "wins": 292,
+   "losses": 300,
    "ties": 5,
    "list": "L13"
   },
@@ -190,24 +190,11 @@
     "talonflame",
     "dusknoir"
    ],
-   "count": 106,
-   "wins": 250,
-   "losses": 254,
-   "ties": 3,
-   "list": "L14"
-  },
-  {
-   "id": "festival-lead",
-   "name": "Festival Lead",
-   "icons": [
-    "dipplin",
-    "thwackey"
-   ],
-   "count": 100,
-   "wins": 283,
+   "count": 108,
+   "wins": 257,
    "losses": 260,
    "ties": 3,
-   "list": "L15"
+   "list": "L14"
   },
   {
    "id": "dragapult-dudunsparce",
@@ -218,8 +205,21 @@
    ],
    "count": 99,
    "wins": 289,
-   "losses": 237,
+   "losses": 242,
    "ties": 7,
+   "list": "L15"
+  },
+  {
+   "id": "festival-lead",
+   "name": "Festival Lead",
+   "icons": [
+    "dipplin",
+    "thwackey"
+   ],
+   "count": 99,
+   "wins": 280,
+   "losses": 256,
+   "ties": 3,
    "list": "L16"
   },
   {
@@ -229,9 +229,9 @@
     "dhelmise",
     "banette"
    ],
-   "count": 89,
-   "wins": 208,
-   "losses": 233,
+   "count": 84,
+   "wins": 200,
+   "losses": 219,
    "ties": 2,
    "list": "L17"
   },
@@ -241,22 +241,22 @@
    "icons": [
     "lucario-mega"
    ],
-   "count": 80,
-   "wins": 189,
-   "losses": 224,
+   "count": 81,
+   "wins": 191,
+   "losses": 228,
    "ties": 5,
    "list": "L18"
   },
   {
-   "id": "greninja-ex",
-   "name": "Greninja",
+   "id": "cynthia-garchomp-ex",
+   "name": "Cynthia's Garchomp",
    "icons": [
-    "greninja"
+    "garchomp"
    ],
-   "count": 76,
-   "wins": 200,
+   "count": 73,
+   "wins": 169,
    "losses": 191,
-   "ties": 2,
+   "ties": 4,
    "list": "L19"
   },
   {
@@ -265,22 +265,22 @@
    "icons": [
     "crustle"
    ],
-   "count": 75,
-   "wins": 181,
-   "losses": 222,
-   "ties": 4,
+   "count": 71,
+   "wins": 156,
+   "losses": 211,
+   "ties": 3,
    "list": "L20"
   },
   {
-   "id": "cynthia-garchomp-ex",
-   "name": "Cynthia's Garchomp",
+   "id": "greninja-ex",
+   "name": "Greninja",
    "icons": [
-    "garchomp"
+    "greninja"
    ],
-   "count": 75,
-   "wins": 161,
-   "losses": 199,
-   "ties": 4,
+   "count": 70,
+   "wins": 181,
+   "losses": 168,
+   "ties": 1,
    "list": "L21"
   },
   {
@@ -289,9 +289,9 @@
    "icons": [
     "typhlosion"
    ],
-   "count": 71,
-   "wins": 158,
-   "losses": 169,
+   "count": 67,
+   "wins": 150,
+   "losses": 163,
    "ties": 2,
    "list": "L22"
   },
@@ -303,8 +303,8 @@
     "dusknoir"
    ],
    "count": 66,
-   "wins": 147,
-   "losses": 166,
+   "wins": 140,
+   "losses": 169,
    "ties": 2,
    "list": "L23"
   },
@@ -316,8 +316,8 @@
     "dudunsparce"
    ],
    "count": 47,
-   "wins": 120,
-   "losses": 127,
+   "wins": 122,
+   "losses": 128,
    "ties": 1,
    "list": "L24"
   },
@@ -327,9 +327,9 @@
    "icons": [
     "starmie-mega"
    ],
-   "count": 42,
-   "wins": 101,
-   "losses": 125,
+   "count": 44,
+   "wins": 105,
+   "losses": 129,
    "ties": 1,
    "list": "L25"
   },
@@ -341,7 +341,7 @@
    ],
    "count": 40,
    "wins": 91,
-   "losses": 89,
+   "losses": 94,
    "ties": 1,
    "list": "L26"
   },
@@ -352,22 +352,23 @@
     "sharpedo-mega",
     "toxtricity"
    ],
-   "count": 39,
-   "wins": 82,
-   "losses": 97,
+   "count": 38,
+   "wins": 81,
+   "losses": 92,
    "ties": 1,
    "list": "L27"
   },
   {
-   "id": "mega-camerupt-ex",
-   "name": "Mega Camerupt",
+   "id": "alakazam-dusknoir",
+   "name": "Alakazam Dusknoir",
    "icons": [
-    "camerupt-mega"
+    "alakazam",
+    "dusknoir"
    ],
-   "count": 36,
-   "wins": 57,
-   "losses": 107,
-   "ties": 1,
+   "count": 37,
+   "wins": 97,
+   "losses": 96,
+   "ties": 2,
    "list": "L28"
   },
   {
@@ -377,11 +378,23 @@
     "lopunny-mega",
     "dusknoir"
    ],
-   "count": 35,
-   "wins": 67,
-   "losses": 94,
+   "count": 36,
+   "wins": 69,
+   "losses": 97,
    "ties": 0,
    "list": "L29"
+  },
+  {
+   "id": "mega-camerupt-ex",
+   "name": "Mega Camerupt",
+   "icons": [
+    "camerupt-mega"
+   ],
+   "count": 36,
+   "wins": 53,
+   "losses": 110,
+   "ties": 1,
+   "list": "L30"
   },
   {
    "id": "beedrill-ex-cri",
@@ -389,23 +402,10 @@
    "icons": [
     "beedrill"
    ],
-   "count": 32,
-   "wins": 68,
-   "losses": 80,
+   "count": 30,
+   "wins": 58,
+   "losses": 75,
    "ties": 2,
-   "list": "L30"
-  },
-  {
-   "id": "alakazam-dusknoir",
-   "name": "Alakazam Dusknoir",
-   "icons": [
-    "alakazam",
-    "dusknoir"
-   ],
-   "count": 31,
-   "wins": 83,
-   "losses": 74,
-   "ties": 1,
    "list": "L31"
   },
   {
@@ -428,8 +428,8 @@
     "grimmsnarl",
     "froslass"
    ],
-   "count": 28,
-   "wins": 70,
+   "count": 27,
+   "wins": 71,
    "losses": 67,
    "ties": 1,
    "list": "L33"
@@ -440,9 +440,9 @@
    "icons": [
     "ceruledge"
    ],
-   "count": 28,
-   "wins": 63,
-   "losses": 74,
+   "count": 26,
+   "wins": 60,
+   "losses": 69,
    "ties": 1,
    "list": "L34"
   },
@@ -452,9 +452,9 @@
    "icons": [
     "chandelure-mega"
    ],
-   "count": 24,
+   "count": 23,
    "wins": 54,
-   "losses": 58,
+   "losses": 57,
    "ties": 0,
    "list": "L35"
   },
@@ -465,9 +465,9 @@
     "raging-bolt",
     "ogerpon"
    ],
-   "count": 24,
+   "count": 22,
    "wins": 51,
-   "losses": 64,
+   "losses": 57,
    "ties": 2,
    "list": "L36"
   },
@@ -505,7 +505,7 @@
    ],
    "count": 20,
    "wins": 48,
-   "losses": 59,
+   "losses": 58,
    "ties": 0,
    "list": "L39"
   },
@@ -517,21 +517,21 @@
     "absol-mega"
    ],
    "count": 18,
-   "wins": 37,
-   "losses": 50,
+   "wins": 40,
+   "losses": 44,
    "ties": 0,
    "list": "L40"
   },
   {
-   "id": "archaludon-dudunsparce",
-   "name": "Archaludon Dudunsparce",
+   "id": "manectric-eelektrik",
+   "name": "Manectric Eelektrik",
    "icons": [
-    "archaludon",
-    "dudunsparce"
+    "manectric-mega",
+    "eelektrik"
    ],
-   "count": 18,
-   "wins": 33,
-   "losses": 49,
+   "count": 15,
+   "wins": 31,
+   "losses": 43,
    "ties": 1,
    "list": "L41"
   },
@@ -542,10 +542,23 @@
     "flareon"
    ],
    "count": 15,
-   "wins": 26,
+   "wins": 27,
    "losses": 27,
    "ties": 1,
    "list": "L42"
+  },
+  {
+   "id": "archaludon-dudunsparce",
+   "name": "Archaludon Dudunsparce",
+   "icons": [
+    "archaludon",
+    "dudunsparce"
+   ],
+   "count": 15,
+   "wins": 23,
+   "losses": 41,
+   "ties": 1,
+   "list": "L43"
   },
   {
    "id": "hydreigon-ex",
@@ -557,7 +570,7 @@
    "wins": 29,
    "losses": 36,
    "ties": 0,
-   "list": "L43"
+   "list": "L44"
   },
   {
    "id": "mega-absol-mega-audino",
@@ -570,20 +583,19 @@
    "wins": 29,
    "losses": 35,
    "ties": 0,
-   "list": "L44"
+   "list": "L45"
   },
   {
-   "id": "manectric-eelektrik",
-   "name": "Manectric Eelektrik",
+   "id": "metagross-cri",
+   "name": "Metagross",
    "icons": [
-    "manectric-mega",
-    "eelektrik"
+    "metagross"
    ],
-   "count": 13,
-   "wins": 28,
-   "losses": 37,
-   "ties": 1,
-   "list": "L45"
+   "count": 12,
+   "wins": 46,
+   "losses": 39,
+   "ties": 2,
+   "list": "L46"
   },
   {
    "id": "hops-trevenant",
@@ -595,32 +607,33 @@
    "wins": 29,
    "losses": 24,
    "ties": 0,
-   "list": "L46"
-  },
-  {
-   "id": "dragapult-froslass",
-   "name": "Dragapult Froslass",
-   "icons": [
-    "dragapult",
-    "froslass"
-   ],
-   "count": 12,
-   "wins": 18,
-   "losses": 47,
-   "ties": 0,
    "list": "L47"
   },
   {
-   "id": "stevens-metagross",
-   "name": "Steven's Metagross",
+   "id": "mega-absol-box",
+   "name": "Mega Absol Box",
    "icons": [
-    "metagross"
+    "absol-mega",
+    "kangaskhan-mega"
    ],
    "count": 12,
-   "wins": 15,
-   "losses": 39,
-   "ties": 0,
+   "wins": 26,
+   "losses": 31,
+   "ties": 1,
    "list": "L48"
+  },
+  {
+   "id": "rocket-mewtwo-ex",
+   "name": "Rocket's Mewtwo",
+   "icons": [
+    "mewtwo",
+    "spidops"
+   ],
+   "count": 11,
+   "wins": 31,
+   "losses": 32,
+   "ties": 1,
+   "list": "L49"
   },
   {
    "id": "seaking-pre",
@@ -633,7 +646,44 @@
    "wins": 26,
    "losses": 33,
    "ties": 1,
-   "list": "L49"
+   "list": "L50"
+  },
+  {
+   "id": "mega-charizard-y-ex",
+   "name": "Mega Charizard Y",
+   "icons": [
+    "charizard-mega-y"
+   ],
+   "count": 11,
+   "wins": 22,
+   "losses": 28,
+   "ties": 0,
+   "list": "L51"
+  },
+  {
+   "id": "hop-zacian",
+   "name": "Hop's Zacian",
+   "icons": [
+    "zacian-crowned",
+    "snorlax"
+   ],
+   "count": 11,
+   "wins": 15,
+   "losses": 34,
+   "ties": 0,
+   "list": "L52"
+  },
+  {
+   "id": "stevens-metagross",
+   "name": "Steven's Metagross",
+   "icons": [
+    "metagross"
+   ],
+   "count": 11,
+   "wins": 15,
+   "losses": 36,
+   "ties": 0,
+   "list": "L53"
   },
   {
    "id": "okidogi-barbaracle",
@@ -643,36 +693,10 @@
     "barbaracle"
    ],
    "count": 10,
-   "wins": 33,
-   "losses": 28,
-   "ties": 2,
-   "list": "L50"
-  },
-  {
-   "id": "rocket-mewtwo-ex",
-   "name": "Rocket's Mewtwo",
-   "icons": [
-    "mewtwo",
-    "spidops"
-   ],
-   "count": 10,
-   "wins": 27,
-   "losses": 28,
-   "ties": 1,
-   "list": "L51"
-  },
-  {
-   "id": "mega-absol-box",
-   "name": "Mega Absol Box",
-   "icons": [
-    "absol-mega",
-    "kangaskhan-mega"
-   ],
-   "count": 10,
-   "wins": 24,
+   "wins": 37,
    "losses": 26,
-   "ties": 1,
-   "list": "L52"
+   "ties": 3,
+   "list": "L54"
   },
   {
    "id": "decidueye-ex",
@@ -684,19 +708,20 @@
    "wins": 21,
    "losses": 24,
    "ties": 0,
-   "list": "L53"
+   "list": "L55"
   },
   {
-   "id": "mega-charizard-y-ex",
-   "name": "Mega Charizard Y",
+   "id": "dragapult-froslass",
+   "name": "Dragapult Froslass",
    "icons": [
-    "charizard-mega-y"
+    "dragapult",
+    "froslass"
    ],
    "count": 10,
-   "wins": 21,
-   "losses": 26,
+   "wins": 17,
+   "losses": 43,
    "ties": 0,
-   "list": "L54"
+   "list": "L56"
   },
   {
    "id": "doublade-por",
@@ -704,61 +729,24 @@
    "icons": [
     "doublade"
    ],
-   "count": 10,
-   "wins": 12,
-   "losses": 33,
-   "ties": 0,
-   "list": "L55"
-  },
-  {
-   "id": "hop-zacian",
-   "name": "Hop's Zacian",
-   "icons": [
-    "zacian-crowned",
-    "snorlax"
-   ],
-   "count": 10,
-   "wins": 12,
-   "losses": 29,
-   "ties": 0,
-   "list": "L56"
-  },
-  {
-   "id": "metagross-cri",
-   "name": "Metagross",
-   "icons": [
-    "metagross"
-   ],
    "count": 9,
-   "wins": 31,
-   "losses": 28,
-   "ties": 2,
+   "wins": 12,
+   "losses": 31,
+   "ties": 0,
    "list": "L57"
   },
   {
-   "id": "cinccino-ex",
-   "name": "Cinccino",
+   "id": "flareon-noctowl",
+   "name": "Flareon Noctowl",
    "icons": [
-    "cinccino"
-   ],
-   "count": 9,
-   "wins": 18,
-   "losses": 17,
-   "ties": 0,
-   "list": "L58"
-  },
-  {
-   "id": "starmie-dusknoir",
-   "name": "Starmie Dusknoir",
-   "icons": [
-    "starmie-mega",
-    "dusknoir"
+    "flareon",
+    "noctowl"
    ],
    "count": 8,
-   "wins": 24,
-   "losses": 27,
+   "wins": 21,
+   "losses": 25,
    "ties": 0,
-   "list": "L59"
+   "list": "L58"
   },
   {
    "id": "joltik-box",
@@ -771,6 +759,18 @@
    "wins": 13,
    "losses": 24,
    "ties": 0,
+   "list": "L59"
+  },
+  {
+   "id": "mamoswine-ex",
+   "name": "Mamoswine",
+   "icons": [
+    "mamoswine"
+   ],
+   "count": 8,
+   "wins": 10,
+   "losses": 32,
+   "ties": 0,
    "list": "L60"
   },
   {
@@ -780,23 +780,47 @@
     "abomasnow-mega"
    ],
    "count": 8,
-   "wins": 5,
+   "wins": 6,
    "losses": 25,
    "ties": 0,
    "list": "L61"
   },
   {
-   "id": "flareon-noctowl",
-   "name": "Flareon Noctowl",
+   "id": "starmie-dusknoir",
+   "name": "Starmie Dusknoir",
    "icons": [
-    "flareon",
-    "noctowl"
+    "starmie-mega",
+    "dusknoir"
    ],
    "count": 7,
-   "wins": 19,
-   "losses": 22,
+   "wins": 24,
+   "losses": 24,
    "ties": 0,
    "list": "L62"
+  },
+  {
+   "id": "yanmega-ex",
+   "name": "Yanmega",
+   "icons": [
+    "yanmega"
+   ],
+   "count": 7,
+   "wins": 23,
+   "losses": 19,
+   "ties": 0,
+   "list": "L63"
+  },
+  {
+   "id": "cinccino-ex",
+   "name": "Cinccino",
+   "icons": [
+    "cinccino"
+   ],
+   "count": 7,
+   "wins": 14,
+   "losses": 12,
+   "ties": 0,
+   "list": "L64"
   },
   {
    "id": "mega-latias-ex",
@@ -808,55 +832,7 @@
    "wins": 10,
    "losses": 16,
    "ties": 0,
-   "list": "L63"
-  },
-  {
-   "id": "palafin-ex",
-   "name": "Palafin",
-   "icons": [
-    "palafin-hero"
-   ],
-   "count": 7,
-   "wins": 8,
-   "losses": 17,
-   "ties": 0,
-   "list": "L64"
-  },
-  {
-   "id": "mamoswine-ex",
-   "name": "Mamoswine",
-   "icons": [
-    "mamoswine"
-   ],
-   "count": 7,
-   "wins": 7,
-   "losses": 29,
-   "ties": 0,
    "list": "L65"
-  },
-  {
-   "id": "yanmega-ex",
-   "name": "Yanmega",
-   "icons": [
-    "yanmega"
-   ],
-   "count": 6,
-   "wins": 19,
-   "losses": 15,
-   "ties": 0,
-   "list": "L66"
-  },
-  {
-   "id": "mega-dragonite-ex",
-   "name": "Mega Dragonite",
-   "icons": [
-    "dragonite-mega"
-   ],
-   "count": 6,
-   "wins": 14,
-   "losses": 17,
-   "ties": 0,
-   "list": "L67"
   },
   {
    "id": "mega-malamar-ex",
@@ -868,7 +844,56 @@
    "wins": 12,
    "losses": 16,
    "ties": 0,
+   "list": "L66"
+  },
+  {
+   "id": "slaking-ex",
+   "name": "Slaking",
+   "icons": [
+    "slaking"
+   ],
+   "count": 6,
+   "wins": 11,
+   "losses": 23,
+   "ties": 0,
+   "list": "L67"
+  },
+  {
+   "id": "mega-charizard-x-ex",
+   "name": "Mega Charizard X",
+   "icons": [
+    "charizard-mega-x"
+   ],
+   "count": 6,
+   "wins": 9,
+   "losses": 18,
+   "ties": 0,
    "list": "L68"
+  },
+  {
+   "id": "palafin-ex",
+   "name": "Palafin",
+   "icons": [
+    "palafin-hero"
+   ],
+   "count": 6,
+   "wins": 8,
+   "losses": 15,
+   "ties": 0,
+   "list": "L69"
+  },
+  {
+   "id": "iono-bellibolt",
+   "name": "Iono's Bellibolt",
+   "icons": [
+    "bellibolt",
+    "voltorb"
+   ],
+   "count": 6,
+   "wins": 2,
+   "losses": 12,
+   "ties": 0,
+   "list": "L70"
   },
   {
    "id": "hydrapple-ex",
@@ -880,7 +905,7 @@
    "wins": 24,
    "losses": 14,
    "ties": 0,
-   "list": "L69"
+   "list": "L71"
   },
   {
    "id": "mega-zygarde-ex",
@@ -891,31 +916,6 @@
    "count": 5,
    "wins": 11,
    "losses": 12,
-   "ties": 0,
-   "list": "L70"
-  },
-  {
-   "id": "slaking-ex",
-   "name": "Slaking",
-   "icons": [
-    "slaking"
-   ],
-   "count": 5,
-   "wins": 11,
-   "losses": 18,
-   "ties": 0,
-   "list": "L71"
-  },
-  {
-   "id": "froslass-munkidori",
-   "name": "Froslass Munkidori",
-   "icons": [
-    "froslass",
-    "munkidori"
-   ],
-   "count": 5,
-   "wins": 10,
-   "losses": 9,
    "ties": 0,
    "list": "L72"
   },
@@ -933,29 +933,16 @@
    "list": "L73"
   },
   {
-   "id": "mega-charizard-x-ex",
-   "name": "Mega Charizard X",
+   "id": "mega-dragonite-ex",
+   "name": "Mega Dragonite",
    "icons": [
-    "charizard-mega-x"
+    "dragonite-mega"
    ],
    "count": 5,
-   "wins": 5,
-   "losses": 15,
+   "wins": 6,
+   "losses": 14,
    "ties": 0,
    "list": "L74"
-  },
-  {
-   "id": "iono-bellibolt",
-   "name": "Iono's Bellibolt",
-   "icons": [
-    "bellibolt",
-    "voltorb"
-   ],
-   "count": 5,
-   "wins": 3,
-   "losses": 10,
-   "ties": 0,
-   "list": "L75"
   },
   {
    "id": "igglybuff-30c",
@@ -967,7 +954,7 @@
    "wins": 2,
    "losses": 12,
    "ties": 0,
-   "list": "L76"
+   "list": "L75"
   },
   {
    "id": "lillie-clefairy",
@@ -978,6 +965,19 @@
    "count": 4,
    "wins": 17,
    "losses": 11,
+   "ties": 0,
+   "list": "L76"
+  },
+  {
+   "id": "froslass-munkidori",
+   "name": "Froslass Munkidori",
+   "icons": [
+    "froslass",
+    "munkidori"
+   ],
+   "count": 4,
+   "wins": 10,
+   "losses": 7,
    "ties": 0,
    "list": "L77"
   },
@@ -1032,6 +1032,18 @@
    "list": "L81"
   },
   {
+   "id": "mega-darkrai-ex",
+   "name": "Mega Darkrai",
+   "icons": [
+    "darkrai-mega"
+   ],
+   "count": 3,
+   "wins": 7,
+   "losses": 6,
+   "ties": 0,
+   "list": "L82"
+  },
+  {
    "id": "eelektrik-blk",
    "name": "Eelektrik",
    "icons": [
@@ -1041,7 +1053,7 @@
    "wins": 6,
    "losses": 9,
    "ties": 0,
-   "list": "L82"
+   "list": "L83"
   },
   {
    "id": "scizor-ex",
@@ -1053,7 +1065,7 @@
    "wins": 6,
    "losses": 12,
    "ties": 0,
-   "list": "L83"
+   "list": "L84"
   },
   {
    "id": "gengar-ex",
@@ -1065,7 +1077,7 @@
    "wins": 5,
    "losses": 6,
    "ties": 0,
-   "list": "L84"
+   "list": "L85"
   },
   {
    "id": "mega-gengar-ex",
@@ -1077,7 +1089,7 @@
    "wins": 4,
    "losses": 9,
    "ties": 0,
-   "list": "L85"
+   "list": "L86"
   },
   {
    "id": "okidogi-twm",
@@ -1089,7 +1101,7 @@
    "wins": 1,
    "losses": 10,
    "ties": 0,
-   "list": "L86"
+   "list": "L87"
   },
   {
    "id": "misty-gyarados",
@@ -1102,10 +1114,30 @@
    "wins": 0,
    "losses": 11,
    "ties": 0,
-   "list": "L87"
+   "list": "L88"
   }
  ],
  "tournaments": [
+  {
+   "id": "6b2c9596ef9304f9b97ad092",
+   "name": "SEASAC League Challenge #16 (SEASON 7) [50 CODES]",
+   "date": "2026-12-28T11:30:00.000Z",
+   "players": 177,
+   "url": "https://play.limitlesstcg.com/tournament/6b2c9596ef9304f9b97ad092",
+   "winner": {
+    "deck": "dragapult-ex",
+    "name": "Dragapult",
+    "icons": [
+     "dragapult"
+    ],
+    "record": [
+     9,
+     1,
+     1
+    ],
+    "list": "L1"
+   }
+  },
   {
    "id": "6b31ab9705a20e299439c8ae",
    "name": "🪎Vault Of Games | 🌙 NOT SO Midnight Madness #34",
@@ -1165,7 +1197,7 @@
      0,
      1
     ],
-    "list": "L88"
+    "list": "L89"
    }
   },
   {
@@ -1186,7 +1218,7 @@
      1,
      0
     ],
-    "list": "L89"
+    "list": "L90"
    }
   },
   {
@@ -1249,7 +1281,7 @@
      1,
      1
     ],
-    "list": "L31"
+    "list": "L28"
    }
   },
   {
@@ -1290,7 +1322,7 @@
      1,
      0
     ],
-    "list": "L21"
+    "list": "L19"
    }
   },
   {
@@ -1373,7 +1405,7 @@
      1,
      0
     ],
-    "list": "L90"
+    "list": "L91"
    }
   },
   {
@@ -1394,7 +1426,7 @@
      0,
      0
     ],
-    "list": "L91"
+    "list": "L92"
    }
   },
   {
@@ -1414,7 +1446,7 @@
      0,
      0
     ],
-    "list": "L1"
+    "list": "L93"
    }
   },
   {
@@ -1435,7 +1467,7 @@
      0,
      0
     ],
-    "list": "L92"
+    "list": "L94"
    }
   },
   {
@@ -1496,7 +1528,7 @@
      1,
      1
     ],
-    "list": "L93"
+    "list": "L95"
    }
   },
   {
@@ -1557,7 +1589,7 @@
      2,
      0
     ],
-    "list": "L94"
+    "list": "L20"
    }
   },
   {
@@ -1577,7 +1609,7 @@
      2,
      0
     ],
-    "list": "L69"
+    "list": "L71"
    }
   },
   {
@@ -1597,7 +1629,7 @@
      1,
      1
     ],
-    "list": "L57"
+    "list": "L46"
    }
   },
   {
@@ -1638,7 +1670,7 @@
      0,
      0
     ],
-    "list": "L95"
+    "list": "L96"
    }
   },
   {
@@ -1679,40 +1711,20 @@
      0,
      0
     ],
-    "list": "L16"
-   }
-  },
-  {
-   "id": "6b2176dfd3a8bbad6366a694",
-   "name": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
-   "date": "2026-12-21T17:10:00.000Z",
-   "players": 236,
-   "url": "https://play.limitlesstcg.com/tournament/6b2176dfd3a8bbad6366a694",
-   "winner": {
-    "deck": "crustle-dri",
-    "name": "Crustle",
-    "icons": [
-     "crustle"
-    ],
-    "record": [
-     12,
-     1,
-     1
-    ],
-    "list": "L20"
+    "list": "L15"
    }
   }
  ],
  "lists": {
   "L1": {
-   "tournament": "6b2967fe5f0cd3586df604cd",
+   "tournament": "6b2c9596ef9304f9b97ad092",
    "placing": 1,
-   "players": 128,
-   "date": "2026-12-24T00:30:00.000Z",
+   "players": 177,
+   "date": "2026-12-28T11:30:00.000Z",
    "record": [
-    7,
-    0,
-    0
+    9,
+    1,
+    1
    ],
    "cards": [
     [
@@ -1734,9 +1746,33 @@
      "pokemon"
     ],
     [
+     "TWM",
+     "95",
+     2,
+     "pokemon"
+    ],
+    [
      "ASC",
      "16",
      2,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "128",
+     1,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "129",
+     1,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "14",
+     1,
      "pokemon"
     ],
     [
@@ -1746,20 +1782,8 @@
      "pokemon"
     ],
     [
-     "TWM",
-     "95",
-     1,
-     "pokemon"
-    ],
-    [
      "ASC",
      "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "PFL",
-     "14",
      1,
      "pokemon"
     ],
@@ -1794,8 +1818,8 @@
      "trainer"
     ],
     [
-     "POR",
-     "81",
+     "TEF",
+     "144",
      4,
      "trainer"
     ],
@@ -1806,14 +1830,8 @@
      "trainer"
     ],
     [
-     "TEF",
-     "144",
-     4,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
+     "POR",
+     "81",
      4,
      "trainer"
     ],
@@ -1824,9 +1842,9 @@
      "trainer"
     ],
     [
-     "CRI",
-     "82",
-     1,
+     "ASC",
+     "196",
+     3,
      "trainer"
     ],
     [
@@ -1839,12 +1857,6 @@
      "MEG",
      "127",
      2,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "180",
-     1,
      "trainer"
     ],
     [
@@ -2719,6 +2731,165 @@
    "legal": true
   },
   "L7": {
+   "tournament": "6b0de7cfada8eea1c94d668b",
+   "placing": 3,
+   "players": 98,
+   "date": "2026-12-22T02:00:00.000Z",
+   "record": [
+    5,
+    1,
+    0
+   ],
+   "cards": [
+    [
+     "MEG",
+     "104",
+     4,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     3,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "84",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "88",
+     2,
+     "pokemon"
+    ],
+    [
+     "SCR",
+     "128",
+     2,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "14",
+     1,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "56",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "170",
+     3,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "133",
+     3,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "145",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "135",
+     4,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "86",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "165",
+     1,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "94",
+     2,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "95",
+     2,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "131",
+     2,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "12",
+     7,
+     "energy"
+    ],
+    [
+     "MEE",
+     "10",
+     7,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L8": {
    "tournament": "6b2a42a35f0cd3586df60ef1",
    "placing": 2,
    "players": 165,
@@ -2883,165 +3054,6 @@
      "SSP",
      "191",
      1,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L8": {
-   "tournament": "6b0de7cfada8eea1c94d668b",
-   "placing": 3,
-   "players": 98,
-   "date": "2026-12-22T02:00:00.000Z",
-   "record": [
-    5,
-    1,
-    0
-   ],
-   "cards": [
-    [
-     "MEG",
-     "104",
-     4,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     3,
-     "pokemon"
-    ],
-    [
-     "DLR",
-     "84",
-     2,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "76",
-     2,
-     "pokemon"
-    ],
-    [
-     "DLR",
-     "88",
-     2,
-     "pokemon"
-    ],
-    [
-     "SCR",
-     "128",
-     2,
-     "pokemon"
-    ],
-    [
-     "PFL",
-     "14",
-     1,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "56",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "114",
-     3,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "170",
-     3,
-     "trainer"
-    ],
-    [
-     "SCR",
-     "133",
-     3,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "145",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     4,
-     "trainer"
-    ],
-    [
-     "SCR",
-     "135",
-     4,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "86",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "130",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "165",
-     1,
-     "trainer"
-    ],
-    [
-     "DLR",
-     "94",
-     2,
-     "trainer"
-    ],
-    [
-     "DLR",
-     "95",
-     2,
-     "trainer"
-    ],
-    [
-     "SCR",
-     "131",
-     2,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "12",
-     7,
-     "energy"
-    ],
-    [
-     "MEE",
-     "10",
-     7,
      "energy"
     ]
    ],
@@ -4003,6 +4015,177 @@
    "legal": true
   },
   "L15": {
+   "tournament": "6b2831d4d5f70d6bd1a1d30a",
+   "placing": 1,
+   "players": 117,
+   "date": "2026-12-21T19:00:00.000Z",
+   "record": [
+    7,
+    0,
+    0
+   ],
+   "cards": [
+    [
+     "TWM",
+     "128",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "129",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "130",
+     3,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "128",
+     2,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "129",
+     1,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "121",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "16",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "95",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "133",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "84",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "113",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     3,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "165",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "127",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "153",
+     1,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "13",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "10",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "15",
+     3,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L16": {
    "tournament": "6b2234bed3a8bbad6366af24",
    "placing": 2,
    "players": 308,
@@ -4173,177 +4356,6 @@
      "POR",
      "86",
      2,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L16": {
-   "tournament": "6b2831d4d5f70d6bd1a1d30a",
-   "placing": 1,
-   "players": 117,
-   "date": "2026-12-21T19:00:00.000Z",
-   "record": [
-    7,
-    0,
-    0
-   ],
-   "cards": [
-    [
-     "TWM",
-     "128",
-     4,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "129",
-     4,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "130",
-     3,
-     "pokemon"
-    ],
-    [
-     "TEF",
-     "128",
-     2,
-     "pokemon"
-    ],
-    [
-     "TEF",
-     "129",
-     1,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "121",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "16",
-     2,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "95",
-     2,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     3,
-     "trainer"
-    ],
-    [
-     "SCR",
-     "133",
-     2,
-     "trainer"
-    ],
-    [
-     "POR",
-     "84",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "113",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     4,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     4,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     3,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "165",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "127",
-     2,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "153",
-     1,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "13",
-     3,
-     "energy"
-    ],
-    [
-     "MEE",
-     "10",
-     3,
-     "energy"
-    ],
-    [
-     "MEE",
-     "15",
-     3,
      "energy"
     ]
    ],
@@ -4705,6 +4717,336 @@
    "legal": true
   },
   "L19": {
+   "tournament": "6b2c904c5f0cd3586df62ad7",
+   "placing": 1,
+   "players": 101,
+   "date": "2026-12-25T11:30:00.000Z",
+   "record": [
+    9,
+    1,
+    0
+   ],
+   "cards": [
+    [
+     "DRI",
+     "102",
+     4,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "103",
+     4,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "104",
+     3,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "7",
+     3,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "8",
+     3,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "129",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "10",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     2,
+     "trainer"
+    ],
+    [
+     "PRE",
+     "115",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "116",
+     3,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     3,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "124",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "125",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "163",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "162",
+     3,
+     "trainer"
+    ],
+    [
+     "SFA",
+     "63",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "117",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "180",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "87",
+     4,
+     "energy"
+    ],
+    [
+     "MEE",
+     "14",
+     4,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L20": {
+   "tournament": "6b252ee1d5f70d6bd1a1b263",
+   "placing": 1,
+   "players": 128,
+   "date": "2026-12-22T19:45:00.000Z",
+   "record": [
+    9,
+    2,
+    0
+   ],
+   "cards": [
+    [
+     "MEG",
+     "104",
+     4,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "11",
+     3,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "12",
+     3,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "80",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "176",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     4,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     3,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "146",
+     2,
+     "trainer"
+    ],
+    [
+     "SFA",
+     "64",
+     1,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "91",
+     4,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "101",
+     4,
+     "trainer"
+    ],
+    [
+     "SVI",
+     "186",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "181",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "152",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "80",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "149",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "77",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "161",
+     4,
+     "energy"
+    ],
+    [
+     "JTG",
+     "159",
+     4,
+     "energy"
+    ],
+    [
+     "POR",
+     "86",
+     4,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L21": {
    "tournament": "6b21646e0b0fde77631deb16",
    "placing": 2,
    "players": 107,
@@ -4917,336 +5259,6 @@
      "CRI",
      "84",
      2,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L20": {
-   "tournament": "6b2176dfd3a8bbad6366a694",
-   "placing": 1,
-   "players": 236,
-   "date": "2026-12-21T17:10:00.000Z",
-   "record": [
-    12,
-    1,
-    1
-   ],
-   "cards": [
-    [
-     "MEG",
-     "104",
-     4,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "11",
-     3,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "12",
-     3,
-     "pokemon"
-    ],
-    [
-     "DLR",
-     "80",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "114",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "176",
-     4,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "146",
-     2,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "84",
-     2,
-     "trainer"
-    ],
-    [
-     "SFA",
-     "64",
-     1,
-     "trainer"
-    ],
-    [
-     "DLR",
-     "101",
-     4,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "91",
-     4,
-     "trainer"
-    ],
-    [
-     "SVI",
-     "186",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "130",
-     2,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "150",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "152",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "77",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "173",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "149",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "161",
-     4,
-     "energy"
-    ],
-    [
-     "POR",
-     "86",
-     4,
-     "energy"
-    ],
-    [
-     "JTG",
-     "159",
-     4,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L21": {
-   "tournament": "6b2c904c5f0cd3586df62ad7",
-   "placing": 1,
-   "players": 101,
-   "date": "2026-12-25T11:30:00.000Z",
-   "record": [
-    9,
-    1,
-    0
-   ],
-   "cards": [
-    [
-     "DRI",
-     "102",
-     4,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "103",
-     4,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "104",
-     3,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "7",
-     3,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "8",
-     3,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "129",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "10",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     2,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "84",
-     2,
-     "trainer"
-    ],
-    [
-     "PRE",
-     "115",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "116",
-     3,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     3,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "124",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "125",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "130",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "163",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "162",
-     3,
-     "trainer"
-    ],
-    [
-     "SFA",
-     "63",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "117",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "180",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "87",
-     4,
-     "energy"
-    ],
-    [
-     "MEE",
-     "14",
-     4,
      "energy"
     ]
    ],
@@ -6238,152 +6250,164 @@
    "legal": true
   },
   "L28": {
-   "tournament": "6b2c904c5f0cd3586df62ad7",
-   "placing": 4,
-   "players": 101,
-   "date": "2026-12-25T11:30:00.000Z",
+   "tournament": "6b1e3999d3a8bbad63668a9b",
+   "placing": 1,
+   "players": 556,
+   "date": "2026-12-26T19:00:00.000Z",
    "record": [
-    6,
-    2,
+    11,
+    1,
     1
    ],
    "cards": [
     [
-     "MEG",
-     "104",
+     "PRE",
+     "35",
      4,
      "pokemon"
     ],
     [
-     "ASC",
-     "27",
+     "PRE",
+     "36",
+     2,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "37",
+     2,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "54",
      3,
      "pokemon"
     ],
     [
-     "MEG",
-     "22",
-     2,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "76",
-     2,
-     "pokemon"
-    ],
-    [
-     "DLR",
-     "88",
-     2,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "31",
+     "TWM",
+     "80",
      1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "55",
+     4,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "56",
+     3,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "16",
+     2,
      "pokemon"
     ],
     [
      "DRI",
-     "39",
+     "10",
      1,
      "pokemon"
     ],
     [
-     "POR",
-     "62",
+     "ASC",
+     "142",
      1,
      "pokemon"
     ],
     [
-     "MEG",
-     "119",
+     "WHT",
+     "84",
      4,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "87",
+     3,
+     "trainer"
+    ],
+    [
+     "PBL",
+     "78",
+     3,
      "trainer"
     ],
     [
      "MEG",
      "114",
-     3,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "155",
-     2,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     2,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "84",
      1,
      "trainer"
     ],
     [
-     "MEG",
-     "131",
-     4,
-     "trainer"
-    ],
-    [
      "POR",
-     "80",
+     "81",
      4,
      "trainer"
     ],
     [
      "MEG",
-     "130",
-     3,
-     "trainer"
-    ],
-    [
-     "SVI",
-     "186",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "115",
-     2,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "175",
-     1,
+     "125",
+     4,
      "trainer"
     ],
     [
      "TEF",
-     "154",
-     1,
+     "144",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "128",
+     3,
      "trainer"
     ],
     [
      "ASC",
-     "197",
-     3,
+     "196",
+     2,
      "trainer"
     ],
     [
-     "MEE",
-     "10",
-     8,
+     "CRI",
+     "82",
+     2,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "168",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "157",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "180",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "88",
+     4,
      "energy"
     ],
     [
-     "WHT",
-     "86",
-     4,
+     "MEE",
+     "13",
+     1,
      "energy"
     ]
    ],
@@ -6580,6 +6604,159 @@
    "legal": true
   },
   "L30": {
+   "tournament": "6b2c904c5f0cd3586df62ad7",
+   "placing": 4,
+   "players": 101,
+   "date": "2026-12-25T11:30:00.000Z",
+   "record": [
+    6,
+    2,
+    1
+   ],
+   "cards": [
+    [
+     "MEG",
+     "104",
+     4,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "27",
+     3,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "22",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "88",
+     2,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "31",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "39",
+     1,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "155",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     2,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "80",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     3,
+     "trainer"
+    ],
+    [
+     "SVI",
+     "186",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "115",
+     2,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "175",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "154",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "197",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "10",
+     8,
+     "energy"
+    ],
+    [
+     "WHT",
+     "86",
+     4,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L31": {
    "tournament": "6b2a4a28ef9304f9b97ab514",
    "placing": 4,
    "players": 52,
@@ -6732,171 +6909,6 @@
      "MEE",
      "9",
      5,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L31": {
-   "tournament": "6b1e3999d3a8bbad63668a9b",
-   "placing": 1,
-   "players": 556,
-   "date": "2026-12-26T19:00:00.000Z",
-   "record": [
-    11,
-    1,
-    1
-   ],
-   "cards": [
-    [
-     "PRE",
-     "35",
-     4,
-     "pokemon"
-    ],
-    [
-     "PRE",
-     "36",
-     2,
-     "pokemon"
-    ],
-    [
-     "PRE",
-     "37",
-     2,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "54",
-     3,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "80",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "55",
-     4,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "56",
-     3,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "16",
-     2,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "10",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "WHT",
-     "84",
-     4,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "87",
-     3,
-     "trainer"
-    ],
-    [
-     "PBL",
-     "78",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "125",
-     4,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "128",
-     3,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     2,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "82",
-     2,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "168",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "157",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "180",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "88",
-     4,
-     "energy"
-    ],
-    [
-     "MEE",
-     "13",
-     1,
      "energy"
     ]
    ],
@@ -8260,12 +8272,12 @@
    "legal": true
   },
   "L40": {
-   "tournament": "6b2091d0d3a8bbad6366a014",
-   "placing": 19,
-   "players": 247,
-   "date": "2026-12-21T23:05:00.000Z",
+   "tournament": "6b2c9596ef9304f9b97ad092",
+   "placing": 13,
+   "players": 177,
+   "date": "2026-12-28T11:30:00.000Z",
    "record": [
-    5,
+    6,
     2,
     0
    ],
@@ -8289,8 +8301,14 @@
      "pokemon"
     ],
     [
-     "MEG",
-     "86",
+     "DRI",
+     "10",
+     1,
+     "pokemon"
+    ],
+    [
+     "PBL",
+     "59",
      1,
      "pokemon"
     ],
@@ -8301,8 +8319,8 @@
      "pokemon"
     ],
     [
-     "ASC",
-     "142",
+     "TWM",
+     "118",
      1,
      "pokemon"
     ],
@@ -8313,16 +8331,16 @@
      "pokemon"
     ],
     [
-     "TWM",
-     "118",
+     "ASC",
+     "142",
      1,
      "pokemon"
     ],
     [
-     "DRI",
-     "176",
-     4,
-     "trainer"
+     "MEG",
+     "86",
+     1,
+     "pokemon"
     ],
     [
      "MEG",
@@ -8333,12 +8351,24 @@
     [
      "MEG",
      "114",
+     3,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "176",
      2,
      "trainer"
     ],
     [
-     "TWM",
-     "151",
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "155",
      1,
      "trainer"
     ],
@@ -8349,14 +8379,26 @@
      "trainer"
     ],
     [
-     "ASC",
-     "196",
-     3,
+     "MEG",
+     "115",
+     2,
      "trainer"
     ],
     [
      "DRI",
-     "178",
+     "164",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "SVI",
+     "186",
      2,
      "trainer"
     ],
@@ -8367,30 +8409,6 @@
      "trainer"
     ],
     [
-     "DRI",
-     "164",
-     1,
-     "trainer"
-    ],
-    [
-     "SVI",
-     "186",
-     1,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "82",
-     1,
-     "trainer"
-    ],
-    [
-     "PBL",
-     "75",
-     1,
-     "trainer"
-    ],
-    [
      "TEF",
      "144",
      1,
@@ -8403,8 +8421,8 @@
      "trainer"
     ],
     [
-     "MEG",
-     "115",
+     "CRI",
+     "82",
      1,
      "trainer"
     ],
@@ -8415,27 +8433,21 @@
      "trainer"
     ],
     [
-     "PFL",
-     "92",
-     1,
-     "trainer"
-    ],
-    [
      "DRI",
      "180",
-     1,
+     2,
      "trainer"
     ],
     [
-     "DRI",
-     "173",
+     "POR",
+     "77",
      1,
      "trainer"
     ],
     [
      "MEE",
      "15",
-     11,
+     10,
      "energy"
     ]
    ],
@@ -8443,44 +8455,62 @@
    "legal": true
   },
   "L41": {
-   "tournament": "6b2176dfd3a8bbad6366a694",
-   "placing": 20,
-   "players": 236,
-   "date": "2026-12-21T17:10:00.000Z",
+   "tournament": "6b286e63688eccc4e903e997",
+   "placing": 10,
+   "players": 164,
+   "date": "2026-12-27T02:00:00.000Z",
    "record": [
     7,
-    4,
-    0
+    2,
+    1
    ],
    "cards": [
     [
-     "SCR",
-     "106",
-     4,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "130",
+     "PBL",
+     "23",
      3,
      "pokemon"
     ],
     [
-     "JTG",
-     "120",
-     4,
-     "pokemon"
-    ],
-    [
-     "TEF",
-     "129",
-     4,
-     "pokemon"
-    ],
-    [
-     "SCR",
-     "118",
+     "MEG",
+     "50",
      2,
+     "pokemon"
+    ],
+    [
+     "PBL",
+     "24",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "59",
+     3,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "60",
+     3,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "131",
+     2,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "45",
+     1,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "59",
+     1,
      "pokemon"
     ],
     [
@@ -8490,8 +8520,14 @@
      "pokemon"
     ],
     [
-     "MEG",
-     "94",
+     "DRI",
+     "10",
+     1,
+     "pokemon"
+    ],
+    [
+     "30C",
+     "66",
      1,
      "pokemon"
     ],
@@ -8502,8 +8538,8 @@
      "trainer"
     ],
     [
-     "MEG",
-     "114",
+     "ASC",
+     "185",
      4,
      "trainer"
     ],
@@ -8514,57 +8550,75 @@
      "trainer"
     ],
     [
-     "POR",
-     "81",
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "176",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
      4,
      "trainer"
     ],
     [
      "MEG",
      "131",
-     4,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     3,
-     "trainer"
-    ],
-    [
-     "POR",
-     "82",
      3,
      "trainer"
     ],
     [
      "ASC",
      "196",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "165",
-     1,
+     2,
      "trainer"
     ],
     [
      "CRI",
-     "80",
-     3,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "153",
+     "82",
      1,
      "trainer"
     ],
     [
+     "MEG",
+     "130",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "181",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "152",
+     1,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "85",
+     2,
+     "trainer"
+    ],
+    [
      "MEE",
-     "16",
-     10,
+     "12",
+     8,
+     "energy"
+    ],
+    [
+     "PBL",
+     "84",
+     3,
      "energy"
     ]
    ],
@@ -8743,6 +8797,159 @@
    "legal": true
   },
   "L43": {
+   "tournament": "6b2a4a28ef9304f9b97ab514",
+   "placing": 22,
+   "players": 52,
+   "date": "2026-12-27T13:00:00.000Z",
+   "record": [
+    2,
+    3,
+    0
+   ],
+   "cards": [
+    [
+     "SCR",
+     "106",
+     4,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "130",
+     3,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "120",
+     3,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "128",
+     1,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "129",
+     4,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "121",
+     1,
+     "pokemon"
+    ],
+    [
+     "SCR",
+     "118",
+     2,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "94",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "114",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     3,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "91",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "118",
+     1,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "134",
+     1,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "85",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "153",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "80",
+     1,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "16",
+     8,
+     "energy"
+    ],
+    [
+     "CRI",
+     "85",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L44": {
    "tournament": "6b0de7cfada8eea1c94d668b",
    "placing": 27,
    "players": 98,
@@ -8931,7 +9138,7 @@
    "total": 60,
    "legal": true
   },
-  "L44": {
+  "L45": {
    "tournament": "6b21646e0b0fde77631deb16",
    "placing": 9,
    "players": 107,
@@ -9132,68 +9339,56 @@
    "total": 60,
    "legal": true
   },
-  "L45": {
-   "tournament": "6b286e63688eccc4e903e997",
-   "placing": 10,
-   "players": 164,
-   "date": "2026-12-27T02:00:00.000Z",
+  "L46": {
+   "tournament": "6b266ab2688eccc4e903d3eb",
+   "placing": 1,
+   "players": 134,
+   "date": "2026-12-22T11:30:00.000Z",
    "record": [
-    7,
-    2,
+    9,
+    1,
     1
    ],
    "cards": [
     [
-     "PBL",
-     "23",
-     3,
+     "TEF",
+     "113",
+     4,
      "pokemon"
     ],
     [
-     "MEG",
-     "50",
+     "TEF",
+     "114",
+     4,
+     "pokemon"
+    ],
+    [
+     "CRI",
+     "61",
      2,
-     "pokemon"
-    ],
-    [
-     "PBL",
-     "24",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "59",
-     3,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "60",
-     3,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "131",
-     2,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "45",
-     1,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "59",
-     1,
      "pokemon"
     ],
     [
      "POR",
      "62",
+     2,
+     "pokemon"
+    ],
+    [
+     "BLK",
+     "67",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "129",
+     1,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "130",
      1,
      "pokemon"
     ],
@@ -9204,27 +9399,21 @@
      "pokemon"
     ],
     [
-     "30C",
-     "66",
+     "ASC",
+     "142",
      1,
      "pokemon"
     ],
     [
-     "MEG",
-     "119",
-     4,
-     "trainer"
+     "TWM",
+     "123",
+     1,
+     "pokemon"
     ],
     [
-     "ASC",
-     "185",
+     "DRI",
+     "176",
      4,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     3,
      "trainer"
     ],
     [
@@ -9234,21 +9423,45 @@
      "trainer"
     ],
     [
-     "DRI",
-     "176",
+     "JTG",
+     "146",
      1,
      "trainer"
     ],
     [
-     "TEF",
-     "144",
+     "SFA",
+     "64",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "79",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "178",
      4,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "164",
+     2,
      "trainer"
     ],
     [
      "MEG",
      "131",
-     3,
+     2,
      "trainer"
     ],
     [
@@ -9258,52 +9471,46 @@
      "trainer"
     ],
     [
+     "TEF",
+     "144",
+     1,
+     "trainer"
+    ],
+    [
      "CRI",
      "82",
      1,
      "trainer"
     ],
     [
-     "MEG",
-     "130",
+     "SSP",
+     "185",
      1,
      "trainer"
     ],
     [
-     "ASC",
-     "181",
-     2,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "152",
+     "SSP",
+     "177",
      1,
      "trainer"
     ],
     [
-     "PFL",
-     "85",
-     2,
+     "DRI",
+     "173",
+     1,
      "trainer"
     ],
     [
      "MEE",
-     "12",
-     8,
-     "energy"
-    ],
-    [
-     "PBL",
-     "84",
-     3,
+     "16",
+     16,
      "energy"
     ]
    ],
    "total": 60,
    "legal": true
   },
-  "L46": {
+  "L47": {
    "tournament": "6b2c904c5f0cd3586df62ad7",
    "placing": 5,
    "players": 101,
@@ -9480,850 +9687,7 @@
    "total": 60,
    "legal": true
   },
-  "L47": {
-   "tournament": "6b27b3a9688eccc4e903e175",
-   "placing": 5,
-   "players": 125,
-   "date": "2026-12-24T11:30:00.000Z",
-   "record": [
-    6,
-    2,
-    0
-   ],
-   "cards": [
-    [
-     "TWM",
-     "128",
-     4,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "129",
-     4,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "130",
-     2,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "46",
-     2,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "53",
-     2,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "16",
-     2,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "95",
-     2,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "8",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "10",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "114",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "119",
-     3,
-     "trainer"
-    ],
-    [
-     "SCR",
-     "133",
-     2,
-     "trainer"
-    ],
-    [
-     "POR",
-     "84",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     1,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "87",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     4,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     3,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     3,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "82",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "165",
-     1,
-     "trainer"
-    ],
-    [
-     "SCR",
-     "131",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "153",
-     1,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "10",
-     3,
-     "energy"
-    ],
-    [
-     "MEE",
-     "15",
-     3,
-     "energy"
-    ],
-    [
-     "MEE",
-     "13",
-     3,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
   "L48": {
-   "tournament": "6b2b94155f0cd3586df61c54",
-   "placing": 31,
-   "players": 132,
-   "date": "2026-12-24T02:00:00.000Z",
-   "record": [
-    3,
-    4,
-    0
-   ],
-   "cards": [
-    [
-     "DRI",
-     "143",
-     3,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "144",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "145",
-     3,
-     "pokemon"
-    ],
-    [
-     "PFL",
-     "27",
-     3,
-     "pokemon"
-    ],
-    [
-     "PFL",
-     "28",
-     1,
-     "pokemon"
-    ],
-    [
-     "PFL",
-     "70",
-     3,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "30C",
-     "102",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "176",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "119",
-     3,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "84",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     2,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "142",
-     1,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "170",
-     1,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "76",
-     1,
-     "trainer"
-    ],
-    [
-     "DLR",
-     "89",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "125",
-     4,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "164",
-     2,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "91",
-     2,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "152",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "148",
-     3,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "16",
-     4,
-     "energy"
-    ],
-    [
-     "MEE",
-     "13",
-     4,
-     "energy"
-    ],
-    [
-     "CRI",
-     "85",
-     4,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L49": {
-   "tournament": "6b2339890b0fde77631dfb59",
-   "placing": 3,
-   "players": 149,
-   "date": "2026-12-23T19:00:00.000Z",
-   "record": [
-    7,
-    2,
-    1
-   ],
-   "cards": [
-    [
-     "TWM",
-     "14",
-     4,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "15",
-     4,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "44",
-     3,
-     "pokemon"
-    ],
-    [
-     "PBL",
-     "13",
-     1,
-     "pokemon"
-    ],
-    [
-     "PRE",
-     "21",
-     4,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "39",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "10",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "PBL",
-     "77",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     4,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     4,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "150",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "163",
-     1,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     1,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "212",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "168",
-     1,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "80",
-     3,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "181",
-     3,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "149",
-     4,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "161",
-     4,
-     "energy"
-    ],
-    [
-     "MEE",
-     "9",
-     2,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L50": {
-   "tournament": "6b2abeb4ef9304f9b97aba91",
-   "placing": 10,
-   "players": 101,
-   "date": "2026-12-24T17:00:00.000Z",
-   "record": [
-    4,
-    1,
-    2
-   ],
-   "cards": [
-    [
-     "MEG",
-     "75",
-     3,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "111",
-     3,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "42",
-     2,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "43",
-     2,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "74",
-     2,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "10",
-     1,
-     "pokemon"
-    ],
-    [
-     "CRI",
-     "70",
-     1,
-     "pokemon"
-    ],
-    [
-     "PRE",
-     "54",
-     1,
-     "pokemon"
-    ],
-    [
-     "PFL",
-     "14",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     3,
-     "trainer"
-    ],
-    [
-     "POR",
-     "85",
-     2,
-     "trainer"
-    ],
-    [
-     "PBL",
-     "78",
-     2,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "151",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "116",
-     4,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     2,
-     "trainer"
-    ],
-    [
-     "SVI",
-     "186",
-     2,
-     "trainer"
-    ],
-    [
-     "SVI",
-     "171",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "124",
-     1,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "181",
-     2,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "85",
-     3,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "14",
-     8,
-     "energy"
-    ],
-    [
-     "ASC",
-     "216",
-     4,
-     "energy"
-    ],
-    [
-     "TWM",
-     "167",
-     1,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L51": {
-   "tournament": "6b286e63688eccc4e903e997",
-   "placing": 17,
-   "players": 164,
-   "date": "2026-12-27T02:00:00.000Z",
-   "record": [
-    5,
-    3,
-    1
-   ],
-   "cards": [
-    [
-     "DRI",
-     "19",
-     4,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "20",
-     4,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "51",
-     2,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "81",
-     2,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "87",
-     2,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "128",
-     1,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "56",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "82",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "177",
-     3,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "174",
-     3,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "170",
-     2,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "171",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "119",
-     2,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "176",
-     2,
-     "trainer"
-    ],
-    [
-     "DLR",
-     "103",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "178",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "115",
-     2,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     2,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "130",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     1,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "80",
-     1,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "169",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "173",
-     3,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "9",
-     6,
-     "energy"
-    ],
-    [
-     "DRI",
-     "182",
-     4,
-     "energy"
-    ],
-    [
-     "TWM",
-     "167",
-     1,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L52": {
    "tournament": "6b21646e0b0fde77631deb16",
    "placing": 4,
    "players": 107,
@@ -10524,117 +9888,258 @@
    "total": 60,
    "legal": true
   },
-  "L53": {
-   "tournament": "6b28f278d5f70d6bd1a1da93",
-   "placing": 2,
-   "players": 111,
-   "date": "2026-12-22T03:00:00.000Z",
+  "L49": {
+   "tournament": "6b286e63688eccc4e903e997",
+   "placing": 17,
+   "players": 164,
+   "date": "2026-12-27T02:00:00.000Z",
    "record": [
     5,
-    1,
-    0
+    3,
+    1
    ],
    "cards": [
     [
-     "POR",
-     "10",
-     3,
+     "DRI",
+     "19",
+     4,
      "pokemon"
     ],
     [
-     "POR",
-     "11",
-     3,
+     "DRI",
+     "20",
+     4,
      "pokemon"
     ],
     [
-     "POR",
-     "12",
-     3,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "104",
-     3,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "5",
+     "DRI",
+     "51",
      2,
      "pokemon"
     ],
     [
-     "POR",
-     "8",
+     "DRI",
+     "81",
      2,
      "pokemon"
     ],
     [
-     "POR",
-     "9",
+     "DRI",
+     "87",
      2,
      "pokemon"
     ],
     [
-     "DLR",
-     "88",
-     2,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "76",
-     2,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
+     "DRI",
+     "128",
      1,
      "pokemon"
     ],
     [
-     "WHT",
-     "84",
-     4,
+     "JTG",
+     "56",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "82",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "177",
+     3,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "174",
+     3,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "170",
+     2,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "171",
+     2,
      "trainer"
     ],
     [
      "MEG",
      "119",
-     3,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "87",
      2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     2,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "155",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     1,
      "trainer"
     ],
     [
      "DRI",
      "176",
+     2,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "103",
      1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "178",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "115",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     1,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "80",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "169",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "173",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "9",
+     6,
+     "energy"
+    ],
+    [
+     "DRI",
+     "182",
+     4,
+     "energy"
+    ],
+    [
+     "TWM",
+     "167",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L50": {
+   "tournament": "6b2339890b0fde77631dfb59",
+   "placing": 3,
+   "players": 149,
+   "date": "2026-12-23T19:00:00.000Z",
+   "record": [
+    7,
+    2,
+    1
+   ],
+   "cards": [
+    [
+     "TWM",
+     "14",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "15",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "44",
+     3,
+     "pokemon"
+    ],
+    [
+     "PBL",
+     "13",
+     1,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "21",
+     4,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "39",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "10",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "PBL",
+     "77",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     4,
      "trainer"
     ],
     [
@@ -10650,44 +10155,62 @@
      "trainer"
     ],
     [
-     "ASC",
-     "196",
-     2,
+     "TEF",
+     "150",
+     1,
      "trainer"
     ],
     [
      "TWM",
-     "162",
+     "163",
      1,
      "trainer"
     ],
     [
-     "MEG",
-     "130",
+     "ASC",
+     "196",
      1,
      "trainer"
     ],
     [
-     "MEG",
-     "117",
-     3,
+     "ASC",
+     "212",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "168",
+     1,
      "trainer"
     ],
     [
      "WHT",
-     "86",
+     "80",
      3,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "181",
+     3,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "149",
+     4,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "161",
+     4,
      "energy"
     ],
     [
      "MEE",
      "9",
-     3,
-     "energy"
-    ],
-    [
-     "POR",
-     "86",
      2,
      "energy"
     ]
@@ -10695,7 +10218,7 @@
    "total": 60,
    "legal": true
   },
-  "L54": {
+  "L51": {
    "tournament": "6b266ab2688eccc4e903d3eb",
    "placing": 27,
    "players": 134,
@@ -10878,7 +10401,838 @@
    "total": 60,
    "legal": true
   },
+  "L52": {
+   "tournament": "6b27b3a9688eccc4e903e175",
+   "placing": 30,
+   "players": 125,
+   "date": "2026-12-24T11:30:00.000Z",
+   "record": [
+    4,
+    3,
+    0
+   ],
+   "cards": [
+    [
+     "JTG",
+     "111",
+     4,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "113",
+     3,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "114",
+     3,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "117",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "138",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "79",
+     2,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "176",
+     1,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "147",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     3,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     3,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     2,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "164",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "163",
+     1,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "148",
+     4,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "154",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "16",
+     12,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L53": {
+   "tournament": "6b2b94155f0cd3586df61c54",
+   "placing": 31,
+   "players": 132,
+   "date": "2026-12-24T02:00:00.000Z",
+   "record": [
+    3,
+    4,
+    0
+   ],
+   "cards": [
+    [
+     "DRI",
+     "143",
+     3,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "144",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "145",
+     3,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "27",
+     3,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "28",
+     1,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "70",
+     3,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "30C",
+     "102",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "176",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "119",
+     3,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "142",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "170",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "89",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "125",
+     4,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "164",
+     2,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "91",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "152",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "148",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "16",
+     4,
+     "energy"
+    ],
+    [
+     "MEE",
+     "13",
+     4,
+     "energy"
+    ],
+    [
+     "CRI",
+     "85",
+     4,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L54": {
+   "tournament": "6b2c9596ef9304f9b97ad092",
+   "placing": 4,
+   "players": 177,
+   "date": "2026-12-28T11:30:00.000Z",
+   "record": [
+    7,
+    2,
+    1
+   ],
+   "cards": [
+    [
+     "MEG",
+     "75",
+     3,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "111",
+     3,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "42",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "43",
+     2,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "74",
+     2,
+     "pokemon"
+    ],
+    [
+     "CRI",
+     "70",
+     1,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "54",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "10",
+     1,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "14",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "POR",
+     "85",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "155",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "151",
+     1,
+     "trainer"
+    ],
+    [
+     "PBL",
+     "78",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "116",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "SVI",
+     "186",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "SVI",
+     "171",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "124",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "181",
+     2,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "85",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "14",
+     8,
+     "energy"
+    ],
+    [
+     "ASC",
+     "216",
+     4,
+     "energy"
+    ],
+    [
+     "TWM",
+     "167",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
   "L55": {
+   "tournament": "6b28f278d5f70d6bd1a1da93",
+   "placing": 2,
+   "players": 111,
+   "date": "2026-12-22T03:00:00.000Z",
+   "record": [
+    5,
+    1,
+    0
+   ],
+   "cards": [
+    [
+     "POR",
+     "10",
+     3,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "11",
+     3,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "12",
+     3,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "104",
+     3,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "5",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "8",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "9",
+     2,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "88",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "WHT",
+     "84",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "119",
+     3,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "87",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "155",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "176",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "162",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "117",
+     3,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "86",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "9",
+     3,
+     "energy"
+    ],
+    [
+     "POR",
+     "86",
+     2,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L56": {
+   "tournament": "6b27b3a9688eccc4e903e175",
+   "placing": 5,
+   "players": 125,
+   "date": "2026-12-24T11:30:00.000Z",
+   "record": [
+    6,
+    2,
+    0
+   ],
+   "cards": [
+    [
+     "TWM",
+     "128",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "129",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "130",
+     2,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "46",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "53",
+     2,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "16",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "95",
+     2,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "8",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "10",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "119",
+     3,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "133",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "84",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "87",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     3,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     3,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "165",
+     1,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "131",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "153",
+     1,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "10",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "15",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "13",
+     3,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L57": {
    "tournament": "6b2abeb4ef9304f9b97aba91",
    "placing": 34,
    "players": 101,
@@ -11049,955 +11403,7 @@
    "total": 60,
    "legal": true
   },
-  "L56": {
-   "tournament": "6b27b3a9688eccc4e903e175",
-   "placing": 30,
-   "players": 125,
-   "date": "2026-12-24T11:30:00.000Z",
-   "record": [
-    4,
-    3,
-    0
-   ],
-   "cards": [
-    [
-     "JTG",
-     "111",
-     4,
-     "pokemon"
-    ],
-    [
-     "TEF",
-     "113",
-     3,
-     "pokemon"
-    ],
-    [
-     "TEF",
-     "114",
-     3,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "117",
-     2,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "138",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     3,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "79",
-     2,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "176",
-     1,
-     "trainer"
-    ],
-    [
-     "JTG",
-     "147",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "130",
-     3,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     3,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     2,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "164",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "163",
-     1,
-     "trainer"
-    ],
-    [
-     "JTG",
-     "148",
-     4,
-     "trainer"
-    ],
-    [
-     "JTG",
-     "154",
-     3,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "16",
-     12,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L57": {
-   "tournament": "6b266ab2688eccc4e903d3eb",
-   "placing": 1,
-   "players": 134,
-   "date": "2026-12-22T11:30:00.000Z",
-   "record": [
-    9,
-    1,
-    1
-   ],
-   "cards": [
-    [
-     "TEF",
-     "113",
-     4,
-     "pokemon"
-    ],
-    [
-     "TEF",
-     "114",
-     4,
-     "pokemon"
-    ],
-    [
-     "CRI",
-     "61",
-     2,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     2,
-     "pokemon"
-    ],
-    [
-     "BLK",
-     "67",
-     2,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "129",
-     1,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "130",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "10",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "123",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "176",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     2,
-     "trainer"
-    ],
-    [
-     "JTG",
-     "146",
-     1,
-     "trainer"
-    ],
-    [
-     "SFA",
-     "64",
-     1,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "79",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "178",
-     4,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "164",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     2,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     2,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     1,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "82",
-     1,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "185",
-     1,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "177",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "173",
-     1,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "16",
-     16,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
   "L58": {
-   "tournament": "6b2c90bfef9304f9b97ad07e",
-   "placing": 6,
-   "players": 117,
-   "date": "2026-12-27T11:30:00.000Z",
-   "record": [
-    6,
-    2,
-    0
-   ],
-   "cards": [
-    [
-     "TEF",
-     "113",
-     4,
-     "pokemon"
-    ],
-    [
-     "TEF",
-     "114",
-     4,
-     "pokemon"
-    ],
-    [
-     "CRI",
-     "61",
-     1,
-     "pokemon"
-    ],
-    [
-     "CRI",
-     "72",
-     3,
-     "pokemon"
-    ],
-    [
-     "CRI",
-     "73",
-     3,
-     "pokemon"
-    ],
-    [
-     "BLK",
-     "67",
-     2,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "176",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "119",
-     2,
-     "trainer"
-    ],
-    [
-     "JTG",
-     "146",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "178",
-     3,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     2,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "164",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     2,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "125",
-     1,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "82",
-     1,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "185",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "153",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "148",
-     1,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "16",
-     18,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L59": {
-   "tournament": "6b21646e0b0fde77631deb16",
-   "placing": 10,
-   "players": 107,
-   "date": "2026-12-22T15:00:00.000Z",
-   "record": [
-    5,
-    3,
-    0
-   ],
-   "cards": [
-    [
-     "ASC",
-     "46",
-     2,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "47",
-     2,
-     "pokemon"
-    ],
-    [
-     "PRE",
-     "35",
-     2,
-     "pokemon"
-    ],
-    [
-     "PRE",
-     "36",
-     2,
-     "pokemon"
-    ],
-    [
-     "PRE",
-     "37",
-     1,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "20",
-     2,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "21",
-     2,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     2,
-     "pokemon"
-    ],
-    [
-     "30C",
-     "66",
-     2,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "16",
-     1,
-     "pokemon"
-    ],
-    [
-     "PFL",
-     "87",
-     2,
-     "trainer"
-    ],
-    [
-     "JTG",
-     "146",
-     2,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "157",
-     2,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "84",
-     2,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "160",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "119",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "132",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     2,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "175",
-     2,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     2,
-     "trainer"
-    ],
-    [
-     "SVI",
-     "186",
-     2,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     2,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     2,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "153",
-     2,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "11",
-     6,
-     "energy"
-    ],
-    [
-     "CRI",
-     "84",
-     2,
-     "energy"
-    ],
-    [
-     "WHT",
-     "86",
-     2,
-     "energy"
-    ],
-    [
-     "TWM",
-     "167",
-     1,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L60": {
-   "tournament": "6b1e3999d3a8bbad63668a9b",
-   "placing": 26,
-   "players": 556,
-   "date": "2026-12-26T19:00:00.000Z",
-   "record": [
-    7,
-    2,
-    0
-   ],
-   "cards": [
-    [
-     "SCR",
-     "50",
-     2,
-     "pokemon"
-    ],
-    [
-     "SFA",
-     "2",
-     1,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "64",
-     2,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "57",
-     2,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "76",
-     2,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "56",
-     2,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "141",
-     1,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "TEF",
-     "25",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "121",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "114",
-     4,
-     "trainer"
-    ],
-    [
-     "JTG",
-     "146",
-     4,
-     "trainer"
-    ],
-    [
-     "SCR",
-     "133",
-     4,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "176",
-     4,
-     "trainer"
-    ],
-    [
-     "SVI",
-     "186",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     3,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     2,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "185",
-     1,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "94",
-     1,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "191",
-     1,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "12",
-     4,
-     "energy"
-    ],
-    [
-     "MEE",
-     "9",
-     4,
-     "energy"
-    ],
-    [
-     "MEE",
-     "13",
-     3,
-     "energy"
-    ],
-    [
-     "MEE",
-     "16",
-     2,
-     "energy"
-    ],
-    [
-     "MEE",
-     "11",
-     2,
-     "energy"
-    ],
-    [
-     "MEE",
-     "14",
-     1,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L61": {
-   "tournament": "6b266ab2688eccc4e903d3eb",
-   "placing": 66,
-   "players": 134,
-   "date": "2026-12-22T11:30:00.000Z",
-   "record": [
-    2,
-    3,
-    0
-   ],
-   "cards": [
-    [
-     "MEG",
-     "35",
-     3,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "36",
-     3,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "34",
-     2,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     1,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "87",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "176",
-     2,
-     "trainer"
-    ],
-    [
-     "PRE",
-     "115",
-     2,
-     "trainer"
-    ],
-    [
-     "JTG",
-     "146",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     2,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     4,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     2,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "163",
-     1,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "82",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "151",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "129",
-     2,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "11",
-     26,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L62": {
    "tournament": "6b27b3a9688eccc4e903e175",
    "placing": 16,
    "players": 125,
@@ -12216,38 +11622,38 @@
    "total": 60,
    "legal": true
   },
-  "L63": {
-   "tournament": "6b2a14935f0cd3586df60ead",
-   "placing": 27,
-   "players": 89,
-   "date": "2026-12-23T03:00:00.000Z",
+  "L59": {
+   "tournament": "6b1e3999d3a8bbad63668a9b",
+   "placing": 26,
+   "players": 556,
+   "date": "2026-12-26T19:00:00.000Z",
    "record": [
-    3,
-    3,
+    7,
+    2,
     0
    ],
    "cards": [
     [
-     "MEG",
-     "100",
-     3,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     3,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "101",
+     "SCR",
+     "50",
      2,
      "pokemon"
     ],
     [
-     "DRI",
-     "39",
+     "SFA",
+     "2",
+     1,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "64",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "57",
      2,
      "pokemon"
     ],
@@ -12258,14 +11664,20 @@
      "pokemon"
     ],
     [
-     "TWM",
-     "39",
-     1,
+     "JTG",
+     "56",
+     2,
      "pokemon"
     ],
     [
      "TWM",
-     "80",
+     "141",
+     1,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
      1,
      "pokemon"
     ],
@@ -12276,10 +11688,28 @@
      "pokemon"
     ],
     [
-     "JTG",
-     "56",
+     "TEF",
+     "25",
      1,
      "pokemon"
+    ],
+    [
+     "ASC",
+     "121",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "114",
+     4,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "146",
+     4,
+     "trainer"
     ],
     [
      "SCR",
@@ -12288,57 +11718,21 @@
      "trainer"
     ],
     [
-     "MEG",
-     "119",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "132",
-     2,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     2,
-     "trainer"
-    ],
-    [
      "DRI",
      "176",
-     1,
+     4,
      "trainer"
     ],
     [
-     "DRI",
-     "165",
-     1,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "170",
-     1,
+     "SVI",
+     "186",
+     4,
      "trainer"
     ],
     [
      "MEG",
      "131",
-     4,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "94",
-     4,
+     3,
      "trainer"
     ],
     [
@@ -12354,245 +11748,50 @@
      "trainer"
     ],
     [
-     "POR",
-     "72",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
+     "PFL",
+     "94",
      1,
      "trainer"
     ],
     [
      "ASC",
-     "211",
+     "191",
      1,
      "trainer"
     ],
     [
-     "SSP",
-     "177",
-     2,
-     "trainer"
+     "MEE",
+     "12",
+     4,
+     "energy"
     ],
     [
      "MEE",
-     "10",
+     "9",
      4,
      "energy"
     ],
     [
      "MEE",
      "13",
-     4,
-     "energy"
-    ],
-    [
-     "TWM",
-     "166",
      3,
      "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L64": {
-   "tournament": "6b2831d4d5f70d6bd1a1d30a",
-   "placing": 32,
-   "players": 117,
-   "date": "2026-12-21T19:00:00.000Z",
-   "record": [
-    3,
-    4,
-    0
-   ],
-   "cards": [
-    [
-     "TWM",
-     "59",
-     4,
-     "pokemon"
     ],
     [
-     "TWM",
-     "61",
-     3,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "60",
+     "MEE",
+     "16",
      2,
-     "pokemon"
-    ],
-    [
-     "TEF",
-     "128",
-     2,
-     "pokemon"
-    ],
-    [
-     "TEF",
-     "129",
-     2,
-     "pokemon"
-    ],
-    [
-     "PRE",
-     "35",
-     2,
-     "pokemon"
-    ],
-    [
-     "PRE",
-     "36",
-     2,
-     "pokemon"
-    ],
-    [
-     "PRE",
-     "37",
-     1,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     2,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "155",
-     1,
-     "trainer"
-    ],
-    [
-     "SFA",
-     "57",
-     1,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "187",
-     1,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "84",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     4,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "130",
-     2,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     2,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "82",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "157",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "125",
-     1,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "78",
-     1,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "212",
-     1,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "181",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "129",
-     3,
-     "trainer"
+     "energy"
     ],
     [
      "MEE",
      "11",
-     5,
+     2,
      "energy"
     ],
     [
-     "CRI",
-     "84",
+     "MEE",
+     "14",
      1,
      "energy"
     ]
@@ -12600,7 +11799,7 @@
    "total": 60,
    "legal": true
   },
-  "L65": {
+  "L60": {
    "tournament": "6b2831d4d5f70d6bd1a1d30a",
    "placing": 13,
    "players": 117,
@@ -12771,7 +11970,319 @@
    "total": 60,
    "legal": true
   },
-  "L66": {
+  "L61": {
+   "tournament": "6b266ab2688eccc4e903d3eb",
+   "placing": 66,
+   "players": 134,
+   "date": "2026-12-22T11:30:00.000Z",
+   "record": [
+    2,
+    3,
+    0
+   ],
+   "cards": [
+    [
+     "MEG",
+     "35",
+     3,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "36",
+     3,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "34",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "87",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "176",
+     2,
+     "trainer"
+    ],
+    [
+     "PRE",
+     "115",
+     2,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "146",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "163",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "151",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "129",
+     2,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "11",
+     26,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L62": {
+   "tournament": "6b21646e0b0fde77631deb16",
+   "placing": 10,
+   "players": 107,
+   "date": "2026-12-22T15:00:00.000Z",
+   "record": [
+    5,
+    3,
+    0
+   ],
+   "cards": [
+    [
+     "ASC",
+     "46",
+     2,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "47",
+     2,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "35",
+     2,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "36",
+     2,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "37",
+     1,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "20",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "21",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     2,
+     "pokemon"
+    ],
+    [
+     "30C",
+     "66",
+     2,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "16",
+     1,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "87",
+     2,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "146",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "157",
+     2,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "160",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "119",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "132",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "175",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     2,
+     "trainer"
+    ],
+    [
+     "SVI",
+     "186",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     2,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "153",
+     2,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "11",
+     6,
+     "energy"
+    ],
+    [
+     "CRI",
+     "84",
+     2,
+     "energy"
+    ],
+    [
+     "WHT",
+     "86",
+     2,
+     "energy"
+    ],
+    [
+     "TWM",
+     "167",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L63": {
    "tournament": "6b2a14935f0cd3586df60ead",
    "placing": 22,
    "players": 89,
@@ -12984,69 +12495,51 @@
    "total": 60,
    "legal": true
   },
-  "L67": {
-   "tournament": "6b2176dfd3a8bbad6366a694",
-   "placing": 12,
-   "players": 236,
-   "date": "2026-12-21T17:10:00.000Z",
+  "L64": {
+   "tournament": "6b2c90bfef9304f9b97ad07e",
+   "placing": 6,
+   "players": 117,
+   "date": "2026-12-27T11:30:00.000Z",
    "record": [
-    8,
-    3,
+    6,
+    2,
     0
    ],
    "cards": [
     [
-     "ASC",
-     "150",
+     "TEF",
+     "113",
+     4,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "114",
+     4,
+     "pokemon"
+    ],
+    [
+     "CRI",
+     "61",
+     1,
+     "pokemon"
+    ],
+    [
+     "CRI",
+     "72",
      3,
      "pokemon"
     ],
     [
-     "ASC",
-     "151",
+     "CRI",
+     "73",
      3,
      "pokemon"
     ],
     [
-     "ASC",
-     "152",
+     "BLK",
+     "67",
      2,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "40",
-     3,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "41",
-     2,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "24",
-     3,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "95",
-     1,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "64",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
      "pokemon"
     ],
     [
@@ -13056,26 +12549,8 @@
      "pokemon"
     ],
     [
-     "TWM",
-     "131",
-     1,
-     "pokemon"
-    ],
-    [
      "DRI",
-     "10",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "SCR",
-     "133",
+     "176",
      3,
      "trainer"
     ],
@@ -13086,33 +12561,21 @@
      "trainer"
     ],
     [
-     "PFL",
-     "87",
-     1,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "84",
-     1,
-     "trainer"
-    ],
-    [
      "MEG",
-     "132",
+     "119",
+     2,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "146",
      1,
      "trainer"
     ],
     [
-     "POR",
-     "81",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     4,
+     "DRI",
+     "178",
+     3,
      "trainer"
     ],
     [
@@ -13122,14 +12585,26 @@
      "trainer"
     ],
     [
-     "MEG",
-     "125",
+     "DRI",
+     "164",
      2,
      "trainer"
     ],
     [
-     "TWM",
-     "163",
+     "MEG",
+     "131",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "125",
      1,
      "trainer"
     ],
@@ -13140,46 +12615,217 @@
      "trainer"
     ],
     [
-     "SFA",
-     "63",
+     "SSP",
+     "185",
      1,
      "trainer"
     ],
     [
-     "POR",
-     "77",
-     2,
+     "TWM",
+     "153",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "148",
+     1,
      "trainer"
     ],
     [
      "MEE",
-     "12",
-     4,
-     "energy"
-    ],
-    [
-     "MEE",
-     "10",
-     2,
-     "energy"
-    ],
-    [
-     "MEE",
-     "11",
-     2,
-     "energy"
-    ],
-    [
-     "MEE",
-     "15",
-     1,
+     "16",
+     18,
      "energy"
     ]
    ],
    "total": 60,
    "legal": true
   },
-  "L68": {
+  "L65": {
+   "tournament": "6b2a14935f0cd3586df60ead",
+   "placing": 27,
+   "players": 89,
+   "date": "2026-12-23T03:00:00.000Z",
+   "record": [
+    3,
+    3,
+    0
+   ],
+   "cards": [
+    [
+     "MEG",
+     "100",
+     3,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     3,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "101",
+     2,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "39",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "39",
+     1,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "80",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "56",
+     1,
+     "pokemon"
+    ],
+    [
+     "SCR",
+     "133",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "119",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "132",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     2,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "176",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "165",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "170",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "94",
+     4,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "185",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "72",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "211",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "177",
+     2,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "10",
+     4,
+     "energy"
+    ],
+    [
+     "MEE",
+     "13",
+     4,
+     "energy"
+    ],
+    [
+     "TWM",
+     "166",
+     3,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L66": {
    "tournament": "6b2b94155f0cd3586df61c54",
    "placing": 25,
    "players": 132,
@@ -13392,7 +13038,745 @@
    "total": 60,
    "legal": true
   },
+  "L67": {
+   "tournament": "6b27b3a9688eccc4e903e175",
+   "placing": 8,
+   "players": 125,
+   "date": "2026-12-24T11:30:00.000Z",
+   "record": [
+    5,
+    3,
+    0
+   ],
+   "cards": [
+    [
+     "MEG",
+     "104",
+     4,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "145",
+     3,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "146",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "147",
+     3,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "88",
+     3,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "141",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     3,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "170",
+     2,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "143",
+     1,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "87",
+     1,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "89",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "125",
+     3,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     2,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     1,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "94",
+     2,
+     "trainer"
+    ],
+    [
+     "DLR",
+     "95",
+     2,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "86",
+     4,
+     "energy"
+    ],
+    [
+     "TWM",
+     "166",
+     2,
+     "energy"
+    ],
+    [
+     "TEF",
+     "162",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L68": {
+   "tournament": "6b2c9596ef9304f9b97ad092",
+   "placing": 51,
+   "players": 177,
+   "date": "2026-12-28T11:30:00.000Z",
+   "record": [
+    4,
+    3,
+    0
+   ],
+   "cards": [
+    [
+     "PFL",
+     "11",
+     4,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "12",
+     1,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "13",
+     2,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "22",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "104",
+     4,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "18",
+     2,
+     "pokemon"
+    ],
+    [
+     "DLR",
+     "88",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "18",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "170",
+     2,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "87",
+     1,
+     "trainer"
+    ],
+    [
+     "PFL",
+     "89",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "125",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     1,
+     "trainer"
+    ],
+    [
+     "SVI",
+     "171",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "165",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "153",
+     1,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "10",
+     8,
+     "energy"
+    ],
+    [
+     "WHT",
+     "86",
+     4,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
   "L69": {
+   "tournament": "6b2831d4d5f70d6bd1a1d30a",
+   "placing": 32,
+   "players": 117,
+   "date": "2026-12-21T19:00:00.000Z",
+   "record": [
+    3,
+    4,
+    0
+   ],
+   "cards": [
+    [
+     "TWM",
+     "59",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "61",
+     3,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "60",
+     2,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "128",
+     2,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "129",
+     2,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "35",
+     2,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "36",
+     2,
+     "pokemon"
+    ],
+    [
+     "PRE",
+     "37",
+     1,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "155",
+     1,
+     "trainer"
+    ],
+    [
+     "SFA",
+     "57",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "187",
+     1,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "157",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "125",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "78",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "212",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "181",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "129",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "11",
+     5,
+     "energy"
+    ],
+    [
+     "CRI",
+     "84",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L70": {
+   "tournament": "6b29f0c5ef9304f9b97ab3f7",
+   "placing": 116,
+   "players": 138,
+   "date": "2026-12-23T02:00:00.000Z",
+   "record": [
+    0,
+    2,
+    0
+   ],
+   "cards": [
+    [
+     "JTG",
+     "52",
+     3,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "53",
+     3,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "54",
+     2,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "55",
+     2,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "47",
+     1,
+     "pokemon"
+    ],
+    [
+     "PBL",
+     "27",
+     1,
+     "pokemon"
+    ],
+    [
+     "BLK",
+     "34",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "10",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "39",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "78",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "185",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "BLK",
+     "83",
+     1,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     3,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "115",
+     3,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     3,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "SVI",
+     "171",
+     1,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "186",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "181",
+     1,
+     "trainer"
+    ],
+    [
+     "JTG",
+     "150",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "12",
+     13,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L71": {
    "tournament": "6b21646e0b0fde77631deb16",
    "placing": 1,
    "players": 107,
@@ -13551,7 +13935,7 @@
    "total": 60,
    "legal": true
   },
-  "L70": {
+  "L72": {
    "tournament": "6b21646e0b0fde77631deb16",
    "placing": 23,
    "players": 107,
@@ -13770,342 +14154,6 @@
    "total": 60,
    "legal": true
   },
-  "L71": {
-   "tournament": "6b27b3a9688eccc4e903e175",
-   "placing": 8,
-   "players": 125,
-   "date": "2026-12-24T11:30:00.000Z",
-   "record": [
-    5,
-    3,
-    0
-   ],
-   "cards": [
-    [
-     "MEG",
-     "104",
-     4,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "145",
-     3,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "146",
-     2,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "147",
-     3,
-     "pokemon"
-    ],
-    [
-     "DLR",
-     "88",
-     3,
-     "pokemon"
-    ],
-    [
-     "POR",
-     "62",
-     2,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "76",
-     2,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "141",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     3,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "84",
-     3,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "170",
-     2,
-     "trainer"
-    ],
-    [
-     "JTG",
-     "143",
-     1,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "87",
-     1,
-     "trainer"
-    ],
-    [
-     "DLR",
-     "89",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "125",
-     3,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "130",
-     2,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "82",
-     1,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     1,
-     "trainer"
-    ],
-    [
-     "DLR",
-     "94",
-     2,
-     "trainer"
-    ],
-    [
-     "DLR",
-     "95",
-     2,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "86",
-     4,
-     "energy"
-    ],
-    [
-     "TWM",
-     "166",
-     2,
-     "energy"
-    ],
-    [
-     "TEF",
-     "162",
-     1,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L72": {
-   "tournament": "6b2091d0d3a8bbad6366a014",
-   "placing": 20,
-   "players": 247,
-   "date": "2026-12-21T23:05:00.000Z",
-   "record": [
-    5,
-    2,
-    0
-   ],
-   "cards": [
-    [
-     "ASC",
-     "46",
-     4,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "53",
-     3,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "47",
-     2,
-     "pokemon"
-    ],
-    [
-     "TWM",
-     "95",
-     3,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "16",
-     2,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "88",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "176",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     3,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "157",
-     3,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "84",
-     2,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     4,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     4,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     3,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "178",
-     2,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "82",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "72",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "163",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "121",
-     1,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "181",
-     1,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "173",
-     3,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "15",
-     5,
-     "energy"
-    ],
-    [
-     "MEE",
-     "11",
-     2,
-     "energy"
-    ],
-    [
-     "ASC",
-     "216",
-     1,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
   "L73": {
    "tournament": "6ac0882585920e4d25362895",
    "placing": 11,
@@ -14296,86 +14344,86 @@
    "legal": true
   },
   "L74": {
-   "tournament": "6b2c90bfef9304f9b97ad07e",
-   "placing": 67,
-   "players": 117,
-   "date": "2026-12-27T11:30:00.000Z",
+   "tournament": "6b258371d5f70d6bd1a1b6c4",
+   "placing": 44,
+   "players": 77,
+   "date": "2026-12-23T20:00:00.000Z",
    "record": [
     1,
-    2,
+    3,
     0
    ],
    "cards": [
     [
-     "PFL",
-     "11",
-     4,
-     "pokemon"
-    ],
-    [
-     "PFL",
-     "12",
-     1,
-     "pokemon"
-    ],
-    [
-     "PFL",
-     "13",
-     2,
+     "ASC",
+     "150",
+     3,
      "pokemon"
     ],
     [
      "ASC",
-     "22",
+     "151",
+     3,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "152",
+     2,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "128",
+     3,
+     "pokemon"
+    ],
+    [
+     "TEF",
+     "129",
+     2,
+     "pokemon"
+    ],
+    [
+     "JTG",
+     "121",
      1,
      "pokemon"
     ],
     [
-     "MEG",
-     "104",
-     4,
+     "PFL",
+     "83",
+     2,
      "pokemon"
     ],
     [
      "PFL",
-     "18",
-     2,
-     "pokemon"
-    ],
-    [
-     "DLR",
-     "88",
-     2,
-     "pokemon"
-    ],
-    [
-     "SSP",
-     "76",
+     "84",
      2,
      "pokemon"
     ],
     [
      "POR",
      "62",
+     2,
+     "pokemon"
+    ],
+    [
+     "SCR",
+     "118",
      1,
      "pokemon"
     ],
     [
-     "SSP",
-     "18",
-     1,
-     "pokemon"
+     "SCR",
+     "133",
+     4,
+     "trainer"
     ],
     [
-     "ASC",
-     "142",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     3,
+     "DLR",
+     "89",
+     2,
      "trainer"
     ],
     [
@@ -14385,32 +14433,14 @@
      "trainer"
     ],
     [
-     "SSP",
-     "170",
+     "MEG",
+     "119",
      2,
      "trainer"
     ],
     [
-     "WHT",
-     "84",
-     2,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     1,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "87",
-     1,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "89",
+     "MEG",
+     "132",
      1,
      "trainer"
     ],
@@ -14421,33 +14451,15 @@
      "trainer"
     ],
     [
-     "MEG",
-     "130",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "125",
-     2,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     1,
-     "trainer"
-    ],
-    [
-     "SVI",
-     "171",
-     1,
+     "TEF",
+     "144",
+     4,
      "trainer"
     ],
     [
      "POR",
      "81",
-     1,
+     4,
      "trainer"
     ],
     [
@@ -14457,27 +14469,27 @@
      "trainer"
     ],
     [
-     "TWM",
-     "165",
-     1,
+     "POR",
+     "77",
+     2,
      "trainer"
     ],
     [
-     "TWM",
-     "153",
+     "SCR",
+     "136",
      1,
      "trainer"
     ],
     [
      "MEE",
-     "10",
-     8,
+     "12",
+     7,
      "energy"
     ],
     [
-     "WHT",
-     "86",
-     4,
+     "MEE",
+     "11",
+     5,
      "energy"
     ]
    ],
@@ -14485,177 +14497,6 @@
    "legal": true
   },
   "L75": {
-   "tournament": "6b29f0c5ef9304f9b97ab3f7",
-   "placing": 116,
-   "players": 138,
-   "date": "2026-12-23T02:00:00.000Z",
-   "record": [
-    0,
-    2,
-    0
-   ],
-   "cards": [
-    [
-     "JTG",
-     "52",
-     3,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "53",
-     3,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "54",
-     2,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "55",
-     2,
-     "pokemon"
-    ],
-    [
-     "JTG",
-     "47",
-     1,
-     "pokemon"
-    ],
-    [
-     "PBL",
-     "27",
-     1,
-     "pokemon"
-    ],
-    [
-     "BLK",
-     "34",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "10",
-     1,
-     "pokemon"
-    ],
-    [
-     "ASC",
-     "39",
-     1,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "78",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "185",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     2,
-     "trainer"
-    ],
-    [
-     "POR",
-     "76",
-     1,
-     "trainer"
-    ],
-    [
-     "BLK",
-     "83",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     3,
-     "trainer"
-    ],
-    [
-     "POR",
-     "81",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "115",
-     3,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     3,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "196",
-     2,
-     "trainer"
-    ],
-    [
-     "SVI",
-     "171",
-     1,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "82",
-     1,
-     "trainer"
-    ],
-    [
-     "SSP",
-     "186",
-     1,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "181",
-     1,
-     "trainer"
-    ],
-    [
-     "JTG",
-     "150",
-     3,
-     "trainer"
-    ],
-    [
-     "MEE",
-     "12",
-     13,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L76": {
    "tournament": "6b258371d5f70d6bd1a1b6c4",
    "placing": 56,
    "players": 77,
@@ -14784,7 +14625,7 @@
    "total": 60,
    "legal": true
   },
-  "L77": {
+  "L76": {
    "tournament": "6b2a42a35f0cd3586df60ef1",
    "placing": 17,
    "players": 165,
@@ -14978,6 +14819,165 @@
     [
      "TEF",
      "161",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L77": {
+   "tournament": "6b2091d0d3a8bbad6366a014",
+   "placing": 20,
+   "players": 247,
+   "date": "2026-12-21T23:05:00.000Z",
+   "record": [
+    5,
+    2,
+    0
+   ],
+   "cards": [
+    [
+     "ASC",
+     "46",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "53",
+     3,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "47",
+     2,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "95",
+     3,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "16",
+     2,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "88",
+     1,
+     "pokemon"
+    ],
+    [
+     "DRI",
+     "176",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "157",
+     3,
+     "trainer"
+    ],
+    [
+     "WHT",
+     "84",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     3,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "178",
+     2,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "72",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "163",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "121",
+     1,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "181",
+     1,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "173",
+     3,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "15",
+     5,
+     "energy"
+    ],
+    [
+     "MEE",
+     "11",
+     2,
+     "energy"
+    ],
+    [
+     "ASC",
+     "216",
      1,
      "energy"
     ]
@@ -15688,6 +15688,195 @@
    "legal": true
   },
   "L82": {
+   "tournament": "6b21646e0b0fde77631deb16",
+   "placing": 8,
+   "players": 107,
+   "date": "2026-12-22T15:00:00.000Z",
+   "record": [
+    6,
+    3,
+    0
+   ],
+   "cards": [
+    [
+     "JTG",
+     "31",
+     2,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "104",
+     2,
+     "pokemon"
+    ],
+    [
+     "SFA",
+     "39",
+     2,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     2,
+     "pokemon"
+    ],
+    [
+     "PBL",
+     "48",
+     2,
+     "pokemon"
+    ],
+    [
+     "SSP",
+     "76",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     2,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "86",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "114",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "119",
+     2,
+     "trainer"
+    ],
+    [
+     "PRE",
+     "112",
+     2,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "170",
+     2,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "145",
+     2,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "179",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "175",
+     2,
+     "trainer"
+    ],
+    [
+     "SVI",
+     "186",
+     2,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "121",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "115",
+     2,
+     "trainer"
+    ],
+    [
+     "PBL",
+     "75",
+     2,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "130",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "148",
+     1,
+     "trainer"
+    ],
+    [
+     "SSP",
+     "180",
+     2,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "127",
+     1,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "15",
+     10,
+     "energy"
+    ],
+    [
+     "TWM",
+     "167",
+     1,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L83": {
    "tournament": "6b31ab9705a20e299439c8ae",
    "placing": 25,
    "players": 81,
@@ -15858,7 +16047,7 @@
    "total": 60,
    "legal": true
   },
-  "L83": {
+  "L84": {
    "tournament": "6b2a42a35f0cd3586df60ef1",
    "placing": 63,
    "players": 165,
@@ -16005,7 +16194,7 @@
    "total": 60,
    "legal": true
   },
-  "L84": {
+  "L85": {
    "tournament": "6b2c904c5f0cd3586df62ad7",
    "placing": 23,
    "players": 101,
@@ -16170,7 +16359,7 @@
    "total": 60,
    "legal": true
   },
-  "L85": {
+  "L86": {
    "tournament": "6b2967fe5f0cd3586df604cd",
    "placing": 50,
    "players": 128,
@@ -16347,7 +16536,7 @@
    "total": 60,
    "legal": true
   },
-  "L86": {
+  "L87": {
    "tournament": "6b258371d5f70d6bd1a1b6c4",
    "placing": 67,
    "players": 77,
@@ -16518,7 +16707,7 @@
    "total": 60,
    "legal": true
   },
-  "L87": {
+  "L88": {
    "tournament": "6b2c90bfef9304f9b97ad07e",
    "placing": 112,
    "players": 117,
@@ -16647,7 +16836,7 @@
    "total": 60,
    "legal": true
   },
-  "L88": {
+  "L89": {
    "tournament": "6b2968eeef9304f9b97aaa0c",
    "placing": 1,
    "players": 118,
@@ -16824,7 +17013,7 @@
    "total": 60,
    "legal": true
   },
-  "L89": {
+  "L90": {
    "tournament": "6b2a4a28ef9304f9b97ab514",
    "placing": 1,
    "players": 52,
@@ -17025,7 +17214,7 @@
    "total": 60,
    "legal": true
   },
-  "L90": {
+  "L91": {
    "tournament": "6b27b3a9688eccc4e903e175",
    "placing": 1,
    "players": 125,
@@ -17178,7 +17367,7 @@
    "total": 60,
    "legal": true
   },
-  "L91": {
+  "L92": {
    "tournament": "6b2b94155f0cd3586df61c54",
    "placing": 1,
    "players": 132,
@@ -17343,7 +17532,172 @@
    "total": 60,
    "legal": true
   },
-  "L92": {
+  "L93": {
+   "tournament": "6b2967fe5f0cd3586df604cd",
+   "placing": 1,
+   "players": 128,
+   "date": "2026-12-24T00:30:00.000Z",
+   "record": [
+    7,
+    0,
+    0
+   ],
+   "cards": [
+    [
+     "TWM",
+     "128",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "129",
+     4,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "130",
+     3,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "16",
+     2,
+     "pokemon"
+    ],
+    [
+     "POR",
+     "62",
+     1,
+     "pokemon"
+    ],
+    [
+     "TWM",
+     "95",
+     1,
+     "pokemon"
+    ],
+    [
+     "ASC",
+     "142",
+     1,
+     "pokemon"
+    ],
+    [
+     "PFL",
+     "14",
+     1,
+     "pokemon"
+    ],
+    [
+     "MEG",
+     "119",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "114",
+     3,
+     "trainer"
+    ],
+    [
+     "SCR",
+     "133",
+     2,
+     "trainer"
+    ],
+    [
+     "POR",
+     "76",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "84",
+     1,
+     "trainer"
+    ],
+    [
+     "POR",
+     "81",
+     4,
+     "trainer"
+    ],
+    [
+     "POR",
+     "71",
+     4,
+     "trainer"
+    ],
+    [
+     "TEF",
+     "144",
+     4,
+     "trainer"
+    ],
+    [
+     "ASC",
+     "196",
+     4,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "131",
+     3,
+     "trainer"
+    ],
+    [
+     "CRI",
+     "82",
+     1,
+     "trainer"
+    ],
+    [
+     "TWM",
+     "165",
+     1,
+     "trainer"
+    ],
+    [
+     "MEG",
+     "127",
+     2,
+     "trainer"
+    ],
+    [
+     "DRI",
+     "180",
+     1,
+     "trainer"
+    ],
+    [
+     "MEE",
+     "10",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "13",
+     3,
+     "energy"
+    ],
+    [
+     "MEE",
+     "15",
+     2,
+     "energy"
+    ]
+   ],
+   "total": 60,
+   "legal": true
+  },
+  "L94": {
    "tournament": "6b258371d5f70d6bd1a1b6c4",
    "placing": 1,
    "players": 77,
@@ -17526,7 +17880,7 @@
    "total": 60,
    "legal": true
   },
-  "L93": {
+  "L95": {
    "tournament": "6b27b375688eccc4e903e173",
    "placing": 1,
    "players": 116,
@@ -17697,166 +18051,7 @@
    "total": 60,
    "legal": true
   },
-  "L94": {
-   "tournament": "6b252ee1d5f70d6bd1a1b263",
-   "placing": 1,
-   "players": 128,
-   "date": "2026-12-22T19:45:00.000Z",
-   "record": [
-    9,
-    2,
-    0
-   ],
-   "cards": [
-    [
-     "MEG",
-     "104",
-     4,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "11",
-     3,
-     "pokemon"
-    ],
-    [
-     "DRI",
-     "12",
-     3,
-     "pokemon"
-    ],
-    [
-     "DLR",
-     "80",
-     1,
-     "pokemon"
-    ],
-    [
-     "MEG",
-     "119",
-     4,
-     "trainer"
-    ],
-    [
-     "DRI",
-     "176",
-     4,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "114",
-     4,
-     "trainer"
-    ],
-    [
-     "WHT",
-     "84",
-     3,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "146",
-     2,
-     "trainer"
-    ],
-    [
-     "SFA",
-     "64",
-     1,
-     "trainer"
-    ],
-    [
-     "PFL",
-     "91",
-     4,
-     "trainer"
-    ],
-    [
-     "DLR",
-     "101",
-     4,
-     "trainer"
-    ],
-    [
-     "SVI",
-     "186",
-     2,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "144",
-     2,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "131",
-     1,
-     "trainer"
-    ],
-    [
-     "MEG",
-     "130",
-     1,
-     "trainer"
-    ],
-    [
-     "ASC",
-     "181",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "152",
-     1,
-     "trainer"
-    ],
-    [
-     "CRI",
-     "80",
-     1,
-     "trainer"
-    ],
-    [
-     "TWM",
-     "149",
-     1,
-     "trainer"
-    ],
-    [
-     "POR",
-     "77",
-     1,
-     "trainer"
-    ],
-    [
-     "TEF",
-     "161",
-     4,
-     "energy"
-    ],
-    [
-     "JTG",
-     "159",
-     4,
-     "energy"
-    ],
-    [
-     "POR",
-     "86",
-     4,
-     "energy"
-    ]
-   ],
-   "total": 60,
-   "legal": true
-  },
-  "L95": {
+  "L96": {
    "tournament": "6b0de7cfada8eea1c94d668b",
    "placing": 1,
    "players": 98,
@@ -31043,6 +31238,87 @@
    "number": "046/084",
    "stage": "basic"
   },
+  "PBL 48": {
+   "category": "pokemon",
+   "tcgdex": "me05-048",
+   "legal": true,
+   "en": {
+    "name": "Mega Darkrai ex",
+    "hp": 280,
+    "retreat": 2,
+    "suffix": "ex",
+    "set": "Pitch Black",
+    "types": [
+     "D"
+    ],
+    "attacks": [
+     {
+      "name": "Dusk Raid",
+      "cost": [
+       "D",
+       "D"
+      ],
+      "damage": "110+",
+      "effect": "If your Benched Pokémon have any damage counters on them, this attack does 110 more damage."
+     },
+     {
+      "name": "Abyss Eye",
+      "cost": [
+       "D",
+       "D",
+       "D"
+      ],
+      "effect": "If your opponent's Active Pokémon is affected by a Special Condition, it is Knocked Out."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "G",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me05/048"
+   },
+   "es": {
+    "name": "Mega-Darkrai ex",
+    "hp": 280,
+    "retreat": 2,
+    "suffix": "ex",
+    "set": "Oscuridad Absoluta",
+    "types": [
+     "D"
+    ],
+    "attacks": [
+     {
+      "name": "Incursión Crepuscular",
+      "cost": [
+       "D",
+       "D"
+      ],
+      "damage": "110+",
+      "effect": "Si tus Pokémon en Banca tienen algún contador de daño sobre ellos, este ataque hace 110 puntos de daño más."
+     },
+     {
+      "name": "Ojo Abismal",
+      "cost": [
+       "D",
+       "D",
+       "D"
+      ],
+      "effect": "Si el Pokémon Activo de tu rival se ve afectado por una Condición Especial, queda Fuera de Combate."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "G",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me05/048"
+   },
+   "number": "048/084",
+   "stage": "basic"
+  },
   "PBL 5": {
    "category": "pokemon",
    "tcgdex": "me05-005",
@@ -31262,6 +31538,65 @@
     "image": "https://assets.tcgdex.net/es/me/me05/055"
    },
    "number": "055/084",
+   "stage": "basic"
+  },
+  "PBL 59": {
+   "category": "pokemon",
+   "tcgdex": "me05-059",
+   "legal": true,
+   "en": {
+    "name": "Chi-Yu",
+    "hp": 90,
+    "retreat": 1,
+    "set": "Pitch Black",
+    "types": [
+     "D"
+    ],
+    "attacks": [
+     {
+      "name": "Whirling Envy",
+      "cost": [
+       "D"
+      ],
+      "damage": "20+",
+      "effect": "If this Pokémon has 2 or more damage counters on it, this attack does 90 more damage. This attack's damage isn't affected by Weakness."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "G",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me05/059"
+   },
+   "es": {
+    "name": "Chi-Yu",
+    "hp": 90,
+    "retreat": 1,
+    "set": "Oscuridad Absoluta",
+    "types": [
+     "D"
+    ],
+    "attacks": [
+     {
+      "name": "Torbellino de Envidia",
+      "cost": [
+       "D"
+      ],
+      "damage": "20+",
+      "effect": "Si este Pokémon tiene 2 contadores de daño o más sobre él, este ataque hace 90 puntos de daño más. El daño de este ataque no se ve afectado por Debilidad."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "G",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me05/059"
+   },
+   "number": "059/084",
    "stage": "basic"
   },
   "PBL 6": {
@@ -36507,6 +36842,26 @@
     "image": "https://assets.tcgdex.net/es/sv/sv07/133"
    },
    "number": "133/142"
+  },
+  "SCR 134": {
+   "category": "trainer",
+   "tcgdex": "sv07-134",
+   "legal": true,
+   "en": {
+    "name": "Deluxe Bomb",
+    "trainerType": "Tool",
+    "effect": "If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 12 damage counters on the Attacking Pokémon. If you placed any damage counters in this way, discard this card.",
+    "set": "Stellar Crown",
+    "image": "https://assets.tcgdex.net/en/sv/sv07/134"
+   },
+   "es": {
+    "name": "Bomba Lujosa",
+    "trainerType": "Herramienta",
+    "effect": "Si el Pokémon al que está unida esta carta está en el Puesto Activo y resulta dañado por un ataque de los Pokémon de tu rival (incluso si este Pokémon queda Fuera de Combate), pon 12 contadores de daño en el Pokémon Atacante. Si has puesto algún contador de daño de esta manera, descarta esta carta.",
+    "set": "Corona Astral",
+    "image": "https://assets.tcgdex.net/es/sv/sv07/134"
+   },
+   "number": "134/142"
   },
   "SCR 135": {
    "category": "trainer",
@@ -41783,6 +42138,26 @@
     "image": "https://assets.tcgdex.net/es/sv/sv06/143"
    },
    "number": "143/167"
+  },
+  "TWM 148": {
+   "category": "trainer",
+   "tcgdex": "sv06-148",
+   "legal": true,
+   "en": {
+    "name": "Enhanced Hammer",
+    "trainerType": "Item",
+    "effect": "Discard a Special Energy from 1 of your opponent's Pokémon.",
+    "set": "Twilight Masquerade",
+    "image": "https://assets.tcgdex.net/en/sv/sv06/148"
+   },
+   "es": {
+    "name": "Martillo Mejorado",
+    "trainerType": "Objeto",
+    "effect": "Descarta 1 Energía Especial de uno de los Pokémon de tu rival.",
+    "set": "Mascarada Crepuscular",
+    "image": "https://assets.tcgdex.net/es/sv/sv06/148"
+   },
+   "number": "148/167"
   },
   "TWM 149": {
    "category": "trainer",
