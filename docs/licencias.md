@@ -76,6 +76,22 @@ se empaquetan ni están en este repositorio; la app las descarga al verlas de
 repositorio solo contiene texto (nombres, ataques, efectos) y direcciones de
 imagen, y ningún dato de jugadores. Ver [datos de cartas](datos-tcg.md).
 
+**Símbolos de energía.** Los diez símbolos que se ven en los costes, la
+debilidad y el texto de las cartas están **trazados en vectores a partir de las
+cartas impresas** (método y medidas en
+[datos de cartas](datos-tcg.md#símbolos-de-energía-origen-y-medida)); en el
+repositorio solo hay las curvas (`tcg_symbol_paths.dart`), ninguna imagen de
+carta. Antes de trazarlos se buscó un juego de símbolos con licencia compatible
+y no existe uno fiel: el código de TCGdex es MIT pero no incluye iconos de tipo;
+PokéDings y Essentiarum son tipografías de aficionados que reproducen los
+símbolos oficiales (no son un permiso de The Pokémon Company); los iconos de game-icons.net (CC BY 3.0) son genéricos, no los de
+la carta; Bulbapedia y PokeAPI sirven el arte de Nintendo. El diseño de los
+símbolos es **© Nintendo / Creatures / GAME FREAK / The Pokémon Company** (como
+el resto de la carta); se reproducen para identificar el tipo de energía, igual
+que los sprites, y no se afirma ninguna licencia sobre ellos. La fase de cada
+carta se comprueba con la línea evolutiva de [PokeAPI](https://github.com/PokeAPI/pokeapi)
+(BSD-3-Clause).
+
 ## Sprites
 
 Los sprites de Pokémon, objetos, Balls, tipos y cintas son **© Nintendo /

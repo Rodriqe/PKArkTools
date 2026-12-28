@@ -455,6 +455,10 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const ValueKey('tcg-viewer-name'))).data, 'Energía Planta Creciente');
       expect(find.text('Energía Especial'), findsOneWidget);
       expect(find.textContaining('Normal'), findsNothing);
+      // el total lleva los mismos dígitos que la carta impresa («086/088», no «086/88»)
+      final printed = tester.widget<Text>(find.byKey(const ValueKey('tcg-viewer-printed'))).data!;
+      expect(printed, endsWith('086/088'));
+      expect(printed, isNot(contains('086/88')));
       expect(find.byKey(const ValueKey('tcg-symbol-G-inline')), findsWidgets); // «proporciona 1 Energía {G}»
       expect(viewerText(tester), isNot(contains('{')));
       await closeCard(tester);

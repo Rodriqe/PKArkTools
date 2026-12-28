@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../l10n/app_localizations.dart';
+import 'tcg_symbol_paths.dart';
 
 /// Tipos de energía del JCC Pokémon (los símbolos que salen en las cartas).
 /// El código es el del texto de la carta: «{R}» es Fuego.
@@ -57,7 +58,8 @@ enum TcgType {
   };
 }
 
-/// Símbolo de energía dibujado en vectores (no es una imagen ni una letra):
+/// Símbolo de energía dibujado en vectores (no es una imagen ni una letra; los
+/// trazados salen de las cartas impresas, ver `tcg_symbol_paths.dart`):
 ///  * insignia (`inline: false`): disco de color con el glifo en negro, como en
 ///    los costes de los ataques, la debilidad y el tipo de la carta;
 ///  * en el texto (`inline: true`): solo el glifo, con el color del texto, como
@@ -165,18 +167,23 @@ class TcgSymbolPainter extends CustomPainter {
   final bool inline;
   final Color ink;
 
+  static const _black = Color(0xFF14110F);
+
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.shortestSide;
     canvas.save();
     canvas.scale(s / 100);
-    final glyph = _Glyphs.of(type);
-    final black = const Color(0xFF14110F);
+    final glyph = TcgGlyphs.of(type);
     if (inline) {
-      // Solo el glifo, con los huecos de los detalles de color.
-      var path = glyph.ink;
-      if (glyph.accent != null) path = Path.combine(PathOperation.difference, path, glyph.accent!);
-      canvas.drawPath(path, Paint()..color = ink);
+      // Solo el glifo, llenando la caja y con el color del texto; los huecos
+      // (nervios, brillo, pupila…) quedan transparentes.
+      final b = glyph.bounds;
+      final k = 96 / math.max(b.width, b.height);
+      canvas.translate(50, 50);
+      canvas.scale(k);
+      canvas.translate(-b.center.dx, -b.center.dy);
+      canvas.drawPath(glyph.path, Paint()..color = ink);
     } else {
       final c = type.color;
       final disc = Rect.fromCircle(center: const Offset(50, 50), radius: 47);
@@ -185,7 +192,12 @@ class TcgSymbolPainter extends CustomPainter {
         const Offset(50, 50),
         47,
         Paint()
-          ..shader = RadialGradient(center: const Alignment(-0.3, -0.45), radius: 1.0, colors: [light, c, Color.lerp(c, black, 0.22)!], stops: const [0, 0.55, 1]).createShader(disc),
+          ..shader = RadialGradient(
+            center: const Alignment(-0.3, -0.45),
+            radius: 1.0,
+            colors: [light, c, Color.lerp(c, _black, 0.22)!],
+            stops: const [0, 0.55, 1],
+          ).createShader(disc),
       );
       // Borde negro fino y aro claro por dentro, como en las cartas.
       canvas.drawCircle(
@@ -194,7 +206,7 @@ class TcgSymbolPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.4
-          ..color = black,
+          ..color = _black,
       );
       canvas.drawCircle(
         const Offset(50, 50),
@@ -204,14 +216,8 @@ class TcgSymbolPainter extends CustomPainter {
           ..strokeWidth = 2.4
           ..color = Colors.white.withValues(alpha: 0.5),
       );
-      // El glifo ocupa unos tres cuartos del disco.
-      canvas.translate(50, 50);
-      canvas.scale(0.74);
-      canvas.translate(-50, -50);
-      canvas.drawPath(glyph.ink, Paint()..color = black);
-      if (glyph.accent != null) {
-        canvas.drawPath(glyph.accent!, Paint()..color = (glyph.accentColor?.call(c) ?? c));
-      }
+      // El glifo ya está en el marco del disco (como en la carta): 1:1.
+      canvas.drawPath(glyph.path, Paint()..color = _black);
     }
     canvas.restore();
   }
@@ -220,184 +226,39 @@ class TcgSymbolPainter extends CustomPainter {
   bool shouldRepaint(TcgSymbolPainter old) => old.type != type || old.inline != inline || old.ink != ink;
 }
 
-/// Un glifo: la tinta (negra) y, si lo tiene, los detalles que dejan ver el
-/// color del tipo (nervios de la hoja, interior del ojo…).
-class _Glyph {
-  const _Glyph(this.ink, [this.accent, this.accentColor]);
-  final Path ink;
-  final Path? accent;
-  final Color Function(Color base)? accentColor;
+/// Trazado de un glifo (en el marco del disco, 100×100) y su caja.
+class TcgGlyph {
+  TcgGlyph._(this.path) : bounds = path.getBounds();
+  final Path path;
+  final Rect bounds;
 }
 
-class _Glyphs {
-  static final _cache = <TcgType, _Glyph>{};
+class TcgGlyphs {
+  static final _cache = <TcgType, TcgGlyph>{};
 
-  static _Glyph of(TcgType t) => _cache[t] ??= switch (t) {
-    TcgType.grass => _grass(),
-    TcgType.fire => _fire(),
-    TcgType.water => _water(),
-    TcgType.lightning => _lightning(),
-    TcgType.psychic => _psychic(),
-    TcgType.fighting => _fighting(),
-    TcgType.darkness => _darkness(),
-    TcgType.metal => _metal(),
-    TcgType.dragon => _dragon(),
-    TcgType.colorless => _colorless(),
-  };
+  static TcgGlyph of(TcgType t) => _cache[t] ??= TcgGlyph._(parseGlyphPath(tcgGlyphPaths[t.code]!));
 
-  static Path _circle(double x, double y, double r) => Path()..addOval(Rect.fromCircle(center: Offset(x, y), radius: r));
-
-  static Path _poly(List<double> xy) {
-    final p = Path()..moveTo(xy[0], xy[1]);
-    for (var i = 2; i < xy.length; i += 2) {
-      p.lineTo(xy[i], xy[i + 1]);
+  /// Interpreta un path SVG absoluto (M, L, C, Z); se rellena par-impar.
+  static Path parseGlyphPath(String d) {
+    final path = Path()..fillType = PathFillType.evenOdd;
+    for (final m in RegExp(r'([MLCZ])([^MLCZ]*)').allMatches(d)) {
+      final body = m.group(2)!.trim();
+      final n = body.isEmpty ? const <double>[] : [for (final v in body.split(RegExp(r'[ ,]+'))) double.parse(v)];
+      switch (m.group(1)) {
+        case 'M':
+          path.moveTo(n[0], n[1]);
+        case 'L':
+          for (var i = 0; i + 1 < n.length; i += 2) {
+            path.lineTo(n[i], n[i + 1]);
+          }
+        case 'C':
+          for (var i = 0; i + 5 < n.length; i += 6) {
+            path.cubicTo(n[i], n[i + 1], n[i + 2], n[i + 3], n[i + 4], n[i + 5]);
+          }
+        case 'Z':
+          path.close();
+      }
     }
-    return p..close();
-  }
-
-  static Path _stroke(double x1, double y1, double x2, double y2, double w) {
-    final dx = x2 - x1, dy = y2 - y1;
-    final len = math.sqrt(dx * dx + dy * dy);
-    final nx = -dy / len * w / 2, ny = dx / len * w / 2;
-    return _poly([x1 + nx, y1 + ny, x2 + nx, y2 + ny, x2 - nx, y2 - ny, x1 - nx, y1 - ny]);
-  }
-
-  /// Planta: hoja con su ramita (los nervios dejan ver el verde).
-  static _Glyph _grass() {
-    final leaf = Path()
-      ..moveTo(50, 9)
-      ..cubicTo(72, 22, 87, 46, 78, 68)
-      ..cubicTo(73, 80, 62, 88, 51, 92)
-      ..cubicTo(40, 88, 27, 80, 22, 68)
-      ..cubicTo(13, 46, 28, 22, 50, 9)
-      ..close();
-    final veins = Path()
-      ..addPath(_stroke(50, 92, 50, 26, 5.5), Offset.zero)
-      ..addPath(_stroke(50, 74, 70, 56, 4.5), Offset.zero)
-      ..addPath(_stroke(50, 74, 30, 56, 4.5), Offset.zero)
-      ..addPath(_stroke(50, 58, 66, 42, 4.2), Offset.zero)
-      ..addPath(_stroke(50, 58, 34, 42, 4.2), Offset.zero);
-    return _Glyph(leaf, veins);
-  }
-
-  /// Fuego: llama con el hueco rojo en la base.
-  static _Glyph _fire() {
-    final flame = Path()
-      ..moveTo(52, 5)
-      ..cubicTo(56, 20, 66, 28, 72, 24)
-      ..cubicTo(70, 34, 80, 40, 82, 56)
-      ..cubicTo(84, 78, 68, 94, 50, 94)
-      ..cubicTo(30, 94, 17, 80, 19, 62)
-      ..cubicTo(20, 52, 24, 46, 30, 40)
-      ..cubicTo(32, 46, 36, 50, 40, 50)
-      ..cubicTo(38, 34, 42, 18, 52, 5)
-      ..close();
-    final core = Path()
-      ..moveTo(50, 56)
-      ..cubicTo(56, 64, 66, 70, 64, 80)
-      ..cubicTo(62, 87, 56, 89, 50, 89)
-      ..cubicTo(43, 89, 37, 85, 36, 78)
-      ..cubicTo(35, 70, 44, 64, 50, 56)
-      ..close();
-    return _Glyph(flame, core);
-  }
-
-  /// Agua: gota curvada con su brillo.
-  static _Glyph _water() {
-    final drop = Path()
-      ..moveTo(66, 9)
-      ..cubicTo(64, 26, 80, 38, 82, 58)
-      ..cubicTo(84, 78, 68, 92, 49, 92)
-      ..cubicTo(30, 92, 16, 79, 17, 62)
-      ..cubicTo(18, 46, 32, 44, 43, 38)
-      ..cubicTo(55, 31, 64, 24, 66, 9)
-      ..close();
-    final shine = Path()..addOval(Rect.fromCenter(center: const Offset(38, 72), width: 22, height: 14));
-    return _Glyph(drop, shine, (c) => Color.lerp(c, Colors.white, 0.35)!);
-  }
-
-  /// Rayo.
-  static _Glyph _lightning() => _Glyph(_poly([62, 5, 20, 55, 44, 55, 33, 95, 80, 38, 56, 38, 74, 5]));
-
-  /// Psíquico: ojo con la pupila en media luna.
-  static _Glyph _psychic() {
-    final eye = Path()
-      ..moveTo(5, 50)
-      ..cubicTo(22, 20, 78, 20, 95, 50)
-      ..cubicTo(78, 80, 22, 80, 5, 50)
-      ..close();
-    final inner = Path()
-      ..moveTo(14, 50)
-      ..cubicTo(28, 29, 72, 29, 86, 50)
-      ..cubicTo(72, 71, 28, 71, 14, 50)
-      ..close();
-    final iris = _circle(50, 50, 17);
-    final ink = Path.combine(PathOperation.union, Path.combine(PathOperation.difference, eye, inner), iris);
-    final crescent = Path.combine(PathOperation.difference, _circle(50, 50, 11), _circle(55, 46, 9.5));
-    final accent = Path.combine(PathOperation.union, Path.combine(PathOperation.difference, inner, iris), crescent);
-    return _Glyph(ink, accent);
-  }
-
-  /// Lucha: puño (cuatro dedos arriba y el pulgar escalonado).
-  static _Glyph _fighting() {
-    Path finger(double x, double top, double w, double bottom) =>
-        Path()..addRRect(RRect.fromRectAndRadius(Rect.fromLTRB(x, top, x + w, bottom), const Radius.circular(4)));
-    final palm = Path()
-      ..moveTo(12, 36)
-      ..lineTo(88, 36)
-      ..lineTo(88, 56)
-      ..lineTo(74, 56)
-      ..lineTo(74, 70)
-      ..lineTo(60, 70)
-      ..lineTo(60, 86)
-      ..lineTo(12, 86)
-      ..close();
-    final fist = Path()
-      ..addPath(palm, Offset.zero)
-      ..addPath(finger(12, 12, 16, 44), Offset.zero)
-      ..addPath(finger(31, 8, 16, 44), Offset.zero)
-      ..addPath(finger(50, 8, 16, 44), Offset.zero)
-      ..addPath(finger(69, 14, 16, 44), Offset.zero);
-    final grooves = Path()
-      ..addPath(_stroke(29.5, 30, 29.5, 46, 2.6), Offset.zero)
-      ..addPath(_stroke(48.5, 30, 48.5, 46, 2.6), Offset.zero)
-      ..addPath(_stroke(67.5, 30, 67.5, 46, 2.6), Offset.zero)
-      ..addPath(_stroke(12, 56, 60, 56, 2.6), Offset.zero);
-    return _Glyph(fist, grooves);
-  }
-
-  /// Oscuro: disco negro con una muesca redonda arriba (luna).
-  static _Glyph _darkness() => _Glyph(Path.combine(PathOperation.difference, _circle(50, 54, 40), _circle(58, 31, 19)));
-
-  /// Metálico: triángulo invertido entre tres abrazaderas.
-  static _Glyph _metal() {
-    final tri = _poly([29, 40, 71, 40, 50, 76]);
-    final triHole = _poly([37, 45, 63, 45, 50, 66]);
-    final brackets = Path()
-      ..addPath(_poly([8, 28, 28, 14, 36, 22, 22, 32, 22, 46, 12, 46]), Offset.zero)
-      ..addPath(_poly([92, 28, 72, 14, 64, 22, 78, 32, 78, 46, 88, 46]), Offset.zero)
-      ..addPath(_poly([30, 90, 50, 80, 70, 90, 62, 97, 50, 90, 38, 97]), Offset.zero);
-    final ink = Path.combine(PathOperation.union, Path.combine(PathOperation.difference, tri, triHole), brackets);
-    return _Glyph(ink);
-  }
-
-  /// Dragón: garra en media luna con la punta hacia arriba a la derecha.
-  static _Glyph _dragon() {
-    final moon = Path.combine(PathOperation.difference, _circle(48, 54, 38), _circle(62, 42, 27));
-    final tip = _poly([68, 8, 90, 36, 70, 34, 60, 22]);
-    return _Glyph(Path.combine(PathOperation.union, moon, tip));
-  }
-
-  /// Incoloro: estrella de seis puntas.
-  static _Glyph _colorless() {
-    final p = Path();
-    const cx = 50.0, cy = 50.0;
-    for (var i = 0; i < 12; i++) {
-      final r = i.isEven ? 42.0 : 24.0;
-      final a = -math.pi / 2 + i * math.pi / 6;
-      final x = cx + r * math.cos(a), y = cy + r * math.sin(a);
-      i == 0 ? p.moveTo(x, y) : p.lineTo(x, y);
-    }
-    return _Glyph(p..close());
+    return path;
   }
 }

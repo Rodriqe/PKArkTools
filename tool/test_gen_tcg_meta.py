@@ -53,6 +53,28 @@ DOC = build()
 
 
 class NumbersTest(unittest.TestCase):
+    def test_printed_number(self):
+        # lo que imprime la carta: el total lleva los dígitos del número
+        self.assertEqual(g.printed_number('086', 88), '086/088')
+        self.assertEqual(g.printed_number('034', '86'), '034/086')
+        self.assertEqual(g.printed_number('047', 64), '047/064')
+        self.assertEqual(g.printed_number('216', 217), '216/217')
+        self.assertEqual(g.printed_number('245', 91), '245/091')   # secreta de un set de menos de 100
+        self.assertEqual(g.printed_number('100', 128), '100/128')
+        self.assertEqual(g.printed_number('4', 102), '4/102')      # sets antiguos sin ceros
+        self.assertEqual(g.printed_number('86', 88), '86/88')
+        # promos y sets sin total: solo el número
+        self.assertEqual(g.printed_number('044', None), '044')
+        self.assertEqual(g.printed_number('044', 0), '044')
+        self.assertEqual(g.printed_number('044', ''), '044')
+        # promos Black Star: solo el número, aunque TCGdex cuente un total (SVP: 225)
+        self.assertEqual(g.printed_number('044', 225, 'SVP Black Star Promos'), '044')
+        self.assertEqual(g.printed_number('011', 0, 'MEP Black Star Promos'), '011')
+        self.assertEqual(g.printed_number('SWSH001', 307, 'SWSH Black Star Promos'), 'SWSH001')
+        self.assertEqual(g.printed_number('034', 86, 'Black Bolt'), '034/086')
+        # con letras se deja como lo da TCGdex
+        self.assertEqual(g.printed_number('TG05', 30), 'TG05/30')
+
     def test_norm_number(self):
         self.assertEqual(g.norm_number('054'), '54')
         self.assertEqual(g.norm_number('54'), '54')
@@ -500,6 +522,12 @@ class ValidateCardsTest(unittest.TestCase):
 
     def test_the_real_document_passes(self):
         g.validate({k: v for k, v in DOC.items() if not k.startswith('_')})
+
+    def test_printed_number_has_the_digits_of_the_card(self):
+        self.fails(lambda d, c: c.__setitem__('number', '086/88'), 'dígitos de la carta impresa')
+        g.validate(self.doc_with(lambda d, c: c.__setitem__('number', '086/088')))
+        g.validate(self.doc_with(lambda d, c: c.__setitem__('number', '4/102')))   # sets antiguos
+        g.validate(self.doc_with(lambda d, c: c.__setitem__('number', '044')))     # promo sin total
 
     def test_unknown_symbol_code(self):
         self.fails(lambda d, c: c['es'].__setitem__('effect', 'Hace daño por {Z}.'), 'sin dibujo')

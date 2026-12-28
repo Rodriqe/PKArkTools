@@ -2155,7 +2155,7 @@
     ],
     "image": "https://assets.tcgdex.net/es/me/me04/061"
    },
-   "number": "061/86",
+   "number": "061/086",
    "stage": "stage2"
   },
   "CRI 82": {
@@ -2176,7 +2176,7 @@
     "set": "Caos Creciente",
     "image": "https://assets.tcgdex.net/es/me/me04/082"
    },
-   "number": "082/86"
+   "number": "082/086"
   },
   "DLR 103": {
    "category": "trainer",
@@ -3148,7 +3148,7 @@
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv03/230"
    },
-   "number": "010/16",
+   "number": "010/016",
    "energy": "basic",
    "imageFrom": "sv03-230"
   },
@@ -3166,7 +3166,7 @@
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv02/279"
    },
-   "number": "011/16",
+   "number": "011/016",
    "energy": "basic",
    "imageFrom": "sv02-279"
   },
@@ -3184,7 +3184,7 @@
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv01/257"
    },
-   "number": "012/16",
+   "number": "012/016",
    "energy": "basic",
    "imageFrom": "sv01-257"
   },
@@ -3202,7 +3202,7 @@
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv03.5/207"
    },
-   "number": "013/16",
+   "number": "013/016",
    "energy": "basic",
    "imageFrom": "sv03.5-207"
   },
@@ -3220,7 +3220,7 @@
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv01/258"
    },
-   "number": "014/16",
+   "number": "014/016",
    "energy": "basic",
    "imageFrom": "sv01-258"
   },
@@ -3238,7 +3238,7 @@
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv06.5/098"
    },
-   "number": "015/16",
+   "number": "015/016",
    "energy": "basic",
    "imageFrom": "sv06.5-098"
   },
@@ -3256,7 +3256,7 @@
     "set": "Megaevolución Energía",
     "image": "https://assets.tcgdex.net/es/sv/sv02/278"
    },
-   "number": "009/16",
+   "number": "009/016",
    "energy": "basic",
    "imageFrom": "sv02-278"
   },
@@ -3776,7 +3776,7 @@
     ],
     "image": "https://assets.tcgdex.net/es/me/me02/014"
    },
-   "number": "014/94",
+   "number": "014/094",
    "stage": "basic"
   },
   "PFL 85": {
@@ -3797,7 +3797,7 @@
     "set": "Fuegos Fantasmales",
     "image": "https://assets.tcgdex.net/es/me/me02/085"
    },
-   "number": "085/94"
+   "number": "085/094"
   },
   "PFL 86": {
    "category": "trainer",
@@ -3817,7 +3817,7 @@
     "set": "Fuegos Fantasmales",
     "image": "https://assets.tcgdex.net/es/me/me02/086"
    },
-   "number": "086/94"
+   "number": "086/094"
   },
   "PFL 87": {
    "category": "trainer",
@@ -3837,7 +3837,7 @@
     "set": "Fuegos Fantasmales",
     "image": "https://assets.tcgdex.net/es/me/me02/087"
    },
-   "number": "087/94"
+   "number": "087/094"
   },
   "PFL 94": {
    "category": "trainer",
@@ -3857,7 +3857,7 @@
     "set": "Fuegos Fantasmales",
     "image": "https://assets.tcgdex.net/es/me/me02/094"
    },
-   "number": "094/94"
+   "number": "094/094"
   },
   "POR 62": {
    "category": "pokemon",
@@ -3935,7 +3935,7 @@
     ],
     "image": "https://assets.tcgdex.net/es/me/me03/062"
    },
-   "number": "062/88",
+   "number": "062/088",
    "stage": "basic"
   },
   "POR 71": {
@@ -3956,7 +3956,7 @@
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/071"
    },
-   "number": "071/88"
+   "number": "071/088"
   },
   "POR 76": {
    "category": "trainer",
@@ -3976,7 +3976,7 @@
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/076"
    },
-   "number": "076/88"
+   "number": "076/088"
   },
   "POR 81": {
    "category": "trainer",
@@ -3996,7 +3996,7 @@
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/081"
    },
-   "number": "081/88"
+   "number": "081/088"
   },
   "POR 84": {
    "category": "trainer",
@@ -4016,7 +4016,7 @@
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/084"
    },
-   "number": "084/88"
+   "number": "084/088"
   },
   "POR 88": {
    "category": "energy",
@@ -4034,7 +4034,7 @@
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/088"
    },
-   "number": "088/88",
+   "number": "088/088",
    "energy": "special"
   },
   "PRE 112": {
@@ -4650,7 +4650,7 @@
     ],
     "image": "https://assets.tcgdex.net/es/sv/sv06.5/039"
    },
-   "number": "039/64",
+   "number": "039/064",
    "stage": "basic"
   },
   "SFA 40": {
@@ -4737,7 +4737,7 @@
     ],
     "image": "https://assets.tcgdex.net/es/sv/sv06.5/040"
    },
-   "number": "040/64",
+   "number": "040/064",
    "stage": "basic"
   },
   "SFA 47": {
@@ -4804,7 +4804,7 @@
     ],
     "image": "https://assets.tcgdex.net/es/sv/sv06.5/047"
    },
-   "number": "047/64",
+   "number": "047/064",
    "stage": "basic"
   },
   "SFA 54": {
@@ -4825,7 +4825,7 @@
     "set": "Fabula Sombría",
     "image": "https://assets.tcgdex.net/es/sv/sv06.5/054"
    },
-   "number": "054/64"
+   "number": "054/064"
   },
   "SFA 63": {
    "category": "trainer",
@@ -4845,7 +4845,7 @@
     "set": "Fabula Sombría",
     "image": "https://assets.tcgdex.net/es/sv/sv06.5/063"
    },
-   "number": "063/64"
+   "number": "063/064"
   },
   "SSP 100": {
    "category": "pokemon",
@@ -6478,7 +6478,7 @@
     "set": "Llama Blanca",
     "image": "https://assets.tcgdex.net/es/sv/sv10.5w/084"
    },
-   "number": "084/86"
+   "number": "084/086"
   },
   "WHT 86": {
    "category": "energy",
@@ -6496,7 +6496,7 @@
     "set": "Llama Blanca",
     "image": "https://assets.tcgdex.net/es/sv/sv10.5w/086"
    },
-   "number": "086/86",
+   "number": "086/086",
    "energy": "special"
   },
   "DLR 75": {
@@ -6580,7 +6580,7 @@
     "set": "Equilibrio Perfecto",
     "image": "https://assets.tcgdex.net/es/me/me03/086"
    },
-   "number": "086/88",
+   "number": "086/088",
    "energy": "special"
   },
   "CRI 85": {
@@ -6599,7 +6599,7 @@
     "set": "Caos Creciente",
     "image": "https://assets.tcgdex.net/es/me/me04/085"
    },
-   "number": "085/86",
+   "number": "085/086",
    "energy": "special"
   }
  }

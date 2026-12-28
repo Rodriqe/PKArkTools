@@ -78,10 +78,18 @@ sin commit).
   `{M}` Metálico, `{N}` Dragón, `{C}` Incoloro) y el tipo de la carta, los
   costes, la debilidad y la resistencia se guardan como esos mismos códigos,
   iguales en los dos idiomas (si el español no coincide con el inglés, manda el
-  inglés). La app los dibuja en vectores (ver `docs/licencias.md`). Se
+  inglés). La app los dibuja en vectores trazados de las cartas impresas (ver
+  «Símbolos de energía: origen y medida» más abajo y `docs/licencias.md`). Se
   convierten a código: los `<span class="energy-symbol Fire" title="Fuego">` de
   TCGdex y las palabras de tipo en inglés que TCGdex deja dentro de textos en
   español («Pokémon Dragon», «Megaevolución Colorless», «por Colorless»).
+* **Número de carta**: el total lleva los mismos dígitos que la carta impresa
+  (`086/088`, `034/086`, `047/064`, `100/128`; en sets antiguos `4/102`),
+  porque TCGdex da el total sin ceros («88»). Las promos Black Star (SVP, MEP,
+  SWSH…) llevan solo el número (`044`, `011`, `SWSH001`) aunque TCGdex cuente
+  un total «oficial»: así las imprime la carta. Es solo para mostrar; el número
+  que se copia para TCG Live es el de la lista de Limitless y no cambia.
+  `--validate` rechaza un total con menos dígitos que el número.
 * **Revisión del español**: el generador revisa todos los textos en español
   (nombre, habilidades, ataques, efectos) y avisa por stderr de cualquier
   palabra inglesa que no sepa resolver («texto español con palabras inglesas
@@ -153,3 +161,70 @@ descargan bajo demanda, ver `docs/licencias.md`). Lo que no es un Pokémon
 jugadores anonimizados): criterios, reglas especiales, estadísticas
 recalculadas aparte, mejor lista, privacidad, correspondencia de sets,
 respaldo es→en, energías sin imagen, límite de peticiones y validación.
+
+## Símbolos de energía: origen y medida
+
+Los diez símbolos (Planta, Fuego, Agua, Rayo, Psíquico, Lucha, Oscuro,
+Metálico, Dragón, Incoloro) son **trazados vectoriales sacados de las cartas
+impresas**, no dibujos de memoria. Están en
+`apps/pkarktools/lib/ui/competitive/cards/tcg_symbol_paths.dart` (solo
+curvas; **ninguna imagen de carta está en el repositorio**) y se dibujan en el
+marco del disco de la carta (100×100, disco de radio 47). Los huecos (nervios
+de la hoja, brillo de la gota, iris y pupila, separaciones del puño, ojo del
+dragón) se rellenan con la regla par-impar, así que dejan ver el color del
+disco, como en la carta.
+
+Cómo se obtuvieron (las herramientas son locales y no se publican; las cartas
+se leen de `assets.tcgdex.net` solo para medir):
+
+* **Planta, Fuego, Agua, Rayo, Psíquica, Lucha, Oscura y Metálica**: símbolo
+  grande de las Energías Básicas a página completa (`sv02-278`, `sv03-230`,
+  `sv02-279`, `sv01-257`, `sv03.5-207`, `sv01-258`, `sv06.5-098`,
+  `sv06.5-099`): se lleva la carta al marco del disco (centro y radio del disco
+  medidos en la carta), se umbraliza la tinta negra, se simplifica con Potrace
+  (curvas de Bézier; 6 a 45 nodos por símbolo) y se comprueba que no hay
+  inclinación (los símbolos salen rectos en la carta). Los brillos del disco no
+  entran en la máscara.
+* **Dragón e Incolora**: no hay energía grande. Se usa el símbolo de la esquina
+  (junto a los PS) de **78 cartas Pokémon Dragón** y **24 Incoloras** de Escarlata
+  y Púrpura: cada símbolo se registra (centro, escala) contra el resto, se
+  promedian las máscaras (así se gana resolución respecto de los ~28 px de cada
+  carta) y la estrella Incolora se simetriza con el perfil radial mediano de sus
+  seis sectores. La estrella grande de las Energías Especiales (TEF 161,
+  ASC 216…) coincide con ella en un 0,90 de IoU (las puntas finas pesan
+  mucho en esa medida).
+
+Medida del solape (IoU) entre lo que **dibuja el código** (renderizado por
+Flutter a 1000×1000) y la carta impresa. «Carta» es el símbolo grande usado
+para trazar, en el marco del disco y sin ajuste; «otra impresión» es el mismo
+símbolo en otra carta (Cénit Supremo, `swsh12.5-152…159`), alineada con
+traslación y escala; «esquina» es la mediana contra cada uno de los símbolos
+de esquina (24 cartas por tipo, 78 en Dragón; mínimo entre paréntesis),
+alineados uno a uno (a ~28 px de glifo, el suavizado de bordes ya resta unos
+puntos):
+
+| Tipo | Carta | Otra impresión | Esquina (mediana / mín.) |
+|---|---|---|---|
+| Planta | 0,981 | 0,961 | 0,895 / 0,876 |
+| Fuego | 0,979 | 0,911 | 0,921 / 0,852 |
+| Agua | 0,987 | 0,950 | 0,966 / 0,959 |
+| Rayo | 0,979 | 0,985 | 0,942 / 0,247 (*) |
+| Psíquico | 0,977 | 0,969 | 0,925 / 0,916 |
+| Lucha | 0,977 | 0,977 | 0,906 / 0,885 |
+| Oscuro | 0,989 | 0,989 | 0,949 / 0,436 (*) |
+| Metálico | 0,973 | 0,945 | 0,923 / 0,909 |
+| Dragón | 0,979 (pila de 78) | — | 0,968 / 0,842 |
+| Incoloro | 0,949 (pila de 24) | — | 0,950 / 0,946 |
+
+(*) Una carta de esquina mal registrada (otra maqueta); el resto del tipo está
+por encima de 0,9. Fuego y Metálico bajan en «otra impresión» porque la carta
+de Cénit Supremo tiene el borde inferior de la llama y las pinzas algo
+distintos de los de Escarlata y Púrpura (diferencias de la propia impresión, no
+del trazado). La validación cruzada de Dragón e Incolora (plantilla con la
+mitad de las cartas, medida con la otra mitad) da 0,962 y 0,966.
+
+Limitaciones: es un trazado de mapa de bits de 600 px, no el vector original
+de The Pokémon Company; el Hada no tiene símbolo (no hay Hada en Estándar y la
+validación lo rechaza); el color y el relieve del disco son una aproximación de
+la «cuenta» impresa. `test/tcg_symbol_paths_test.dart` vigila que los trazados
+sean los de las cartas (nodos, huecos, tamaño dentro del disco).

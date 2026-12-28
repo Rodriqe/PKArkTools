@@ -37,6 +37,23 @@ void main() {
     expect(File('../../data/tcg/meta.json').readAsStringSync(), raw);
   });
 
+  test('el número de carta lleva los mismos dígitos que la carta impresa («086/088»)', () {
+    final bad = <String>[];
+    for (final c in cards) {
+      final m = RegExp(r'^(\d+)/(\d+)$').firstMatch(c.number);
+      if (m != null && m.group(2)!.length < m.group(1)!.length) bad.add('${c.key}: ${c.number}');
+      // sin total solo si es una promo o un número con letras; aquí no debe haber números sueltos
+      expect(RegExp(r'^\d+/\d+$').hasMatch(c.number) || RegExp(r'^[A-Z]*\d+$').hasMatch(c.number), isTrue, reason: '${c.key}: ${c.number}');
+    }
+    expect(bad, isEmpty);
+    // comprobado sobre las cartas impresas: set de menos de 100, de más de 100 y total de 3 dígitos
+    expect(meta.cards['POR 86']!.number, '086/088');
+    expect(meta.cards['BLK 34']!.number, '034/086');
+    expect(meta.cards['SFA 47']!.number, '047/064');
+    expect(meta.cards['TWM 141']!.number, '141/167');
+    expect(meta.cards['30C 100']!.number, '100/128');
+  });
+
   test('ningún texto en español con palabras de tipo o restos en inglés', () {
     final bad = <String>[];
     for (final c in cards) {

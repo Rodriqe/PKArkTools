@@ -184,6 +184,27 @@ def norm_number(n: str) -> str:
     return f'{m.group(1)}{m.group(2)}{m.group(3)}' if m else n
 
 
+def printed_number(num, official, set_name: str = '') -> str:
+    """Número como lo imprime la carta: «086/088» (el total lleva los mismos dígitos
+    que el número), «4/102» en sets antiguos, «TG05» si el set no declara total.
+    Los números con letras (TG05, RC1…) se dejan como los da TCGdex. Las promos
+    «Black Star» (SVP 044, MEP 011, SWSH001…) llevan solo el número aunque TCGdex
+    cuente un «oficial» (comprobado sobre las cartas impresas)."""
+    num = str(num).strip()
+    if 'promo' in (set_name or '').lower():
+        return num
+    try:
+        total = int(official)
+    except (TypeError, ValueError):
+        return num
+    if total <= 0:
+        return num
+    t = str(total)
+    if num.isdigit():
+        t = t.zfill(len(num))
+    return f'{num}/{t}'
+
+
 def norm_name(n: str) -> str:
     return re.sub(r'[^a-z0-9]', '', n.lower().replace('é', 'e'))
 
@@ -614,7 +635,7 @@ def resolve_card(dex: 'TcgDex', code: str, number: str, name: str, section: str,
         name_es = rec['es']['name']
     num = en.get('localId', number)
     official = (en.get('set') or {}).get('cardCount', {}).get('official')
-    rec['number'] = f'{num}/{official}' if official else num
+    rec['number'] = printed_number(num, official, (en.get('set') or {}).get('name', ''))
     # Fase / energía (neutras al idioma) y limpieza de los textos en español.
     if section == 'energy' or en.get('category') == 'Energy':
         classify_energy(rec, warn)
@@ -975,6 +996,11 @@ def validate_card(key: str, c: dict, need) -> None:
     """Coherencia de una carta publicada (los fallos impiden publicar el JSON)."""
     en, es = c.get('en') or {}, c.get('es')
     need(en.get('name'), f'{key}: sin nombre')
+    n = str(c.get('number', ''))
+    if '/' in n:
+        left, right = n.split('/', 1)
+        need(not left.isdigit() or (right.isdigit() and len(right) >= len(left)),
+             f'{key}: número «{n}» sin los dígitos de la carta impresa (p. ej. 086/088)')
     for lang, t, is_name in card_texts(c):
         for code in re.findall(r'\{([^}]*)\}', t):
             need(code in CODES, f'{key}: símbolo «{{{code}}}» sin dibujo ({lang})')
