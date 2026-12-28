@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -259,6 +260,61 @@ void main() {
         expect(pct.length, greaterThanOrEqualTo(2));
       });
     }
+
+    // Con los datos reales de la app (assets/tcg/meta.json), todos los mazos de «Ver todos».
+    for (final lang in ['es', 'en']) {
+      testWidgets('datos reales a 360 dp, texto ×1 ($lang): ninguna fila del Top completo parte «N mazos · gana X %» y el ancho del porcentaje es el mismo y el justo', (tester) async {
+        final real = File('assets/tcg/meta.json').readAsStringSync();
+        final meta = TcgMeta.parse(real);
+        expect(meta.decks.length, greaterThan(tcgTopShown));
+        await pumpApp(tester, size: const Size(360, 30000), lang: lang, builtin: real);
+        await openCards(tester);
+        await tester.tap(find.byKey(const ValueKey('tcg-view-all')));
+        await settle(tester);
+        final listRoot = find.byType(Scrollable).first;
+        expect(listRoot, findsOneWidget);
+        var checked = 0;
+        final pctWidths = <String>{};
+        final barWidths = <String>{};
+        double? widestText;
+        for (final d in meta.decks) {
+          final tile = find.byKey(ValueKey('tcg-deck-${d.id}'));
+          expect(tile, findsOneWidget, reason: d.id);
+          final texts = find.descendant(of: tile, matching: find.byType(Text));
+          // Orden en la fila: posición, nombre, «N mazos · gana X %» (y «sin lista»), porcentaje de uso.
+          final all = texts.evaluate().toList();
+          expect(all.length, 4, reason: '${d.id}: posición, nombre, datos y porcentaje');
+          final stats = all[2];
+          final statsPara = tester.renderObject<RenderParagraph>(find.byWidget(stats.widget));
+          // Una sola línea: la altura es la del texto sin límite de ancho.
+          expect(statsPara.size.height, closeTo(statsPara.getMaxIntrinsicHeight(double.infinity), 0.5), reason: '${d.id}: «${(stats.widget as Text).data}» se parte en dos líneas');
+          final pctFinder = find.descendant(of: tile, matching: find.textContaining(RegExp(r'^\d+[,.]\d\u00a0?%$')));
+          expect(pctFinder, findsOneWidget, reason: d.id);
+          final box = find.ancestor(of: pctFinder, matching: find.byType(SizedBox)).first;
+          pctWidths.add(tester.getSize(box).width.toStringAsFixed(2));
+          barWidths.add(tester.getSize(find.descendant(of: tile, matching: find.byType(LinearProgressIndicator))).width.toStringAsFixed(2));
+          final p = tester.renderObject<RenderParagraph>(pctFinder);
+          final w = p.getMaxIntrinsicWidth(double.infinity);
+          if (widestText == null || w > widestText) widestText = w;
+          checked++;
+        }
+        expect(checked, meta.decks.length);
+        expect(pctWidths, hasLength(1), reason: 'anchos del porcentaje distintos: $pctWidths');
+        expect(barWidths, hasLength(1), reason: 'barras de distinto ancho: $barWidths');
+        // El ancho reservado es el del porcentaje más ancho de la lista (más 1 px), no el de «100 %».
+        expect(double.parse(pctWidths.single), closeTo(widestText!.ceilToDouble() + 1, 0.01));
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('con texto grande (×2) la línea puede partirse pero no desborda (datos reales, 360 dp)', (tester) async {
+      final real = File('assets/tcg/meta.json').readAsStringSync();
+      await pumpApp(tester, size: const Size(360, 30000), builtin: real, textScale: 2.0);
+      await openCards(tester);
+      await tester.tap(find.byKey(const ValueKey('tcg-view-all')));
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets('«Ver todos» muestra el resto y «Ver menos» lo oculta', (tester) async {
       // Con 12 mazos: 10 y el resto.

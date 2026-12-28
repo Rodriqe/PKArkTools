@@ -125,13 +125,16 @@ class _TopListState extends State<_TopList> {
     final decks = widget.meta.decks;
     final shown = _all ? decks : decks.take(tcgTopShown).toList();
     final maxUsage = decks.isEmpty ? 1.0 : widget.meta.usagePct(decks.first);
+    // Un mismo ancho para todas las filas (también las de «Ver todos», para que no
+    // cambie al desplegar): el del porcentaje de uso más ancho de la lista.
+    final percentWidth = tcgWidestPercent(context, context.text.titleSmall!, [for (final d in decks) widget.meta.usagePct(d)]);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (i, d) in shown.indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: _DeckTile(key: ValueKey('tcg-deck-${d.id}'), rank: i + 1, deck: d, usage: widget.meta.usagePct(d), maxUsage: maxUsage),
+            child: _DeckTile(key: ValueKey('tcg-deck-${d.id}'), rank: i + 1, deck: d, usage: widget.meta.usagePct(d), maxUsage: maxUsage, percentWidth: percentWidth),
           ),
         if (decks.length > tcgTopShown)
           Padding(
@@ -148,11 +151,14 @@ class _TopListState extends State<_TopList> {
 }
 
 class _DeckTile extends StatelessWidget {
-  const _DeckTile({super.key, required this.rank, required this.deck, required this.usage, required this.maxUsage});
+  const _DeckTile({super.key, required this.rank, required this.deck, required this.usage, required this.maxUsage, required this.percentWidth});
 
   final int rank;
   final TcgDeck deck;
   final double usage, maxUsage;
+
+  /// Ancho reservado al porcentaje de uso (el mismo en todas las filas).
+  final double percentWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -197,10 +203,10 @@ class _DeckTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                // Ancho fijo (el del porcentaje más ancho posible): así la barra de uso
-                // mide lo mismo en todas las filas, sea cual sea el texto.
+                // Ancho fijo (el del porcentaje más ancho de la lista): así la barra de uso
+                // mide lo mismo en todas las filas y el resto del sitio es para el texto.
                 SizedBox(
-                  width: _percentWidth(context, usageStyle),
+                  width: percentWidth,
                   child: Text(usageText, textAlign: TextAlign.end, maxLines: 1, style: usageStyle),
                 ),
               ],
@@ -301,11 +307,11 @@ class _WinnerTile extends StatelessWidget {
   }
 }
 
-/// Ancho del porcentaje más ancho que puede salir («100,0 %» u «88,8 %») con
-/// el estilo y el tamaño de texto actuales.
-double _percentWidth(BuildContext context, TextStyle style) {
+/// Ancho del más ancho de los porcentajes [values] con el estilo y el tamaño de
+/// texto actuales (tcgPercent: «7,1 %», «12,3 %»…).
+double tcgWidestPercent(BuildContext context, TextStyle style, Iterable<double> values) {
   double widest = 0;
-  for (final v in const [100.0, 88.8, 80.0, 99.9]) {
+  for (final v in values) {
     final tp = TextPainter(
       text: TextSpan(text: tcgPercent(context, v), style: style),
       textDirection: TextDirection.ltr,
