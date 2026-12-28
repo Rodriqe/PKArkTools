@@ -1,0 +1,997 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-28T07:32:08Z",
+ "format": {
+  "id": "STANDARD",
+  "name": "Standard"
+ },
+ "source": {
+  "name": "Limitless",
+  "url": "https://play.limitlesstcg.com/",
+  "cards": {
+   "name": "TCGdex",
+   "url": "https://tcgdex.dev/"
+  },
+  "from": "2026-12-21",
+  "to": "2026-12-28",
+  "tournaments": 30,
+  "decks": 4187,
+  "minPlayers": 50,
+  "windowDays": 7,
+  "minDeckCount": 3
+ },
+ "decks": [],
+ "tournaments": [],
+ "lists": {},
+ "cards": {
+  "30C 100": {
+   "category": "pokemon",
+   "tcgdex": "30th-100",
+   "legal": true,
+   "en": {
+    "name": "Yveltal",
+    "hp": 120,
+    "retreat": 1,
+    "set": "30th Celebration",
+    "types": [
+     "D"
+    ],
+    "attacks": [
+     {
+      "name": "Dark Cutter",
+      "cost": [
+       "D",
+       "C",
+       "C"
+      ],
+      "damage": 90
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Life-Locked",
+      "type": "Ability",
+      "effect": "Your opponent's Active Pokémon can't be healed."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "L",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "F",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/30th/100"
+   },
+   "es": {
+    "name": "Yveltal",
+    "hp": 120,
+    "retreat": 1,
+    "set": "Celebración 30.º Aniversario",
+    "types": [
+     "D"
+    ],
+    "attacks": [
+     {
+      "name": "Cuchilla Oscura",
+      "cost": [
+       "D",
+       "C",
+       "C"
+      ],
+      "damage": 90
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Bloqueo Vital",
+      "type": "Habilidad",
+      "effect": "El Pokémon Activo de tu rival no puede ser curado."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "L",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "F",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/30th/100"
+   },
+   "number": "100/128",
+   "stage": "basic"
+  },
+  "30C 90": {
+   "category": "pokemon",
+   "tcgdex": "30th-090",
+   "legal": true,
+   "en": {
+    "name": "Gengar ex",
+    "hp": 280,
+    "retreat": 2,
+    "suffix": "ex",
+    "set": "30th Celebration",
+    "types": [
+     "D"
+    ],
+    "attacks": [
+     {
+      "name": "Chaotic Pain",
+      "cost": [
+       "D",
+       "D"
+      ],
+      "effect": "Place 13 damage counters on 1 of your opponent's Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Fainting Spell",
+      "type": "Ability",
+      "effect": "If this Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon, flip a coin. If heads, the Attacking Pokémon is Knocked Out."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "F",
+      "value": "×2"
+     }
+    ],
+    "evolveFrom": "Haunter",
+    "image": "https://assets.tcgdex.net/en/me/30th/090"
+   },
+   "es": {
+    "name": "Gengar ex",
+    "hp": 280,
+    "retreat": 2,
+    "suffix": "ex",
+    "set": "Celebración 30.º Aniversario",
+    "types": [
+     "D"
+    ],
+    "attacks": [
+     {
+      "name": "Daño Caótico",
+      "cost": [
+       "D",
+       "D"
+      ],
+      "effect": "Pon 13 contadores de daño en uno de los Pokémon de tu rival."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Hechizo Desmayo",
+      "type": "Habilidad",
+      "effect": "Si este Pokémon queda Fuera de Combate por el daño de un ataque de los Pokémon de tu rival, lanza 1 moneda. Si sale cara, el Pokémon Atacante queda Fuera de Combate."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "F",
+      "value": "×2"
+     }
+    ],
+    "evolveFrom": "Haunter",
+    "image": "https://assets.tcgdex.net/es/me/30th/090"
+   },
+   "number": "090/128",
+   "stage": "stage2"
+  },
+  "ASC 216": {
+   "category": "energy",
+   "tcgdex": "me02.5-216",
+   "legal": true,
+   "en": {
+    "name": "Prism Energy",
+    "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to a Basic Pokémon, this card provides every type of Energy but provides only 1 Energy at a time.",
+    "set": "Ascended Heroes",
+    "image": "https://assets.tcgdex.net/en/me/me02.5/216"
+   },
+   "es": {
+    "name": "Energía Prisma",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\n\nSi esta carta está unida a un Pokémon Básico, esta carta proporciona cualquier tipo de Energía, pero proporciona solo una Energía a la vez.",
+    "set": "Héroes Ascendentes",
+    "image": "https://assets.tcgdex.net/es/me/me02.5/216"
+   },
+   "number": "216/217",
+   "energy": "special"
+  },
+  "BLK 34": {
+   "category": "pokemon",
+   "tcgdex": "sv10.5b-034",
+   "legal": true,
+   "en": {
+    "name": "Zekrom ex",
+    "hp": 230,
+    "retreat": 2,
+    "suffix": "ex",
+    "set": "Black Bolt",
+    "types": [
+     "L"
+    ],
+    "attacks": [
+     {
+      "name": "Slash",
+      "cost": [
+       "C",
+       "C"
+      ],
+      "damage": 50
+     },
+     {
+      "name": "Voltage Burst",
+      "cost": [
+       "L",
+       "L",
+       "C"
+      ],
+      "damage": "130+",
+      "effect": "This attack does 50 more damage for each Prize card your opponent has taken. This Pokémon also does 30 damage to itself."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv10.5b/034"
+   },
+   "es": {
+    "name": "Zekrom ex",
+    "hp": 230,
+    "retreat": 2,
+    "suffix": "ex",
+    "set": "Fulgor Negro",
+    "types": [
+     "L"
+    ],
+    "attacks": [
+     {
+      "name": "Cuchillada",
+      "cost": [
+       "C",
+       "C"
+      ],
+      "damage": 50
+     },
+     {
+      "name": "Explosión Voltaje",
+      "cost": [
+       "L",
+       "L",
+       "C"
+      ],
+      "damage": "130+",
+      "effect": "Este ataque hace 50 puntos de daño más por cada carta de Premio que haya cogido tu rival. Este Pokémon también se hace 30 puntos de daño a sí mismo."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv10.5b/034"
+   },
+   "number": "034/086",
+   "stage": "basic"
+  },
+  "CRI 84": {
+   "category": "energy",
+   "tcgdex": "me04-084",
+   "legal": true,
+   "en": {
+    "name": "Bubbly Water Energy",
+    "effect": "As long as this card is attached to a Pokémon, it provides {W} Energy.\n\nThe {W} Pokémon this card is attached to recovers from all Special Conditions and can't be affected by any Special Conditions.",
+    "set": "Chaos Rising",
+    "image": "https://assets.tcgdex.net/en/me/me04/084"
+   },
+   "es": {
+    "name": "Energía Agua Burbujeante",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {W}.\n\nEl Pokémon {W} al que esté unida esta carta se recupera de todas las Condiciones Especiales y no puede verse afectado por ninguna Condición Especial.",
+    "set": "Caos Creciente",
+    "image": "https://assets.tcgdex.net/es/me/me04/084"
+   },
+   "number": "084/086",
+   "energy": "special"
+  },
+  "CRI 85": {
+   "category": "energy",
+   "tcgdex": "me04-085",
+   "legal": true,
+   "en": {
+    "name": "Magnetic Metal Energy",
+    "effect": "As long as this card is attached to a Pokémon, it provides {M} Energy.\n\nThe {M} Pokémon this card is attached to has no Retreat Cost.",
+    "set": "Chaos Rising",
+    "image": "https://assets.tcgdex.net/en/me/me04/085"
+   },
+   "es": {
+    "name": "Energía Metálica Magnética",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {M}.\nEl Pokémon {M} al que esté unida esta carta no tiene ningún Coste de Retirada.",
+    "set": "Caos Creciente",
+    "image": "https://assets.tcgdex.net/es/me/me04/085"
+   },
+   "number": "085/086",
+   "energy": "special"
+  },
+  "DLR 11": {
+   "category": "pokemon",
+   "tcgdex": "me06-011",
+   "legal": true,
+   "en": {
+    "name": "Mega Golisopod ex",
+    "hp": 340,
+    "retreat": 3,
+    "suffix": "EX",
+    "set": "Delta Reign",
+    "types": [
+     "G"
+    ],
+    "attacks": [
+     {
+      "name": "Finishing Blow",
+      "cost": [
+       "G"
+      ],
+      "damage": "60+",
+      "effect": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 160 more damage."
+     },
+     {
+      "name": "Quadruple Hold",
+      "cost": [
+       "C",
+       "C",
+       "C"
+      ],
+      "damage": 160,
+      "effect": "During your opponent's next turn, the Defending Pokémon can't retreat."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "R",
+      "value": "×2"
+     }
+    ],
+    "evolveFrom": "Wimpod",
+    "image": "https://assets.tcgdex.net/en/me/me06/011"
+   },
+   "es": {
+    "name": "Mega-Golisopod ex",
+    "hp": 340,
+    "retreat": 3,
+    "suffix": "EX",
+    "set": "Dominio Delta",
+    "types": [
+     "G"
+    ],
+    "attacks": [
+     {
+      "name": "Golpe de Gracia",
+      "cost": [
+       "G"
+      ],
+      "damage": "60+",
+      "effect": "Si el Pokémon Activo de tu rival ya tiene algún contador de daño sobre él, este ataque hace 160 puntos de daño más."
+     },
+     {
+      "name": "Agarre Cuádruple",
+      "cost": [
+       "C",
+       "C",
+       "C"
+      ],
+      "damage": 160,
+      "effect": "Durante el próximo turno de tu rival, el Pokémon Defensor no puede retirarse."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "R",
+      "value": "×2"
+     }
+    ],
+    "evolveFrom": "Wimpod",
+    "image": "https://assets.tcgdex.net/es/me/me06/011"
+   },
+   "number": "011/103",
+   "stage": "stage1"
+  },
+  "DLR 69": {
+   "category": "pokemon",
+   "tcgdex": "me06-069",
+   "legal": true,
+   "en": {
+    "name": "Mega Malamar ex",
+    "hp": 320,
+    "retreat": 2,
+    "suffix": "EX",
+    "set": "Delta Reign",
+    "types": [
+     "D"
+    ],
+    "attacks": [
+     {
+      "name": "Psychic Marionette",
+      "cost": [
+       "D",
+       "D"
+      ],
+      "damage": "70×",
+      "effect": "This attack does 70 damage for each of your opponent's Benched Pokémon."
+     },
+     {
+      "name": "Eerie Wave",
+      "cost": [
+       "D",
+       "D",
+       "D"
+      ],
+      "damage": 200,
+      "effect": "Your opponent's Active Pokémon is now Confused."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "G",
+      "value": "×2"
+     }
+    ],
+    "evolveFrom": "Inkay",
+    "image": "https://assets.tcgdex.net/en/me/me06/069"
+   },
+   "es": {
+    "name": "Mega-Malamar ex",
+    "hp": 320,
+    "retreat": 2,
+    "suffix": "EX",
+    "set": "Dominio Delta",
+    "types": [
+     "D"
+    ],
+    "attacks": [
+     {
+      "name": "Marioneta Psíquica",
+      "cost": [
+       "D",
+       "D"
+      ],
+      "damage": "70×",
+      "effect": "Este ataque hace 70 puntos de daño por cada uno de los Pokémon en Banca de tu rival."
+     },
+     {
+      "name": "Onda Sobrecogedora",
+      "cost": [
+       "D",
+       "D",
+       "D"
+      ],
+      "damage": 200,
+      "effect": "El Pokémon Activo de tu rival pasa a estar Confundido."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "G",
+      "value": "×2"
+     }
+    ],
+    "evolveFrom": "Inkay",
+    "image": "https://assets.tcgdex.net/es/me/me06/069"
+   },
+   "number": "069/103",
+   "stage": "stage1"
+  },
+  "DLR 75": {
+   "category": "pokemon",
+   "tcgdex": "me06-075",
+   "legal": true,
+   "en": {
+    "name": "Kommo-o",
+    "hp": 160,
+    "retreat": 2,
+    "set": "Delta Reign",
+    "types": [
+     "N"
+    ],
+    "attacks": [
+     {
+      "name": "Hammer In",
+      "cost": [
+       "L",
+       "F",
+       "C"
+      ],
+      "damage": 170
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Beat Scales",
+      "type": "Ability",
+      "effect": "Once during your turn, you may use this Ability. Look at the top 6 cards of your deck and attach any number of Basic Energy cards you find there to your {N} Pokémon in any way you like. Shuffle the other cards back into your deck."
+     }
+    ],
+    "evolveFrom": "Hakamo-o",
+    "image": "https://assets.tcgdex.net/en/me/me06/075"
+   },
+   "es": {
+    "name": "Kommo-o",
+    "hp": 160,
+    "retreat": 2,
+    "set": "Dominio Delta",
+    "types": [
+     "N"
+    ],
+    "attacks": [
+     {
+      "name": "Martillear",
+      "cost": [
+       "L",
+       "F",
+       "C"
+      ],
+      "damage": 170
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Escamas Resonantes",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, puedes usar esta habilidad. Mira las 6 primeras cartas de tu baraja y une cualquier cantidad de cartas de Energía Básica que encuentres entre ellas a tus Pokémon {N} de la manera que desees. Pon el resto de las cartas de nuevo en tu baraja y barájalas todas."
+     }
+    ],
+    "evolveFrom": "Hakamo-o",
+    "image": "https://assets.tcgdex.net/es/me/me06/075"
+   },
+   "number": "075/103",
+   "stage": "stage2"
+  },
+  "DLR 84": {
+   "category": "pokemon",
+   "tcgdex": "me06-084",
+   "legal": true,
+   "en": {
+    "name": "Mega Rayquaza ex",
+    "hp": 280,
+    "retreat": 2,
+    "suffix": "EX",
+    "set": "Delta Reign",
+    "types": [
+     "C"
+    ],
+    "attacks": [
+     {
+      "name": "Storm Emerald",
+      "cost": [
+       "R",
+       "L",
+       "C"
+      ],
+      "damage": "50×",
+      "effect": "This attack does 50 damage for each {R} Energy and each {L} Energy attached to all of your Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Ruler's Roar",
+      "type": "Ability",
+      "effect": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Look at the top 4 cards of your deck and attach a Basic Energy card you find there to this Pokémon. Shuffle the other cards and put them on the bottom of your deck."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "L",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "F",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/me/me06/084"
+   },
+   "es": {
+    "name": "Mega-Rayquaza ex",
+    "hp": 280,
+    "retreat": 2,
+    "suffix": "EX",
+    "set": "Dominio Delta",
+    "types": [
+     "C"
+    ],
+    "attacks": [
+     {
+      "name": "Tormenta Esmeralda",
+      "cost": [
+       "R",
+       "L",
+       "C"
+      ],
+      "damage": "50×",
+      "effect": "Este ataque hace 50 puntos de daño por cada Energía {R} y cada Energía {L} unidas a todos tus Pokémon."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Rugido Regio",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, cuando juegas este Pokémon de tu mano a tu Banca, puedes usar esta habilidad. Mira las 4 primeras cartas de tu baraja y une 1 carta de Energía Básica que encuentres entre ellas a este Pokémon. Baraja el resto de las cartas y ponlas en la parte inferior de tu baraja."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "L",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "F",
+      "value": "-30"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/me/me06/084"
+   },
+   "number": "084/103",
+   "stage": "basic"
+  },
+  "DLR 88": {
+   "category": "pokemon",
+   "tcgdex": "me06-088",
+   "legal": true,
+   "en": {
+    "name": "Talonflame ex",
+    "hp": 280,
+    "retreat": 0,
+    "suffix": "EX",
+    "set": "Delta Reign",
+    "types": [
+     "C"
+    ],
+    "attacks": [
+     {
+      "name": "Talon Hunt",
+      "cost": [
+       "C",
+       "C"
+      ],
+      "damage": 150,
+      "effect": "You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Excited Dive",
+      "type": "Ability",
+      "effect": "Once during your turn, if this Pokémon is in your hand, and if you have any {C} Mega Evolution Pokémon ex in play, you may use this Ability. Put this Pokémon onto your Bench."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "L",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "F",
+      "value": "-30"
+     }
+    ],
+    "evolveFrom": "Fletchinder",
+    "image": "https://assets.tcgdex.net/en/me/me06/088"
+   },
+   "es": {
+    "name": "Talonflame ex",
+    "hp": 280,
+    "retreat": 0,
+    "suffix": "EX",
+    "set": "Dominio Delta",
+    "types": [
+     "C"
+    ],
+    "attacks": [
+     {
+      "name": "Garra Cazadora",
+      "cost": [
+       "C",
+       "C"
+      ],
+      "damage": 150,
+      "effect": "Puedes buscar en tu baraja hasta 2 cartas y ponerlas en tu mano. Después, baraja las cartas de tu baraja."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Impulso en Picado",
+      "type": "Habilidad",
+      "effect": "Una vez durante tu turno, si este Pokémon está en tu mano y si tienes algún Pokémon ex Megaevolución {C} en juego, puedes usar esta habilidad. Pon este Pokémon en tu Banca."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "L",
+      "value": "×2"
+     }
+    ],
+    "resistance": [
+     {
+      "type": "F",
+      "value": "-30"
+     }
+    ],
+    "evolveFrom": "Fletchinder",
+    "image": "https://assets.tcgdex.net/es/me/me06/088"
+   },
+   "number": "088/103",
+   "stage": "stage2"
+  },
+  "PBL 83": {
+   "category": "energy",
+   "tcgdex": "me05-083",
+   "legal": true,
+   "en": {
+    "name": "Shadowy Darkness Energy",
+    "effect": "As long as this card is attached to a Pokémon, it provides {D} Energy.\n\nAs long as the {D} Pokémon this card is attached to is on your Bench, prevent all damage done to it by attacks from your opponent's Pokémon.",
+    "set": "Pitch Black",
+    "image": "https://assets.tcgdex.net/en/me/me05/083"
+   },
+   "es": {
+    "name": "Energía Oscura Sombría",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {D}.\n\nMientras el Pokémon {D} al que esté unida esta carta esté en tu Banca, se evita todo el daño infligido a este Pokémon por ataques de los Pokémon de tu rival.",
+    "set": "Oscuridad Absoluta",
+    "image": "https://assets.tcgdex.net/es/me/me05/083"
+   },
+   "number": "083/084",
+   "energy": "special"
+  },
+  "PBL 84": {
+   "category": "energy",
+   "tcgdex": "me05-084",
+   "legal": true,
+   "en": {
+    "name": "Voltaic Lightning Energy",
+    "effect": "As long as this card is attached to a Pokémon, it provides {L} Energy.\n\nAttacks used by the {L} Pokémon this card is attached to do 20 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+    "set": "Pitch Black",
+    "image": "https://assets.tcgdex.net/en/me/me05/084"
+   },
+   "es": {
+    "name": "Energía Rayo Voltaica",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {L}.\n\nLos ataques usados por el Pokémon {L} al que esté unida esta carta hacen 20 puntos de daño más al Pokémon Activo de tu rival (antes de aplicar Debilidad y Resistencia).",
+    "set": "Oscuridad Absoluta",
+    "image": "https://assets.tcgdex.net/es/me/me05/084"
+   },
+   "number": "084/084",
+   "energy": "special"
+  },
+  "POR 86": {
+   "category": "energy",
+   "tcgdex": "me03-086",
+   "legal": true,
+   "en": {
+    "name": "Growing Grass Energy",
+    "effect": "As long as this card is attached to a Pokémon, it provides {G} Energy.\nThe {G} Pokémon this card is attached to gets +20 HP.",
+    "set": "Perfect Order",
+    "image": "https://assets.tcgdex.net/en/me/me03/086"
+   },
+   "es": {
+    "name": "Energía Planta Creciente",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {G}.\nEl Pokémon {G} al que esté unida esta carta obtiene 20 PS más.",
+    "set": "Equilibrio Perfecto",
+    "image": "https://assets.tcgdex.net/es/me/me03/086"
+   },
+   "number": "086/088",
+   "energy": "special"
+  },
+  "POR 87": {
+   "category": "energy",
+   "tcgdex": "me03-087",
+   "legal": true,
+   "en": {
+    "name": "Rocky Fighting Energy",
+    "effect": "As long as this card is attached to a Pokémon, it provides {F} Energy.\nPrevent all effects of attacks used by your opponent's Pokémon done to the {F} Pokémon this card is attached to. (Existing effects are not removed. Damage is not an effect.)",
+    "set": "Perfect Order",
+    "image": "https://assets.tcgdex.net/en/me/me03/087"
+   },
+   "es": {
+    "name": "Energía Lucha Rocosa",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {F}.\nSe evitan todos los efectos de los ataques usados por los Pokémon de tu rival e infligidos al Pokémon {F} al que esté unida esta carta. (No se eliminan los efectos ya existentes. El daño no es un efecto).",
+    "set": "Equilibrio Perfecto",
+    "image": "https://assets.tcgdex.net/es/me/me03/087"
+   },
+   "number": "087/088",
+   "energy": "special"
+  },
+  "POR 88": {
+   "category": "energy",
+   "tcgdex": "me03-088",
+   "legal": true,
+   "en": {
+    "name": "Telepathic Psychic Energy",
+    "effect": "As long as this card is attached to a Pokémon, it provides {P} Energy.\nWhen you attach this card from your hand to a {P} Pokémon, search your deck for up to 2 Basic {P} Pokémon and put them onto your Bench. Then, shuffle your deck.",
+    "set": "Perfect Order",
+    "image": "https://assets.tcgdex.net/en/me/me03/088"
+   },
+   "es": {
+    "name": "Energía Psíquica Telepática",
+    "effect": "Mientras esta carta esté unida a un Pokémon, proporciona 1 Energía {P}.\n\nCuando unas esta carta de tu mano a un Pokémon {P}, busca en tu baraja hasta 2 Pokémon {P} Básicos y ponlos en tu Banca. Después, baraja las cartas de tu baraja.",
+    "set": "Equilibrio Perfecto",
+    "image": "https://assets.tcgdex.net/es/me/me03/088"
+   },
+   "number": "088/088",
+   "energy": "special"
+  },
+  "SFA 47": {
+   "category": "pokemon",
+   "tcgdex": "sv06.5-047",
+   "legal": true,
+   "en": {
+    "name": "Kyurem",
+    "hp": 130,
+    "retreat": 2,
+    "set": "Shrouded Fable",
+    "types": [
+     "N"
+    ],
+    "attacks": [
+     {
+      "name": "Trifrost",
+      "cost": [
+       "W",
+       "W",
+       "M",
+       "M",
+       "C"
+      ],
+      "effect": "Discard all Energy from this Pokémon. This attack does 110 damage to 3 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Plasma Bane",
+      "type": "Ability",
+      "effect": "If your opponent has any cards in their discard pile that have \"Colress\" in the name, this Pokémon can use the Trifrost attack for {C}."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06.5/047"
+   },
+   "es": {
+    "name": "Kyurem",
+    "hp": 130,
+    "retreat": 2,
+    "set": "Fabula Sombría",
+    "types": [
+     "N"
+    ],
+    "attacks": [
+     {
+      "name": "Triple Escarcha",
+      "cost": [
+       "W",
+       "W",
+       "M",
+       "M",
+       "C"
+      ],
+      "effect": "Descarta todas las Energías de este Pokémon. Este ataque hace 110 puntos de daño a 3 de los Pokémon de tu rival. (No apliques Debilidad y Resistencia a los Pokémon en Banca)."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Azote Plasma",
+      "type": "Habilidad",
+      "effect": "Si tu rival tiene alguna carta en su pila de descartes que tenga \"Acromo\" en el nombre, este Pokémon puede usar el ataque Triple Escarcha por {C}."
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06.5/047"
+   },
+   "number": "047/064",
+   "stage": "basic"
+  },
+  "TWM 141": {
+   "category": "pokemon",
+   "tcgdex": "sv06-141",
+   "legal": true,
+   "en": {
+    "name": "Bloodmoon Ursaluna ex",
+    "hp": 260,
+    "retreat": 3,
+    "suffix": "ex",
+    "set": "Twilight Masquerade",
+    "types": [
+     "C"
+    ],
+    "attacks": [
+     {
+      "name": "Blood Moon",
+      "cost": [
+       "C",
+       "C",
+       "C",
+       "C",
+       "C"
+      ],
+      "damage": 240,
+      "effect": "During your next turn, this Pokémon can't attack."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Seasoned Skill",
+      "type": "Ability",
+      "effect": "Blood Moon used by this Pokémon costs {C} less for each Prize card your opponent has taken."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "F",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/en/sv/sv06/141"
+   },
+   "es": {
+    "name": "Ursaluna Luna Carmesí ex",
+    "hp": 260,
+    "retreat": 3,
+    "suffix": "ex",
+    "set": "Mascarada Crepuscular",
+    "types": [
+     "C"
+    ],
+    "attacks": [
+     {
+      "name": "Luna Roja",
+      "cost": [
+       "C",
+       "C",
+       "C",
+       "C",
+       "C"
+      ],
+      "damage": 240,
+      "effect": "Durante tu próximo turno, este Pokémon no puede atacar."
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Habilidad Demostrada",
+      "type": "Habilidad",
+      "effect": "El ataque Luna Roja usado por este Pokémon cuesta {C} menos por cada carta de Premio que haya cogido tu rival."
+     }
+    ],
+    "weakness": [
+     {
+      "type": "F",
+      "value": "×2"
+     }
+    ],
+    "image": "https://assets.tcgdex.net/es/sv/sv06/141"
+   },
+   "number": "141/167",
+   "stage": "basic"
+  },
+  "WHT 86": {
+   "category": "energy",
+   "tcgdex": "sv10.5w-086",
+   "legal": true,
+   "en": {
+    "name": "Ignition Energy",
+    "effect": "If this card is attached to 1 of your Pokémon, discard it at the end of your turn.\n\nAs long as this card is attached to a Pokémon, it provides {C} Energy.\n\nIf this card is attached to an Evolution Pokémon, it provides {C}{C}{C} Energy instead.",
+    "set": "White Flare",
+    "image": "https://assets.tcgdex.net/en/sv/sv10.5w/086"
+   },
+   "es": {
+    "name": "Energía Ignición",
+    "effect": "Si esta carta está unida a uno de tus Pokémon, descártala al final de tu turno.\n\nMientras esta carta esté unida a un Pokémon, proporciona 1 Energía {C}.\n\nSi esta carta está unida a un Pokémon Evolución, proporciona 3 Energías {C} en vez de una.",
+    "set": "Llama Blanca",
+    "image": "https://assets.tcgdex.net/es/sv/sv10.5w/086"
+   },
+   "number": "086/086",
+   "energy": "special"
+  }
+ }
+}

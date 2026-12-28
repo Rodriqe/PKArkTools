@@ -32,6 +32,9 @@ void main() {
   final meta = TcgMeta.parse(raw);
   final json = (jsonDecode(raw) as Map).cast<String, Object?>();
   final cards = meta.cards.values.toList();
+  // Cartas concretas que se comprueban una a una: una copia FIJA (datos del 2026-12-28) en vez de las
+  // de assets/tcg/meta.json, que cambia cada día y puede dejar de llevar una carta que se mira aquí.
+  final checked = TcgMeta.parse(File('test/fixtures/tcg_cards_checked.json').readAsStringSync());
 
   test('la copia integrada y la del repositorio son idénticas', () {
     expect(File('../../data/tcg/meta.json').readAsStringSync(), raw);
@@ -47,11 +50,11 @@ void main() {
     }
     expect(bad, isEmpty);
     // comprobado sobre las cartas impresas: set de menos de 100, de más de 100 y total de 3 dígitos
-    expect(meta.cards['POR 86']!.number, '086/088');
-    expect(meta.cards['BLK 34']!.number, '034/086');
-    expect(meta.cards['SFA 47']!.number, '047/064');
-    expect(meta.cards['TWM 141']!.number, '141/167');
-    expect(meta.cards['30C 100']!.number, '100/128');
+    expect(checked.cards['POR 86']!.number, '086/088');
+    expect(checked.cards['BLK 34']!.number, '034/086');
+    expect(checked.cards['SFA 47']!.number, '047/064');
+    expect(checked.cards['TWM 141']!.number, '141/167');
+    expect(checked.cards['30C 100']!.number, '100/128');
   });
 
   test('ningún texto en español con palabras de tipo o restos en inglés', () {
@@ -76,8 +79,8 @@ void main() {
       }
     }
     expect(bad, isEmpty);
-    expect(meta.cards['DLR 88']!.en.abilities.first.effect, contains('any {C} Mega Evolution Pokémon ex in play'));
-    expect(meta.cards['DLR 75']!.en.abilities.first.effect, contains('to your {N} Pokémon'));
+    expect(checked.cards['DLR 88']!.en.abilities.first.effect, contains('any {C} Mega Evolution Pokémon ex in play'));
+    expect(checked.cards['DLR 75']!.en.abilities.first.effect, contains('to your {N} Pokémon'));
   });
 
   test('ningún texto lleva HTML, «Normal», «Stage1» ni la rareza sin traducir', () {
@@ -133,7 +136,7 @@ void main() {
     expect(special, greaterThan(10));
     // Las que TCGdex daba como «Normal» y en la carta son Especiales.
     for (final k in ['ASC 216', 'CRI 84', 'CRI 85', 'PBL 83', 'PBL 84', 'POR 86', 'POR 87', 'POR 88', 'WHT 86']) {
-      expect(meta.cards[k]!.energy, TcgEnergyKind.special, reason: k);
+      expect(checked.cards[k]!.energy, TcgEnergyKind.special, reason: k);
     }
     for (final c in cards.where((c) => c.category != TcgSection.energy)) {
       expect(c.energy, isNull, reason: c.key);
@@ -150,7 +153,7 @@ void main() {
       'PBL 83': 'Energía Oscura Sombría',
       'PBL 84': 'Energía Rayo Voltaica',
     };
-    want.forEach((k, name) => expect(meta.cards[k]!.es!.name, name, reason: k));
+    want.forEach((k, name) => expect(checked.cards[k]!.es!.name, name, reason: k));
   });
 
   test('fase coherente con «Evoluciona de» en todas las cartas Pokémon; las corregidas están bien', () {
@@ -167,7 +170,7 @@ void main() {
     }
     expect(pokemon, greaterThan(200));
     void check(String key, TcgStage stage, String from) {
-      final c = meta.cards[key]!;
+      final c = checked.cards[key]!;
       expect(c.stage, stage, reason: key);
       expect(c.en.evolveFrom, from, reason: key);
       expect(c.es!.evolveFrom, from, reason: key);
@@ -178,14 +181,14 @@ void main() {
     check('DLR 11', TcgStage.stage1, 'Wimpod');
     check('DLR 69', TcgStage.stage1, 'Inkay');
     check('30C 90', TcgStage.stage2, 'Haunter');
-    expect(meta.cards['SFA 47']!.stage, TcgStage.basic); // Kyurem
+    expect(checked.cards['SFA 47']!.stage, TcgStage.basic); // Kyurem
   });
 
   test('las cartas de ejemplo de los textos con símbolos llevan el código, no la palabra', () {
-    expect(meta.cards['DLR 75']!.es!.abilities.first.effect, contains('Pokémon {N}'));
-    expect(meta.cards['DLR 88']!.es!.abilities.first.effect, contains('Megaevolución {C}'));
-    expect(meta.cards['SFA 47']!.es!.abilities.first.effect, contains('por {C}.'));
-    expect(meta.cards['DLR 84']!.es!.attacks.first.effect, contains('Energía {R} y cada Energía {L}'));
+    expect(checked.cards['DLR 75']!.es!.abilities.first.effect, contains('Pokémon {N}'));
+    expect(checked.cards['DLR 88']!.es!.abilities.first.effect, contains('Megaevolución {C}'));
+    expect(checked.cards['SFA 47']!.es!.abilities.first.effect, contains('por {C}.'));
+    expect(checked.cards['DLR 84']!.es!.attacks.first.effect, contains('Energía {R} y cada Energía {L}'));
   });
 
   group('símbolos', () {
