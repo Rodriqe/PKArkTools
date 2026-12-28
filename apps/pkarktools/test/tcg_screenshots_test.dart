@@ -186,11 +186,18 @@ void main() {
         await settle(tester);
       }
 
+      // Cartas concretas: el JSON cambia cada día, así que solo se hacen las que siguen en el Top.
       for (final (name, key) in [('tcg-7-talonflame', 'DLR 88'), ('tcg-8-kyurem', 'SFA 47'), ('tcg-9-energia-especial', 'POR 86'), ('tcg-10-energia-basica', 'MEE 13')]) {
+        if (!meta.cards.containsKey(key)) {
+          // ignore: avoid_print
+          print('Sin captura $name: $key ya no está en el JSON');
+          continue;
+        }
         await shoot(tester, name: name, lang: lang, size: const Size(360, 800), script: () => bigCard(key));
       }
-      await shoot(tester, name: 'tcg-11-kyurem-texto2x', lang: lang, size: const Size(360, 2400), textScale: 2.0, script: () => bigCard('SFA 47'));
-      await shoot(tester, name: 'tcg-12-talonflame-desktop-light', lang: lang, size: const Size(1100, 860), dark: false, script: () => bigCard('DLR 88'));
+      final bigKey = ['SFA 47', 'DLR 88'].firstWhere(meta.cards.containsKey, orElse: () => list.cards.first.key);
+      await shoot(tester, name: 'tcg-11-kyurem-texto2x', lang: lang, size: const Size(360, 2400), textScale: 2.0, script: () => bigCard(bigKey));
+      await shoot(tester, name: 'tcg-12-talonflame-desktop-light', lang: lang, size: const Size(1100, 860), dark: false, script: () => bigCard(bigKey));
       // Selector «Champions / TCG» a 360 dp con texto ×2, oscuro y claro, en las dos secciones.
       for (final dark in [true, false]) {
         final theme = dark ? 'oscuro' : 'claro';

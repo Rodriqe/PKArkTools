@@ -261,16 +261,19 @@ void main() {
       });
     }
 
-    // Con los datos reales de la app (assets/tcg/meta.json), todos los mazos de «Ver todos».
-    for (final lang in ['es', 'en']) {
-      testWidgets('datos reales a 360 dp, texto ×1 ($lang): ninguna fila del Top completo parte «N mazos · gana X %» y el ancho del porcentaje es el mismo y el justo', (tester) async {
-        final real = File('assets/tcg/meta.json').readAsStringSync();
+    // Con los dos JSON reales (el de la app y el del repo, que cambia cada día), todos los mazos de «Ver todos».
+    const livePaths = ['assets/tcg/meta.json', '../../data/tcg/meta.json'];
+    for (final path in livePaths) {
+     for (final lang in ['es', 'en']) {
+      testWidgets('datos reales ($path) a 360 dp, texto ×1 ($lang): ninguna fila del Top completo parte «N mazos · gana X %» y el ancho del porcentaje es el mismo y el justo', (tester) async {
+        final real = File(path).readAsStringSync();
         final meta = TcgMeta.parse(real);
-        expect(meta.decks.length, greaterThan(tcgTopShown));
         await pumpApp(tester, size: const Size(360, 30000), lang: lang, builtin: real);
         await openCards(tester);
-        await tester.tap(find.byKey(const ValueKey('tcg-view-all')));
-        await settle(tester);
+        if (meta.decks.length > tcgTopShown) {
+          await tester.tap(find.byKey(const ValueKey('tcg-view-all')));
+          await settle(tester);
+        }
         final listRoot = find.byType(Scrollable).first;
         expect(listRoot, findsOneWidget);
         var checked = 0;
@@ -305,16 +308,22 @@ void main() {
         expect(double.parse(pctWidths.single), closeTo(widestText!.ceilToDouble() + 1, 0.01));
         expect(tester.takeException(), isNull);
       });
+     }
     }
 
-    testWidgets('con texto grande (×2) la línea puede partirse pero no desborda (datos reales, 360 dp)', (tester) async {
-      final real = File('assets/tcg/meta.json').readAsStringSync();
-      await pumpApp(tester, size: const Size(360, 30000), builtin: real, textScale: 2.0);
-      await openCards(tester);
-      await tester.tap(find.byKey(const ValueKey('tcg-view-all')));
-      await settle(tester);
-      expect(tester.takeException(), isNull);
-    });
+    for (final path in livePaths) {
+      testWidgets('con texto grande (×2) la línea puede partirse pero no desborda (datos reales $path, 360 dp)', (tester) async {
+        final real = File(path).readAsStringSync();
+        await pumpApp(tester, size: const Size(360, 30000), builtin: real, textScale: 2.0);
+        await openCards(tester);
+        final all = find.byKey(const ValueKey('tcg-view-all'));
+        if (all.evaluate().isNotEmpty) {
+          await tester.tap(all);
+          await settle(tester);
+        }
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testWidgets('«Ver todos» muestra el resto y «Ver menos» lo oculta', (tester) async {
       // Con 12 mazos: 10 y el resto.

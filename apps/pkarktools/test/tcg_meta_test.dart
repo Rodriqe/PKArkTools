@@ -21,8 +21,12 @@ Map<String, Object?> sampleJson() => (jsonDecode(sampleText()) as Map).cast();
 
 TcgMeta sample() => TcgMeta.parse(sampleText());
 
-/// El JSON real que lleva la app (assets/tcg/meta.json) y el del repo (data/tcg/meta.json).
+/// El JSON real que lleva la app (assets/tcg/meta.json): el que usa como copia integrada.
 String builtinText() => File('assets/tcg/meta.json').readAsStringSync();
+
+/// Los dos JSON reales: el de la app y el del repo (data/tcg/meta.json, el que sube cada día el workflow y
+/// descarga la app). No tienen por qué coincidir: lo que valga para uno se comprueba en los dos por separado.
+const liveJsonPaths = ['assets/tcg/meta.json', '../../data/tcg/meta.json'];
 
 Uint8List png([int w = 21, int h = 29]) => Uint8List.fromList(img.encodePng(img.Image(width: w, height: h)));
 
@@ -135,17 +139,19 @@ void main() {
       }
     });
 
-    test('se puede volver a leer y da el mismo mazo (todas las listas del JSON real)', () {
-      final m = TcgMeta.parse(builtinText());
-      expect(m.lists, isNotEmpty);
-      for (final l in m.lists.values) {
-        final back = parseTcgLive(tcgLiveText(l, m));
-        expect(back.fold(0, (a, e) => a + e.count), 60, reason: l.id);
-        expect(back, [
-          for (final e in l.cards) TcgLiveLine(count: e.count, name: m.cards[e.key]!.en.name, code: e.code, number: e.number, section: e.section),
-        ], reason: l.id);
-      }
-    });
+    for (final path in liveJsonPaths) {
+      test('se puede volver a leer y da el mismo mazo (todas las listas del JSON real, $path)', () {
+        final m = TcgMeta.parse(File(path).readAsStringSync());
+        expect(m.lists, isNotEmpty);
+        for (final l in m.lists.values) {
+          final back = parseTcgLive(tcgLiveText(l, m));
+          expect(back.fold(0, (a, e) => a + e.count), 60, reason: l.id);
+          expect(back, [
+            for (final e in l.cards) TcgLiveLine(count: e.count, name: m.cards[e.key]!.en.name, code: e.code, number: e.number, section: e.section),
+          ], reason: l.id);
+        }
+      });
+    }
 
     test('parser: formato de TCG Live y de Limitless, líneas raras', () {
       final lines = parseTcgLive('''
@@ -287,17 +293,19 @@ Total Cards: 7
       expect(TcgSprites.resolve('palafin-hero')!.$1, 964);
     });
 
-    test('todos los iconos del JSON real tienen sprite (salvo los que no son Pokémon)', () {
-      final m = TcgMeta.parse(builtinText());
-      final icons = {for (final d in m.decks) ...d.icons, for (final t in m.tournaments) ...t.winnerIcons};
-      expect(icons, isNotEmpty);
-      for (final i in icons) {
-        if (i == 'substitute') continue;
-        final ref = TcgSprites.ref(i);
-        expect(ref, isNotNull, reason: i);
-        expect(Sprites.exists(ref!.group, ref.name), isTrue, reason: i);
-      }
-    });
+    for (final path in liveJsonPaths) {
+      test('todos los iconos del JSON real tienen sprite (salvo los que no son Pokémon), $path', () {
+        final m = TcgMeta.parse(File(path).readAsStringSync());
+        final icons = {for (final d in m.decks) ...d.icons, for (final t in m.tournaments) ...t.winnerIcons};
+        expect(icons, isNotEmpty);
+        for (final i in icons) {
+          if (i == 'substitute') continue;
+          final ref = TcgSprites.ref(i);
+          expect(ref, isNotNull, reason: i);
+          expect(Sprites.exists(ref!.group, ref.name), isTrue, reason: i);
+        }
+      });
+    }
   });
 
   group('caché de imágenes', () {
@@ -386,24 +394,26 @@ Total Cards: 7
   });
 
   group('JSON real del repo', () {
-    test('assets/tcg/meta.json es válido y coherente', () {
-      final m = TcgMeta.parse(builtinText());
-      expect(m.decks, isNotEmpty);
-      expect(m.tournaments.length, m.tournamentCount);
-      expect(m.decks.map((d) => d.count).reduce((a, b) => a + b), lessThanOrEqualTo(m.totalDecks));
-      for (final d in m.decks) {
-        expect(m.usagePct(d), inInclusiveRange(0, 100));
-        expect(d.winRate, isNotNull);
-      }
-      for (final l in m.lists.values) {
-        expect(l.total, 60, reason: l.id);
-        for (final c in l.cards) {
-          final card = m.cards[c.key]!;
-          expect(card.en.image, isNotNull, reason: c.key);
-          expect(card.en.name, isNotEmpty);
+    for (final path in liveJsonPaths) {
+      test('$path es válido y coherente', () {
+        final m = TcgMeta.parse(File(path).readAsStringSync());
+        expect(m.decks, isNotEmpty);
+        expect(m.tournaments.length, m.tournamentCount);
+        expect(m.decks.map((d) => d.count).reduce((a, b) => a + b), lessThanOrEqualTo(m.totalDecks));
+        for (final d in m.decks) {
+          expect(m.usagePct(d), inInclusiveRange(0, 100));
+          expect(d.winRate, isNotNull);
         }
-      }
-    });
+        for (final l in m.lists.values) {
+          expect(l.total, 60, reason: l.id);
+          for (final c in l.cards) {
+            final card = m.cards[c.key]!;
+            expect(card.en.image, isNotNull, reason: c.key);
+            expect(card.en.name, isNotEmpty);
+          }
+        }
+      });
+    }
   });
 }
 
