@@ -164,7 +164,11 @@ respaldo es→en, energías sin imagen, límite de peticiones y validación.
 
 `apps/pkarktools/test/tcg_data_quality_test.dart` comprueba el JSON real de la app
 con reglas que valen para cualquier día (números impresos, fases, símbolos,
-textos). Las cartas concretas que se miran una a una (Talonflame ex, las
+textos), en **los dos** archivos por separado: el workflow diario solo sube
+`data/tcg/meta.json`, así que la copia integrada (`assets/tcg/meta.json`) puede
+ser distinta, y ninguna prueba supone que coinciden ni que haya tal carta, tal
+mazo o tal fecha. Esto se comprobó generando JSON de otras ventanas de fechas y
+pasando `tool/ci.sh` con ellos en `data/` solo y en los dos sitios. Las cartas concretas que se miran una a una (Talonflame ex, las
 energías especiales…) salen de una copia **fija** de esas cartas
 (`test/fixtures/tcg_cards_checked.json`, datos del 2026-12-28): el JSON real
 cambia cada día y una carta puede dejar de estar en el Top.
