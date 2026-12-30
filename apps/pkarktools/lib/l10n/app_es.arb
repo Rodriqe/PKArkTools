@@ -1716,7 +1716,7 @@
     }
   },
   "updateAutoCheck": "Buscar actualizaciones automáticamente",
-  "updateAutoCheckDesc": "Al abrir la app, como mucho una vez al día. Solo consulta api.github.com; no se envía nada tuyo.",
+  "updateAutoCheckDesc": "Al abrir la app, como mucho una vez al día. Solo consulta a GitHub; no se envía nada tuyo.",
   "updateBannerTitle": "PKArkTools {version} disponible",
   "@updateBannerTitle": {
     "placeholders": {
@@ -1773,7 +1773,17 @@
   "updateStepsWindows": "Cierra PKArkTools y ejecuta el instalador: actualiza la versión instalada.",
   "updateStepsLinux": "Cierra PKArkTools, descomprime el tar.gz y sustituye la carpeta anterior por la nueva.",
   "updateErrorNetwork": "No se pudo conectar con GitHub. Revisa la conexión e inténtalo de nuevo.",
-  "updateErrorRate": "GitHub limita las consultas sin cuenta. Inténtalo dentro de un rato.",
+  "updateErrorRate": "GitHub limita las consultas que puede hacer cada conexión y la tuya ya las ha gastado. No es un fallo de la app. Inténtalo dentro de un rato o abre la página de descargas.",
+  "updateErrorRateAt": "GitHub limita las consultas que puede hacer cada conexión y la tuya ya las ha gastado. No es un fallo de la app. Podrás reintentarlo a las {time} o abrir la página de descargas.",
+  "@updateErrorRateAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "updateOpenDownloads": "Abrir la página de descargas",
+  "updateFromWeb": "El límite de consultas de GitHub ha impedido leer los datos del release, así que la app no puede descargar ni comprobar el archivo. Abre la página del release para descargarlo.",
   "updateErrorGeneric": "No se pudo actualizar ({code}).",
   "@updateErrorGeneric": {
     "placeholders": {

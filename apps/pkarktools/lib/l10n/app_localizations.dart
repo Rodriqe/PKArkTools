@@ -4060,7 +4060,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateAutoCheckDesc.
   ///
   /// In es, this message translates to:
-  /// **'Al abrir la app, como mucho una vez al día. Solo consulta api.github.com; no se envía nada tuyo.'**
+  /// **'Al abrir la app, como mucho una vez al día. Solo consulta a GitHub; no se envía nada tuyo.'**
   String get updateAutoCheckDesc;
 
   /// No description provided for @updateBannerTitle.
@@ -4216,8 +4216,26 @@ abstract class AppLocalizations {
   /// No description provided for @updateErrorRate.
   ///
   /// In es, this message translates to:
-  /// **'GitHub limita las consultas sin cuenta. Inténtalo dentro de un rato.'**
+  /// **'GitHub limita las consultas que puede hacer cada conexión y la tuya ya las ha gastado. No es un fallo de la app. Inténtalo dentro de un rato o abre la página de descargas.'**
   String get updateErrorRate;
+
+  /// No description provided for @updateErrorRateAt.
+  ///
+  /// In es, this message translates to:
+  /// **'GitHub limita las consultas que puede hacer cada conexión y la tuya ya las ha gastado. No es un fallo de la app. Podrás reintentarlo a las {time} o abrir la página de descargas.'**
+  String updateErrorRateAt(String time);
+
+  /// No description provided for @updateOpenDownloads.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir la página de descargas'**
+  String get updateOpenDownloads;
+
+  /// No description provided for @updateFromWeb.
+  ///
+  /// In es, this message translates to:
+  /// **'El límite de consultas de GitHub ha impedido leer los datos del release, así que la app no puede descargar ni comprobar el archivo. Abre la página del release para descargarlo.'**
+  String get updateFromWeb;
 
   /// No description provided for @updateErrorGeneric.
   ///

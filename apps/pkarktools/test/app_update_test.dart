@@ -182,7 +182,11 @@ void main() {
       });
       addTearDown(s.close);
       final store = MemoryUpdateStore();
-      final u = AppUpdater(api: Uri.parse('http://127.0.0.1:${s.port}/latest'), platform: UpdatePlatform.android, store: store);
+      final u = AppUpdater(
+          api: Uri.parse('http://127.0.0.1:${s.port}/latest'),
+          web: Uri.parse('http://127.0.0.1:${s.port}/web'),
+          platform: UpdatePlatform.android,
+          store: store);
       final r = await u.latest();
       expect(r!.version, const AppVersion(9, 0, 0));
       expect(r.isNewer, isTrue);
@@ -207,6 +211,99 @@ void main() {
       await s.close(force: true);
       final down = AppUpdater(api: Uri.parse('http://127.0.0.1:$port/latest'), platform: UpdatePlatform.android);
       await expectLater(down.latest(), throwsA(isA<UpdateException>().having((e) => e.code, 'code', 'network')));
+    });
+
+    test('límite de la API (403 y 429): respaldo por la web, sin tocar la caché', () async {
+      var api = 'ok', web = 'same', reset = '';
+      final webHits = <String>[];
+      late HttpServer s;
+      s = await serve((r) {
+        if (r.uri.path == '/api') {
+          if (api == 'ok') {
+            r.response.headers.set(HttpHeaders.etagHeader, '"abc"');
+            r.response.write(jsonEncode(releaseJson('v9.0.0')));
+            return;
+          }
+          r.response.statusCode = int.parse(api);
+          if (reset.isNotEmpty) r.response.headers.set('x-ratelimit-reset', reset);
+          return;
+        }
+        webHits.add(r.uri.path);
+        final base = 'http://127.0.0.1:${s.port}';
+        final to = switch (web) {
+          'same' => '/Rodriqe/PKArkTools/releases/tag/v$kAppVersion',
+          'newer' => '/Rodriqe/PKArkTools/releases/tag/v99.1.0',
+          'invalid' => '/Rodriqe/PKArkTools/releases/tag/nightly',
+          'prerelease' => '/Rodriqe/PKArkTools/releases/tag/v99.1.0-beta.1',
+          'repo' => '/otro/PKArkTools/releases/tag/v99.1.0',
+          'query' => '/Rodriqe/PKArkTools/releases/tag/v99.1.0?x=1',
+          'host' => 'http://evil.example/Rodriqe/PKArkTools/releases/tag/v99.1.0',
+          _ => null,
+        };
+        if (to == null) {
+          r.response.statusCode = web == 'norredirect' ? 200 : 500;
+          return;
+        }
+        r.response.statusCode = 302;
+        r.response.headers.set(HttpHeaders.locationHeader, to.startsWith('/') ? '$base$to' : to);
+      });
+      addTearDown(s.close);
+      final store = MemoryUpdateStore();
+      final u = AppUpdater(
+        api: Uri.parse('http://127.0.0.1:${s.port}/api'),
+        web: Uri.parse('http://127.0.0.1:${s.port}/Rodriqe/PKArkTools/releases/latest'),
+        platform: UpdatePlatform.android,
+        store: store,
+      );
+      await u.latest();
+      final etag = store.values[AppUpdater.kEtag], body = store.values[AppUpdater.kBody];
+      expect(etag, '"abc"');
+      final checked = store.values[AppUpdater.kChecked];
+
+      for (final code in ['403', '429']) {
+        api = code;
+        web = 'newer';
+        final r = (await u.latest())!;
+        expect(r.version, const AppVersion(99, 1, 0));
+        expect(r.isNewer, isTrue);
+        expect(r.fromWeb, isTrue);
+        expect(r.asset, isNull, reason: 'sin tamaño ni archivo conocido: no se instala desde la app');
+        expect(r.page.toString(), 'https://github.com/Rodriqe/PKArkTools/releases/tag/v99.1.0');
+        web = 'same';
+        expect((await u.latest())!.isNewer, isFalse);
+        for (final bad in ['invalid', 'prerelease', 'repo', 'query', 'host', 'norredirect', 'caido']) {
+          web = bad;
+          await expectLater(u.latest(), throwsA(isA<UpdateException>().having((e) => e.code, 'code', 'rate')), reason: '$code/$bad');
+        }
+      }
+      // Nada de lo anterior toca lo guardado de la API.
+      expect(store.values[AppUpdater.kEtag], etag);
+      expect(store.values[AppUpdater.kBody], body);
+      expect(store.values[AppUpdater.kChecked], checked);
+      expect((await u.cached())!.version, const AppVersion(9, 0, 0));
+      expect((await u.cached())!.fromWeb, isFalse);
+
+      // Si también falla el respaldo, se informa de la hora de reintento.
+      final at = DateTime.now().toUtc().add(const Duration(minutes: 20));
+      reset = '${at.millisecondsSinceEpoch ~/ 1000}';
+      api = '403';
+      web = 'caido';
+      await expectLater(
+          u.latest(),
+          throwsA(isA<UpdateException>()
+              .having((e) => e.code, 'code', 'rate')
+              .having((e) => e.retryAt!.toUtc().difference(at).inSeconds.abs(), 'retryAt', lessThan(2))));
+      reset = '12'; // un instante pasado no se muestra
+      await expectLater(u.latest(), throwsA(isA<UpdateException>().having((e) => e.retryAt, 'retryAt', isNull)));
+      // El autochequeo no falla y sigue ofreciendo la versión del respaldo.
+      web = 'newer';
+      store.values.remove(AppUpdater.kChecked);
+      expect((await u.autoCheck())!.version, const AppVersion(99, 1, 0));
+      expect(store.values[AppUpdater.kEtag], etag);
+      expect(store.values.containsKey(AppUpdater.kChecked), isFalse);
+      // Android no descarga ni instala nada desde el respaldo.
+      await expectLater(
+          u.download((await u.latest())!), throwsA(isA<UpdateException>().having((e) => e.code, 'code', 'format')));
     });
 
     test('autoCheck: una consulta cada 24 h, desactivable, omitir versión y en silencio sin red', () async {
@@ -563,6 +660,86 @@ void main() {
     });
   });
 
+  group('límite de GitHub en la interfaz', () {
+    late ArcaDatabase db;
+    late Directory tmp;
+    late ArcaRepository repo;
+    setUpAll(loadAppFonts);
+    setUp(() async {
+      db = memoryDb();
+      tmp = await Directory.systemTemp.createTemp('update_rate');
+      repo = ArcaRepository(db, ArcaFolder(IoFolderFs(tmp)));
+    });
+    tearDown(() async {
+      await db.close();
+      await tmp.delete(recursive: true);
+    });
+
+    for (final locale in ['es', 'en']) {
+      for (final fromWeb in [false, true]) {
+        testWidgets('360 dp, texto ×2 (${fromWeb ? 'respaldo' : 'sin respaldo'}, $locale)', (tester) async {
+          tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+          tester.view.physicalSize = const Size(360, 800);
+          tester.view.devicePixelRatio = 1;
+          tester.platformDispatcher.localesTestValue = [Locale(locale)];
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+          addTearDown(tester.view.reset);
+          addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+          await tester.runAsync(() => repo.setSetting('locale', locale));
+          final u = FakeUpdater(UpdatePlatform.android, releaseJson('v9.0.0'));
+          if (fromWeb) {
+            u.web = ReleaseInfo(
+              version: const AppVersion(9, 0, 0),
+              tag: 'v9.0.0',
+              notes: '',
+              page: Uri.parse('https://github.com/Rodriqe/PKArkTools/releases/tag/v9.0.0'),
+              fromWeb: true,
+            );
+          } else {
+            u.error = UpdateException('rate', '403', DateTime(2030, 1, 1, 18, 5));
+          }
+          await tester.pumpWidget(ProviderScope(
+            overrides: [arcaRepositoryProvider.overrideWithValue(repo), appUpdaterProvider.overrideWithValue(u)],
+            child: const PKArkToolsApp(initialLocation: '/ajustes'),
+          ));
+          addTearDown(() async {
+            await tester.pumpWidget(const SizedBox());
+            await tester.pump(const Duration(seconds: 1));
+          });
+          await settle(tester);
+          final check = find.text(locale == 'es' ? 'Buscar actualizaciones' : 'Check for updates');
+          await tester.scrollUntilVisible(check, 300, scrollable: contentScrollable);
+          await tester.pump(const Duration(milliseconds: 300));
+          await tester.tap(check);
+          await settle(tester);
+          expect(tester.takeException(), isNull);
+          if (fromWeb) {
+            expect(find.byType(UpdateSheet), findsOneWidget);
+            expect(find.textContaining(locale == 'es' ? 'El límite de consultas' : "GitHub's request limit"), findsOneWidget);
+            expect(find.text(locale == 'es' ? 'Actualizar' : 'Update'), findsNothing);
+            final btn = find.widgetWithText(FilledButton, locale == 'es' ? 'Abrir la página del release' : 'Open the release page');
+            await tester.ensureVisible(btn);
+            await tester.pump(const Duration(milliseconds: 300));
+            await tester.tap(btn);
+            await tester.pump();
+            expect(u.opened.single.path, '/Rodriqe/PKArkTools/releases/tag/v9.0.0');
+            expect(u.downloads, 0);
+            expect(u.installed, isEmpty);
+          } else {
+            final msg = locale == 'es' ? 'No es un fallo de la app' : "It's not an app problem";
+            expect(find.textContaining(msg), findsOneWidget);
+            expect(find.textContaining(RegExp('6:05|18:05')), findsOneWidget);
+            final open = find.text(locale == 'es' ? 'Abrir la página de descargas' : 'Open the downloads page');
+            await tester.ensureVisible(open);
+            await tester.tap(open);
+            expect(u.opened.single.toString(), AppUpdater.releasesPage);
+          }
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+  });
+
   group('sin desbordes', () {
     late ArcaDatabase db;
     late Directory tmp;
@@ -645,6 +822,7 @@ class FakeUpdater extends AppUpdater {
   FakeUpdater(UpdatePlatform platform, this.json) : super(platform: platform, store: MemoryUpdateStore());
   final Map<String, Object?> json;
   UpdateException? error;
+  ReleaseInfo? web;
   bool allowed = true, cancelled = false;
   int permissionOpened = 0, downloads = 0, cleaned = 0;
   final installed = <String>[], deleted = <String>[], saved = <String>[], revealed = <String>[];
@@ -662,6 +840,7 @@ class FakeUpdater extends AppUpdater {
   @override
   Future<ReleaseInfo?> latest() async {
     if (error != null) throw error!;
+    if (web != null) return web;
     return ReleaseInfo.fromGitHub(json, platform);
   }
 

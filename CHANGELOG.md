@@ -40,6 +40,14 @@ The Pokémon Trading Card Game arrives in Combat: the most played decks and the 
   at most once every 24 hours and includes a copy for offline use. No player names or usernames are published. Settings
   › About credits both sources. Details: `docs/datos-tcg.md`.
 
+### Fixed
+
+- **Check for updates** no longer leaves you with no answer when GitHub's per-connection request limit has been used up
+  (for example by other tools on the same network). The app now falls back to reading the latest version from the
+  release page: it tells you whether you are up to date and, if not, links to the release page to download it (it never
+  installs anything it could not check). If GitHub still cannot be reached, the message now says it is a GitHub limit,
+  not an app problem, when you can try again, and offers the downloads page.
+
 ## [2.5.1] — 2026-12-09
 
 Damage calculator fix and easier downloads.

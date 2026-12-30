@@ -41,6 +41,14 @@ El Juego de Cartas Coleccionables Pokémon llega a Combate: los mazos más jugad
   como mucho una vez cada 24 horas y lleva una copia integrada para usarla sin conexión. No se publican nombres ni
   usuarios de jugadores. Ajustes › Acerca de acredita las dos fuentes. Detalles: `docs/datos-tcg.md`.
 
+### Corregido
+
+- **Buscar actualizaciones** ya no te deja sin respuesta cuando se ha agotado el límite de consultas que GitHub permite
+  por conexión (por ejemplo, por otras herramientas de la misma red). Ahora la app recurre a leer la última versión de
+  la página del release: te dice si estás al día y, si no, te lleva a esa página para descargarla (nunca instala nada
+  que no haya podido comprobar). Si aun así no se puede consultar GitHub, el mensaje explica que es un límite de GitHub
+  y no un fallo de la app, a qué hora puedes reintentar y ofrece la página de descargas.
+
 ## [2.5.1] — 2026-12-09
 
 Arreglo de la calculadora de daño y descargas más fáciles.

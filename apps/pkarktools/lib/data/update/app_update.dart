@@ -129,7 +129,18 @@ class ReleaseAsset {
 /// El último release publicado.
 @immutable
 class ReleaseInfo {
-  const ReleaseInfo({required this.version, required this.tag, required this.notes, required this.page, this.asset});
+  const ReleaseInfo({
+    required this.version,
+    required this.tag,
+    required this.notes,
+    required this.page,
+    this.asset,
+    this.fromWeb = false,
+  });
+
+  /// Respaldo: solo se conoce la etiqueta (leída de la web de GitHub, sin
+  /// tamaños ni notas), así que no se descarga nada desde la app.
+  final bool fromWeb;
 
   final AppVersion version;
   final String tag;
@@ -180,12 +191,15 @@ class ReleaseInfo {
 }
 
 class UpdateException implements Exception {
-  const UpdateException(this.code, [this.detail]);
+  const UpdateException(this.code, [this.detail, this.retryAt]);
 
   /// `network`, `http`, `rate`, `format`, `size`, `untrusted`, `signature`,
   /// `permission`, `conflict`, `incompatible`, `storage`, `aborted`, `install`.
   final String code;
   final String? detail;
+
+  /// Con `rate`: cuándo vuelve a admitir consultas GitHub, si lo dijo.
+  final DateTime? retryAt;
 
   @override
   String toString() => 'UpdateException($code${detail == null ? '' : ': $detail'})';
@@ -202,6 +216,7 @@ class AppUpdater {
   AppUpdater({
     HttpClient Function()? client,
     Uri? api,
+    Uri? web,
     this.platform = UpdatePlatform.other,
     this.downloadDir,
     UpdateStore? store,
@@ -209,6 +224,7 @@ class AppUpdater {
     bool Function(Uri)? trusted,
   })  : _client = client ?? HttpClient.new,
         _api = api ?? Uri.parse('https://api.github.com/repos/$repo/releases/latest'),
+        _web = web ?? Uri.parse(releasesPage),
         store = store ?? MemoryUpdateStore(),
         _now = now ?? DateTime.now,
         _trusted = trusted ?? isTrustedDownload;
@@ -227,6 +243,7 @@ class AppUpdater {
 
   final HttpClient Function() _client;
   final Uri _api;
+  final Uri _web;
   final UpdatePlatform platform;
   final UpdateStore store;
   final DateTime Function() _now;
@@ -295,7 +312,15 @@ class AppUpdater {
           await store.write(kChecked, _now().toUtc().toIso8601String());
           return null;
         case 403 || 429:
-          throw UpdateException('rate', '${res.statusCode}');
+          // Límite de la API: se pregunta a la web de GitHub (sin guardar
+          // nada: no es la respuesta de la API). Si también falla, se dice
+          // cuándo reintentar.
+          final reset = _retryAt(res.headers);
+          try {
+            return await _latestFromWeb(http);
+          } catch (_) {
+            throw UpdateException('rate', '${res.statusCode}', reset);
+          }
         case 200:
           break;
         default:
@@ -323,6 +348,51 @@ class AppUpdater {
     } finally {
       http.close(force: true);
     }
+  }
+
+  /// Cuándo se puede reintentar, según `x-ratelimit-reset` (segundos Unix) o
+  /// `Retry-After` (segundos). Solo si es un instante futuro y razonable.
+  DateTime? _retryAt(HttpHeaders h) {
+    final now = _now();
+    DateTime? at;
+    final reset = int.tryParse(h.value('x-ratelimit-reset') ?? '');
+    if (reset != null) at = DateTime.fromMillisecondsSinceEpoch(reset * 1000, isUtc: true);
+    final after = int.tryParse(h.value(HttpHeaders.retryAfterHeader) ?? '');
+    if (at == null && after != null) at = now.toUtc().add(Duration(seconds: after));
+    if (at == null || !at.isAfter(now) || at.difference(now) > const Duration(hours: 24)) return null;
+    return at.toLocal();
+  }
+
+  static final _tagPath = RegExp('^/${RegExp.escape(repo)}/releases/tag/(v\\d+\\.\\d+\\.\\d+)\$');
+
+  /// Respaldo sin API: `…/releases/latest` redirige a `/releases/tag/vX.Y.Z`;
+  /// se lee esa etiqueta sin seguir la redirección. Cualquier otra cosa
+  /// (otro host, otro repositorio, etiqueta rara) es un error: nunca se adivina.
+  Future<ReleaseInfo> _latestFromWeb(HttpClient http) async {
+    final req = await http.getUrl(_web);
+    req.followRedirects = false;
+    final res = await req.close().timeout(const Duration(seconds: 15));
+    await res.drain<void>().timeout(const Duration(seconds: 15)).catchError((_) {});
+    final loc = res.isRedirect ? res.headers.value(HttpHeaders.locationHeader) : null;
+    if (loc == null) throw UpdateException('http', 'web ${res.statusCode}');
+    final to = _web.resolve(loc);
+    final clean = !to.hasQuery && !to.hasFragment && to.userInfo.isEmpty;
+    final tag = clean ? _tagPath.firstMatch(to.path)?.group(1) : null;
+    final version = tag == null ? null : AppVersion.tryParse(tag);
+    if (tag == null ||
+        version == null ||
+        to.scheme != _web.scheme ||
+        to.host.toLowerCase() != _web.host.toLowerCase() ||
+        to.port != _web.port) {
+      throw const UpdateException('format', 'respaldo web inválido');
+    }
+    return ReleaseInfo(
+      version: version,
+      tag: tag,
+      notes: '',
+      page: Uri.parse('https://github.com/$repo/releases/tag/$tag'),
+      fromWeb: true,
+    );
   }
 
   /// Chequeo al abrir la app: si está activado, consulta GitHub como mucho

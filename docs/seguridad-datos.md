@@ -80,6 +80,12 @@
     envía nada tuyo. La respuesta, el `ETag`, la fecha de la consulta, la
     versión omitida y la opción **Buscar actualizaciones automáticamente**
     (desactivable) se guardan en los ajustes del índice local.
+  * Si GitHub rechaza la consulta por su límite de peticiones por conexión
+    (403/429), la app pide `https://github.com/Rodriqe/PKArkTools/releases/latest`
+    sin seguir la redirección y lee solo la etiqueta de versión del destino
+    (mismo repositorio y formato `vX.Y.Z`; si algo no cuadra, es un error).
+    Ese dato no se guarda como respuesta de la API ni permite descargar desde
+    la app: solo avisa y abre la página del release.
   * Solo al pulsar **Actualizar** / **Descargar** se baja el archivo del
     release, y solo por HTTPS desde el repositorio `Rodriqe/PKArkTools` en
     los dominios de GitHub (`github.com` y su redirección a

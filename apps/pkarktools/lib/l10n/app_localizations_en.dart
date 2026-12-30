@@ -2500,7 +2500,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateAutoCheckDesc =>
-      'When the app opens, at most once a day. It only asks api.github.com; nothing of yours is sent.';
+      'When the app opens, at most once a day. It only asks GitHub; nothing of yours is sent.';
 
   @override
   String updateBannerTitle(String version) {
@@ -2596,7 +2596,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateErrorRate =>
-      'GitHub limits requests without an account. Try again in a while.';
+      'GitHub limits how many requests each connection can make, and yours has used them all up. It\'s not an app problem. Try again in a while, or open the downloads page.';
+
+  @override
+  String updateErrorRateAt(String time) {
+    return 'GitHub limits how many requests each connection can make, and yours has used them all up. It\'s not an app problem. You can try again at $time, or open the downloads page.';
+  }
+
+  @override
+  String get updateOpenDownloads => 'Open the downloads page';
+
+  @override
+  String get updateFromWeb =>
+      'GitHub\'s request limit stopped the app from reading the release details, so it can\'t download or check the file itself. Open the release page to download it.';
 
   @override
   String updateErrorGeneric(String code) {

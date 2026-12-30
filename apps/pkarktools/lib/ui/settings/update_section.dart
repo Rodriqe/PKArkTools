@@ -11,9 +11,13 @@ import '../../theme/app_theme.dart';
 import '../common/format.dart';
 
 /// Texto para el usuario de un fallo al buscar o actualizar.
-String updateErrorText(AppLocalizations l10n, UpdateException e) => switch (e.code) {
+String updateErrorText(AppLocalizations l10n, UpdateException e, [BuildContext? context]) => switch (e.code) {
       'network' => l10n.updateErrorNetwork,
-      'rate' => l10n.updateErrorRate,
+      'rate' => switch (e.retryAt) {
+          final at? when context != null =>
+            l10n.updateErrorRateAt(MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(at))),
+          _ => l10n.updateErrorRate,
+        },
       'size' => l10n.updateErrorSize,
       'aborted' => l10n.updateErrorAborted,
       'signature' => l10n.updateErrorSignature,
@@ -79,12 +83,14 @@ class _UpdateAboutControlsState extends ConsumerState<UpdateAboutControls> {
   bool _checking = false;
   String? _result;
   bool _error = false;
+  bool _rateLimited = false;
 
   Future<void> _check() async {
     final l10n = context.l10n;
     setState(() {
       _checking = true;
       _result = null;
+      _rateLimited = false;
     });
     try {
       final r = await ref.read(updateNoticeProvider.notifier).checkNow();
@@ -100,7 +106,8 @@ class _UpdateAboutControlsState extends ConsumerState<UpdateAboutControls> {
         setState(() {
           _checking = false;
           _error = true;
-          _result = updateErrorText(l10n, e);
+          _result = updateErrorText(l10n, e, context);
+          _rateLimited = e.code == 'rate';
         });
       }
     }
@@ -131,6 +138,12 @@ class _UpdateAboutControlsState extends ConsumerState<UpdateAboutControls> {
         const SizedBox(height: 8),
         Text(_result!, style: _error ? context.text.bodyMedium!.copyWith(color: context.colors.error) : muted),
       ],
+      if (_rateLimited)
+        TextButton.icon(
+          onPressed: () => ref.read(appUpdaterProvider).openPage(Uri.parse(AppUpdater.releasesPage)),
+          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+          label: Text(l10n.updateOpenDownloads),
+        ),
       const SizedBox(height: 4),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
@@ -309,7 +322,7 @@ class _UpdateSheetState extends ConsumerState<UpdateSheet> {
           Text(_steps(l10n), style: muted),
         ]),
       _Failed(:final error) =>
-        Text(updateErrorText(l10n, error), style: context.text.bodyMedium!.copyWith(color: context.colors.error)),
+        Text(updateErrorText(l10n, error, context), style: context.text.bodyMedium!.copyWith(color: context.colors.error)),
     };
 
     final actions = <Widget>[
@@ -372,7 +385,10 @@ class _UpdateSheetState extends ConsumerState<UpdateSheet> {
           ],
           const SizedBox(height: 12),
           Text(_hint(l10n), style: muted),
-          if (u.canInstallInApp && _r.asset == null) Text(l10n.updateNoAsset, style: muted),
+          if (_r.fromWeb)
+            Text(l10n.updateFromWeb, style: muted)
+          else if (u.canInstallInApp && _r.asset == null)
+            Text(l10n.updateNoAsset, style: muted),
           const SizedBox(height: 12),
           status,
           const SizedBox(height: 12),

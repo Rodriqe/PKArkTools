@@ -2521,7 +2521,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get updateAutoCheckDesc =>
-      'Al abrir la app, como mucho una vez al día. Solo consulta api.github.com; no se envía nada tuyo.';
+      'Al abrir la app, como mucho una vez al día. Solo consulta a GitHub; no se envía nada tuyo.';
 
   @override
   String updateBannerTitle(String version) {
@@ -2618,7 +2618,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get updateErrorRate =>
-      'GitHub limita las consultas sin cuenta. Inténtalo dentro de un rato.';
+      'GitHub limita las consultas que puede hacer cada conexión y la tuya ya las ha gastado. No es un fallo de la app. Inténtalo dentro de un rato o abre la página de descargas.';
+
+  @override
+  String updateErrorRateAt(String time) {
+    return 'GitHub limita las consultas que puede hacer cada conexión y la tuya ya las ha gastado. No es un fallo de la app. Podrás reintentarlo a las $time o abrir la página de descargas.';
+  }
+
+  @override
+  String get updateOpenDownloads => 'Abrir la página de descargas';
+
+  @override
+  String get updateFromWeb =>
+      'El límite de consultas de GitHub ha impedido leer los datos del release, así que la app no puede descargar ni comprobar el archivo. Abre la página del release para descargarlo.';
 
   @override
   String updateErrorGeneric(String code) {
