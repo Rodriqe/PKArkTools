@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-29T10:51:32Z",
+ "generatedAt": "2026-12-30T10:38:43Z",
  "regulation": {
   "code": "M-D",
   "name": "VGC 2026 Reg M-D"
@@ -12,11 +12,16 @@
    "url": "https://play.limitlesstcg.com/",
    "api": "https://docs.limitlesstcg.com/developer",
    "format": "M-D",
-   "from": "2026-12-17",
-   "to": "2026-12-27",
-   "tournaments": 12,
-   "teams": 786,
+   "from": "2026-12-19",
+   "to": "2026-12-29",
+   "tournaments": 11,
+   "teams": 662,
    "used": [
+    {
+     "id": "6ae5c6ff0d00101b48bf3255",
+     "name": "Frosty Cup | VGC-Tournament | NO REG M-D!!!",
+     "date": "2026-12-29"
+    },
     {
      "id": "6b3052d91778cf2281e83bd9",
      "name": "🏆 Pokes Gratis LATAM Cup #0 | VGC Champions",
@@ -66,16 +71,6 @@
      "id": "6aec7b2b0c463890f304bd09",
      "name": "Christmas Charity Tour|M-D|£132 Prize Pot|£5 Entry",
      "date": "2026-12-19"
-    },
-    {
-     "id": "6ad8edbe8a8383117e3f0baf",
-     "name": "Talon's FIGHT CLUB #114 POKEMON CHAMPIONS REG M-D",
-     "date": "2026-12-18"
-    },
-    {
-     "id": "6aeb39a8e94eae0f947470ff",
-     "name": "London Corviknights VGC Weekly Tour 26! (Reg M-D)",
-     "date": "2026-12-17"
     }
    ]
   },
@@ -83,137 +78,137 @@
    {
     "rank": 1,
     "name": "Rillaboom",
-    "usage": 45.674,
+    "usage": 41.994,
     "abilities": [
      [
       "Grassy Surge",
-      99.164
-     ],
-     [
-      "Grassy surge",
-      0.279
+      99.281
      ],
      [
       "No Ability",
-      0.279
+      0.36
+     ],
+     [
+      "Overgrow",
+      0.36
      ]
     ],
     "items": [
      [
       "Assault Vest",
-      84.958
+      83.094
      ],
      [
       "Life Orb",
-      4.735
+      5.755
      ],
      [
       "Miracle Seed",
-      4.457
+      3.957
      ],
      [
       "X",
-      1.671
+      2.158
      ],
      [
       "Eject Button",
-      1.114
+      1.439
      ]
     ],
     "moves": [
      [
       "Grassy Glide",
-      98.329
+      98.201
      ],
      [
       "Fake Out",
-      96.657
+      96.763
      ],
      [
       "Wood Hammer",
-      93.872
+      93.165
      ],
      [
       "High Horsepower",
-      72.702
+      72.302
      ],
      [
       "U-turn",
-      24.791
+      25.18
      ],
      [
       "Protect",
-      3.621
+      3.237
      ],
      [
       "X",
-      1.393
+      1.799
      ],
      [
       "x",
-      0.836
+      1.079
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Adamant",
-      89.972
+      89.209
      ],
      [
       "Brave",
-      2.507
+      2.518
      ],
      [
-      "Jolly",
-      2.228
+      "Sassy",
+      2.158
      ]
     ],
     "tera": [
      [
       "Grass",
-      0.279
+      0.36
      ]
     ]
    },
    {
     "rank": 2,
     "name": "Sneasler",
-    "usage": 40.458,
+    "usage": 38.066,
     "abilities": [
      [
       "Unburden",
-      92.453
+      92.46
      ],
      [
       "Poison Touch",
-      6.604
+      6.349
      ],
      [
       "Pressure",
-      0.943
+      1.19
      ]
     ],
     "items": [
      [
       "White Herb",
-      52.516
+      56.349
      ],
      [
       "Grassy Seed",
-      19.497
+      18.651
      ],
      [
       "Psychic Seed",
-      13.522
+      11.508
      ],
      [
       "Focus Sash",
-      8.176
+      6.746
      ],
      [
       "Electric Seed",
-      2.516
+      1.984
      ]
     ],
     "moves": [
@@ -223,246 +218,238 @@
      ],
      [
       "Protect",
-      86.478
-     ],
-     [
-      "Dire Claw",
-      52.83
+      86.111
      ],
      [
       "Fake Out",
-      52.201
+      54.762
+     ],
+     [
+      "Dire Claw",
+      52.381
      ],
      [
       "Gunk Shot",
-      37.736
+      39.286
      ],
      [
       "Rock Tomb",
-      15.723
-     ],
-     [
-      "Rock Slide",
-      12.893
+      15.079
      ],
      [
       "Acrobatics",
-      11.95
+      11.111
+     ],
+     [
+      "Rock Slide",
+      11.111
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Adamant",
-      76.101
+      75.0
      ],
      [
       "Jolly",
-      22.327
+      23.016
      ],
      [
       "x",
-      0.943
+      1.19
      ]
     ],
     "tera": [
      [
       "Fighting",
-      0.629
-     ],
-     [
-      "None",
-      0.314
+      0.794
      ]
     ]
    },
    {
     "rank": 3,
+    "name": "Kingambit",
+    "usage": 23.263,
+    "abilities": [
+     [
+      "Defiant",
+      99.351
+     ],
+     [
+      "Supreme Overlord",
+      0.649
+     ]
+    ],
+    "items": [
+     [
+      "Life Orb",
+      44.805
+     ],
+     [
+      "Assault Vest",
+      13.636
+     ],
+     [
+      "Chople Berry",
+      11.039
+     ],
+     [
+      "Black Glasses",
+      9.74
+     ],
+     [
+      "Focus Sash",
+      9.74
+     ]
+    ],
+    "moves": [
+     [
+      "Kowtow Cleave",
+      94.805
+     ],
+     [
+      "Sucker Punch",
+      93.506
+     ],
+     [
+      "Protect",
+      64.935
+     ],
+     [
+      "Iron Head",
+      46.753
+     ],
+     [
+      "Swords Dance",
+      42.857
+     ],
+     [
+      "Low Kick",
+      29.221
+     ],
+     [
+      "x",
+      5.195
+     ],
+     [
+      "X",
+      2.597
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Adamant",
+      85.714
+     ],
+     [
+      "Brave",
+      5.844
+     ],
+     [
+      "X",
+      4.545
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 4,
     "name": "Basculegion",
-    "usage": 25.191,
+    "usage": 22.508,
     "abilities": [
      [
       "Adaptability",
-      90.404
+      91.275
      ],
      [
       "Swift Swim",
-      9.091
-     ],
-     [
-      "adaptability",
-      0.505
+      8.725
      ]
     ],
     "items": [
      [
       "Choice Scarf",
-      52.02
+      51.007
      ],
      [
       "Choice Band",
-      14.646
+      14.765
      ],
      [
       "Focus Sash",
-      12.121
+      14.094
      ],
      [
       "Life Orb",
-      9.091
+      8.054
      ],
      [
       "Mystic Water",
-      6.566
+      5.369
      ]
     ],
     "moves": [
      [
       "Last Respects",
-      97.475
+      97.987
      ],
      [
       "Aqua Jet",
-      94.444
+      95.302
      ],
      [
       "Wave Crash",
-      87.374
+      85.906
      ],
      [
       "Flip Turn",
-      66.667
+      66.443
      ],
      [
       "Protect",
-      29.798
+      30.201
      ],
      [
       "Liquidation",
-      10.606
+      11.409
      ],
      [
       "x",
-      2.02
+      2.685
      ],
      [
       "Ice Beam",
-      1.515
+      2.013
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Jolly",
-      60.606
+      60.403
      ],
      [
       "Adamant",
-      36.869
+      36.913
      ],
      [
       "Modest",
-      1.515
+      2.013
      ]
     ],
     "tera": [
      [
       "Water",
-      1.01
+      0.671
      ]
     ]
    },
    {
-    "rank": 4,
-    "name": "Kingambit",
-    "usage": 23.791,
-    "abilities": [
-     [
-      "Defiant",
-      98.93
-     ],
-     [
-      "Supreme Overlord",
-      1.07
-     ]
-    ],
-    "items": [
-     [
-      "Life Orb",
-      41.711
-     ],
-     [
-      "Assault Vest",
-      16.043
-     ],
-     [
-      "Chople Berry",
-      12.299
-     ],
-     [
-      "Black Glasses",
-      11.23
-     ],
-     [
-      "Focus Sash",
-      9.626
-     ]
-    ],
-    "moves": [
-     [
-      "Kowtow Cleave",
-      95.722
-     ],
-     [
-      "Sucker Punch",
-      94.652
-     ],
-     [
-      "Protect",
-      65.241
-     ],
-     [
-      "Iron Head",
-      50.802
-     ],
-     [
-      "Swords Dance",
-      40.107
-     ],
-     [
-      "Low Kick",
-      30.481
-     ],
-     [
-      "x",
-      4.278
-     ],
-     [
-      "X",
-      2.139
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Adamant",
-      87.166
-     ],
-     [
-      "Brave",
-      5.882
-     ],
-     [
-      "X",
-      3.743
-     ]
-    ],
-    "tera": []
-   },
-   {
     "rank": 5,
     "name": "Incineroar",
-    "usage": 22.265,
+    "usage": 21.752,
     "abilities": [
      [
       "Intimidate",
@@ -472,129 +459,125 @@
     "items": [
      [
       "Sitrus Berry",
-      67.429
+      65.278
      ],
      [
       "Chople Berry",
-      9.714
+      11.111
      ],
      [
       "Charcoal",
-      4.0
-     ],
-     [
-      "White Herb",
-      3.429
+      4.167
      ],
      [
       "X",
-      3.429
+      4.167
+     ],
+     [
+      "x",
+      4.167
      ]
     ],
     "moves": [
      [
       "Fake Out",
-      97.143
+      96.528
      ],
      [
       "Flare Blitz",
-      95.429
+      94.444
      ],
      [
       "Parting Shot",
-      86.857
+      85.417
      ],
      [
       "Throat Chop",
-      38.286
+      36.806
      ],
      [
       "Darkest Lariat",
-      29.143
+      29.167
      ],
      [
       "Protect",
-      10.857
+      11.806
      ],
      [
       "Helping Hand",
-      8.0
+      8.333
      ],
      [
-      "Close Combat",
-      4.571
+      "x",
+      5.556
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Careful",
-      43.429
+      43.056
      ],
      [
       "Impish",
-      17.714
+      15.972
      ],
      [
       "Adamant",
-      12.571
+      13.194
      ]
     ],
     "tera": [
      [
       "Fire",
-      0.571
-     ],
-     [
-      "Ghost",
-      0.571
+      0.694
      ]
     ]
    },
    {
     "rank": 6,
     "name": "Primarina",
-    "usage": 21.374,
+    "usage": 19.94,
     "abilities": [
      [
       "Liquid Voice",
-      98.81
+      98.485
      ],
      [
       "Torrent",
-      1.19
+      1.515
      ]
     ],
     "items": [
      [
       "Leftovers",
-      52.381
+      53.788
      ],
      [
       "Grassy Seed",
-      13.69
+      14.394
      ],
      [
       "Life Orb",
-      11.31
+      12.121
      ],
      [
       "Sitrus Berry",
-      8.929
+      6.818
      ],
      [
       "Choice Specs",
-      3.571
+      3.788
      ]
     ],
     "moves": [
      [
       "Hyper Voice",
-      99.405
+      100.0
      ],
      [
       "Moonblast",
-      98.81
+      98.485
      ],
      [
       "Protect",
@@ -602,38 +585,38 @@
      ],
      [
       "Calm Mind",
-      71.429
+      73.485
      ],
      [
       "Haze",
-      17.262
-     ],
-     [
-      "Dazzling Gleam",
-      4.762
+      14.394
      ],
      [
       "Hydro Cannon",
-      4.167
+      5.303
+     ],
+     [
+      "Dazzling Gleam",
+      4.545
      ],
      [
       "Aqua Jet",
-      3.571
+      3.03
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Modest",
-      94.643
-     ],
-     [
-      "Quiet",
-      2.381
+      95.455
      ],
      [
       "Bold",
-      1.19
+      1.515
+     ],
+     [
+      "Quiet",
+      1.515
      ]
     ],
     "tera": []
@@ -641,187 +624,367 @@
    {
     "rank": 7,
     "name": "Raichu",
-    "usage": 20.611,
+    "usage": 17.825,
     "abilities": [
      [
       "Lightning Rod",
-      95.679
+      94.915
      ],
      [
       "No Guard",
-      1.235
+      1.695
      ],
      [
       "Electric Surge",
-      0.617
+      0.847
      ]
     ],
     "items": [
      [
       "Raichunite Y",
-      88.272
+      88.983
      ],
      [
       "Raichunite X",
-      11.111
+      10.169
      ],
      [
       "Assault Vest",
-      0.617
+      0.847
      ]
     ],
     "moves": [
      [
       "Fake Out",
-      93.827
+      94.068
      ],
      [
       "Protect",
-      88.889
+      88.983
      ],
      [
       "Zap Cannon",
-      88.272
+      88.983
      ],
      [
       "Focus Blast",
-      87.654
+      88.136
      ],
      [
       "Volt Switch",
-      11.111
+      10.169
      ],
      [
       "Volt Tackle",
-      7.407
+      6.78
      ],
      [
       "Feint",
-      6.79
+      5.932
      ],
      [
       "Encore",
-      5.556
+      5.085
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Timid",
-      89.506
+      88.983
      ],
      [
       "Jolly",
-      7.407
+      6.78
      ],
      [
       "Hasty",
-      1.235
+      1.695
      ]
     ],
     "tera": [
      [
       "Electric",
-      0.617
+      0.847
      ]
     ]
    },
    {
     "rank": 8,
+    "name": "Garchomp",
+    "usage": 15.71,
+    "abilities": [
+     [
+      "Rough Skin",
+      96.154
+     ],
+     [
+      "Levitate",
+      2.885
+     ],
+     [
+      "Sand Veil",
+      0.962
+     ]
+    ],
+    "items": [
+     [
+      "Garchompite Z",
+      37.5
+     ],
+     [
+      "Life Orb",
+      18.269
+     ],
+     [
+      "Choice Scarf",
+      17.308
+     ],
+     [
+      "Assault Vest",
+      14.423
+     ],
+     [
+      "Garchompite",
+      3.846
+     ]
+    ],
+    "moves": [
+     [
+      "Protect",
+      65.385
+     ],
+     [
+      "Dragon Claw",
+      55.769
+     ],
+     [
+      "Rock Slide",
+      54.808
+     ],
+     [
+      "Stomping Tantrum",
+      53.846
+     ],
+     [
+      "Earth Power",
+      39.423
+     ],
+     [
+      "Power Gem",
+      33.654
+     ],
+     [
+      "Earthquake",
+      31.731
+     ],
+     [
+      "Dragon Pulse",
+      25.0
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Adamant",
+      38.462
+     ],
+     [
+      "Modest",
+      35.577
+     ],
+     [
+      "Jolly",
+      20.192
+     ]
+    ],
+    "tera": [
+     [
+      "Dragon",
+      0.962
+     ]
+    ]
+   },
+   {
+    "rank": 9,
     "name": "Heatran",
-    "usage": 19.084,
+    "usage": 15.71,
     "abilities": [
      [
       "Flash Fire",
-      98.667
+      99.038
      ],
      [
       "flash fire",
-      1.333
+      0.962
      ]
     ],
     "items": [
      [
       "Shuca Berry",
-      68.0
+      71.154
      ],
      [
       "Heatranite",
-      10.0
-     ],
-     [
-      "Life Orb",
-      7.333
-     ],
-     [
-      "Leftovers",
-      6.0
+      9.615
      ],
      [
       "Assault Vest",
-      4.667
+      5.769
+     ],
+     [
+      "Leftovers",
+      4.808
+     ],
+     [
+      "Life Orb",
+      4.808
      ]
     ],
     "moves": [
      [
       "Earth Power",
-      98.667
+      99.038
      ],
      [
       "Protect",
-      94.0
+      93.269
      ],
      [
       "Heat Wave",
-      84.0
+      86.538
      ],
      [
       "Flash Cannon",
-      49.333
+      51.923
      ],
      [
       "Substitute",
-      25.333
+      23.077
      ],
      [
       "Magma Storm",
-      20.667
+      20.192
      ],
      [
       "Power Gem",
-      20.0
+      20.192
      ],
      [
       "Heavy Slam",
-      3.333
+      3.846
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Modest",
-      89.333
-     ],
-     [
-      "Bold",
-      4.0
+      87.5
      ],
      [
       "Quiet",
-      4.0
+      5.769
+     ],
+     [
+      "Bold",
+      4.808
      ]
     ],
     "tera": [
      [
       "Fire",
-      1.333
+      1.923
      ]
     ]
    },
    {
-    "rank": 9,
+    "rank": 10,
+    "name": "Charizard",
+    "usage": 15.408,
+    "abilities": [
+     [
+      "Blaze",
+      85.294
+     ],
+     [
+      "Solar Power",
+      12.745
+     ],
+     [
+      "No Ability",
+      0.98
+     ]
+    ],
+    "items": [
+     [
+      "Charizardite Y",
+      99.02
+     ],
+     [
+      "Charizardite X",
+      0.98
+     ]
+    ],
+    "moves": [
+     [
+      "Protect",
+      95.098
+     ],
+     [
+      "Heat Wave",
+      93.137
+     ],
+     [
+      "Weather Ball",
+      88.235
+     ],
+     [
+      "Solar Beam",
+      50.0
+     ],
+     [
+      "Scorching Sands",
+      38.235
+     ],
+     [
+      "Hurricane",
+      5.882
+     ],
+     [
+      "X",
+      4.902
+     ],
+     [
+      "Overheat",
+      2.941
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Modest",
+      79.412
+     ],
+     [
+      "Timid",
+      11.765
+     ],
+     [
+      "X",
+      4.902
+     ]
+    ],
+    "tera": [
+     [
+      "Fire",
+      0.98
+     ]
+    ]
+   },
+   {
+    "rank": 11,
     "name": "Whimsicott",
-    "usage": 16.539,
+    "usage": 15.106,
     "abilities": [
      [
       "Prankster",
@@ -831,531 +994,434 @@
     "items": [
      [
       "Focus Sash",
-      91.538
+      90.0
      ],
      [
       "X",
-      3.077
+      4.0
      ],
      [
       "Fairy Feather",
-      1.538
+      2.0
      ],
      [
       "Coba Berry",
-      0.769
+      1.0
      ],
      [
       "King's Rock",
-      0.769
+      1.0
      ]
     ],
     "moves": [
      [
       "Tailwind",
-      98.462
+      98.0
      ],
      [
       "Moonblast",
-      96.154
-     ],
-     [
-      "Protect",
-      84.615
+      95.0
      ],
      [
       "Encore",
-      80.769
+      81.0
+     ],
+     [
+      "Protect",
+      80.0
      ],
      [
       "Charm",
-      7.692
-     ],
-     [
-      "Helping Hand",
-      3.846
+      9.0
      ],
      [
       "Beat Up",
-      3.077
+      4.0
+     ],
+     [
+      "X",
+      4.0
      ],
      [
       "Sunny Day",
-      3.077
+      3.0
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Timid",
-      87.692
+      86.0
      ],
      [
       "Modest",
-      3.846
+      5.0
      ],
      [
       "X",
-      3.077
+      4.0
      ]
     ],
     "tera": [
      [
       "Grass",
-      1.538
-     ]
-    ]
-   },
-   {
-    "rank": 10,
-    "name": "Garchomp",
-    "usage": 16.412,
-    "abilities": [
-     [
-      "Rough Skin",
-      96.124
-     ],
-     [
-      "Levitate",
-      2.326
-     ],
-     [
-      "Sand Veil",
-      0.775
-     ]
-    ],
-    "items": [
-     [
-      "Garchompite Z",
-      35.659
-     ],
-     [
-      "Choice Scarf",
-      20.155
-     ],
-     [
-      "Life Orb",
-      19.38
-     ],
-     [
-      "Assault Vest",
-      12.403
-     ],
-     [
-      "Garchompite",
-      3.876
-     ]
-    ],
-    "moves": [
-     [
-      "Protect",
-      63.566
-     ],
-     [
-      "Dragon Claw",
-      57.364
-     ],
-     [
-      "Rock Slide",
-      56.589
-     ],
-     [
-      "Stomping Tantrum",
-      56.589
-     ],
-     [
-      "Earth Power",
-      37.209
-     ],
-     [
-      "Power Gem",
-      32.558
-     ],
-     [
-      "Earthquake",
-      30.233
-     ],
-     [
-      "Dragon Pulse",
-      21.705
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Adamant",
-      37.984
-     ],
-     [
-      "Modest",
-      32.558
-     ],
-     [
-      "Jolly",
-      22.481
-     ]
-    ],
-    "tera": [
-     [
-      "Dragon",
-      0.775
-     ]
-    ]
-   },
-   {
-    "rank": 11,
-    "name": "Charizard",
-    "usage": 16.031,
-    "abilities": [
-     [
-      "Blaze",
-      86.508
-     ],
-     [
-      "Solar Power",
-      11.111
-     ],
-     [
-      "Drought",
-      0.794
-     ]
-    ],
-    "items": [
-     [
-      "Charizardite Y",
-      99.206
-     ],
-     [
-      "Charizardite X",
-      0.794
-     ]
-    ],
-    "moves": [
-     [
-      "Protect",
-      96.032
-     ],
-     [
-      "Heat Wave",
-      94.444
-     ],
-     [
-      "Weather Ball",
-      89.683
-     ],
-     [
-      "Solar Beam",
-      46.032
-     ],
-     [
-      "Scorching Sands",
-      42.857
-     ],
-     [
-      "Hurricane",
-      7.143
-     ],
-     [
-      "X",
-      3.968
-     ],
-     [
-      "Overheat",
-      2.381
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Modest",
-      81.746
-     ],
-     [
-      "Timid",
-      11.111
-     ],
-     [
-      "X",
-      3.968
-     ]
-    ],
-    "tera": [
-     [
-      "Fire",
-      0.794
+      2.0
      ]
     ]
    },
    {
     "rank": 12,
-    "name": "Farigiraf",
-    "usage": 13.232,
+    "name": "Froslass",
+    "usage": 12.538,
     "abilities": [
      [
-      "Armor Tail",
-      98.077
+      "Cursed Body",
+      80.723
      ],
      [
-      "Cud Chew",
-      1.923
+      "Snow Cloak",
+      9.639
+     ],
+     [
+      "x",
+      3.614
      ]
     ],
     "items": [
      [
-      "Sitrus Berry",
-      81.731
+      "Froslassite",
+      93.976
      ],
      [
-      "Colbur Berry",
-      6.731
-     ],
-     [
-      "Life Orb",
-      4.808
+      "x",
+      3.614
      ],
      [
       "X",
-      4.808
-     ],
-     [
-      "Rocky Helmet",
-      0.962
+      2.41
      ]
     ],
     "moves": [
      [
-      "Trick Room",
-      95.192
+      "Blizzard",
+      87.952
      ],
      [
       "Protect",
-      76.923
+      87.952
      ],
      [
-      "Helping Hand",
-      71.154
+      "Shadow Ball",
+      86.747
      ],
      [
-      "Psychic",
-      68.269
+      "Aurora Veil",
+      78.313
      ],
      [
-      "Thunderbolt",
-      16.346
+      "Weather Ball",
+      4.819
      ],
      [
-      "Twin Beam",
-      15.385
+      "x",
+      4.819
      ],
      [
-      "Imprison",
-      10.577
+      "Hex",
+      3.614
      ],
      [
-      "Expanding Force",
-      8.654
+      "Icy Wind",
+      3.614
      ]
     ],
     "spreads": [],
     "natures": [
      [
-      "Calm",
-      31.731
+      "Timid",
+      69.88
      ],
      [
-      "Bold",
-      26.923
+      "Modest",
+      22.892
      ],
      [
-      "Quiet",
-      12.5
+      "x",
+      3.614
      ]
     ],
     "tera": []
    },
    {
     "rank": 13,
+    "name": "Farigiraf",
+    "usage": 12.387,
+    "abilities": [
+     [
+      "Armor Tail",
+      97.561
+     ],
+     [
+      "Cud Chew",
+      2.439
+     ]
+    ],
+    "items": [
+     [
+      "Sitrus Berry",
+      81.707
+     ],
+     [
+      "Life Orb",
+      6.098
+     ],
+     [
+      "X",
+      6.098
+     ],
+     [
+      "Colbur Berry",
+      3.659
+     ],
+     [
+      "Rocky Helmet",
+      1.22
+     ]
+    ],
+    "moves": [
+     [
+      "Trick Room",
+      95.122
+     ],
+     [
+      "Protect",
+      78.049
+     ],
+     [
+      "Helping Hand",
+      67.073
+     ],
+     [
+      "Psychic",
+      63.415
+     ],
+     [
+      "Twin Beam",
+      15.854
+     ],
+     [
+      "Thunderbolt",
+      14.634
+     ],
+     [
+      "Imprison",
+      12.195
+     ],
+     [
+      "Expanding Force",
+      10.976
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Calm",
+      36.585
+     ],
+     [
+      "Bold",
+      24.39
+     ],
+     [
+      "Quiet",
+      14.634
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 14,
     "name": "Salamence",
-    "usage": 12.977,
+    "usage": 12.085,
     "abilities": [
      [
       "Intimidate",
-      98.039
+      97.5
      ],
      [
       "Aerilate",
-      1.961
+      2.5
      ]
     ],
     "items": [
      [
       "Salamencite",
-      99.02
+      98.75
      ],
      [
       "Sitrus Berry",
-      0.98
+      1.25
      ]
     ],
     "moves": [
      [
       "Protect",
-      98.039
+      97.5
      ],
      [
       "Hyper Voice",
-      92.157
+      93.75
      ],
      [
       "Tailwind",
-      89.216
+      87.5
      ],
      [
       "Draco Meteor",
-      87.255
+      86.25
      ],
      [
       "Double-Edge",
-      11.765
+      10.0
      ],
      [
       "Flamethrower",
-      6.863
+      7.5
      ],
      [
       "Dragon Pulse",
-      2.941
+      3.75
      ],
      [
       "Iron Head",
-      1.961
+      2.5
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Timid",
-      66.667
+      72.5
      ],
      [
       "Modest",
-      18.627
+      15.0
      ],
      [
-      "Naive",
-      3.922
+      "Hasty",
+      3.75
      ]
     ],
     "tera": [
      [
       "Dragon",
-      0.98
+      1.25
      ]
     ]
    },
    {
-    "rank": 14,
+    "rank": 15,
     "name": "Staraptor",
-    "usage": 12.341,
+    "usage": 11.934,
     "abilities": [
      [
       "Intimidate",
-      94.845
+      96.203
      ],
      [
       "Contrary",
-      3.093
+      2.532
      ],
      [
       "  Intimate",
-      1.031
+      1.266
      ]
     ],
     "items": [
      [
       "Staraptite",
-      92.784
+      92.405
      ],
      [
       "X",
-      2.062
+      2.532
      ],
      [
       "x",
-      2.062
+      2.532
      ],
      [
       "Choice Scarf",
-      1.031
+      1.266
      ],
      [
       "Staraptorite",
-      1.031
+      1.266
      ]
     ],
     "moves": [
      [
       "Protect",
-      92.784
+      92.405
      ],
      [
       "Close Combat",
-      90.722
+      89.873
      ],
      [
       "Brave Bird",
-      89.691
+      88.608
      ],
      [
       "Tailwind",
-      68.041
+      68.354
      ],
      [
       "Roost",
-      23.711
+      22.785
      ],
      [
       "X",
-      4.124
+      5.063
      ],
      [
       "x",
-      4.124
+      5.063
      ],
      [
       "Dual Wingbeat",
-      3.093
+      3.797
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Jolly",
-      83.505
+      83.544
      ],
      [
       "X",
-      6.186
+      7.595
      ],
      [
       "Adamant",
-      5.155
+      3.797
      ]
     ],
     "tera": []
    },
    {
-    "rank": 15,
+    "rank": 16,
     "name": "Eternal Flower Floette",
-    "usage": 12.087,
+    "usage": 11.782,
     "abilities": [
      [
       "Flower Veil",
-      96.842
+      96.154
      ],
      [
       "Fairy Aura",
-      3.158
+      3.846
      ]
     ],
     "items": [
@@ -1371,76 +1437,72 @@
      ],
      [
       "Dazzling Gleam",
-      92.632
+      91.026
      ],
      [
       "Calm Mind",
-      83.158
+      85.897
      ],
      [
       "Moonblast",
-      61.053
+      64.103
      ],
      [
       "Draining Kiss",
-      45.263
+      44.872
      ],
      [
       "Light of Ruin",
-      16.842
-     ],
-     [
-      "Psychic",
-      1.053
+      14.103
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Modest",
-      90.526
+      91.026
      ],
      [
       "Timid",
-      9.474
+      8.974
      ]
     ],
     "tera": []
    },
    {
-    "rank": 16,
+    "rank": 17,
     "name": "Regidrago",
-    "usage": 11.578,
+    "usage": 10.574,
     "abilities": [
      [
       "Dragon's Maw",
-      97.802
+      97.143
      ],
      [
       "Dragon",
-      2.198
+      2.857
      ]
     ],
     "items": [
      [
       "Life Orb",
-      61.538
+      57.143
      ],
      [
       "Dragon Fang",
-      19.78
+      22.857
      ],
      [
       "Choice Scarf",
-      15.385
-     ],
-     [
-      "Choice Specs",
-      1.099
+      17.143
      ],
      [
       "Iron Ball",
-      1.099
+      1.429
+     ],
+     [
+      "Leftoverts",
+      1.429
      ]
     ],
     "moves": [
@@ -1450,142 +1512,59 @@
      ],
      [
       "Earth Power",
-      97.802
+      97.143
      ],
      [
       "Draco Meteor",
-      92.308
+      90.0
      ],
      [
       "Protect",
-      82.418
+      81.429
      ],
      [
       "Dragon Pulse",
-      17.582
+      20.0
      ],
      [
       "Ancient Power",
-      5.495
+      5.714
      ],
      [
       "Earthquake",
-      1.099
+      1.429
      ],
      [
       "Explosion",
-      1.099
+      1.429
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Timid",
-      68.132
+      67.143
      ],
      [
       "Modest",
-      29.67
+      31.429
      ],
      [
       "Quiet",
-      2.198
+      1.429
      ]
     ],
     "tera": [
      [
       "Dragon",
-      1.099
+      1.429
      ]
     ]
    },
    {
-    "rank": 17,
-    "name": "Froslass",
-    "usage": 11.323,
-    "abilities": [
-     [
-      "Cursed Body",
-      87.64
-     ],
-     [
-      "Snow Cloak",
-      4.494
-     ],
-     [
-      "x",
-      3.371
-     ]
-    ],
-    "items": [
-     [
-      "Froslassite",
-      94.382
-     ],
-     [
-      "x",
-      3.371
-     ],
-     [
-      "X",
-      2.247
-     ]
-    ],
-    "moves": [
-     [
-      "Blizzard",
-      94.382
-     ],
-     [
-      "Protect",
-      89.888
-     ],
-     [
-      "Shadow Ball",
-      89.888
-     ],
-     [
-      "Aurora Veil",
-      84.27
-     ],
-     [
-      "x",
-      4.494
-     ],
-     [
-      "Icy Wind",
-      3.371
-     ],
-     [
-      "Thunderbolt",
-      3.371
-     ],
-     [
-      "X",
-      3.371
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Timid",
-      70.787
-     ],
-     [
-      "Modest",
-      22.472
-     ],
-     [
-      "x",
-      3.371
-     ]
-    ],
-    "tera": []
-   },
-   {
     "rank": 18,
     "name": "Indeedee ♀",
-    "usage": 10.941,
+    "usage": 9.819,
     "abilities": [
      [
       "Psychic Surge",
@@ -1595,202 +1574,115 @@
     "items": [
      [
       "Rocky Helmet",
-      52.326
+      50.769
      ],
      [
       "Sitrus Berry",
-      18.605
+      18.462
      ],
      [
       "Psychic Seed",
-      17.442
+      16.923
      ],
      [
       "Colbur Berry",
-      5.814
+      6.154
      ],
      [
       "X",
-      3.488
+      4.615
      ]
     ],
     "moves": [
      [
       "Follow Me",
-      96.512
-     ],
-     [
-      "Psychic",
-      86.047
+      95.385
      ],
      [
       "Helping Hand",
-      83.721
+      81.538
+     ],
+     [
+      "Psychic",
+      81.538
      ],
      [
       "Trick Room",
-      55.814
+      60.0
      ],
      [
       "Protect",
-      39.535
-     ],
-     [
-      "Heal Pulse",
-      6.977
+      36.923
      ],
      [
       "X",
-      5.814
+      7.692
      ],
      [
       "Sing",
-      4.651
+      6.154
+     ],
+     [
+      "Psyshock",
+      4.615
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Bold",
-      51.163
+      47.692
      ],
      [
       "Relaxed",
-      34.884
+      40.0
      ],
      [
-      "Sassy",
-      5.814
+      "X",
+      4.615
      ]
     ],
     "tera": [
      [
       "Psychic",
-      1.163
+      1.538
      ]
     ]
    },
    {
     "rank": 19,
-    "name": "Gholdengo",
-    "usage": 9.542,
-    "abilities": [
-     [
-      "Good as Gold",
-      98.667
-     ],
-     [
-      "Good As Gold",
-      1.333
-     ]
-    ],
-    "items": [
-     [
-      "Life Orb",
-      70.667
-     ],
-     [
-      "Choice Specs",
-      13.333
-     ],
-     [
-      "Assault Vest",
-      2.667
-     ],
-     [
-      "Focus Sash",
-      2.667
-     ],
-     [
-      "Metal Coat",
-      2.667
-     ]
-    ],
-    "moves": [
-     [
-      "Make It Rain",
-      100.0
-     ],
-     [
-      "Shadow Ball",
-      98.667
-     ],
-     [
-      "Protect",
-      78.667
-     ],
-     [
-      "Nasty Plot",
-      70.667
-     ],
-     [
-      "Power Gem",
-      21.333
-     ],
-     [
-      "Trick",
-      9.333
-     ],
-     [
-      "Thunderbolt",
-      6.667
-     ],
-     [
-      "Dazzling Gleam",
-      2.667
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Modest",
-      77.333
-     ],
-     [
-      "Timid",
-      20.0
-     ],
-     [
-      "Calm",
-      2.667
-     ]
-    ],
-    "tera": []
-   },
-   {
-    "rank": 20,
     "name": "Sinistcha",
-    "usage": 9.415,
+    "usage": 9.215,
     "abilities": [
      [
       "Hospitality",
-      94.595
+      95.082
      ],
      [
       "Heatproof",
-      5.405
+      4.918
      ]
     ],
     "items": [
      [
       "Rocky Helmet",
-      37.838
+      42.623
      ],
      [
       "Sitrus Berry",
-      24.324
-     ],
-     [
-      "Occa Berry",
-      10.811
+      21.311
      ],
      [
       "Colbur Berry",
-      9.459
+      9.836
      ],
      [
-      "Kasib Berry",
-      5.405
+      "Occa Berry",
+      8.197
+     ],
+     [
+      "X",
+      6.557
      ]
     ],
     "moves": [
@@ -1800,313 +1692,141 @@
      ],
      [
       "Rage Powder",
-      91.892
+      90.164
      ],
      [
       "Protect",
-      75.676
+      77.049
      ],
      [
       "Strength Sap",
-      43.243
+      49.18
      ],
      [
       "Trick Room",
-      36.486
+      32.787
      ],
      [
       "Life Dew",
-      17.568
+      13.115
      ],
      [
       "X",
-      8.108
+      9.836
      ],
      [
       "x",
-      5.405
+      6.557
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Bold",
-      59.459
+      60.656
      ],
      [
       "Calm",
-      24.324
+      22.951
      ],
      [
       "Relaxed",
-      8.108
+      6.557
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 20,
+    "name": "Gholdengo",
+    "usage": 9.063,
+    "abilities": [
+     [
+      "Good as Gold",
+      98.333
+     ],
+     [
+      "Good As Gold",
+      1.667
+     ]
+    ],
+    "items": [
+     [
+      "Life Orb",
+      71.667
+     ],
+     [
+      "Choice Specs",
+      10.0
+     ],
+     [
+      "Focus Sash",
+      3.333
+     ],
+     [
+      "Metal Coat",
+      3.333
+     ],
+     [
+      "White Herb",
+      3.333
+     ]
+    ],
+    "moves": [
+     [
+      "Make It Rain",
+      100.0
+     ],
+     [
+      "Shadow Ball",
+      98.333
+     ],
+     [
+      "Protect",
+      81.667
+     ],
+     [
+      "Nasty Plot",
+      73.333
+     ],
+     [
+      "Power Gem",
+      16.667
+     ],
+     [
+      "Thunderbolt",
+      6.667
+     ],
+     [
+      "Trick",
+      6.667
+     ],
+     [
+      "Dazzling Gleam",
+      3.333
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Modest",
+      85.0
+     ],
+     [
+      "Timid",
+      11.667
+     ],
+     [
+      "Calm",
+      3.333
      ]
     ],
     "tera": []
    },
    {
     "rank": 21,
-    "name": "Regieleki",
-    "usage": 9.033,
-    "abilities": [
-     [
-      "Transistor",
-      100.0
-     ]
-    ],
-    "items": [
-     [
-      "Focus Sash",
-      74.648
-     ],
-     [
-      "Choice Specs",
-      11.268
-     ],
-     [
-      "Life Orb",
-      7.042
-     ],
-     [
-      "Magnet",
-      2.817
-     ],
-     [
-      "Air Balloon",
-      1.408
-     ]
-    ],
-    "moves": [
-     [
-      "Electroweb",
-      97.183
-     ],
-     [
-      "Thunderbolt",
-      90.141
-     ],
-     [
-      "Protect",
-      87.324
-     ],
-     [
-      "Volt Switch",
-      80.282
-     ],
-     [
-      "Screech",
-      9.859
-     ],
-     [
-      "Electro Ball",
-      7.042
-     ],
-     [
-      "Rising Voltage",
-      5.634
-     ],
-     [
-      "Thunder Cage",
-      5.634
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Timid",
-      60.563
-     ],
-     [
-      "Modest",
-      35.211
-     ],
-     [
-      "Hasty",
-      1.408
-     ]
-    ],
-    "tera": []
-   },
-   {
-    "rank": 22,
-    "name": "Archaludon",
-    "usage": 8.651,
-    "abilities": [
-     [
-      "Stamina",
-      100.0
-     ]
-    ],
-    "items": [
-     [
-      "Leftovers",
-      48.529
-     ],
-     [
-      "Assault Vest",
-      47.059
-     ],
-     [
-      "Light Clay",
-      1.471
-     ],
-     [
-      "Lum Berry",
-      1.471
-     ],
-     [
-      "Sitrus Berry",
-      1.471
-     ]
-    ],
-    "moves": [
-     [
-      "Electro Shot",
-      95.588
-     ],
-     [
-      "Snarl",
-      69.118
-     ],
-     [
-      "Dragon Pulse",
-      63.235
-     ],
-     [
-      "Flash Cannon",
-      58.824
-     ],
-     [
-      "Protect",
-      47.059
-     ],
-     [
-      "Draco Meteor",
-      36.765
-     ],
-     [
-      "Aura Sphere",
-      20.588
-     ],
-     [
-      "Thunderbolt",
-      2.941
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Modest",
-      39.706
-     ],
-     [
-      "Calm",
-      32.353
-     ],
-     [
-      "Bold",
-      25.0
-     ]
-    ],
-    "tera": [
-     [
-      "Steel",
-      1.471
-     ]
-    ]
-   },
-   {
-    "rank": 23,
-    "name": "Pelipper",
-    "usage": 8.27,
-    "abilities": [
-     [
-      "Drizzle",
-      100.0
-     ]
-    ],
-    "items": [
-     [
-      "Focus Sash",
-      41.538
-     ],
-     [
-      "Sitrus Berry",
-      29.231
-     ],
-     [
-      "Damp Rock",
-      24.615
-     ],
-     [
-      "Choice Scarf",
-      3.077
-     ],
-     [
-      "Life Orb",
-      1.538
-     ]
-    ],
-    "moves": [
-     [
-      "Hurricane",
-      98.462
-     ],
-     [
-      "Weather Ball",
-      93.846
-     ],
-     [
-      "Tailwind",
-      70.769
-     ],
-     [
-      "Wide Guard",
-      64.615
-     ],
-     [
-      "Protect",
-      47.692
-     ],
-     [
-      "Helping Hand",
-      12.308
-     ],
-     [
-      "Muddy Water",
-      4.615
-     ],
-     [
-      "Icy Wind",
-      1.538
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Modest",
-      52.308
-     ],
-     [
-      "Bold",
-      33.846
-     ],
-     [
-      "Timid",
-      10.769
-     ]
-    ],
-    "tera": [
-     [
-      "Water",
-      1.538
-     ]
-    ]
-   },
-   {
-    "rank": 24,
     "name": "Tyranitar",
-    "usage": 7.761,
+    "usage": 8.157,
     "abilities": [
      [
       "Sand Stream",
@@ -2116,160 +1836,339 @@
     "items": [
      [
       "Tyranitarite",
-      78.689
+      75.926
      ],
      [
       "x",
-      8.197
+      9.259
      ],
      [
       "X",
-      6.557
+      7.407
      ],
      [
       "Assault Vest",
-      3.279
+      3.704
      ],
      [
       "REDACTED",
-      1.639
+      1.852
      ]
     ],
     "moves": [
      [
       "Rock Slide",
-      96.721
-     ],
-     [
-      "Knock Off",
-      81.967
+      96.296
      ],
      [
       "Protect",
-      81.967
+      81.481
+     ],
+     [
+      "Knock Off",
+      79.63
      ],
      [
       "Dragon Dance",
-      63.934
+      64.815
      ],
      [
       "Low Kick",
-      14.754
+      11.111
      ],
      [
       "x",
-      9.836
+      11.111
      ],
      [
       "X",
-      4.918
+      5.556
      ],
      [
-      "High Horsepower",
-      3.279
+      "Ice Punch",
+      3.704
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Jolly",
-      70.492
+      70.37
      ],
      [
       "Adamant",
-      11.475
+      9.259
      ],
      [
       "x",
-      8.197
+      9.259
      ]
     ],
     "tera": []
    },
    {
-    "rank": 25,
-    "name": "Metagross",
-    "usage": 7.506,
+    "rank": 22,
+    "name": "Archaludon",
+    "usage": 7.855,
     "abilities": [
      [
-      "Clear Body",
-      96.61
-     ],
-     [
-      "Clear body",
-      1.695
-     ],
-     [
-      "Tough Claws",
-      1.695
+      "Stamina",
+      100.0
      ]
     ],
     "items": [
      [
-      "Metagrossite",
-      91.525
+      "Assault Vest",
+      48.077
      ],
      [
-      "Assault Vest",
-      8.475
+      "Leftovers",
+      46.154
+     ],
+     [
+      "Light Clay",
+      1.923
+     ],
+     [
+      "Lum Berry",
+      1.923
+     ],
+     [
+      "Sitrus Berry",
+      1.923
      ]
     ],
     "moves": [
      [
-      "Psychic Fangs",
-      93.22
+      "Electro Shot",
+      96.154
+     ],
+     [
+      "Snarl",
+      69.231
+     ],
+     [
+      "Dragon Pulse",
+      67.308
+     ],
+     [
+      "Flash Cannon",
+      55.769
      ],
      [
       "Protect",
-      91.525
+      46.154
      ],
      [
-      "Stomping Tantrum",
-      79.661
+      "Draco Meteor",
+      32.692
      ],
      [
-      "Iron Head",
-      62.712
+      "Aura Sphere",
+      23.077
      ],
      [
-      "Steel Roller",
-      30.508
-     ],
-     [
-      "Bullet Punch",
-      15.254
-     ],
-     [
-      "Body Press",
-      8.475
-     ],
-     [
-      "Meteor Mash",
-      6.78
+      "Thunderbolt",
+      3.846
      ]
     ],
     "spreads": [],
     "natures": [
      [
-      "Adamant",
-      62.712
+      "Modest",
+      40.385
      ],
      [
-      "Jolly",
-      37.288
+      "Calm",
+      32.692
+     ],
+     [
+      "Bold",
+      25.0
      ]
     ],
     "tera": [
      [
       "Steel",
-      1.695
+      1.923
      ]
     ]
    },
    {
-    "rank": 26,
+    "rank": 23,
+    "name": "Regieleki",
+    "usage": 7.402,
+    "abilities": [
+     [
+      "Transistor",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Focus Sash",
+      73.469
+     ],
+     [
+      "Choice Specs",
+      14.286
+     ],
+     [
+      "Life Orb",
+      6.122
+     ],
+     [
+      "Air Balloon",
+      2.041
+     ],
+     [
+      "Light Clay",
+      2.041
+     ]
+    ],
+    "moves": [
+     [
+      "Electroweb",
+      95.918
+     ],
+     [
+      "Thunderbolt",
+      89.796
+     ],
+     [
+      "Protect",
+      85.714
+     ],
+     [
+      "Volt Switch",
+      73.469
+     ],
+     [
+      "Screech",
+      14.286
+     ],
+     [
+      "Electro Ball",
+      8.163
+     ],
+     [
+      "Thunder Cage",
+      8.163
+     ],
+     [
+      "Reflect",
+      4.082
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Timid",
+      59.184
+     ],
+     [
+      "Modest",
+      34.694
+     ],
+     [
+      "Hasty",
+      2.041
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 24,
+    "name": "Pelipper",
+    "usage": 7.251,
+    "abilities": [
+     [
+      "Drizzle",
+      100.0
+     ]
+    ],
+    "items": [
+     [
+      "Focus Sash",
+      37.5
+     ],
+     [
+      "Sitrus Berry",
+      33.333
+     ],
+     [
+      "Damp Rock",
+      25.0
+     ],
+     [
+      "Choice Scarf",
+      2.083
+     ],
+     [
+      "Life Orb",
+      2.083
+     ]
+    ],
+    "moves": [
+     [
+      "Hurricane",
+      97.917
+     ],
+     [
+      "Weather Ball",
+      91.667
+     ],
+     [
+      "Tailwind",
+      75.0
+     ],
+     [
+      "Wide Guard",
+      66.667
+     ],
+     [
+      "Protect",
+      43.75
+     ],
+     [
+      "Helping Hand",
+      8.333
+     ],
+     [
+      "Muddy Water",
+      6.25
+     ],
+     [
+      "Icy Wind",
+      2.083
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Modest",
+      54.167
+     ],
+     [
+      "Bold",
+      33.333
+     ],
+     [
+      "Timid",
+      8.333
+     ]
+    ],
+    "tera": [
+     [
+      "Water",
+      2.083
+     ]
+    ]
+   },
+   {
+    "rank": 25,
     "name": "Excadrill",
-    "usage": 6.616,
+    "usage": 6.798,
     "abilities": [
      [
       "Sand Rush",
@@ -2279,15 +2178,15 @@
     "items": [
      [
       "Focus Sash",
-      94.231
+      95.556
      ],
      [
       "Excadrite",
-      3.846
+      2.222
      ],
      [
       "Life Orb",
-      1.923
+      2.222
      ]
     ],
     "moves": [
@@ -2297,149 +2196,62 @@
      ],
      [
       "Iron Head",
-      98.077
+      97.778
      ],
      [
       "High Horsepower",
-      94.231
+      93.333
      ],
      [
       "Rock Slide",
-      94.231
+      93.333
      ],
      [
       "Earthquake",
-      3.846
+      4.444
      ],
      [
       "Poison Jab",
-      1.923
+      2.222
      ],
      [
       "Stomping Tantrum",
-      1.923
+      2.222
      ],
      [
       "X",
-      1.923
+      2.222
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Adamant",
-      75.0
+      77.778
      ],
      [
       "Jolly",
-      21.154
+      17.778
      ],
      [
       "Hasty",
-      1.923
+      2.222
      ]
     ],
     "tera": []
    },
    {
-    "rank": 27,
-    "name": "Dragapult",
-    "usage": 5.852,
+    "rank": 26,
+    "name": "Metagross",
+    "usage": 6.798,
     "abilities": [
      [
       "Clear Body",
-      89.13
+      95.556
      ],
      [
-      "Infiltrator",
-      10.87
-     ]
-    ],
-    "items": [
-     [
-      "Choice Specs",
-      34.783
-     ],
-     [
-      "Choice Band",
-      30.435
-     ],
-     [
-      "Life Orb",
-      23.913
-     ],
-     [
-      "Focus Sash",
-      8.696
-     ],
-     [
-      "Assault Vest",
-      2.174
-     ]
-    ],
-    "moves": [
-     [
-      "Draco Meteor",
-      58.696
-     ],
-     [
-      "Shadow Ball",
-      58.696
-     ],
-     [
-      "U-turn",
-      47.826
-     ],
-     [
-      "Will-O-Wisp",
-      45.652
-     ],
-     [
-      "Dragon Darts",
-      36.957
-     ],
-     [
-      "Phantom Force",
-      34.783
-     ],
-     [
-      "Hydro Pump",
-      17.391
-     ],
-     [
-      "Protect",
-      17.391
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Modest",
-      34.783
-     ],
-     [
-      "Adamant",
-      23.913
-     ],
-     [
-      "Timid",
-      23.913
-     ]
-    ],
-    "tera": []
-   },
-   {
-    "rank": 28,
-    "name": "Golisopod",
-    "usage": 5.725,
-    "abilities": [
-     [
-      "Emergency Exit",
-      91.111
-     ],
-     [
-      "X",
-      4.444
+      "Clear body",
+      2.222
      ],
      [
       "Tough Claws",
@@ -2448,178 +2260,84 @@
     ],
     "items": [
      [
-      "Golisopite",
-      91.111
+      "Metagrossite",
+      88.889
      ],
      [
-      "X",
-      4.444
-     ],
-     [
-      "Golisopodite",
-      2.222
-     ],
-     [
-      "x",
-      2.222
+      "Assault Vest",
+      11.111
      ]
     ],
     "moves": [
      [
-      "Leech Life",
-      93.333
-     ],
-     [
-      "Protect",
+      "Psychic Fangs",
       91.111
      ],
      [
+      "Protect",
+      88.889
+     ],
+     [
+      "Stomping Tantrum",
+      77.778
+     ],
+     [
       "Iron Head",
-      82.222
+      57.778
      ],
      [
-      "Sucker Punch",
-      71.111
+      "Steel Roller",
+      33.333
      ],
      [
-      "Drill Run",
-      15.556
+      "Bullet Punch",
+      20.0
      ],
      [
-      "Swords Dance",
+      "Body Press",
       8.889
      ],
      [
-      "Liquidation",
-      6.667
-     ],
-     [
-      "Throat Chop",
-      4.444
+      "Meteor Mash",
+      8.889
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Adamant",
-      75.556
+      60.0
      ],
      [
-      "Brave",
-      17.778
-     ],
-     [
-      "X",
-      4.444
+      "Jolly",
+      40.0
      ]
     ],
-    "tera": []
+    "tera": [
+     [
+      "Steel",
+      2.222
+     ]
+    ]
    },
    {
-    "rank": 29,
-    "name": "Alolan Ninetales",
-    "usage": 5.598,
-    "abilities": [
-     [
-      "Snow Warning",
-      86.364
-     ],
-     [
-      "X",
-      4.545
-     ],
-     [
-      "Snow Cloak",
-      2.273
-     ]
-    ],
-    "items": [
-     [
-      "Light Clay",
-      63.636
-     ],
-     [
-      "Never-Melt Ice",
-      11.364
-     ],
-     [
-      "Focus Sash",
-      9.091
-     ],
-     [
-      "Choice Scarf",
-      4.545
-     ],
-     [
-      "C",
-      2.273
-     ]
-    ],
-    "moves": [
-     [
-      "Blizzard",
-      88.636
-     ],
-     [
-      "Aurora Veil",
-      84.091
-     ],
-     [
-      "Protect",
-      75.0
-     ],
-     [
-      "Encore",
-      43.182
-     ],
-     [
-      "Freeze-Dry",
-      34.091
-     ],
-     [
-      "Icy Wind",
-      15.909
-     ],
-     [
-      "Moonblast",
-      13.636
-     ],
-     [
-      "MOONBLAST",
-      4.545
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Timid",
-      86.364
-     ],
-     [
-      "Modest",
-      4.545
-     ],
-     [
-      "X",
-      4.545
-     ]
-    ],
-    "tera": []
-   },
-   {
-    "rank": 30,
+    "rank": 27,
     "name": "Grimmsnarl",
-    "usage": 5.471,
+    "usage": 6.495,
     "abilities": [
      [
       "Prankster",
-      100.0
+      97.674
+     ],
+     [
+      "Frisk",
+      2.326
      ]
     ],
     "items": [
      [
       "Light Clay",
-      83.721
+      67.442
      ],
      [
       "x",
@@ -2628,36 +2346,48 @@
      [
       "X",
       6.977
+     ],
+     [
+      "Babiri Berry",
+      4.651
+     ],
+     [
+      "Sitrus Berry",
+      4.651
      ]
     ],
     "moves": [
      [
-      "Reflect",
-      90.698
-     ],
-     [
-      "Light Screen",
-      88.372
-     ],
-     [
       "Parting Shot",
-      86.047
+      81.395
      ],
      [
       "Spirit Break",
-      83.721
+      81.395
+     ],
+     [
+      "Light Screen",
+      74.419
+     ],
+     [
+      "Reflect",
+      74.419
+     ],
+     [
+      "Fake Out",
+      13.953
      ],
      [
       "x",
       11.628
      ],
      [
-      "X",
-      4.651
+      "Sucker Punch",
+      6.977
      ],
      [
-      "Sucker Punch",
-      2.326
+      "Taunt",
+      4.651
      ]
     ],
     "spreads": [],
@@ -2671,125 +2401,295 @@
       11.628
      ],
      [
-      "Impish",
+      "Relaxed",
       9.302
      ]
     ],
     "tera": []
    },
    {
-    "rank": 31,
+    "rank": 28,
+    "name": "Dragapult",
+    "usage": 5.74,
+    "abilities": [
+     [
+      "Clear Body",
+      92.105
+     ],
+     [
+      "Infiltrator",
+      7.895
+     ]
+    ],
+    "items": [
+     [
+      "Choice Band",
+      34.211
+     ],
+     [
+      "Choice Specs",
+      34.211
+     ],
+     [
+      "Life Orb",
+      23.684
+     ],
+     [
+      "Focus Sash",
+      7.895
+     ]
+    ],
+    "moves": [
+     [
+      "Shadow Ball",
+      57.895
+     ],
+     [
+      "Draco Meteor",
+      55.263
+     ],
+     [
+      "U-turn",
+      50.0
+     ],
+     [
+      "Will-O-Wisp",
+      42.105
+     ],
+     [
+      "Dragon Darts",
+      39.474
+     ],
+     [
+      "Phantom Force",
+      36.842
+     ],
+     [
+      "Hydro Pump",
+      18.421
+     ],
+     [
+      "Protect",
+      18.421
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Modest",
+      34.211
+     ],
+     [
+      "Adamant",
+      26.316
+     ],
+     [
+      "Timid",
+      21.053
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 29,
+    "name": "Alolan Ninetales",
+    "usage": 5.287,
+    "abilities": [
+     [
+      "Snow Warning",
+      88.571
+     ],
+     [
+      "X",
+      5.714
+     ],
+     [
+      "Snow warning",
+      2.857
+     ]
+    ],
+    "items": [
+     [
+      "Light Clay",
+      62.857
+     ],
+     [
+      "Choice Scarf",
+      8.571
+     ],
+     [
+      "Focus Sash",
+      8.571
+     ],
+     [
+      "Never-Melt Ice",
+      8.571
+     ],
+     [
+      "C",
+      2.857
+     ]
+    ],
+    "moves": [
+     [
+      "Blizzard",
+      88.571
+     ],
+     [
+      "Aurora Veil",
+      80.0
+     ],
+     [
+      "Protect",
+      65.714
+     ],
+     [
+      "Encore",
+      42.857
+     ],
+     [
+      "Freeze-Dry",
+      31.429
+     ],
+     [
+      "Moonblast",
+      22.857
+     ],
+     [
+      "Icy Wind",
+      20.0
+     ],
+     [
+      "MOONBLAST",
+      5.714
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Timid",
+      85.714
+     ],
+     [
+      "Modest",
+      5.714
+     ],
+     [
+      "X",
+      5.714
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 30,
     "name": "Milotic",
-    "usage": 5.471,
+    "usage": 5.287,
     "abilities": [
      [
       "Competitive",
-      97.674
+      97.143
      ],
      [
       "Marvel Scale",
-      2.326
+      2.857
      ]
     ],
     "items": [
      [
       "Sitrus Berry",
-      44.186
+      48.571
      ],
      [
       "Leftovers",
-      30.233
+      22.857
      ],
      [
       "Rindo Berry",
-      16.279
+      17.143
      ],
      [
       "Psychic Seed",
-      6.977
+      8.571
      ],
      [
       "Flame Orb",
-      2.326
+      2.857
      ]
     ],
     "moves": [
      [
       "Protect",
-      88.372
+      85.714
      ],
      [
       "Ice Beam",
-      81.395
+      82.857
      ],
      [
       "Scald",
-      79.07
+      80.0
      ],
      [
       "Icy Wind",
-      58.14
+      57.143
      ],
      [
       "Haze",
-      23.256
+      20.0
      ],
      [
       "Muddy Water",
-      20.93
+      20.0
      ],
      [
       "Coil",
-      16.279
+      17.143
      ],
      [
       "Hypnosis",
-      16.279
+      17.143
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Calm",
-      74.419
+      71.429
      ],
      [
       "Modest",
-      13.953
+      17.143
      ],
      [
       "Bold",
-      9.302
+      8.571
      ]
     ],
     "tera": []
    },
    {
-    "rank": 32,
+    "rank": 31,
     "name": "Gengar",
-    "usage": 4.962,
+    "usage": 5.136,
     "abilities": [
      [
       "Cursed Body",
-      94.872
-     ],
-     [
-      "Curse Body",
-      2.564
+      97.059
      ],
      [
       "cursed body",
-      2.564
+      2.941
      ]
     ],
     "items": [
      [
       "Gengarite",
-      94.872
+      94.118
      ],
      [
       "X",
-      5.128
+      5.882
      ]
     ],
     "moves": [
@@ -2799,133 +2699,220 @@
      ],
      [
       "Protect",
-      92.308
+      94.118
      ],
      [
       "Sludge Bomb",
-      87.179
+      85.294
      ],
      [
       "Perish Song",
-      46.154
+      47.059
      ],
      [
       "Disable",
-      10.256
-     ],
-     [
-      "Icy Wind",
-      10.256
+      11.765
      ],
      [
       "Substitute",
-      7.692
+      8.824
      ],
      [
       "X",
-      7.692
+      8.824
+     ],
+     [
+      "Destiny Bond",
+      5.882
      ]
     ],
     "spreads": [],
     "natures": [
      [
-      "Timid",
-      48.718
+      "Modest",
+      50.0
      ],
      [
-      "Modest",
-      46.154
+      "Timid",
+      44.118
      ],
      [
       "X",
-      5.128
+      5.882
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 32,
+    "name": "Golisopod",
+    "usage": 4.985,
+    "abilities": [
+     [
+      "Emergency Exit",
+      87.879
+     ],
+     [
+      "X",
+      6.061
+     ],
+     [
+      "Tough Claws",
+      3.03
+     ]
+    ],
+    "items": [
+     [
+      "Golisopite",
+      87.879
+     ],
+     [
+      "X",
+      6.061
+     ],
+     [
+      "Golisopodite",
+      3.03
+     ],
+     [
+      "x",
+      3.03
+     ]
+    ],
+    "moves": [
+     [
+      "Leech Life",
+      90.909
+     ],
+     [
+      "Protect",
+      87.879
+     ],
+     [
+      "Iron Head",
+      78.788
+     ],
+     [
+      "Sucker Punch",
+      63.636
+     ],
+     [
+      "Drill Run",
+      21.212
+     ],
+     [
+      "Liquidation",
+      9.091
+     ],
+     [
+      "Swords Dance",
+      6.061
+     ],
+     [
+      "Throat Chop",
+      6.061
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Adamant",
+      66.667
+     ],
+     [
+      "Brave",
+      24.242
+     ],
+     [
+      "X",
+      6.061
      ]
     ],
     "tera": []
    },
    {
     "rank": 33,
-    "name": "Glimmora",
-    "usage": 4.835,
+    "name": "Sableye",
+    "usage": 4.985,
     "abilities": [
      [
-      "Toxic Debris",
-      97.368
+      "Prankster",
+      96.97
      ],
      [
-      "Corrosion",
-      2.632
+      "Refrigerate",
+      3.03
      ]
     ],
     "items": [
      [
-      "Glimmoranite",
-      55.263
+      "Light Clay",
+      36.364
      ],
      [
-      "Focus Sash",
-      21.053
-     ],
-     [
-      "Life Orb",
-      7.895
+      "Roseli Berry",
+      15.152
      ],
      [
       "X",
-      7.895
+      12.121
      ],
      [
-      "Assault Vest",
-      2.632
+      "Eject Button",
+      6.061
+     ],
+     [
+      "Wide Lens",
+      6.061
      ]
     ],
     "moves": [
      [
-      "Earth Power",
-      89.474
+      "Light Screen",
+      42.424
      ],
      [
-      "Power Gem",
-      89.474
+      "Encore",
+      39.394
      ],
      [
-      "Sludge Bomb",
-      89.474
+      "Rain Dance",
+      33.333
      ],
      [
-      "Spiky Shield",
-      86.842
+      "Reflect",
+      33.333
      ],
      [
-      "X",
-      7.895
+      "Will-O-Wisp",
+      33.333
      ],
      [
-      "Mortal Spin",
-      5.263
+      "Fake Out",
+      30.303
      ],
      [
-      "Energy Ball",
-      2.632
+      "Foul Play",
+      30.303
      ],
      [
-      "FLINCH",
-      2.632
+      "Sunny Day",
+      30.303
      ]
     ],
     "spreads": [],
     "natures": [
      [
-      "Modest",
-      65.789
+      "Careful",
+      33.333
      ],
      [
-      "Timid",
-      23.684
+      "Bold",
+      15.152
      ],
      [
-      "X",
-      7.895
+      "Calm",
+      15.152
      ]
     ],
     "tera": []
@@ -2933,368 +2920,197 @@
    {
     "rank": 34,
     "name": "Venusaur",
-    "usage": 4.835,
+    "usage": 4.683,
     "abilities": [
      [
       "Chlorophyll",
-      92.105
+      90.323
      ],
      [
       "Overgrow",
-      2.632
+      3.226
      ],
      [
       "Thick Fat",
-      2.632
+      3.226
      ]
     ],
     "items": [
      [
       "Focus Sash",
-      47.368
+      38.71
      ],
      [
       "Life Orb",
-      18.421
+      22.581
      ],
      [
       "Venusaurite",
-      18.421
+      22.581
      ],
      [
       "X",
-      10.526
+      12.903
      ],
      [
-      "Leftovers",
-      2.632
+      "x",
+      3.226
      ]
     ],
     "moves": [
      [
       "Sludge Bomb",
-      92.105
+      90.323
      ],
      [
       "Protect",
-      89.474
-     ],
-     [
-      "Leaf Storm",
-      50.0
-     ],
-     [
-      "Sleep Powder",
-      47.368
+      87.097
      ],
      [
       "Earth Power",
-      44.737
+      48.387
+     ],
+     [
+      "Leaf Storm",
+      48.387
+     ],
+     [
+      "Sleep Powder",
+      38.71
      ],
      [
       "Giga Drain",
-      23.684
+      25.806
      ],
      [
       "X",
-      7.895
+      9.677
      ],
      [
       "x",
-      5.263
+      6.452
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Modest",
-      63.158
+      64.516
      ],
      [
       "Timid",
-      18.421
+      16.129
      ],
      [
       "X",
-      7.895
+      9.677
      ]
     ],
     "tera": []
    },
    {
     "rank": 35,
-    "name": "Tatsugiri",
-    "usage": 4.071,
+    "name": "Glimmora",
+    "usage": 4.532,
     "abilities": [
      [
-      "Commander",
-      62.5
+      "Toxic Debris",
+      96.667
      ],
      [
-      "Storm Drain",
-      37.5
+      "Corrosion",
+      3.333
      ]
     ],
     "items": [
      [
-      "Tatsugirinite",
-      75.0
-     ],
-     [
-      "Choice Scarf",
-      9.375
-     ],
-     [
-      "Toxic Orb",
-      9.375
+      "Glimmoranite",
+      46.667
      ],
      [
       "Focus Sash",
-      3.125
+      26.667
      ],
      [
-      "Tatsugirite",
-      3.125
+      "Life Orb",
+      10.0
+     ],
+     [
+      "X",
+      10.0
+     ],
+     [
+      "Glimmorite",
+      3.333
      ]
     ],
     "moves": [
      [
-      "Muddy Water",
-      100.0
+      "Earth Power",
+      86.667
      ],
      [
-      "Protect",
-      87.5
+      "Power Gem",
+      86.667
      ],
      [
-      "Draco Meteor",
-      62.5
+      "Sludge Bomb",
+      86.667
      ],
      [
-      "Dragon Pulse",
-      59.375
+      "Spiky Shield",
+      86.667
      ],
      [
-      "Icy Wind",
-      34.375
+      "X",
+      10.0
      ],
      [
-      "Nasty Plot",
-      28.125
+      "Energy Ball",
+      3.333
      ],
      [
-      "Endure",
-      9.375
+      "FLINCH",
+      3.333
      ],
      [
-      "Memento",
-      9.375
+      "Mortal Spin",
+      3.333
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Modest",
-      56.25
+      70.0
      ],
      [
       "Timid",
-      40.625
+      16.667
      ],
      [
-      "Hasty",
-      3.125
+      "X",
+      10.0
      ]
     ],
     "tera": []
    },
    {
     "rank": 36,
-    "name": "Delphox",
-    "usage": 3.944,
-    "abilities": [
-     [
-      "Blaze",
-      90.323
-     ],
-     [
-      "Magician",
-      6.452
-     ],
-     [
-      "Blaxe",
-      3.226
-     ]
-    ],
-    "items": [
-     [
-      "Delphoxite",
-      100.0
-     ]
-    ],
-    "moves": [
-     [
-      "Heat Wave",
-      96.774
-     ],
-     [
-      "Protect",
-      90.323
-     ],
-     [
-      "Nasty Plot",
-      67.742
-     ],
-     [
-      "Psychic",
-      61.29
-     ],
-     [
-      "Psyshock",
-      32.258
-     ],
-     [
-      "Scorching Sands",
-      9.677
-     ],
-     [
-      "Flame Charge",
-      6.452
-     ],
-     [
-      "Flamethrower",
-      6.452
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Timid",
-      93.548
-     ],
-     [
-      "Mild",
-      3.226
-     ],
-     [
-      "Modest",
-      3.226
-     ]
-    ],
-    "tera": [
-     [
-      "Fire",
-      3.226
-     ]
-    ]
-   },
-   {
-    "rank": 37,
-    "name": "Volcarona",
-    "usage": 3.944,
-    "abilities": [
-     [
-      "Flame Body",
-      83.871
-     ],
-     [
-      "X",
-      9.677
-     ],
-     [
-      "x",
-      6.452
-     ]
-    ],
-    "items": [
-     [
-      "Leftovers",
-      45.161
-     ],
-     [
-      "Sitrus Berry",
-      19.355
-     ],
-     [
-      "Grassy Seed",
-      12.903
-     ],
-     [
-      "X",
-      9.677
-     ],
-     [
-      "x",
-      6.452
-     ]
-    ],
-    "moves": [
-     [
-      "Protect",
-      70.968
-     ],
-     [
-      "Struggle Bug",
-      70.968
-     ],
-     [
-      "Heat Wave",
-      54.839
-     ],
-     [
-      "Quiver Dance",
-      54.839
-     ],
-     [
-      "Rage Powder",
-      29.032
-     ],
-     [
-      "Overheat",
-      19.355
-     ],
-     [
-      "Tailwind",
-      12.903
-     ],
-     [
-      "Bug Buzz",
-      9.677
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Modest",
-      51.613
-     ],
-     [
-      "Timid",
-      22.581
-     ],
-     [
-      "Bold",
-      9.677
-     ]
-    ],
-    "tera": []
-   },
-   {
-    "rank": 38,
     "name": "Gardevoir",
-    "usage": 3.817,
+    "usage": 4.23,
     "abilities": [
-     [
-      "Trace",
-      46.667
-     ],
      [
       "Synchronize",
-      33.333
+      35.714
+     ],
+     [
+      "Trace",
+      35.714
      ],
      [
       "Telepathy",
-      13.333
+      17.857
      ]
     ],
     "items": [
@@ -3314,62 +3130,411 @@
      ],
      [
       "Expanding Force",
-      96.667
-     ],
-     [
-      "Mystical Fire",
-      23.333
+      78.571
      ],
      [
       "Trick Room",
-      23.333
+      28.571
+     ],
+     [
+      "Mystical Fire",
+      17.857
      ],
      [
       "Thunderbolt",
-      16.667
-     ],
-     [
-      "Calm Mind",
-      13.333
+      17.857
      ],
      [
       "Aura Sphere",
-      10.0
+      10.714
+     ],
+     [
+      "Calm Mind",
+      10.714
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Modest",
-      43.333
+      42.857
      ],
      [
       "Timid",
-      33.333
+      25.0
      ],
      [
       "Quiet",
-      20.0
+      21.429
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 37,
+    "name": "Tatsugiri",
+    "usage": 4.23,
+    "abilities": [
+     [
+      "Commander",
+      57.143
+     ],
+     [
+      "Storm Drain",
+      42.857
+     ]
+    ],
+    "items": [
+     [
+      "Tatsugirinite",
+      71.429
+     ],
+     [
+      "Choice Scarf",
+      10.714
+     ],
+     [
+      "Toxic Orb",
+      10.714
+     ],
+     [
+      "Focus Sash",
+      3.571
+     ],
+     [
+      "Tatsugirite",
+      3.571
+     ]
+    ],
+    "moves": [
+     [
+      "Muddy Water",
+      100.0
+     ],
+     [
+      "Protect",
+      85.714
+     ],
+     [
+      "Draco Meteor",
+      64.286
+     ],
+     [
+      "Dragon Pulse",
+      57.143
+     ],
+     [
+      "Icy Wind",
+      32.143
+     ],
+     [
+      "Nasty Plot",
+      28.571
+     ],
+     [
+      "Endure",
+      10.714
+     ],
+     [
+      "Memento",
+      10.714
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Modest",
+      53.571
+     ],
+     [
+      "Timid",
+      42.857
+     ],
+     [
+      "Hasty",
+      3.571
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 38,
+    "name": "Volcarona",
+    "usage": 4.23,
+    "abilities": [
+     [
+      "Flame Body",
+      82.143
+     ],
+     [
+      "X",
+      10.714
+     ],
+     [
+      "x",
+      7.143
+     ]
+    ],
+    "items": [
+     [
+      "Leftovers",
+      46.429
+     ],
+     [
+      "Sitrus Berry",
+      21.429
+     ],
+     [
+      "X",
+      10.714
+     ],
+     [
+      "Grassy Seed",
+      7.143
+     ],
+     [
+      "x",
+      7.143
+     ]
+    ],
+    "moves": [
+     [
+      "Struggle Bug",
+      75.0
+     ],
+     [
+      "Protect",
+      67.857
+     ],
+     [
+      "Heat Wave",
+      53.571
+     ],
+     [
+      "Quiver Dance",
+      53.571
+     ],
+     [
+      "Rage Powder",
+      32.143
+     ],
+     [
+      "Overheat",
+      21.429
+     ],
+     [
+      "Tailwind",
+      10.714
+     ],
+     [
+      "X",
+      10.714
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Modest",
+      50.0
+     ],
+     [
+      "Timid",
+      21.429
+     ],
+     [
+      "Bold",
+      10.714
      ]
     ],
     "tera": []
    },
    {
     "rank": 39,
+    "name": "Gallade",
+    "usage": 3.927,
+    "abilities": [
+     [
+      "Sharpness",
+      88.462
+     ],
+     [
+      "Justified",
+      7.692
+     ],
+     [
+      "Steadfast",
+      3.846
+     ]
+    ],
+    "items": [
+     [
+      "Choice Scarf",
+      23.077
+     ],
+     [
+      "Focus Sash",
+      15.385
+     ],
+     [
+      "Galladite",
+      15.385
+     ],
+     [
+      "Life Orb",
+      15.385
+     ],
+     [
+      "Assault Vest",
+      7.692
+     ]
+    ],
+    "moves": [
+     [
+      "Sacred Sword",
+      100.0
+     ],
+     [
+      "Psycho Cut",
+      73.077
+     ],
+     [
+      "Protect",
+      34.615
+     ],
+     [
+      "Shadow Claw",
+      34.615
+     ],
+     [
+      "Wide Guard",
+      30.769
+     ],
+     [
+      "Night Slash",
+      26.923
+     ],
+     [
+      "Trick Room",
+      19.231
+     ],
+     [
+      "Coaching",
+      15.385
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Adamant",
+      50.0
+     ],
+     [
+      "Jolly",
+      30.769
+     ],
+     [
+      "Brave",
+      7.692
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 40,
+    "name": "Delphox",
+    "usage": 3.776,
+    "abilities": [
+     [
+      "Blaze",
+      88.0
+     ],
+     [
+      "Magician",
+      8.0
+     ],
+     [
+      "Blaxe",
+      4.0
+     ]
+    ],
+    "items": [
+     [
+      "Delphoxite",
+      100.0
+     ]
+    ],
+    "moves": [
+     [
+      "Heat Wave",
+      96.0
+     ],
+     [
+      "Protect",
+      88.0
+     ],
+     [
+      "Nasty Plot",
+      64.0
+     ],
+     [
+      "Psychic",
+      60.0
+     ],
+     [
+      "Psyshock",
+      32.0
+     ],
+     [
+      "Scorching Sands",
+      12.0
+     ],
+     [
+      "Flame Charge",
+      8.0
+     ],
+     [
+      "Flamethrower",
+      8.0
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Timid",
+      92.0
+     ],
+     [
+      "Mild",
+      4.0
+     ],
+     [
+      "Modest",
+      4.0
+     ]
+    ],
+    "tera": [
+     [
+      "Fire",
+      4.0
+     ]
+    ]
+   },
+   {
+    "rank": 41,
     "name": "Camerupt",
-    "usage": 3.69,
+    "usage": 3.625,
     "abilities": [
      [
       "Solid Rock",
-      82.759
+      79.167
      ],
      [
       "Magma Armor",
-      10.345
+      12.5
      ],
      [
       "Anger Point",
-      3.448
+      4.167
      ]
     ],
     "items": [
@@ -3385,224 +3550,224 @@
      ],
      [
       "Protect",
-      96.552
+      95.833
      ],
      [
       "Ancient Power",
-      86.207
+      83.333
      ],
      [
       "Heat Wave",
-      86.207
+      83.333
      ],
      [
       "Eruption",
-      17.241
+      20.833
      ],
      [
       "Fire Blast",
-      3.448
+      4.167
      ],
      [
       "Flash Cannon",
-      3.448
+      4.167
      ],
      [
       "X",
-      3.448
+      4.167
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Quiet",
-      89.655
+      91.667
      ],
      [
       "Modest",
-      6.897
+      4.167
      ],
      [
       "Relaxed",
-      3.448
-     ]
-    ],
-    "tera": []
-   },
-   {
-    "rank": 40,
-    "name": "Dondozo",
-    "usage": 3.562,
-    "abilities": [
-     [
-      "Unaware",
-      67.857
-     ],
-     [
-      "Oblivious",
-      32.143
-     ]
-    ],
-    "items": [
-     [
-      "Leftovers",
-      85.714
-     ],
-     [
-      "Life Orb",
-      7.143
-     ],
-     [
-      "Lum Berry",
-      3.571
-     ],
-     [
-      "Sitrus Berry",
-      3.571
-     ]
-    ],
-    "moves": [
-     [
-      "Order Up",
-      96.429
-     ],
-     [
-      "Protect",
-      96.429
-     ],
-     [
-      "Wave Crash",
-      82.143
-     ],
-     [
-      "Earthquake",
-      64.286
-     ],
-     [
-      "Body Press",
-      25.0
-     ],
-     [
-      "Liquidation",
-      14.286
-     ],
-     [
-      "Substitute",
-      7.143
-     ],
-     [
-      "Ice Fang",
-      3.571
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Adamant",
-      60.714
-     ],
-     [
-      "Jolly",
-      14.286
-     ],
-     [
-      "Careful",
-      10.714
-     ]
-    ],
-    "tera": []
-   },
-   {
-    "rank": 41,
-    "name": "Dragonite",
-    "usage": 3.562,
-    "abilities": [
-     [
-      "Multiscale",
-      53.571
-     ],
-     [
-      "Inner Focus",
-      46.429
-     ]
-    ],
-    "items": [
-     [
-      "Dragoninite",
-      35.714
-     ],
-     [
-      "Life Orb",
-      21.429
-     ],
-     [
-      "Choice Band",
-      17.857
-     ],
-     [
-      "Lum Berry",
-      7.143
-     ],
-     [
-      "Sitrus Berry",
-      7.143
-     ]
-    ],
-    "moves": [
-     [
-      "Protect",
-      57.143
-     ],
-     [
-      "Extreme Speed",
-      53.571
-     ],
-     [
-      "Tailwind",
-      39.286
-     ],
-     [
-      "Dragon Claw",
-      35.714
-     ],
-     [
-      "Dragon Pulse",
-      32.143
-     ],
-     [
-      "Low Kick",
-      21.429
-     ],
-     [
-      "Heat Wave",
-      17.857
-     ],
-     [
-      "Stomping Tantrum",
-      17.857
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Adamant",
-      42.857
-     ],
-     [
-      "Modest",
-      28.571
-     ],
-     [
-      "X",
-      10.714
+      4.167
      ]
     ],
     "tera": []
    },
    {
     "rank": 42,
+    "name": "Dondozo",
+    "usage": 3.474,
+    "abilities": [
+     [
+      "Unaware",
+      65.217
+     ],
+     [
+      "Oblivious",
+      34.783
+     ]
+    ],
+    "items": [
+     [
+      "Leftovers",
+      82.609
+     ],
+     [
+      "Life Orb",
+      8.696
+     ],
+     [
+      "Lum Berry",
+      4.348
+     ],
+     [
+      "Sitrus Berry",
+      4.348
+     ]
+    ],
+    "moves": [
+     [
+      "Order Up",
+      95.652
+     ],
+     [
+      "Protect",
+      95.652
+     ],
+     [
+      "Wave Crash",
+      82.609
+     ],
+     [
+      "Earthquake",
+      60.87
+     ],
+     [
+      "Body Press",
+      26.087
+     ],
+     [
+      "Liquidation",
+      13.043
+     ],
+     [
+      "Substitute",
+      8.696
+     ],
+     [
+      "Ice Fang",
+      4.348
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Adamant",
+      65.217
+     ],
+     [
+      "Jolly",
+      17.391
+     ],
+     [
+      "Impish",
+      8.696
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 43,
+    "name": "Dragonite",
+    "usage": 3.323,
+    "abilities": [
+     [
+      "Multiscale",
+      59.091
+     ],
+     [
+      "Inner Focus",
+      40.909
+     ]
+    ],
+    "items": [
+     [
+      "Dragoninite",
+      36.364
+     ],
+     [
+      "Life Orb",
+      22.727
+     ],
+     [
+      "Choice Band",
+      18.182
+     ],
+     [
+      "Assault Vest",
+      4.545
+     ],
+     [
+      "Choice Scarf",
+      4.545
+     ]
+    ],
+    "moves": [
+     [
+      "Extreme Speed",
+      54.545
+     ],
+     [
+      "Protect",
+      54.545
+     ],
+     [
+      "Tailwind",
+      45.455
+     ],
+     [
+      "Dragon Claw",
+      36.364
+     ],
+     [
+      "Dragon Pulse",
+      31.818
+     ],
+     [
+      "Low Kick",
+      22.727
+     ],
+     [
+      "Heat Wave",
+      18.182
+     ],
+     [
+      "Stomping Tantrum",
+      18.182
+     ]
+    ],
+    "spreads": [],
+    "natures": [
+     [
+      "Adamant",
+      40.909
+     ],
+     [
+      "Modest",
+      27.273
+     ],
+     [
+      "X",
+      13.636
+     ]
+    ],
+    "tera": []
+   },
+   {
+    "rank": 44,
     "name": "Sylveon",
-    "usage": 3.435,
+    "usage": 3.172,
     "abilities": [
      [
       "Pixilate",
@@ -3612,15 +3777,15 @@
     "items": [
      [
       "Fairy Feather",
-      77.778
-     ],
-     [
-      "Choice Specs",
-      11.111
+      85.714
      ],
      [
       "Life Orb",
-      11.111
+      9.524
+     ],
+     [
+      "Choice Specs",
+      4.762
      ]
     ],
     "moves": [
@@ -3630,54 +3795,54 @@
      ],
      [
       "Quick Attack",
-      74.074
+      76.19
      ],
      [
       "Detect",
-      55.556
+      61.905
      ],
      [
       "Yawn",
-      48.148
+      61.905
      ],
      [
       "Hyper Beam",
-      44.444
-     ],
-     [
-      "Moonblast",
-      37.037
+      33.333
      ],
      [
       "Protect",
       33.333
      ],
      [
+      "Moonblast",
+      28.571
+     ],
+     [
       "Draining Kiss",
-      3.704
+      4.762
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Modest",
-      77.778
+      85.714
      ],
      [
       "Quiet",
-      18.519
+      9.524
      ],
      [
       "Bold",
-      3.704
+      4.762
      ]
     ],
     "tera": []
    },
    {
-    "rank": 43,
+    "rank": 45,
     "name": "Latias",
-    "usage": 3.308,
+    "usage": 3.021,
     "abilities": [
      [
       "Levitate",
@@ -3687,325 +3852,154 @@
     "items": [
      [
       "Latiasite",
-      73.077
+      70.0
      ],
      [
       "Haban Berry",
-      15.385
+      20.0
      ],
      [
       "Light Clay",
-      3.846
+      5.0
      ],
      [
       "Mental Herb",
-      3.846
-     ],
-     [
-      "Rocky Helmet",
-      3.846
+      5.0
      ]
     ],
     "moves": [
      [
       "Mist Ball",
-      92.308
+      95.0
      ],
      [
       "Draco Meteor",
-      61.538
+      65.0
      ],
      [
       "Tailwind",
-      57.692
+      55.0
      ],
      [
       "Protect",
-      53.846
+      50.0
      ],
      [
       "Calm Mind",
-      26.923
+      30.0
      ],
      [
       "Recover",
-      26.923
-     ],
-     [
-      "Dragon Pulse",
-      19.231
+      25.0
      ],
      [
       "Mystical Fire",
-      11.538
+      15.0
+     ],
+     [
+      "Aura Sphere",
+      10.0
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Timid",
-      73.077
+      75.0
      ],
      [
       "Modest",
-      23.077
+      20.0
      ],
      [
       "Bold",
-      3.846
-     ]
-    ],
-    "tera": [
-     [
-      "Dragon",
-      3.846
-     ]
-    ]
-   },
-   {
-    "rank": 44,
-    "name": "Talonflame",
-    "usage": 2.926,
-    "abilities": [
-     [
-      "Gale Wings",
-      95.652
-     ],
-     [
-      "Flame Body",
-      4.348
-     ]
-    ],
-    "items": [
-     [
-      "Sharp Beak",
-      30.435
-     ],
-     [
-      "Focus Sash",
-      21.739
-     ],
-     [
-      "Life Orb",
-      21.739
-     ],
-     [
-      "Expert Belt",
-      13.043
-     ],
-     [
-      "Black Belt",
-      8.696
-     ]
-    ],
-    "moves": [
-     [
-      "Tailwind",
-      91.304
-     ],
-     [
-      "Flare Blitz",
-      65.217
-     ],
-     [
-      "Protect",
-      60.87
-     ],
-     [
-      "Dual Wingbeat",
-      56.522
-     ],
-     [
-      "Brave Bird",
-      30.435
-     ],
-     [
-      "Quick Guard",
-      21.739
-     ],
-     [
-      "X",
-      13.043
-     ],
-     [
-      "x",
-      8.696
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Jolly",
-      78.261
-     ],
-     [
-      "X",
-      13.043
-     ],
-     [
-      "Adamant",
-      4.348
-     ]
-    ],
-    "tera": []
-   },
-   {
-    "rank": 45,
-    "name": "Scovillain",
-    "usage": 2.672,
-    "abilities": [
-     [
-      "Moody",
-      85.714
-     ],
-     [
-      "Chlorophyll",
-      4.762
-     ],
-     [
-      "Insomnia",
-      4.762
-     ]
-    ],
-    "items": [
-     [
-      "Scovillainite",
-      80.952
-     ],
-     [
-      "X",
-      19.048
-     ]
-    ],
-    "moves": [
-     [
-      "Protect",
-      90.476
-     ],
-     [
-      "Rage Powder",
-      76.19
-     ],
-     [
-      "Overheat",
-      52.381
-     ],
-     [
-      "Leech Seed",
-      42.857
-     ],
-     [
-      "Giga Drain",
-      33.333
-     ],
-     [
-      "X",
-      23.81
-     ],
-     [
-      "Flamethrower",
-      19.048
-     ],
-     [
-      "Energy Ball",
-      4.762
-     ]
-    ],
-    "spreads": [],
-    "natures": [
-     [
-      "Bold",
-      42.857
-     ],
-     [
-      "Calm",
-      23.81
-     ],
-     [
-      "X",
-      19.048
+      5.0
      ]
     ],
     "tera": []
    },
    {
     "rank": 46,
-    "name": "Annihilape",
-    "usage": 2.29,
+    "name": "Clefable",
+    "usage": 2.719,
     "abilities": [
      [
-      "Defiant",
-      100.0
+      "Unaware",
+      77.778
+     ],
+     [
+      "Magic Guard",
+      16.667
+     ],
+     [
+      "Cute Charm",
+      5.556
      ]
     ],
     "items": [
      [
       "Sitrus Berry",
-      38.889
+      72.222
      ],
      [
-      "Leftovers",
-      33.333
+      "Life Orb",
+      16.667
      ],
      [
-      "Spell Tag",
-      11.111
-     ],
-     [
-      "Assault Vest",
+      "Clefablite",
       5.556
      ],
      [
-      "Choice Scarf",
+      "Rocky Helmet",
       5.556
      ]
     ],
     "moves": [
      [
-      "Rage Fist",
-      88.889
+      "Follow Me",
+      94.444
      ],
      [
-      "Drain Punch",
-      83.333
-     ],
-     [
-      "Protect",
+      "Moonblast",
       77.778
      ],
      [
-      "Bulk Up",
-      72.222
+      "Protect",
+      61.111
      ],
      [
-      "x",
+      "Flamethrower",
+      33.333
+     ],
+     [
+      "Life Dew",
+      33.333
+     ],
+     [
+      "Helping Hand",
+      22.222
+     ],
+     [
+      "Mystical Fire",
+      22.222
+     ],
+     [
+      "Thunderbolt",
       16.667
-     ],
-     [
-      "Close Combat",
-      11.111
-     ],
-     [
-      "X",
-      11.111
-     ],
-     [
-      "Ice Punch",
-      5.556
      ]
     ],
     "spreads": [],
     "natures": [
      [
-      "Adamant",
+      "Bold",
       50.0
      ],
      [
-      "Careful",
-      38.889
+      "Modest",
+      27.778
      ],
      [
-      "Jolly",
+      "Calm",
       11.111
      ]
     ],
@@ -4013,157 +4007,169 @@
    },
    {
     "rank": 47,
-    "name": "Blaziken",
-    "usage": 2.29,
+    "name": "Empoleon",
+    "usage": 2.719,
     "abilities": [
      [
-      "Speed Boost",
-      100.0
+      "Competitive",
+      94.444
+     ],
+     [
+      "Refrigerate",
+      5.556
      ]
     ],
     "items": [
      [
-      "Blazikenite",
-      100.0
+      "Assault Vest",
+      22.222
+     ],
+     [
+      "Leftovers",
+      16.667
+     ],
+     [
+      "Sitrus Berry",
+      16.667
+     ],
+     [
+      "Choice Specs",
+      11.111
+     ],
+     [
+      "Weakness Policy",
+      11.111
      ]
     ],
     "moves": [
      [
-      "Close Combat",
+      "Flash Cannon",
       94.444
-     ],
-     [
-      "Flare Blitz",
-      94.444
-     ],
-     [
-      "Rock Slide",
-      66.667
-     ],
-     [
-      "Detect",
-      61.111
      ],
      [
       "Protect",
-      38.889
+      61.111
      ],
      [
-      "Rock Tomb",
+      "Hydro Pump",
+      44.444
+     ],
+     [
+      "Vacuum Wave",
+      44.444
+     ],
+     [
+      "Weather Ball",
+      33.333
+     ],
+     [
+      "Ice Beam",
+      27.778
+     ],
+     [
+      "Flip Turn",
       11.111
      ],
      [
-      "Thunder Punch",
+      "Icy Wind",
       11.111
-     ],
-     [
-      "Aura Sphere",
-      5.556
      ]
     ],
     "spreads": [],
     "natures": [
      [
-      "Adamant",
-      88.889
-     ],
-     [
-      "Jolly",
-      5.556
-     ],
-     [
       "Modest",
-      5.556
+      66.667
+     ],
+     [
+      "Bold",
+      11.111
+     ],
+     [
+      "Quiet",
+      11.111
      ]
     ],
     "tera": []
    },
    {
     "rank": 48,
-    "name": "Regice",
-    "usage": 2.29,
+    "name": "Talonflame",
+    "usage": 2.719,
     "abilities": [
      [
-      "Ice Body",
-      55.556
-     ],
-     [
-      "Clear Body",
-      22.222
-     ],
-     [
-      "x",
-      16.667
+      "Gale Wings",
+      100.0
      ]
     ],
     "items": [
      [
-      "Weakness Policy",
-      38.889
+      "Focus Sash",
+      27.778
      ],
      [
-      "Assault Vest",
-      33.333
+      "Sharp Beak",
+      27.778
      ],
      [
-      "x",
-      16.667
+      "Life Orb",
+      22.222
      ],
      [
-      "Choice Specs",
-      5.556
+      "Expert Belt",
+      11.111
      ],
      [
-      "X",
+      "Black Belt",
       5.556
      ]
     ],
     "moves": [
      [
-      "Blizzard",
-      66.667
-     ],
-     [
-      "Thunderbolt",
-      66.667
-     ],
-     [
-      "Ice Beam",
-      61.111
+      "Tailwind",
+      88.889
      ],
      [
       "Protect",
-      38.889
+      66.667
      ],
      [
-      "Flash Cannon",
-      22.222
+      "Dual Wingbeat",
+      55.556
      ],
      [
-      "Focus Blast",
-      22.222
+      "Flare Blitz",
+      55.556
      ],
      [
-      "x",
+      "Brave Bird",
+      27.778
+     ],
+     [
+      "X",
       16.667
      ],
      [
-      "Ancient Power",
+      "Quick Guard",
+      11.111
+     ],
+     [
+      "x",
       11.111
      ]
     ],
     "spreads": [],
     "natures": [
      [
-      "Modest",
+      "Jolly",
       72.222
      ],
      [
-      "x",
+      "X",
       16.667
      ],
      [
-      "Quiet",
+      "Adamant",
       5.556
      ]
     ],
@@ -4171,174 +4177,185 @@
    },
    {
     "rank": 49,
-    "name": "Sableye",
-    "usage": 2.29,
+    "name": "Baxcalibur",
+    "usage": 2.568,
     "abilities": [
      [
-      "Prankster",
-      100.0
+      "Thermal Exchange",
+      58.824
+     ],
+     [
+      "Ice Body",
+      17.647
+     ],
+     [
+      "X",
+      11.765
      ]
     ],
     "items": [
      [
-      "Light Clay",
-      50.0
+      "Baxcalibrite",
+      58.824
+     ],
+     [
+      "Assault Vest",
+      11.765
      ],
      [
       "X",
-      22.222
+      11.765
      ],
      [
       "x",
-      11.111
+      11.765
      ],
      [
-      "Mental Herb",
-      5.556
-     ],
-     [
-      "Sitrus Berry",
-      5.556
+      "Choice Band",
+      5.882
      ]
     ],
     "moves": [
      [
-      "Light Screen",
-      55.556
+      "Glaive Rush",
+      70.588
      ],
      [
-      "Reflect",
-      50.0
+      "Ice Shard",
+      52.941
      ],
      [
-      "Encore",
-      33.333
+      "Protect",
+      52.941
      ],
      [
-      "Rain Dance",
-      33.333
+      "High Horsepower",
+      41.176
      ],
      [
-      "Will-O-Wisp",
-      33.333
+      "Dragon Dance",
+      23.529
+     ],
+     [
+      "Icicle Crash",
+      23.529
+     ],
+     [
+      "Iron Head",
+      23.529
      ],
      [
       "X",
-      27.778
-     ],
-     [
-      "x",
-      22.222
-     ],
-     [
-      "Sunny Day",
-      16.667
+      11.765
      ]
     ],
     "spreads": [],
     "natures": [
      [
-      "Careful",
-      22.222
+      "Adamant",
+      58.824
+     ],
+     [
+      "Jolly",
+      17.647
      ],
      [
       "X",
-      22.222
-     ],
-     [
-      "Calm",
-      16.667
+      11.765
      ]
     ],
     "tera": []
    },
    {
     "rank": 50,
-    "name": "Armarouge",
-    "usage": 2.036,
+    "name": "Regice",
+    "usage": 2.568,
     "abilities": [
      [
-      "Weak Armor",
-      75.0
+      "Ice Body",
+      58.824
      ],
      [
-      "Flash Fire",
-      25.0
+      "Clear Body",
+      17.647
+     ],
+     [
+      "x",
+      17.647
      ]
     ],
     "items": [
      [
+      "Assault Vest",
+      29.412
+     ],
+     [
       "Weakness Policy",
-      56.25
+      23.529
      ],
      [
-      "Focus Sash",
-      12.5
+      "x",
+      17.647
      ],
      [
-      "Sitrus Berry",
-      12.5
+      "Leftovers",
+      11.765
      ],
      [
-      "Life Orb",
-      6.25
-     ],
-     [
-      "Psychic Seed",
-      6.25
+      "Choice Specs",
+      5.882
      ]
     ],
     "moves": [
      [
-      "Expanding Force",
-      87.5
+      "Blizzard",
+      76.471
+     ],
+     [
+      "Thunderbolt",
+      64.706
+     ],
+     [
+      "Ice Beam",
+      41.176
      ],
      [
       "Protect",
-      62.5
+      41.176
      ],
      [
-      "Armor Cannon",
-      50.0
+      "Flash Cannon",
+      23.529
      ],
      [
-      "Heat Wave",
-      43.75
+      "Focus Blast",
+      23.529
      ],
      [
-      "Wide Guard",
-      31.25
+      "x",
+      17.647
      ],
      [
-      "Stored Power",
-      25.0
-     ],
-     [
-      "Trick Room",
-      25.0
-     ],
-     [
-      "X",
-      18.75
+      "Ancient Power",
+      11.765
      ]
     ],
     "spreads": [],
     "natures": [
      [
       "Modest",
-      75.0
+      70.588
      ],
      [
-      "Timid",
-      25.0
+      "x",
+      17.647
+     ],
+     [
+      "Quiet",
+      5.882
      ]
     ],
-    "tera": [
-     [
-      "Fire",
-      6.25
-     ]
-    ]
+    "tera": []
    }
   ]
  },
@@ -4348,9 +4365,14 @@
    "url": "https://play.limitlesstcg.com/",
    "api": "https://docs.limitlesstcg.com/developer",
    "format": "M-D",
-   "from": "2026-11-29",
-   "to": "2026-12-29",
+   "from": "2026-11-30",
+   "to": "2026-12-30",
    "used": [
+    {
+     "id": "6ae5c6ff0d00101b48bf3255",
+     "name": "Frosty Cup | VGC-Tournament | NO REG M-D!!!",
+     "date": "2026-12-29"
+    },
     {
      "id": "6b2c14ccef9304f9b97ac7b8",
      "name": "ValkrixVGC Champions League #14 |2 Shiny Megas|",
@@ -6042,9 +6064,14 @@
    "url": "https://play.limitlesstcg.com/",
    "api": "https://docs.limitlesstcg.com/developer",
    "format": "M-D",
-   "from": "2026-11-29",
-   "to": "2026-12-29",
+   "from": "2026-11-30",
+   "to": "2026-12-30",
    "used": [
+    {
+     "id": "6ae5c6ff0d00101b48bf3255",
+     "name": "Frosty Cup | VGC-Tournament | NO REG M-D!!!",
+     "date": "2026-12-29"
+    },
     {
      "id": "6b2c14ccef9304f9b97ac7b8",
      "name": "ValkrixVGC Champions League #14 |2 Shiny Megas|",
@@ -6089,6 +6116,323 @@
    "minPlayers": 32
   },
   "list": [
+   {
+    "id": "6ae5c6ff0d00101b48bf3255",
+    "name": "Frosty Cup | VGC-Tournament | NO REG M-D!!!",
+    "date": "2026-12-29",
+    "players": 36,
+    "url": "https://play.limitlesstcg.com/tournament/6ae5c6ff0d00101b48bf3255",
+    "results": [
+     {
+      "placing": 1,
+      "team": [
+       {
+        "species": "Starmie",
+        "item": "Starminite",
+        "ability": "Natural Cure",
+        "nature": "Jolly",
+        "moves": [
+         "Liquidation",
+         "Psycho Cut",
+         "Flip Turn",
+         "Ally Switch"
+        ]
+       },
+       {
+        "species": "Sableye",
+        "item": "Focus Sash",
+        "ability": "Prankster",
+        "nature": "Careful",
+        "moves": [
+         "Rain Dance",
+         "Fake Out",
+         "Quash",
+         "Foul Play"
+        ]
+       },
+       {
+        "species": "Crabominable",
+        "item": "Crabominite",
+        "ability": "Hyper Cutter",
+        "nature": "Brave",
+        "moves": [
+         "Mach Punch",
+         "Ice Hammer",
+         "Wide Guard",
+         "Brick Break"
+        ]
+       },
+       {
+        "species": "Clefable",
+        "item": "Life Orb",
+        "ability": "Magic Guard",
+        "nature": "Relaxed",
+        "moves": [
+         "Flamethrower",
+         "Follow Me",
+         "Moonblast",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Wyrdeer",
+        "item": "Mental Herb",
+        "ability": "Intimidate",
+        "nature": "Sassy",
+        "moves": [
+         "Trick Room",
+         "Psyshield Bash",
+         "Roar",
+         "Helping Hand"
+        ]
+       },
+       {
+        "species": "Empoleon",
+        "item": "Choice Specs",
+        "ability": "Competitive",
+        "nature": "Quiet",
+        "moves": [
+         "Weather Ball",
+         "Flash Cannon",
+         "Vacuum Wave",
+         "Steel Beam"
+        ]
+       }
+      ]
+     },
+     {
+      "placing": 2,
+      "team": [
+       {
+        "species": "Weavile",
+        "item": "Focus Sash",
+        "ability": "Pickpocket",
+        "nature": "Jolly",
+        "moves": [
+         "Fake Out",
+         "Brick Break",
+         "Icy Wind",
+         "Throat Chop"
+        ]
+       },
+       {
+        "species": "Gardevoir",
+        "item": "Gardevoirite",
+        "ability": "Pixilate",
+        "nature": "Modest",
+        "moves": [
+         "Hyper Voice",
+         "Shadow Ball",
+         "Vacuum Wave",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Gallade",
+        "item": "Assault Vest",
+        "ability": "Sharpness",
+        "nature": "Jolly",
+        "moves": [
+         "Sacred Sword",
+         "Night Slash",
+         "Shadow Sneak",
+         "Psycho Cut"
+        ]
+       },
+       {
+        "species": "Clefable",
+        "item": "Sitrus Berry",
+        "ability": "Unaware",
+        "nature": "Bold",
+        "moves": [
+         "Follow Me",
+         "Protect",
+         "Flamethrower",
+         "Moonblast"
+        ]
+       },
+       {
+        "species": "Snorlax",
+        "item": "Chople Berry",
+        "ability": "Thick Fat",
+        "nature": "Brave",
+        "moves": [
+         "Protect",
+         "Yawn",
+         "Hammer Arm",
+         "Heavy Slam"
+        ]
+       },
+       {
+        "species": "Chimecho",
+        "item": "Chimechite",
+        "ability": "Levitate",
+        "nature": "Modest",
+        "moves": [
+         "Trick Room",
+         "Flash Cannon",
+         "Charge Beam",
+         "Calm Mind"
+        ]
+       }
+      ]
+     },
+     {
+      "placing": 3,
+      "team": [
+       {
+        "species": "Baxcalibur",
+        "item": "Baxcalibrite",
+        "ability": "Thermal Exchange",
+        "nature": "Adamant",
+        "moves": [
+         "Glaive Rush",
+         "Iron Head",
+         "Dragon Dance",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Gallade",
+        "item": "Choice Scarf",
+        "ability": "Sharpness",
+        "nature": "Adamant",
+        "moves": [
+         "Psycho Cut",
+         "Rock Slide",
+         "Coaching",
+         "Sacred Sword"
+        ]
+       },
+       {
+        "species": "Sableye",
+        "item": "Wide Lens",
+        "ability": "Prankster",
+        "nature": "Calm",
+        "moves": [
+         "Fake Out",
+         "Will-O-Wisp",
+         "Encore",
+         "Snarl"
+        ]
+       },
+       {
+        "species": "Froslass",
+        "item": "Froslassite",
+        "ability": "Cursed Body",
+        "nature": "Timid",
+        "moves": [
+         "Blizzard",
+         "Shadow Ball",
+         "Nasty Plot",
+         "Protect"
+        ]
+       },
+       {
+        "species": "Weavile",
+        "item": "Focus Sash",
+        "ability": "Pressure",
+        "nature": "Jolly",
+        "moves": [
+         "Fake Out",
+         "Icicle Crash",
+         "Throat Chop",
+         "Brick Break"
+        ]
+       },
+       {
+        "species": "Alolan Ninetales",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "nature": "Timid",
+        "moves": [
+         "Blizzard",
+         "Moonblast",
+         "Aurora Veil",
+         "Protect"
+        ]
+       }
+      ]
+     },
+     {
+      "placing": 4,
+      "team": [
+       {
+        "species": "Gardevoir",
+        "item": "Gardevoirite",
+        "ability": "Trace",
+        "nature": "Bold",
+        "moves": [
+         "Hyper Voice",
+         "Moonblast",
+         "Protect",
+         "Trick Room"
+        ]
+       },
+       {
+        "species": "Weavile",
+        "item": "Focus Sash",
+        "ability": "Pressure",
+        "nature": "Jolly",
+        "moves": [
+         "Fake Out",
+         "Knock Off",
+         "Icy Wind",
+         "Feint"
+        ]
+       },
+       {
+        "species": "Empoleon",
+        "item": "Assault Vest",
+        "ability": "Competitive",
+        "nature": "Bold",
+        "moves": [
+         "Flash Cannon",
+         "Vacuum Wave",
+         "Flip Turn",
+         "Weather Ball"
+        ]
+       },
+       {
+        "species": "Sableye",
+        "item": "Roseli Berry",
+        "ability": "Prankster",
+        "nature": "Bold",
+        "moves": [
+         "Reflect",
+         "Light Screen",
+         "Sunny Day",
+         "Foul Play"
+        ]
+       },
+       {
+        "species": "Gallade",
+        "item": "Sitrus Berry",
+        "ability": "Sharpness",
+        "nature": "Careful",
+        "moves": [
+         "Sacred Sword",
+         "Psycho Cut",
+         "Wide Guard",
+         "Trick Room"
+        ]
+       },
+       {
+        "species": "Mamoswine",
+        "item": "Chople Berry",
+        "ability": "Thick Fat",
+        "nature": "Adamant",
+        "moves": [
+         "Ice Shard",
+         "High Horsepower",
+         "Heavy Slam",
+         "Protect"
+        ]
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "6b2c14ccef9304f9b97ac7b8",
     "name": "ValkrixVGC Champions League #14 |2 Shiny Megas|",
@@ -7673,323 +8017,6 @@
       ]
      }
     ]
-   },
-   {
-    "id": "6b240ad7d3a8bbad6366be01",
-    "name": "GLORY OF CHAMPIONS #4 - REGULATION M-D",
-    "date": "2026-12-23",
-    "players": 97,
-    "url": "https://play.limitlesstcg.com/tournament/6b240ad7d3a8bbad6366be01",
-    "results": [
-     {
-      "placing": 1,
-      "team": [
-       {
-        "species": "Gengar",
-        "item": "Gengarite",
-        "ability": "Cursed Body",
-        "nature": "Modest",
-        "moves": [
-         "Protect",
-         "Shadow Ball",
-         "Sludge Bomb",
-         "Perish Song"
-        ]
-       },
-       {
-        "species": "Incineroar",
-        "item": "Chople Berry",
-        "ability": "Intimidate",
-        "nature": "Sassy",
-        "moves": [
-         "Protect",
-         "Flare Blitz",
-         "Parting Shot",
-         "Fake Out"
-        ]
-       },
-       {
-        "species": "Rillaboom",
-        "item": "Occa Berry",
-        "ability": "Grassy Surge",
-        "nature": "Relaxed",
-        "moves": [
-         "Protect",
-         "Grassy Glide",
-         "U-turn",
-         "Fake Out"
-        ]
-       },
-       {
-        "species": "Hippowdon",
-        "item": "Leftovers",
-        "ability": "Sand Stream",
-        "nature": "Careful",
-        "moves": [
-         "Protect",
-         "High Horsepower",
-         "Stone Edge",
-         "Yawn"
-        ]
-       },
-       {
-        "species": "Sneasler",
-        "item": "Grassy Seed",
-        "ability": "Unburden",
-        "nature": "Adamant",
-        "moves": [
-         "Protect",
-         "Close Combat",
-         "Acrobatics",
-         "Rock Slide"
-        ]
-       },
-       {
-        "species": "Kingambit",
-        "item": "Life Orb",
-        "ability": "Defiant",
-        "nature": "Adamant",
-        "moves": [
-         "Protect",
-         "Kowtow Cleave",
-         "Sucker Punch",
-         "Swords Dance"
-        ]
-       }
-      ]
-     },
-     {
-      "placing": 2,
-      "team": [
-       {
-        "species": "Froslass",
-        "item": "Froslassite",
-        "ability": "Cursed Body",
-        "nature": "Timid",
-        "moves": [
-         "Blizzard",
-         "Shadow Ball",
-         "Aurora Veil",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Whimsicott",
-        "item": "Fairy Feather",
-        "ability": "Prankster",
-        "nature": "Timid",
-        "moves": [
-         "Moonblast",
-         "Tailwind",
-         "Encore",
-         "Charm"
-        ]
-       },
-       {
-        "species": "Glimmora",
-        "item": "Focus Sash",
-        "ability": "Toxic Debris",
-        "nature": "Modest",
-        "moves": [
-         "Power Gem",
-         "Earth Power",
-         "Sludge Bomb",
-         "Spiky Shield"
-        ]
-       },
-       {
-        "species": "Armarouge",
-        "item": "Sitrus Berry",
-        "ability": "Flash Fire",
-        "nature": "Modest",
-        "moves": [
-         "Psyshock",
-         "Armor Cannon",
-         "Wide Guard",
-         "Trick Room"
-        ]
-       },
-       {
-        "species": "Kingambit",
-        "item": "Life Orb",
-        "ability": "Defiant",
-        "nature": "Adamant",
-        "moves": [
-         "Kowtow Cleave",
-         "Sucker Punch",
-         "Iron Head",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Staraptor",
-        "item": "Staraptite",
-        "ability": "Intimidate",
-        "nature": "Jolly",
-        "moves": [
-         "Brave Bird",
-         "Close Combat",
-         "Roost",
-         "Protect"
-        ]
-       }
-      ]
-     },
-     {
-      "placing": 3,
-      "team": [
-       {
-        "species": "Salamence",
-        "item": "Salamencite",
-        "ability": "Intimidate",
-        "nature": "Timid",
-        "moves": [
-         "Hyper Voice",
-         "Draco Meteor",
-         "Tailwind",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Rillaboom",
-        "item": "Assault Vest",
-        "ability": "Grassy Surge",
-        "nature": "Adamant",
-        "moves": [
-         "Wood Hammer",
-         "Grassy Glide",
-         "High Horsepower",
-         "Fake Out"
-        ]
-       },
-       {
-        "species": "Raichu",
-        "item": "Raichunite Y",
-        "ability": "Lightning Rod",
-        "nature": "Timid",
-        "moves": [
-         "Zap Cannon",
-         "Focus Blast",
-         "Fake Out",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Kingambit",
-        "item": "Life Orb",
-        "ability": "Defiant",
-        "nature": "Adamant",
-        "moves": [
-         "Kowtow Cleave",
-         "Sucker Punch",
-         "Swords Dance",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Hisuian Arcanine",
-        "item": "Focus Sash",
-        "ability": "Rock Head",
-        "nature": "Jolly",
-        "moves": [
-         "Flare Blitz",
-         "Head Smash",
-         "Extreme Speed",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Sneasler",
-        "item": "Grassy Seed",
-        "ability": "Unburden",
-        "nature": "Adamant",
-        "moves": [
-         "Gunk Shot",
-         "Close Combat",
-         "Acrobatics",
-         "Protect"
-        ]
-       }
-      ]
-     },
-     {
-      "placing": 4,
-      "team": [
-       {
-        "species": "Charizard",
-        "item": "Charizardite Y",
-        "ability": "Blaze",
-        "nature": "Modest",
-        "moves": [
-         "Heat Wave",
-         "Weather Ball",
-         "Scorching Sands",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Whimsicott",
-        "item": "Focus Sash",
-        "ability": "Prankster",
-        "nature": "Timid",
-        "moves": [
-         "Moonblast",
-         "Encore",
-         "Tailwind",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Garchomp",
-        "item": "Assault Vest",
-        "ability": "Rough Skin",
-        "nature": "Adamant",
-        "moves": [
-         "Rock Slide",
-         "Dragon Claw",
-         "Stomping Tantrum",
-         "Poison Jab"
-        ]
-       },
-       {
-        "species": "Basculegion",
-        "item": "Life Orb",
-        "ability": "Adaptability",
-        "nature": "Jolly",
-        "moves": [
-         "Wave Crash",
-         "Last Respects",
-         "Aqua Jet",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Eternal Flower Floette",
-        "item": "Floettite",
-        "ability": "Flower Veil",
-        "nature": "Modest",
-        "moves": [
-         "Moonblast",
-         "Dazzling Gleam",
-         "Light of Ruin",
-         "Protect"
-        ]
-       },
-       {
-        "species": "Kingambit",
-        "item": "Chople Berry",
-        "ability": "Defiant",
-        "nature": "Adamant",
-        "moves": [
-         "Kowtow Cleave",
-         "Sucker Punch",
-         "Iron Head",
-         "Low Kick"
-        ]
-       }
-      ]
-     }
-    ]
    }
   ]
  },
@@ -8000,12 +8027,17 @@
    "url": "https://play.limitlesstcg.com/",
    "api": "https://docs.limitlesstcg.com/developer",
    "format": "M-D",
-   "from": "2026-12-17",
-   "to": "2026-12-27",
-   "tournaments": 12,
-   "teams": 786,
+   "from": "2026-12-19",
+   "to": "2026-12-29",
+   "tournaments": 11,
+   "teams": 662,
    "minTeams": 10,
    "used": [
+    {
+     "id": "6ae5c6ff0d00101b48bf3255",
+     "name": "Frosty Cup | VGC-Tournament | NO REG M-D!!!",
+     "date": "2026-12-29"
+    },
     {
      "id": "6b3052d91778cf2281e83bd9",
      "name": "🏆 Pokes Gratis LATAM Cup #0 | VGC Champions",
@@ -8055,24 +8087,14 @@
      "id": "6aec7b2b0c463890f304bd09",
      "name": "Christmas Charity Tour|M-D|£132 Prize Pot|£5 Entry",
      "date": "2026-12-19"
-    },
-    {
-     "id": "6ad8edbe8a8383117e3f0baf",
-     "name": "Talon's FIGHT CLUB #114 POKEMON CHAMPIONS REG M-D",
-     "date": "2026-12-18"
-    },
-    {
-     "id": "6aeb39a8e94eae0f947470ff",
-     "name": "London Corviknights VGC Weekly Tour 26! (Reg M-D)",
-     "date": "2026-12-17"
     }
    ]
   },
   "list": [
    {
     "species": "Rillaboom",
-    "teams": 359,
-    "usage": 45.674,
+    "teams": 278,
+    "usage": 41.994,
     "sets": [
      {
       "item": "Assault Vest",
@@ -8084,8 +8106,8 @@
        "Grassy Glide",
        "High Horsepower"
       ],
-      "teams": 223,
-      "pct": 62.1
+      "teams": 171,
+      "pct": 61.5
      },
      {
       "item": "Assault Vest",
@@ -8097,8 +8119,8 @@
        "U-turn",
        "Fake Out"
       ],
-      "teams": 60,
-      "pct": 16.7
+      "teams": 45,
+      "pct": 16.2
      },
      {
       "item": "Life Orb",
@@ -8111,14 +8133,14 @@
        "High Horsepower"
       ],
       "teams": 10,
-      "pct": 2.8
+      "pct": 3.6
      }
     ]
    },
    {
     "species": "Sneasler",
-    "teams": 318,
-    "usage": 40.458,
+    "teams": 252,
+    "usage": 38.066,
     "sets": [
      {
       "item": "White Herb",
@@ -8130,8 +8152,8 @@
        "Fake Out",
        "Protect"
       ],
-      "teams": 54,
-      "pct": 17.0
+      "teams": 46,
+      "pct": 18.3
      },
      {
       "item": "White Herb",
@@ -8143,8 +8165,8 @@
        "Fake Out",
        "Protect"
       ],
-      "teams": 34,
-      "pct": 10.7
+      "teams": 30,
+      "pct": 11.9
      },
      {
       "item": "Psychic Seed",
@@ -8156,61 +8178,15 @@
        "Dire Claw",
        "Protect"
       ],
-      "teams": 19,
-      "pct": 6.0
-     }
-    ]
-   },
-   {
-    "species": "Basculegion",
-    "teams": 198,
-    "usage": 25.191,
-    "sets": [
-     {
-      "item": "Choice Scarf",
-      "ability": "Adaptability",
-      "nature": "Jolly",
-      "moves": [
-       "Wave Crash",
-       "Last Respects",
-       "Flip Turn",
-       "Aqua Jet"
-      ],
-      "teams": 86,
-      "pct": 43.4
-     },
-     {
-      "item": "Focus Sash",
-      "ability": "Adaptability",
-      "nature": "Adamant",
-      "moves": [
-       "Protect",
-       "Last Respects",
-       "Aqua Jet",
-       "Liquidation"
-      ],
-      "teams": 16,
-      "pct": 8.1
-     },
-     {
-      "item": "Mystic Water",
-      "ability": "Adaptability",
-      "nature": "Adamant",
-      "moves": [
-       "Wave Crash",
-       "Last Respects",
-       "Aqua Jet",
-       "Protect"
-      ],
-      "teams": 12,
-      "pct": 6.1
+      "teams": 13,
+      "pct": 5.2
      }
     ]
    },
    {
     "species": "Kingambit",
-    "teams": 187,
-    "usage": 23.791,
+    "teams": 154,
+    "usage": 23.263,
     "sets": [
      {
       "item": "Life Orb",
@@ -8222,8 +8198,8 @@
        "Kowtow Cleave",
        "Sucker Punch"
       ],
-      "teams": 54,
-      "pct": 28.9
+      "teams": 49,
+      "pct": 31.8
      },
      {
       "item": "Assault Vest",
@@ -8235,8 +8211,8 @@
        "Sucker Punch",
        "Iron Head"
       ],
-      "teams": 29,
-      "pct": 15.5
+      "teams": 20,
+      "pct": 13.0
      },
      {
       "item": "Life Orb",
@@ -8248,15 +8224,61 @@
        "Iron Head",
        "Protect"
       ],
-      "teams": 17,
+      "teams": 14,
       "pct": 9.1
      }
     ]
    },
    {
+    "species": "Basculegion",
+    "teams": 149,
+    "usage": 22.508,
+    "sets": [
+     {
+      "item": "Choice Scarf",
+      "ability": "Adaptability",
+      "nature": "Jolly",
+      "moves": [
+       "Wave Crash",
+       "Last Respects",
+       "Flip Turn",
+       "Aqua Jet"
+      ],
+      "teams": 63,
+      "pct": 42.3
+     },
+     {
+      "item": "Focus Sash",
+      "ability": "Adaptability",
+      "nature": "Adamant",
+      "moves": [
+       "Protect",
+       "Last Respects",
+       "Aqua Jet",
+       "Liquidation"
+      ],
+      "teams": 13,
+      "pct": 8.7
+     },
+     {
+      "item": "Choice Band",
+      "ability": "Swift Swim",
+      "nature": "Adamant",
+      "moves": [
+       "Wave Crash",
+       "Flip Turn",
+       "Last Respects",
+       "Aqua Jet"
+      ],
+      "teams": 8,
+      "pct": 5.4
+     }
+    ]
+   },
+   {
     "species": "Incineroar",
-    "teams": 175,
-    "usage": 22.265,
+    "teams": 144,
+    "usage": 21.752,
     "sets": [
      {
       "item": "Sitrus Berry",
@@ -8268,8 +8290,8 @@
        "Flare Blitz",
        "Fake Out"
       ],
-      "teams": 38,
-      "pct": 21.7
+      "teams": 31,
+      "pct": 21.5
      },
      {
       "item": "Sitrus Berry",
@@ -8281,8 +8303,8 @@
        "Darkest Lariat",
        "Parting Shot"
       ],
-      "teams": 15,
-      "pct": 8.6
+      "teams": 11,
+      "pct": 7.6
      },
      {
       "item": "Sitrus Berry",
@@ -8294,15 +8316,15 @@
        "Throat Chop",
        "Fake Out"
       ],
-      "teams": 13,
-      "pct": 7.4
+      "teams": 10,
+      "pct": 6.9
      }
     ]
    },
    {
     "species": "Primarina",
-    "teams": 168,
-    "usage": 21.374,
+    "teams": 132,
+    "usage": 19.94,
     "sets": [
      {
       "item": "Leftovers",
@@ -8314,8 +8336,8 @@
        "Protect",
        "Calm Mind"
       ],
-      "teams": 74,
-      "pct": 44.0
+      "teams": 62,
+      "pct": 47.0
      },
      {
       "item": "Grassy Seed",
@@ -8327,28 +8349,28 @@
        "Calm Mind",
        "Protect"
       ],
-      "teams": 21,
-      "pct": 12.5
+      "teams": 17,
+      "pct": 12.9
      },
      {
-      "item": "Sitrus Berry",
+      "item": "Life Orb",
       "ability": "Liquid Voice",
       "nature": "Modest",
       "moves": [
-       "Protect",
        "Hyper Voice",
        "Moonblast",
-       "Haze"
+       "Calm Mind",
+       "Protect"
       ],
-      "teams": 10,
-      "pct": 6.0
+      "teams": 6,
+      "pct": 4.5
      }
     ]
    },
    {
     "species": "Raichu",
-    "teams": 162,
-    "usage": 20.611,
+    "teams": 118,
+    "usage": 17.825,
     "sets": [
      {
       "item": "Raichunite Y",
@@ -8360,21 +8382,8 @@
        "Protect",
        "Fake Out"
       ],
-      "teams": 123,
-      "pct": 75.9
-     },
-     {
-      "item": "Raichunite X",
-      "ability": "Lightning Rod",
-      "nature": "Jolly",
-      "moves": [
-       "Volt Tackle",
-       "Volt Switch",
-       "Feint",
-       "Fake Out"
-      ],
-      "teams": 8,
-      "pct": 4.9
+      "teams": 89,
+      "pct": 75.4
      },
      {
       "item": "Raichunite Y",
@@ -8386,15 +8395,74 @@
        "Encore",
        "Protect"
       ],
-      "teams": 7,
-      "pct": 4.3
+      "teams": 6,
+      "pct": 5.1
+     },
+     {
+      "item": "Raichunite X",
+      "ability": "Lightning Rod",
+      "nature": "Jolly",
+      "moves": [
+       "Volt Tackle",
+       "Volt Switch",
+       "Feint",
+       "Fake Out"
+      ],
+      "teams": 5,
+      "pct": 4.2
+     }
+    ]
+   },
+   {
+    "species": "Garchomp",
+    "teams": 104,
+    "usage": 15.71,
+    "sets": [
+     {
+      "item": "Garchompite Z",
+      "ability": "Rough Skin",
+      "nature": "Modest",
+      "moves": [
+       "Dragon Pulse",
+       "Earth Power",
+       "Power Gem",
+       "Protect"
+      ],
+      "teams": 19,
+      "pct": 18.3
+     },
+     {
+      "item": "Choice Scarf",
+      "ability": "Rough Skin",
+      "nature": "Adamant",
+      "moves": [
+       "Earthquake",
+       "Dragon Claw",
+       "Rock Slide",
+       "Stomping Tantrum"
+      ],
+      "teams": 15,
+      "pct": 14.4
+     },
+     {
+      "item": "Life Orb",
+      "ability": "Rough Skin",
+      "nature": "Jolly",
+      "moves": [
+       "Rock Slide",
+       "Stomping Tantrum",
+       "Dragon Claw",
+       "Protect"
+      ],
+      "teams": 12,
+      "pct": 11.5
      }
     ]
    },
    {
     "species": "Heatran",
-    "teams": 150,
-    "usage": 19.084,
+    "teams": 104,
+    "usage": 15.71,
     "sets": [
      {
       "item": "Shuca Berry",
@@ -8406,8 +8474,8 @@
        "Heat Wave",
        "Earth Power"
       ],
-      "teams": 48,
-      "pct": 32.0
+      "teams": 37,
+      "pct": 35.6
      },
      {
       "item": "Shuca Berry",
@@ -8419,8 +8487,8 @@
        "Substitute",
        "Protect"
       ],
-      "teams": 16,
-      "pct": 10.7
+      "teams": 10,
+      "pct": 9.6
      },
      {
       "item": "Shuca Berry",
@@ -8432,15 +8500,61 @@
        "Earth Power",
        "Protect"
       ],
-      "teams": 14,
-      "pct": 9.3
+      "teams": 9,
+      "pct": 8.7
+     }
+    ]
+   },
+   {
+    "species": "Charizard",
+    "teams": 102,
+    "usage": 15.408,
+    "sets": [
+     {
+      "item": "Charizardite Y",
+      "ability": "Blaze",
+      "nature": "Modest",
+      "moves": [
+       "Weather Ball",
+       "Heat Wave",
+       "Solar Beam",
+       "Protect"
+      ],
+      "teams": 34,
+      "pct": 33.3
+     },
+     {
+      "item": "Charizardite Y",
+      "ability": "Blaze",
+      "nature": "Modest",
+      "moves": [
+       "Weather Ball",
+       "Heat Wave",
+       "Scorching Sands",
+       "Protect"
+      ],
+      "teams": 31,
+      "pct": 30.4
+     },
+     {
+      "item": "Charizardite Y",
+      "ability": "Blaze",
+      "nature": "Modest",
+      "moves": [
+       "Heat Wave",
+       "Weather Ball",
+       "Hurricane",
+       "Protect"
+      ],
+      "teams": 3,
+      "pct": 2.9
      }
     ]
    },
    {
     "species": "Whimsicott",
-    "teams": 130,
-    "usage": 16.539,
+    "teams": 100,
+    "usage": 15.106,
     "sets": [
      {
       "item": "Focus Sash",
@@ -8452,8 +8566,8 @@
        "Protect",
        "Encore"
       ],
-      "teams": 86,
-      "pct": 66.2
+      "teams": 64,
+      "pct": 64.0
      },
      {
       "item": "Focus Sash",
@@ -8466,119 +8580,73 @@
        "Beat Up"
       ],
       "teams": 4,
-      "pct": 3.1
+      "pct": 4.0
      },
      {
-      "item": "Focus Sash",
+      "item": "X",
       "ability": "Prankster",
+      "nature": "X",
+      "moves": [
+       "Tailwind",
+       "X",
+       "X",
+       "X"
+      ],
+      "teams": 3,
+      "pct": 3.0
+     }
+    ]
+   },
+   {
+    "species": "Froslass",
+    "teams": 83,
+    "usage": 12.538,
+    "sets": [
+     {
+      "item": "Froslassite",
+      "ability": "Cursed Body",
       "nature": "Timid",
       "moves": [
-       "Moonblast",
-       "Tailwind",
-       "Helping Hand",
+       "Blizzard",
+       "Shadow Ball",
+       "Aurora Veil",
        "Protect"
       ],
-      "teams": 4,
-      "pct": 3.1
-     }
-    ]
-   },
-   {
-    "species": "Garchomp",
-    "teams": 129,
-    "usage": 16.412,
-    "sets": [
-     {
-      "item": "Garchompite Z",
-      "ability": "Rough Skin",
-      "nature": "Modest",
-      "moves": [
-       "Dragon Pulse",
-       "Earth Power",
-       "Power Gem",
-       "Protect"
-      ],
-      "teams": 21,
-      "pct": 16.3
+      "teams": 39,
+      "pct": 47.0
      },
      {
-      "item": "Choice Scarf",
-      "ability": "Rough Skin",
-      "nature": "Adamant",
-      "moves": [
-       "Earthquake",
-       "Dragon Claw",
-       "Rock Slide",
-       "Stomping Tantrum"
-      ],
-      "teams": 17,
-      "pct": 13.2
-     },
-     {
-      "item": "Life Orb",
-      "ability": "Rough Skin",
-      "nature": "Jolly",
-      "moves": [
-       "Rock Slide",
-       "Stomping Tantrum",
-       "Dragon Claw",
-       "Protect"
-      ],
-      "teams": 16,
-      "pct": 12.4
-     }
-    ]
-   },
-   {
-    "species": "Charizard",
-    "teams": 126,
-    "usage": 16.031,
-    "sets": [
-     {
-      "item": "Charizardite Y",
-      "ability": "Blaze",
+      "item": "Froslassite",
+      "ability": "Cursed Body",
       "nature": "Modest",
       "moves": [
-       "Weather Ball",
-       "Heat Wave",
-       "Scorching Sands",
+       "Blizzard",
+       "Shadow Ball",
+       "Aurora Veil",
        "Protect"
       ],
-      "teams": 43,
-      "pct": 34.1
+      "teams": 13,
+      "pct": 15.7
      },
      {
-      "item": "Charizardite Y",
-      "ability": "Blaze",
-      "nature": "Modest",
+      "item": "Froslassite",
+      "ability": "Cursed Body",
+      "nature": "Timid",
       "moves": [
-       "Weather Ball",
-       "Heat Wave",
-       "Solar Beam",
+       "Blizzard",
+       "Shadow Ball",
+       "Icy Wind",
        "Protect"
       ],
-      "teams": 40,
-      "pct": 31.7
-     },
-     {
-      "item": "Charizardite Y",
-      "ability": "Blaze",
-      "nature": "Modest",
-      "moves": [
-       "Heat Wave",
-       "Weather Ball",
-       "Hurricane",
-       "Protect"
-      ],
-      "teams": 6,
-      "pct": 4.8
+      "teams": 3,
+      "pct": 3.6
      }
     ]
    },
    {
     "species": "Farigiraf",
-    "teams": 104,
-    "usage": 13.232,
+    "teams": 82,
+    "usage": 12.387,
     "sets": [
      {
       "item": "Sitrus Berry",
@@ -8590,8 +8658,8 @@
        "Trick Room",
        "Protect"
       ],
-      "teams": 23,
-      "pct": 22.1
+      "teams": 21,
+      "pct": 25.6
      },
      {
       "item": "Sitrus Berry",
@@ -8603,28 +8671,28 @@
        "Trick Room",
        "Helping Hand"
       ],
-      "teams": 10,
-      "pct": 9.6
+      "teams": 6,
+      "pct": 7.3
      },
      {
-      "item": "Sitrus Berry",
+      "item": "Life Orb",
       "ability": "Armor Tail",
-      "nature": "Sassy",
+      "nature": "Quiet",
       "moves": [
-       "Psychic",
-       "Helping Hand",
        "Protect",
+       "Hyper Voice",
+       "Expanding Force",
        "Trick Room"
       ],
-      "teams": 5,
-      "pct": 4.8
+      "teams": 4,
+      "pct": 4.9
      }
     ]
    },
    {
     "species": "Salamence",
-    "teams": 102,
-    "usage": 12.977,
+    "teams": 80,
+    "usage": 12.085,
     "sets": [
      {
       "item": "Salamencite",
@@ -8636,8 +8704,8 @@
        "Draco Meteor",
        "Protect"
       ],
-      "teams": 60,
-      "pct": 58.8
+      "teams": 50,
+      "pct": 62.5
      },
      {
       "item": "Salamencite",
@@ -8649,8 +8717,8 @@
        "Tailwind",
        "Protect"
       ],
-      "teams": 16,
-      "pct": 15.7
+      "teams": 10,
+      "pct": 12.5
      },
      {
       "item": "Salamencite",
@@ -8663,14 +8731,14 @@
        "Protect"
       ],
       "teams": 4,
-      "pct": 3.9
+      "pct": 5.0
      }
     ]
    },
    {
     "species": "Staraptor",
-    "teams": 97,
-    "usage": 12.341,
+    "teams": 79,
+    "usage": 11.934,
     "sets": [
      {
       "item": "Staraptite",
@@ -8682,8 +8750,8 @@
        "Brave Bird",
        "Tailwind"
       ],
-      "teams": 58,
-      "pct": 59.8
+      "teams": 47,
+      "pct": 59.5
      },
      {
       "item": "Staraptite",
@@ -8695,7 +8763,7 @@
        "Roost",
        "Protect"
       ],
-      "teams": 16,
+      "teams": 13,
       "pct": 16.5
      },
      {
@@ -8708,15 +8776,15 @@
        "Brave Bird",
        "Roost"
       ],
-      "teams": 5,
-      "pct": 5.2
+      "teams": 3,
+      "pct": 3.8
      }
     ]
    },
    {
     "species": "Eternal Flower Floette",
-    "teams": 95,
-    "usage": 12.087,
+    "teams": 78,
+    "usage": 11.782,
     "sets": [
      {
       "item": "Floettite",
@@ -8728,8 +8796,8 @@
        "Dazzling Gleam",
        "Moonblast"
       ],
-      "teams": 32,
-      "pct": 33.7
+      "teams": 28,
+      "pct": 35.9
      },
      {
       "item": "Floettite",
@@ -8741,8 +8809,8 @@
        "Draining Kiss",
        "Calm Mind"
       ],
-      "teams": 31,
-      "pct": 32.6
+      "teams": 24,
+      "pct": 30.8
      },
      {
       "item": "Floettite",
@@ -8754,15 +8822,15 @@
        "Moonblast",
        "Light of Ruin"
       ],
-      "teams": 12,
-      "pct": 12.6
+      "teams": 9,
+      "pct": 11.5
      }
     ]
    },
    {
     "species": "Regidrago",
-    "teams": 91,
-    "usage": 11.578,
+    "teams": 70,
+    "usage": 10.574,
     "sets": [
      {
       "item": "Life Orb",
@@ -8774,8 +8842,8 @@
        "Earth Power",
        "Protect"
       ],
-      "teams": 39,
-      "pct": 42.9
+      "teams": 26,
+      "pct": 37.1
      },
      {
       "item": "Life Orb",
@@ -8787,8 +8855,8 @@
        "Draco Meteor",
        "Protect"
       ],
-      "teams": 12,
-      "pct": 13.2
+      "teams": 9,
+      "pct": 12.9
      },
      {
       "item": "Dragon Fang",
@@ -8801,60 +8869,14 @@
        "Protect"
       ],
       "teams": 8,
-      "pct": 8.8
-     }
-    ]
-   },
-   {
-    "species": "Froslass",
-    "teams": 89,
-    "usage": 11.323,
-    "sets": [
-     {
-      "item": "Froslassite",
-      "ability": "Cursed Body",
-      "nature": "Timid",
-      "moves": [
-       "Protect",
-       "Blizzard",
-       "Shadow Ball",
-       "Aurora Veil"
-      ],
-      "teams": 49,
-      "pct": 55.1
-     },
-     {
-      "item": "Froslassite",
-      "ability": "Cursed Body",
-      "nature": "Modest",
-      "moves": [
-       "Blizzard",
-       "Shadow Ball",
-       "Aurora Veil",
-       "Protect"
-      ],
-      "teams": 17,
-      "pct": 19.1
-     },
-     {
-      "item": "Froslassite",
-      "ability": "Snow Cloak",
-      "nature": "Timid",
-      "moves": [
-       "Blizzard",
-       "Shadow Ball",
-       "Aurora Veil",
-       "Protect"
-      ],
-      "teams": 4,
-      "pct": 4.5
+      "pct": 11.4
      }
     ]
    },
    {
     "species": "Indeedee ♀",
-    "teams": 86,
-    "usage": 10.941,
+    "teams": 65,
+    "usage": 9.819,
     "sets": [
      {
       "item": "Rocky Helmet",
@@ -8866,21 +8888,8 @@
        "Helping Hand",
        "Protect"
       ],
-      "teams": 18,
-      "pct": 20.9
-     },
-     {
-      "item": "Rocky Helmet",
-      "ability": "Psychic Surge",
-      "nature": "Bold",
-      "moves": [
-       "Psychic",
-       "Helping Hand",
-       "Follow Me",
-       "Trick Room"
-      ],
-      "teams": 6,
-      "pct": 7.0
+      "teams": 10,
+      "pct": 15.4
      },
      {
       "item": "Rocky Helmet",
@@ -8893,60 +8902,27 @@
        "Follow Me"
       ],
       "teams": 6,
-      "pct": 7.0
-     }
-    ]
-   },
-   {
-    "species": "Gholdengo",
-    "teams": 75,
-    "usage": 9.542,
-    "sets": [
-     {
-      "item": "Life Orb",
-      "ability": "Good as Gold",
-      "nature": "Modest",
-      "moves": [
-       "Make It Rain",
-       "Shadow Ball",
-       "Nasty Plot",
-       "Protect"
-      ],
-      "teams": 40,
-      "pct": 53.3
+      "pct": 9.2
      },
      {
-      "item": "Life Orb",
-      "ability": "Good as Gold",
-      "nature": "Timid",
+      "item": "Rocky Helmet",
+      "ability": "Psychic Surge",
+      "nature": "Bold",
       "moves": [
-       "Make It Rain",
-       "Protect",
-       "Shadow Ball",
-       "Nasty Plot"
+       "Psychic",
+       "Helping Hand",
+       "Follow Me",
+       "Trick Room"
       ],
-      "teams": 8,
-      "pct": 10.7
-     },
-     {
-      "item": "Choice Specs",
-      "ability": "Good as Gold",
-      "nature": "Modest",
-      "moves": [
-       "Make It Rain",
-       "Trick",
-       "Shadow Ball",
-       "Power Gem"
-      ],
-      "teams": 5,
-      "pct": 6.7
+      "teams": 4,
+      "pct": 6.2
      }
     ]
    },
    {
     "species": "Sinistcha",
-    "teams": 74,
-    "usage": 9.415,
+    "teams": 61,
+    "usage": 9.215,
     "sets": [
      {
       "item": "Rocky Helmet",
@@ -8958,8 +8934,8 @@
        "Strength Sap",
        "Protect"
       ],
-      "teams": 24,
-      "pct": 32.4
+      "teams": 23,
+      "pct": 37.7
      },
      {
       "item": "Occa Berry",
@@ -8971,166 +8947,74 @@
        "Trick Room",
        "Life Dew"
       ],
-      "teams": 4,
-      "pct": 5.4
+      "teams": 3,
+      "pct": 4.9
      },
      {
-      "item": "Colbur Berry",
+      "item": "Sitrus Berry",
       "ability": "Hospitality",
       "nature": "Bold",
       "moves": [
-       "Matcha Gotcha",
+       "Protect",
        "Rage Powder",
-       "Trick Room",
-       "Protect"
+       "Strength Sap",
+       "Matcha Gotcha"
       ],
       "teams": 3,
-      "pct": 4.1
+      "pct": 4.9
      }
     ]
    },
    {
-    "species": "Regieleki",
-    "teams": 71,
-    "usage": 9.033,
+    "species": "Gholdengo",
+    "teams": 60,
+    "usage": 9.063,
     "sets": [
      {
-      "item": "Focus Sash",
-      "ability": "Transistor",
-      "nature": "Timid",
-      "moves": [
-       "Protect",
-       "Thunderbolt",
-       "Electroweb",
-       "Volt Switch"
-      ],
-      "teams": 30,
-      "pct": 42.3
-     },
-     {
-      "item": "Focus Sash",
-      "ability": "Transistor",
+      "item": "Life Orb",
+      "ability": "Good as Gold",
       "nature": "Modest",
       "moves": [
-       "Protect",
-       "Thunderbolt",
-       "Volt Switch",
-       "Electroweb"
+       "Make It Rain",
+       "Shadow Ball",
+       "Nasty Plot",
+       "Protect"
       ],
-      "teams": 9,
-      "pct": 12.7
+      "teams": 35,
+      "pct": 58.3
+     },
+     {
+      "item": "Life Orb",
+      "ability": "Good as Gold",
+      "nature": "Timid",
+      "moves": [
+       "Make It Rain",
+       "Protect",
+       "Shadow Ball",
+       "Nasty Plot"
+      ],
+      "teams": 4,
+      "pct": 6.7
      },
      {
       "item": "Choice Specs",
-      "ability": "Transistor",
+      "ability": "Good as Gold",
       "nature": "Modest",
       "moves": [
-       "Electroweb",
-       "Electro Ball",
-       "Thunderbolt",
-       "Volt Switch"
+       "Make It Rain",
+       "Trick",
+       "Shadow Ball",
+       "Power Gem"
       ],
-      "teams": 4,
-      "pct": 5.6
-     }
-    ]
-   },
-   {
-    "species": "Archaludon",
-    "teams": 68,
-    "usage": 8.651,
-    "sets": [
-     {
-      "item": "Leftovers",
-      "ability": "Stamina",
-      "nature": "Calm",
-      "moves": [
-       "Electro Shot",
-       "Dragon Pulse",
-       "Snarl",
-       "Protect"
-      ],
-      "teams": 10,
-      "pct": 14.7
-     },
-     {
-      "item": "Leftovers",
-      "ability": "Stamina",
-      "nature": "Modest",
-      "moves": [
-       "Flash Cannon",
-       "Dragon Pulse",
-       "Electro Shot",
-       "Protect"
-      ],
-      "teams": 7,
-      "pct": 10.3
-     },
-     {
-      "item": "Assault Vest",
-      "ability": "Stamina",
-      "nature": "Bold",
-      "moves": [
-       "Flash Cannon",
-       "Electro Shot",
-       "Draco Meteor",
-       "Snarl"
-      ],
-      "teams": 6,
-      "pct": 8.8
-     }
-    ]
-   },
-   {
-    "species": "Pelipper",
-    "teams": 65,
-    "usage": 8.27,
-    "sets": [
-     {
-      "item": "Focus Sash",
-      "ability": "Drizzle",
-      "nature": "Modest",
-      "moves": [
-       "Weather Ball",
-       "Hurricane",
-       "Tailwind",
-       "Protect"
-      ],
-      "teams": 13,
-      "pct": 20.0
-     },
-     {
-      "item": "Sitrus Berry",
-      "ability": "Drizzle",
-      "nature": "Bold",
-      "moves": [
-       "Hurricane",
-       "Weather Ball",
-       "Tailwind",
-       "Wide Guard"
-      ],
-      "teams": 8,
-      "pct": 12.3
-     },
-     {
-      "item": "Sitrus Berry",
-      "ability": "Drizzle",
-      "nature": "Modest",
-      "moves": [
-       "Weather Ball",
-       "Hurricane",
-       "Wide Guard",
-       "Tailwind"
-      ],
-      "teams": 6,
-      "pct": 9.2
+      "teams": 3,
+      "pct": 5.0
      }
     ]
    },
    {
     "species": "Tyranitar",
-    "teams": 61,
-    "usage": 7.761,
+    "teams": 54,
+    "usage": 8.157,
     "sets": [
      {
       "item": "Tyranitarite",
@@ -9142,8 +9026,8 @@
        "Knock Off",
        "Protect"
       ],
-      "teams": 35,
-      "pct": 57.4
+      "teams": 33,
+      "pct": 61.1
      },
      {
       "item": "Tyranitarite",
@@ -9155,8 +9039,8 @@
        "Low Kick",
        "Protect"
       ],
-      "teams": 5,
-      "pct": 8.2
+      "teams": 3,
+      "pct": 5.6
      },
      {
       "item": "X",
@@ -9169,27 +9053,198 @@
        "X"
       ],
       "teams": 3,
-      "pct": 4.9
+      "pct": 5.6
+     }
+    ]
+   },
+   {
+    "species": "Archaludon",
+    "teams": 52,
+    "usage": 7.855,
+    "sets": [
+     {
+      "item": "Leftovers",
+      "ability": "Stamina",
+      "nature": "Calm",
+      "moves": [
+       "Electro Shot",
+       "Dragon Pulse",
+       "Snarl",
+       "Protect"
+      ],
+      "teams": 8,
+      "pct": 15.4
+     },
+     {
+      "item": "Assault Vest",
+      "ability": "Stamina",
+      "nature": "Bold",
+      "moves": [
+       "Electro Shot",
+       "Snarl",
+       "Dragon Pulse",
+       "Flash Cannon"
+      ],
+      "teams": 5,
+      "pct": 9.6
+     },
+     {
+      "item": "Leftovers",
+      "ability": "Stamina",
+      "nature": "Modest",
+      "moves": [
+       "Flash Cannon",
+       "Dragon Pulse",
+       "Electro Shot",
+       "Protect"
+      ],
+      "teams": 5,
+      "pct": 9.6
+     }
+    ]
+   },
+   {
+    "species": "Regieleki",
+    "teams": 49,
+    "usage": 7.402,
+    "sets": [
+     {
+      "item": "Focus Sash",
+      "ability": "Transistor",
+      "nature": "Timid",
+      "moves": [
+       "Protect",
+       "Thunderbolt",
+       "Electroweb",
+       "Volt Switch"
+      ],
+      "teams": 18,
+      "pct": 36.7
+     },
+     {
+      "item": "Focus Sash",
+      "ability": "Transistor",
+      "nature": "Modest",
+      "moves": [
+       "Protect",
+       "Thunderbolt",
+       "Volt Switch",
+       "Electroweb"
+      ],
+      "teams": 6,
+      "pct": 12.2
+     },
+     {
+      "item": "Choice Specs",
+      "ability": "Transistor",
+      "nature": "Modest",
+      "moves": [
+       "Electroweb",
+       "Electro Ball",
+       "Thunderbolt",
+       "Volt Switch"
+      ],
+      "teams": 4,
+      "pct": 8.2
+     }
+    ]
+   },
+   {
+    "species": "Pelipper",
+    "teams": 48,
+    "usage": 7.251,
+    "sets": [
+     {
+      "item": "Focus Sash",
+      "ability": "Drizzle",
+      "nature": "Modest",
+      "moves": [
+       "Weather Ball",
+       "Hurricane",
+       "Tailwind",
+       "Protect"
+      ],
+      "teams": 8,
+      "pct": 16.7
+     },
+     {
+      "item": "Sitrus Berry",
+      "ability": "Drizzle",
+      "nature": "Bold",
+      "moves": [
+       "Hurricane",
+       "Weather Ball",
+       "Tailwind",
+       "Wide Guard"
+      ],
+      "teams": 6,
+      "pct": 12.5
+     },
+     {
+      "item": "Sitrus Berry",
+      "ability": "Drizzle",
+      "nature": "Modest",
+      "moves": [
+       "Weather Ball",
+       "Hurricane",
+       "Wide Guard",
+       "Tailwind"
+      ],
+      "teams": 6,
+      "pct": 12.5
+     }
+    ]
+   },
+   {
+    "species": "Excadrill",
+    "teams": 45,
+    "usage": 6.798,
+    "sets": [
+     {
+      "item": "Focus Sash",
+      "ability": "Sand Rush",
+      "nature": "Adamant",
+      "moves": [
+       "High Horsepower",
+       "Iron Head",
+       "Rock Slide",
+       "Protect"
+      ],
+      "teams": 32,
+      "pct": 71.1
+     },
+     {
+      "item": "Focus Sash",
+      "ability": "Sand Rush",
+      "nature": "Jolly",
+      "moves": [
+       "High Horsepower",
+       "Iron Head",
+       "Rock Slide",
+       "Protect"
+      ],
+      "teams": 6,
+      "pct": 13.3
      }
     ]
    },
    {
     "species": "Metagross",
-    "teams": 59,
-    "usage": 7.506,
+    "teams": 45,
+    "usage": 6.798,
     "sets": [
      {
       "item": "Metagrossite",
       "ability": "Clear Body",
-      "nature": "Adamant",
+      "nature": "Jolly",
       "moves": [
        "Iron Head",
-       "Psychic Fangs",
        "Stomping Tantrum",
+       "Psychic Fangs",
        "Protect"
       ],
-      "teams": 12,
-      "pct": 20.3
+      "teams": 9,
+      "pct": 20.0
      },
      {
       "item": "Metagrossite",
@@ -9201,212 +9256,41 @@
        "Stomping Tantrum",
        "Protect"
       ],
-      "teams": 10,
-      "pct": 16.9
-     },
-     {
-      "item": "Metagrossite",
-      "ability": "Clear Body",
-      "nature": "Jolly",
-      "moves": [
-       "Iron Head",
-       "Stomping Tantrum",
-       "Psychic Fangs",
-       "Protect"
-      ],
-      "teams": 10,
-      "pct": 16.9
-     }
-    ]
-   },
-   {
-    "species": "Excadrill",
-    "teams": 52,
-    "usage": 6.616,
-    "sets": [
-     {
-      "item": "Focus Sash",
-      "ability": "Sand Rush",
-      "nature": "Adamant",
-      "moves": [
-       "High Horsepower",
-       "Iron Head",
-       "Rock Slide",
-       "Protect"
-      ],
-      "teams": 36,
-      "pct": 69.2
-     },
-     {
-      "item": "Focus Sash",
-      "ability": "Sand Rush",
-      "nature": "Jolly",
-      "moves": [
-       "High Horsepower",
-       "Iron Head",
-       "Rock Slide",
-       "Protect"
-      ],
       "teams": 8,
-      "pct": 15.4
-     }
-    ]
-   },
-   {
-    "species": "Dragapult",
-    "teams": 46,
-    "usage": 5.852,
-    "sets": [
-     {
-      "item": "Life Orb",
-      "ability": "Clear Body",
-      "nature": "Modest",
-      "moves": [
-       "Draco Meteor",
-       "Shadow Ball",
-       "Will-O-Wisp",
-       "Light Screen"
-      ],
-      "teams": 5,
-      "pct": 10.9
+      "pct": 17.8
      },
      {
-      "item": "Choice Band",
+      "item": "Assault Vest",
       "ability": "Clear Body",
       "nature": "Adamant",
       "moves": [
-       "Dragon Darts",
-       "Phantom Force",
-       "Steel Wing",
-       "U-turn"
-      ],
-      "teams": 3,
-      "pct": 6.5
-     },
-     {
-      "item": "Choice Specs",
-      "ability": "Clear Body",
-      "nature": "Modest",
-      "moves": [
-       "Draco Meteor",
-       "Shadow Ball",
-       "Hydro Pump",
-       "Fire Blast"
-      ],
-      "teams": 3,
-      "pct": 6.5
-     }
-    ]
-   },
-   {
-    "species": "Golisopod",
-    "teams": 45,
-    "usage": 5.725,
-    "sets": [
-     {
-      "item": "Golisopite",
-      "ability": "Emergency Exit",
-      "nature": "Adamant",
-      "moves": [
-       "Protect",
+       "Bullet Punch",
+       "Psychic Fangs",
        "Iron Head",
-       "Leech Life",
-       "Sucker Punch"
-      ],
-      "teams": 25,
-      "pct": 55.6
-     },
-     {
-      "item": "Golisopite",
-      "ability": "Emergency Exit",
-      "nature": "Adamant",
-      "moves": [
-       "Protect",
-       "Leech Life",
-       "Drill Run",
-       "Iron Head"
+       "Stomping Tantrum"
       ],
       "teams": 4,
       "pct": 8.9
-     },
-     {
-      "item": "Golisopite",
-      "ability": "Emergency Exit",
-      "nature": "Brave",
-      "moves": [
-       "Iron Head",
-       "Leech Life",
-       "Sucker Punch",
-       "Protect"
-      ],
-      "teams": 3,
-      "pct": 6.7
-     }
-    ]
-   },
-   {
-    "species": "Alolan Ninetales",
-    "teams": 44,
-    "usage": 5.598,
-    "sets": [
-     {
-      "item": "Light Clay",
-      "ability": "Snow Warning",
-      "nature": "Timid",
-      "moves": [
-       "Blizzard",
-       "Aurora Veil",
-       "Encore",
-       "Protect"
-      ],
-      "teams": 12,
-      "pct": 27.3
-     },
-     {
-      "item": "Light Clay",
-      "ability": "Snow Warning",
-      "nature": "Timid",
-      "moves": [
-       "Blizzard",
-       "Aurora Veil",
-       "Protect",
-       "Freeze-Dry"
-      ],
-      "teams": 5,
-      "pct": 11.4
-     },
-     {
-      "item": "Light Clay",
-      "ability": "Snow Warning",
-      "nature": "Timid",
-      "moves": [
-       "Protect",
-       "Icy Wind",
-       "Blizzard",
-       "Aurora Veil"
-      ],
-      "teams": 3,
-      "pct": 6.8
      }
     ]
    },
    {
     "species": "Grimmsnarl",
     "teams": 43,
-    "usage": 5.471,
+    "usage": 6.495,
     "sets": [
      {
       "item": "Light Clay",
       "ability": "Prankster",
       "nature": "Careful",
       "moves": [
-       "Light Screen",
-       "Reflect",
        "Spirit Break",
+       "Reflect",
+       "Light Screen",
        "Parting Shot"
       ],
-      "teams": 21,
-      "pct": 48.8
+      "teams": 16,
+      "pct": 37.2
      },
      {
       "item": "Light Clay",
@@ -9424,12 +9308,12 @@
      {
       "item": "Light Clay",
       "ability": "Prankster",
-      "nature": "Impish",
+      "nature": "Relaxed",
       "moves": [
-       "Reflect",
-       "Light Screen",
        "Spirit Break",
-       "Parting Shot"
+       "Reflect",
+       "Parting Shot",
+       "Light Screen"
       ],
       "teams": 4,
       "pct": 9.3
@@ -9437,9 +9321,101 @@
     ]
    },
    {
+    "species": "Dragapult",
+    "teams": 38,
+    "usage": 5.74,
+    "sets": [
+     {
+      "item": "Choice Specs",
+      "ability": "Clear Body",
+      "nature": "Modest",
+      "moves": [
+       "Draco Meteor",
+       "Shadow Ball",
+       "Hydro Pump",
+       "Fire Blast"
+      ],
+      "teams": 3,
+      "pct": 7.9
+     },
+     {
+      "item": "Life Orb",
+      "ability": "Clear Body",
+      "nature": "Modest",
+      "moves": [
+       "Draco Meteor",
+       "Shadow Ball",
+       "Will-O-Wisp",
+       "Light Screen"
+      ],
+      "teams": 3,
+      "pct": 7.9
+     },
+     {
+      "item": "Life Orb",
+      "ability": "Clear Body",
+      "nature": "Modest",
+      "moves": [
+       "Shadow Ball",
+       "Will-O-Wisp",
+       "Draco Meteor",
+       "Protect"
+      ],
+      "teams": 3,
+      "pct": 7.9
+     }
+    ]
+   },
+   {
+    "species": "Alolan Ninetales",
+    "teams": 35,
+    "usage": 5.287,
+    "sets": [
+     {
+      "item": "Light Clay",
+      "ability": "Snow Warning",
+      "nature": "Timid",
+      "moves": [
+       "Aurora Veil",
+       "Blizzard",
+       "Encore",
+       "Protect"
+      ],
+      "teams": 8,
+      "pct": 22.9
+     },
+     {
+      "item": "Light Clay",
+      "ability": "Snow Warning",
+      "nature": "Timid",
+      "moves": [
+       "Blizzard",
+       "Aurora Veil",
+       "Protect",
+       "Freeze-Dry"
+      ],
+      "teams": 3,
+      "pct": 8.6
+     },
+     {
+      "item": "Choice Scarf",
+      "ability": "Snow Warning",
+      "nature": "Timid",
+      "moves": [
+       "Blizzard",
+       "Freeze-Dry",
+       "Icy Wind",
+       "Encore"
+      ],
+      "teams": 2,
+      "pct": 5.7
+     }
+    ]
+   },
+   {
     "species": "Milotic",
-    "teams": 43,
-    "usage": 5.471,
+    "teams": 35,
+    "usage": 5.287,
     "sets": [
      {
       "item": "Sitrus Berry",
@@ -9451,8 +9427,8 @@
        "Icy Wind",
        "Protect"
       ],
-      "teams": 13,
-      "pct": 30.2
+      "teams": 12,
+      "pct": 34.3
      },
      {
       "item": "Psychic Seed",
@@ -9465,7 +9441,7 @@
        "Recover"
       ],
       "teams": 3,
-      "pct": 7.0
+      "pct": 8.6
      },
      {
       "item": "Rindo Berry",
@@ -9478,14 +9454,14 @@
        "Protect"
       ],
       "teams": 3,
-      "pct": 7.0
+      "pct": 8.6
      }
     ]
    },
    {
     "species": "Gengar",
-    "teams": 39,
-    "usage": 4.962,
+    "teams": 34,
+    "usage": 5.136,
     "sets": [
      {
       "item": "Gengarite",
@@ -9498,20 +9474,7 @@
        "Perish Song"
       ],
       "teams": 10,
-      "pct": 25.6
-     },
-     {
-      "item": "Gengarite",
-      "ability": "Cursed Body",
-      "nature": "Timid",
-      "moves": [
-       "Shadow Ball",
-       "Sludge Bomb",
-       "Perish Song",
-       "Protect"
-      ],
-      "teams": 4,
-      "pct": 10.3
+      "pct": 29.4
      },
      {
       "item": "Gengarite",
@@ -9524,659 +9487,73 @@
        "Protect"
       ],
       "teams": 3,
-      "pct": 7.7
+      "pct": 8.8
+     },
+     {
+      "item": "Gengarite",
+      "ability": "Cursed Body",
+      "nature": "Timid",
+      "moves": [
+       "Shadow Ball",
+       "Sludge Bomb",
+       "Perish Song",
+       "Protect"
+      ],
+      "teams": 3,
+      "pct": 8.8
      }
     ]
    },
    {
-    "species": "Glimmora",
-    "teams": 38,
-    "usage": 4.835,
+    "species": "Golisopod",
+    "teams": 33,
+    "usage": 4.985,
     "sets": [
      {
-      "item": "Glimmoranite",
-      "ability": "Toxic Debris",
-      "nature": "Modest",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
       "moves": [
-       "Spiky Shield",
-       "Sludge Bomb",
-       "Power Gem",
-       "Earth Power"
+       "Protect",
+       "Iron Head",
+       "Leech Life",
+       "Sucker Punch"
       ],
-      "teams": 16,
-      "pct": 42.1
+      "teams": 15,
+      "pct": 45.5
      },
      {
-      "item": "Focus Sash",
-      "ability": "Toxic Debris",
-      "nature": "Modest",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
       "moves": [
-       "Sludge Bomb",
-       "Power Gem",
-       "Earth Power",
-       "Spiky Shield"
+       "Protect",
+       "Leech Life",
+       "Drill Run",
+       "Iron Head"
       ],
       "teams": 4,
-      "pct": 10.5
+      "pct": 12.1
      },
      {
-      "item": "Glimmoranite",
-      "ability": "Toxic Debris",
-      "nature": "Timid",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Brave",
       "moves": [
-       "Spiky Shield",
-       "Sludge Bomb",
-       "Earth Power",
-       "Power Gem"
-      ],
-      "teams": 4,
-      "pct": 10.5
-     }
-    ]
-   },
-   {
-    "species": "Venusaur",
-    "teams": 38,
-    "usage": 4.835,
-    "sets": [
-     {
-      "item": "Focus Sash",
-      "ability": "Chlorophyll",
-      "nature": "Modest",
-      "moves": [
-       "Leaf Storm",
-       "Sludge Bomb",
-       "Sleep Powder",
-       "Protect"
-      ],
-      "teams": 9,
-      "pct": 23.7
-     },
-     {
-      "item": "Life Orb",
-      "ability": "Chlorophyll",
-      "nature": "Modest",
-      "moves": [
-       "Protect",
-       "Leaf Storm",
-       "Sludge Bomb",
-       "Earth Power"
-      ],
-      "teams": 5,
-      "pct": 13.2
-     },
-     {
-      "item": "Focus Sash",
-      "ability": "Chlorophyll",
-      "nature": "Timid",
-      "moves": [
-       "Protect",
-       "Sleep Powder",
-       "Sludge Bomb",
-       "Leaf Storm"
-      ],
-      "teams": 4,
-      "pct": 10.5
-     }
-    ]
-   },
-   {
-    "species": "Tatsugiri",
-    "teams": 32,
-    "usage": 4.071,
-    "sets": [
-     {
-      "item": "Tatsugirinite",
-      "ability": "Commander",
-      "nature": "Modest",
-      "moves": [
-       "Protect",
-       "Muddy Water",
-       "Draco Meteor",
-       "Icy Wind"
-      ],
-      "teams": 3,
-      "pct": 9.4
-     },
-     {
-      "item": "Tatsugirinite",
-      "ability": "Commander",
-      "nature": "Modest",
-      "moves": [
-       "Protect",
-       "Dragon Pulse",
-       "Nasty Plot",
-       "Muddy Water"
-      ],
-      "teams": 3,
-      "pct": 9.4
-     },
-     {
-      "item": "Choice Scarf",
-      "ability": "Commander",
-      "nature": "Timid",
-      "moves": [
-       "Draco Meteor",
-       "Muddy Water",
-       "Memento",
-       "Dragon Pulse"
-      ],
-      "teams": 2,
-      "pct": 6.2
-     }
-    ]
-   },
-   {
-    "species": "Delphox",
-    "teams": 31,
-    "usage": 3.944,
-    "sets": [
-     {
-      "item": "Delphoxite",
-      "ability": "Blaze",
-      "nature": "Timid",
-      "moves": [
-       "Heat Wave",
-       "Psychic",
-       "Nasty Plot",
-       "Protect"
-      ],
-      "teams": 11,
-      "pct": 35.5
-     },
-     {
-      "item": "Delphoxite",
-      "ability": "Blaze",
-      "nature": "Timid",
-      "moves": [
-       "Heat Wave",
-       "Psyshock",
-       "Nasty Plot",
-       "Protect"
-      ],
-      "teams": 8,
-      "pct": 25.8
-     },
-     {
-      "item": "Delphoxite",
-      "ability": "Blaze",
-      "nature": "Timid",
-      "moves": [
-       "Psychic",
-       "Heat Wave",
-       "Flamethrower",
-       "Flame Charge"
-      ],
-      "teams": 2,
-      "pct": 6.5
-     }
-    ]
-   },
-   {
-    "species": "Volcarona",
-    "teams": 31,
-    "usage": 3.944,
-    "sets": [
-     {
-      "item": "Leftovers",
-      "ability": "Flame Body",
-      "nature": "Modest",
-      "moves": [
-       "Quiver Dance",
-       "Heat Wave",
-       "Struggle Bug",
-       "Protect"
-      ],
-      "teams": 12,
-      "pct": 38.7
-     },
-     {
-      "item": "X",
-      "ability": "X",
-      "nature": "X",
-      "moves": [
-       "X",
-       "X",
-       "X",
-       "X"
-      ],
-      "teams": 3,
-      "pct": 9.7
-     },
-     {
-      "item": "Sitrus Berry",
-      "ability": "Flame Body",
-      "nature": "Timid",
-      "moves": [
-       "Protect",
-       "Rage Powder",
-       "Struggle Bug",
-       "Overheat"
-      ],
-      "teams": 2,
-      "pct": 6.5
-     }
-    ]
-   },
-   {
-    "species": "Gardevoir",
-    "teams": 30,
-    "usage": 3.817,
-    "sets": [
-     {
-      "item": "Gardevoirite",
-      "ability": "Trace",
-      "nature": "Timid",
-      "moves": [
-       "Calm Mind",
-       "Hyper Voice",
-       "Expanding Force",
+       "Iron Head",
+       "Leech Life",
+       "Sucker Punch",
        "Protect"
       ],
       "teams": 3,
-      "pct": 10.0
-     },
-     {
-      "item": "Gardevoirite",
-      "ability": "Synchronize",
-      "nature": "Modest",
-      "moves": [
-       "Protect",
-       "Hyper Voice",
-       "Expanding Force",
-       "Mystical Fire"
-      ],
-      "teams": 2,
-      "pct": 6.7
-     },
-     {
-      "item": "Gardevoirite",
-      "ability": "Synchronize",
-      "nature": "Modest",
-      "moves": [
-       "Hyper Voice",
-       "Expanding Force",
-       "Protect",
-       "Trick Room"
-      ],
-      "teams": 2,
-      "pct": 6.7
-     }
-    ]
-   },
-   {
-    "species": "Camerupt",
-    "teams": 29,
-    "usage": 3.69,
-    "sets": [
-     {
-      "item": "Cameruptite",
-      "ability": "Solid Rock",
-      "nature": "Quiet",
-      "moves": [
-       "Heat Wave",
-       "Protect",
-       "Earth Power",
-       "Ancient Power"
-      ],
-      "teams": 18,
-      "pct": 62.1
-     }
-    ]
-   },
-   {
-    "species": "Dondozo",
-    "teams": 28,
-    "usage": 3.562,
-    "sets": [
-     {
-      "item": "Leftovers",
-      "ability": "Unaware",
-      "nature": "Adamant",
-      "moves": [
-       "Wave Crash",
-       "Order Up",
-       "Earthquake",
-       "Protect"
-      ],
-      "teams": 8,
-      "pct": 28.6
-     },
-     {
-      "item": "Leftovers",
-      "ability": "Oblivious",
-      "nature": "Adamant",
-      "moves": [
-       "Wave Crash",
-       "Earthquake",
-       "Order Up",
-       "Protect"
-      ],
-      "teams": 2,
-      "pct": 7.1
-     },
-     {
-      "item": "Leftovers",
-      "ability": "Unaware",
-      "nature": "Adamant",
-      "moves": [
-       "Protect",
-       "Body Press",
-       "Order Up",
-       "Wave Crash"
-      ],
-      "teams": 2,
-      "pct": 7.1
-     }
-    ]
-   },
-   {
-    "species": "Dragonite",
-    "teams": 28,
-    "usage": 3.562,
-    "sets": [
-     {
-      "item": "Dragoninite",
-      "ability": "Multiscale",
-      "nature": "Modest",
-      "moves": [
-       "Dragon Pulse",
-       "Heat Wave",
-       "Tailwind",
-       "Protect"
-      ],
-      "teams": 5,
-      "pct": 17.9
-     },
-     {
-      "item": "Life Orb",
-      "ability": "Inner Focus",
-      "nature": "Adamant",
-      "moves": [
-       "Dragon Claw",
-       "Extreme Speed",
-       "Low Kick",
-       "Protect"
-      ],
-      "teams": 3,
-      "pct": 10.7
-     }
-    ]
-   },
-   {
-    "species": "Sylveon",
-    "teams": 27,
-    "usage": 3.435,
-    "sets": [
-     {
-      "item": "Fairy Feather",
-      "ability": "Pixilate",
-      "nature": "Modest",
-      "moves": [
-       "Hyper Voice",
-       "Detect",
-       "Quick Attack",
-       "Yawn"
-      ],
-      "teams": 7,
-      "pct": 25.9
-     },
-     {
-      "item": "Fairy Feather",
-      "ability": "Pixilate",
-      "nature": "Modest",
-      "moves": [
-       "Detect",
-       "Hyper Beam",
-       "Hyper Voice",
-       "Quick Attack"
-      ],
-      "teams": 3,
-      "pct": 11.1
-     },
-     {
-      "item": "Choice Specs",
-      "ability": "Pixilate",
-      "nature": "Modest",
-      "moves": [
-       "Hyper Voice",
-       "Hyper Beam",
-       "Moonblast",
-       "Quick Attack"
-      ],
-      "teams": 2,
-      "pct": 7.4
-     }
-    ]
-   },
-   {
-    "species": "Latias",
-    "teams": 26,
-    "usage": 3.308,
-    "sets": [
-     {
-      "item": "Latiasite",
-      "ability": "Levitate",
-      "nature": "Timid",
-      "moves": [
-       "Mist Ball",
-       "Draco Meteor",
-       "Tailwind",
-       "Protect"
-      ],
-      "teams": 5,
-      "pct": 19.2
-     },
-     {
-      "item": "Haban Berry",
-      "ability": "Levitate",
-      "nature": "Timid",
-      "moves": [
-       "Mist Ball",
-       "Draco Meteor",
-       "Tailwind",
-       "Protect"
-      ],
-      "teams": 2,
-      "pct": 7.7
-     },
-     {
-      "item": "Latiasite",
-      "ability": "Levitate",
-      "nature": "Modest",
-      "moves": [
-       "Mist Ball",
-       "Draco Meteor",
-       "Tailwind",
-       "Protect"
-      ],
-      "teams": 2,
-      "pct": 7.7
-     }
-    ]
-   },
-   {
-    "species": "Talonflame",
-    "teams": 23,
-    "usage": 2.926,
-    "sets": [
-     {
-      "item": "Sharp Beak",
-      "ability": "Gale Wings",
-      "nature": "Jolly",
-      "moves": [
-       "Tailwind",
-       "Dual Wingbeat",
-       "Protect",
-       "Flare Blitz"
-      ],
-      "teams": 2,
-      "pct": 8.7
-     }
-    ]
-   },
-   {
-    "species": "Scovillain",
-    "teams": 21,
-    "usage": 2.672,
-    "sets": [
-     {
-      "item": "Scovillainite",
-      "ability": "Moody",
-      "nature": "Bold",
-      "moves": [
-       "Overheat",
-       "Giga Drain",
-       "Rage Powder",
-       "Protect"
-      ],
-      "teams": 4,
-      "pct": 19.0
-     },
-     {
-      "item": "Scovillainite",
-      "ability": "Moody",
-      "nature": "Bold",
-      "moves": [
-       "Overheat",
-       "Leech Seed",
-       "Rage Powder",
-       "Protect"
-      ],
-      "teams": 3,
-      "pct": 14.3
-     },
-     {
-      "item": "Scovillainite",
-      "ability": "Moody",
-      "nature": "Calm",
-      "moves": [
-       "Overheat",
-       "Leech Seed",
-       "Rage Powder",
-       "Protect"
-      ],
-      "teams": 3,
-      "pct": 14.3
-     }
-    ]
-   },
-   {
-    "species": "Annihilape",
-    "teams": 18,
-    "usage": 2.29,
-    "sets": [
-     {
-      "item": "Sitrus Berry",
-      "ability": "Defiant",
-      "nature": "Careful",
-      "moves": [
-       "Rage Fist",
-       "Protect",
-       "Drain Punch",
-       "Bulk Up"
-      ],
-      "teams": 4,
-      "pct": 22.2
-     },
-     {
-      "item": "Sitrus Berry",
-      "ability": "Defiant",
-      "nature": "Adamant",
-      "moves": [
-       "Rage Fist",
-       "Drain Punch",
-       "Bulk Up",
-       "Protect"
-      ],
-      "teams": 2,
-      "pct": 11.1
-     },
-     {
-      "item": "Spell Tag",
-      "ability": "Defiant",
-      "nature": "Adamant",
-      "moves": [
-       "Rage Fist",
-       "Drain Punch",
-       "Bulk Up",
-       "Protect"
-      ],
-      "teams": 2,
-      "pct": 11.1
-     }
-    ]
-   },
-   {
-    "species": "Blaziken",
-    "teams": 18,
-    "usage": 2.29,
-    "sets": [
-     {
-      "item": "Blazikenite",
-      "ability": "Speed Boost",
-      "nature": "Adamant",
-      "moves": [
-       "Flare Blitz",
-       "Close Combat",
-       "Rock Slide",
-       "Detect"
-      ],
-      "teams": 6,
-      "pct": 33.3
-     },
-     {
-      "item": "Blazikenite",
-      "ability": "Speed Boost",
-      "nature": "Adamant",
-      "moves": [
-       "Close Combat",
-       "Flare Blitz",
-       "Protect",
-       "Rock Slide"
-      ],
-      "teams": 5,
-      "pct": 27.8
-     }
-    ]
-   },
-   {
-    "species": "Regice",
-    "teams": 18,
-    "usage": 2.29,
-    "sets": [
-     {
-      "item": "Weakness Policy",
-      "ability": "Ice Body",
-      "nature": "Modest",
-      "moves": [
-       "Blizzard",
-       "Thunderbolt",
-       "Ice Beam",
-       "Protect"
-      ],
-      "teams": 6,
-      "pct": 33.3
-     },
-     {
-      "item": "x",
-      "ability": "x",
-      "nature": "x",
-      "moves": [
-       "x",
-       "x",
-       "x",
-       "x"
-      ],
-      "teams": 3,
-      "pct": 16.7
+      "pct": 9.1
      }
     ]
    },
    {
     "species": "Sableye",
-    "teams": 18,
-    "usage": 2.29,
+    "teams": 33,
+    "usage": 4.985,
     "sets": [
      {
       "item": "Light Clay",
@@ -10189,7 +9566,7 @@
        "Will-O-Wisp"
       ],
       "teams": 3,
-      "pct": 16.7
+      "pct": 9.1
      },
      {
       "item": "X",
@@ -10202,34 +9579,758 @@
        "X"
       ],
       "teams": 2,
+      "pct": 6.1
+     }
+    ]
+   },
+   {
+    "species": "Venusaur",
+    "teams": 31,
+    "usage": 4.683,
+    "sets": [
+     {
+      "item": "Focus Sash",
+      "ability": "Chlorophyll",
+      "nature": "Modest",
+      "moves": [
+       "Leaf Storm",
+       "Sludge Bomb",
+       "Sleep Powder",
+       "Protect"
+      ],
+      "teams": 7,
+      "pct": 22.6
+     },
+     {
+      "item": "Life Orb",
+      "ability": "Chlorophyll",
+      "nature": "Modest",
+      "moves": [
+       "Protect",
+       "Leaf Storm",
+       "Sludge Bomb",
+       "Earth Power"
+      ],
+      "teams": 5,
+      "pct": 16.1
+     },
+     {
+      "item": "Venusaurite",
+      "ability": "Chlorophyll",
+      "nature": "Modest",
+      "moves": [
+       "Giga Drain",
+       "Sludge Bomb",
+       "Earth Power",
+       "Protect"
+      ],
+      "teams": 4,
+      "pct": 12.9
+     }
+    ]
+   },
+   {
+    "species": "Glimmora",
+    "teams": 30,
+    "usage": 4.532,
+    "sets": [
+     {
+      "item": "Glimmoranite",
+      "ability": "Toxic Debris",
+      "nature": "Modest",
+      "moves": [
+       "Spiky Shield",
+       "Sludge Bomb",
+       "Power Gem",
+       "Earth Power"
+      ],
+      "teams": 12,
+      "pct": 40.0
+     },
+     {
+      "item": "Focus Sash",
+      "ability": "Toxic Debris",
+      "nature": "Modest",
+      "moves": [
+       "Sludge Bomb",
+       "Power Gem",
+       "Earth Power",
+       "Spiky Shield"
+      ],
+      "teams": 4,
+      "pct": 13.3
+     },
+     {
+      "item": "Focus Sash",
+      "ability": "Toxic Debris",
+      "nature": "Timid",
+      "moves": [
+       "Spiky Shield",
+       "Power Gem",
+       "Earth Power",
+       "Sludge Bomb"
+      ],
+      "teams": 2,
+      "pct": 6.7
+     }
+    ]
+   },
+   {
+    "species": "Gardevoir",
+    "teams": 28,
+    "usage": 4.23,
+    "sets": [
+     {
+      "item": "Gardevoirite",
+      "ability": "Synchronize",
+      "nature": "Modest",
+      "moves": [
+       "Protect",
+       "Hyper Voice",
+       "Expanding Force",
+       "Mystical Fire"
+      ],
+      "teams": 2,
+      "pct": 7.1
+     },
+     {
+      "item": "Gardevoirite",
+      "ability": "Synchronize",
+      "nature": "Modest",
+      "moves": [
+       "Hyper Voice",
+       "Expanding Force",
+       "Protect",
+       "Trick Room"
+      ],
+      "teams": 2,
+      "pct": 7.1
+     },
+     {
+      "item": "Gardevoirite",
+      "ability": "Synchronize",
+      "nature": "Quiet",
+      "moves": [
+       "Protect",
+       "Hyper Voice",
+       "Expanding Force",
+       "Trick Room"
+      ],
+      "teams": 2,
+      "pct": 7.1
+     }
+    ]
+   },
+   {
+    "species": "Tatsugiri",
+    "teams": 28,
+    "usage": 4.23,
+    "sets": [
+     {
+      "item": "Choice Scarf",
+      "ability": "Commander",
+      "nature": "Timid",
+      "moves": [
+       "Draco Meteor",
+       "Muddy Water",
+       "Memento",
+       "Dragon Pulse"
+      ],
+      "teams": 2,
+      "pct": 7.1
+     },
+     {
+      "item": "Tatsugirinite",
+      "ability": "Commander",
+      "nature": "Modest",
+      "moves": [
+       "Protect",
+       "Muddy Water",
+       "Draco Meteor",
+       "Icy Wind"
+      ],
+      "teams": 2,
+      "pct": 7.1
+     },
+     {
+      "item": "Tatsugirinite",
+      "ability": "Commander",
+      "nature": "Modest",
+      "moves": [
+       "Protect",
+       "Dragon Pulse",
+       "Nasty Plot",
+       "Muddy Water"
+      ],
+      "teams": 2,
+      "pct": 7.1
+     }
+    ]
+   },
+   {
+    "species": "Volcarona",
+    "teams": 28,
+    "usage": 4.23,
+    "sets": [
+     {
+      "item": "Leftovers",
+      "ability": "Flame Body",
+      "nature": "Modest",
+      "moves": [
+       "Quiver Dance",
+       "Heat Wave",
+       "Struggle Bug",
+       "Protect"
+      ],
+      "teams": 11,
+      "pct": 39.3
+     },
+     {
+      "item": "X",
+      "ability": "X",
+      "nature": "X",
+      "moves": [
+       "X",
+       "X",
+       "X",
+       "X"
+      ],
+      "teams": 3,
+      "pct": 10.7
+     },
+     {
+      "item": "Sitrus Berry",
+      "ability": "Flame Body",
+      "nature": "Timid",
+      "moves": [
+       "Protect",
+       "Rage Powder",
+       "Struggle Bug",
+       "Overheat"
+      ],
+      "teams": 2,
+      "pct": 7.1
+     }
+    ]
+   },
+   {
+    "species": "Gallade",
+    "teams": 26,
+    "usage": 3.927,
+    "sets": [
+     {
+      "item": "Life Orb",
+      "ability": "Sharpness",
+      "nature": "Adamant",
+      "moves": [
+       "Psycho Cut",
+       "Sacred Sword",
+       "Night Slash",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 7.7
+     }
+    ]
+   },
+   {
+    "species": "Delphox",
+    "teams": 25,
+    "usage": 3.776,
+    "sets": [
+     {
+      "item": "Delphoxite",
+      "ability": "Blaze",
+      "nature": "Timid",
+      "moves": [
+       "Heat Wave",
+       "Psychic",
+       "Nasty Plot",
+       "Protect"
+      ],
+      "teams": 8,
+      "pct": 32.0
+     },
+     {
+      "item": "Delphoxite",
+      "ability": "Blaze",
+      "nature": "Timid",
+      "moves": [
+       "Heat Wave",
+       "Psyshock",
+       "Nasty Plot",
+       "Protect"
+      ],
+      "teams": 6,
+      "pct": 24.0
+     },
+     {
+      "item": "Delphoxite",
+      "ability": "Blaze",
+      "nature": "Timid",
+      "moves": [
+       "Psychic",
+       "Heat Wave",
+       "Flamethrower",
+       "Flame Charge"
+      ],
+      "teams": 2,
+      "pct": 8.0
+     }
+    ]
+   },
+   {
+    "species": "Camerupt",
+    "teams": 24,
+    "usage": 3.625,
+    "sets": [
+     {
+      "item": "Cameruptite",
+      "ability": "Solid Rock",
+      "nature": "Quiet",
+      "moves": [
+       "Heat Wave",
+       "Protect",
+       "Earth Power",
+       "Ancient Power"
+      ],
+      "teams": 14,
+      "pct": 58.3
+     }
+    ]
+   },
+   {
+    "species": "Dondozo",
+    "teams": 23,
+    "usage": 3.474,
+    "sets": [
+     {
+      "item": "Leftovers",
+      "ability": "Unaware",
+      "nature": "Adamant",
+      "moves": [
+       "Wave Crash",
+       "Order Up",
+       "Earthquake",
+       "Protect"
+      ],
+      "teams": 6,
+      "pct": 26.1
+     },
+     {
+      "item": "Leftovers",
+      "ability": "Oblivious",
+      "nature": "Adamant",
+      "moves": [
+       "Wave Crash",
+       "Earthquake",
+       "Order Up",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 8.7
+     },
+     {
+      "item": "Leftovers",
+      "ability": "Unaware",
+      "nature": "Adamant",
+      "moves": [
+       "Protect",
+       "Body Press",
+       "Order Up",
+       "Wave Crash"
+      ],
+      "teams": 2,
+      "pct": 8.7
+     }
+    ]
+   },
+   {
+    "species": "Dragonite",
+    "teams": 22,
+    "usage": 3.323,
+    "sets": [
+     {
+      "item": "Dragoninite",
+      "ability": "Multiscale",
+      "nature": "Modest",
+      "moves": [
+       "Dragon Pulse",
+       "Heat Wave",
+       "Tailwind",
+       "Protect"
+      ],
+      "teams": 4,
+      "pct": 18.2
+     },
+     {
+      "item": "Life Orb",
+      "ability": "Inner Focus",
+      "nature": "Adamant",
+      "moves": [
+       "Dragon Claw",
+       "Extreme Speed",
+       "Low Kick",
+       "Protect"
+      ],
+      "teams": 3,
+      "pct": 13.6
+     }
+    ]
+   },
+   {
+    "species": "Sylveon",
+    "teams": 21,
+    "usage": 3.172,
+    "sets": [
+     {
+      "item": "Fairy Feather",
+      "ability": "Pixilate",
+      "nature": "Modest",
+      "moves": [
+       "Hyper Voice",
+       "Detect",
+       "Quick Attack",
+       "Yawn"
+      ],
+      "teams": 7,
+      "pct": 33.3
+     },
+     {
+      "item": "Fairy Feather",
+      "ability": "Pixilate",
+      "nature": "Modest",
+      "moves": [
+       "Detect",
+       "Hyper Beam",
+       "Hyper Voice",
+       "Quick Attack"
+      ],
+      "teams": 3,
+      "pct": 14.3
+     },
+     {
+      "item": "Fairy Feather",
+      "ability": "Pixilate",
+      "nature": "Modest",
+      "moves": [
+       "Hyper Voice",
+       "Quick Attack",
+       "Yawn",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 9.5
+     }
+    ]
+   },
+   {
+    "species": "Latias",
+    "teams": 20,
+    "usage": 3.021,
+    "sets": [
+     {
+      "item": "Latiasite",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "moves": [
+       "Mist Ball",
+       "Draco Meteor",
+       "Tailwind",
+       "Protect"
+      ],
+      "teams": 4,
+      "pct": 20.0
+     },
+     {
+      "item": "Haban Berry",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "moves": [
+       "Mist Ball",
+       "Draco Meteor",
+       "Tailwind",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 10.0
+     },
+     {
+      "item": "Latiasite",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "moves": [
+       "Mist Ball",
+       "Aura Sphere",
+       "Calm Mind",
+       "Recover"
+      ],
+      "teams": 2,
+      "pct": 10.0
+     }
+    ]
+   },
+   {
+    "species": "Clefable",
+    "teams": 18,
+    "usage": 2.719,
+    "sets": [
+     {
+      "item": "Sitrus Berry",
+      "ability": "Unaware",
+      "nature": "Bold",
+      "moves": [
+       "Moonblast",
+       "Life Dew",
+       "Follow Me",
+       "Protect"
+      ],
+      "teams": 3,
+      "pct": 16.7
+     },
+     {
+      "item": "Sitrus Berry",
+      "ability": "Unaware",
+      "nature": "Modest",
+      "moves": [
+       "Moonblast",
+       "Thunderbolt",
+       "Follow Me",
+       "Protect"
+      ],
+      "teams": 2,
       "pct": 11.1
      }
     ]
    },
    {
-    "species": "Armarouge",
-    "teams": 16,
-    "usage": 2.036,
+    "species": "Empoleon",
+    "teams": 18,
+    "usage": 2.719,
     "sets": [
      {
-      "item": "Sitrus Berry",
-      "ability": "Flash Fire",
+      "item": "Assault Vest",
+      "ability": "Competitive",
       "nature": "Modest",
       "moves": [
-       "Psyshock",
-       "Armor Cannon",
-       "Wide Guard",
-       "Trick Room"
+       "Flash Cannon",
+       "Protect",
+       "Hydro Pump",
+       "Vacuum Wave"
+      ],
+      "composite": true
+     }
+    ]
+   },
+   {
+    "species": "Talonflame",
+    "teams": 18,
+    "usage": 2.719,
+    "sets": [
+     {
+      "item": "Sharp Beak",
+      "ability": "Gale Wings",
+      "nature": "Jolly",
+      "moves": [
+       "Tailwind",
+       "Dual Wingbeat",
+       "Protect",
+       "Flare Blitz"
       ],
       "teams": 2,
-      "pct": 12.5
+      "pct": 11.1
+     }
+    ]
+   },
+   {
+    "species": "Baxcalibur",
+    "teams": 17,
+    "usage": 2.568,
+    "sets": [
+     {
+      "item": "Baxcalibrite",
+      "ability": "Thermal Exchange",
+      "nature": "Adamant",
+      "moves": [
+       "Glaive Rush",
+       "Icicle Crash",
+       "High Horsepower",
+       "Protect"
+      ],
+      "teams": 3,
+      "pct": 17.6
+     },
+     {
+      "item": "x",
+      "ability": "x",
+      "nature": "x",
+      "moves": [
+       "x",
+       "x",
+       "x",
+       "x"
+      ],
+      "teams": 2,
+      "pct": 11.8
+     }
+    ]
+   },
+   {
+    "species": "Regice",
+    "teams": 17,
+    "usage": 2.568,
+    "sets": [
+     {
+      "item": "x",
+      "ability": "x",
+      "nature": "x",
+      "moves": [
+       "x",
+       "x",
+       "x",
+       "x"
+      ],
+      "teams": 3,
+      "pct": 17.6
+     },
+     {
+      "item": "Weakness Policy",
+      "ability": "Ice Body",
+      "nature": "Modest",
+      "moves": [
+       "Blizzard",
+       "Thunderbolt",
+       "Ice Beam",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 11.8
+     }
+    ]
+   },
+   {
+    "species": "Scovillain",
+    "teams": 17,
+    "usage": 2.568,
+    "sets": [
+     {
+      "item": "Scovillainite",
+      "ability": "Moody",
+      "nature": "Bold",
+      "moves": [
+       "Overheat",
+       "Giga Drain",
+       "Rage Powder",
+       "Protect"
+      ],
+      "teams": 4,
+      "pct": 23.5
+     },
+     {
+      "item": "Scovillainite",
+      "ability": "Moody",
+      "nature": "Bold",
+      "moves": [
+       "Overheat",
+       "Leech Seed",
+       "Rage Powder",
+       "Protect"
+      ],
+      "teams": 3,
+      "pct": 17.6
+     },
+     {
+      "item": "X",
+      "ability": "Moody",
+      "nature": "X",
+      "moves": [
+       "Protect",
+       "X",
+       "X",
+       "X"
+      ],
+      "teams": 3,
+      "pct": 17.6
+     }
+    ]
+   },
+   {
+    "species": "Snorlax",
+    "teams": 15,
+    "usage": 2.266,
+    "sets": [
+     {
+      "item": "Leftovers",
+      "ability": "Thick Fat",
+      "nature": "Relaxed",
+      "moves": [
+       "Double-Edge",
+       "Fissure",
+       "Yawn",
+       "Protect"
+      ],
+      "teams": 3,
+      "pct": 20.0
+     }
+    ]
+   },
+   {
+    "species": "Weavile",
+    "teams": 15,
+    "usage": 2.266,
+    "sets": [
+     {
+      "item": "King's Rock",
+      "ability": "Pressure",
+      "nature": "Hardy",
+      "moves": [
+       "Fling",
+       "Triple Axel",
+       "Fake Out",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 13.3
+     }
+    ]
+   },
+   {
+    "species": "Mamoswine",
+    "teams": 14,
+    "usage": 2.115,
+    "sets": [
+     {
+      "item": "Choice Scarf",
+      "ability": "Oblivious",
+      "nature": "Jolly",
+      "moves": [
+       "Icicle Crash",
+       "Rock Slide",
+       "High Horsepower",
+       "Earthquake"
+      ],
+      "teams": 2,
+      "pct": 14.3
+     },
+     {
+      "item": "Focus Sash",
+      "ability": "Oblivious",
+      "nature": "Adamant",
+      "moves": [
+       "High Horsepower",
+       "Icicle Crash",
+       "Ice Shard",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 14.3
      }
     ]
    },
    {
     "species": "Swampert",
-    "teams": 16,
-    "usage": 2.036,
+    "teams": 14,
+    "usage": 2.115,
     "sets": [
      {
       "item": "Swampertite",
@@ -10241,21 +10342,8 @@
        "Ice Punch",
        "Protect"
       ],
-      "teams": 5,
-      "pct": 31.2
-     },
-     {
-      "item": "Swampertite",
-      "ability": "Torrent",
-      "nature": "Adamant",
-      "moves": [
-       "Wave Crash",
-       "Earthquake",
-       "Ice Punch",
-       "Protect"
-      ],
       "teams": 4,
-      "pct": 25.0
+      "pct": 28.6
      },
      {
       "item": "Swampertite",
@@ -10268,14 +10356,133 @@
        "Protect"
       ],
       "teams": 3,
-      "pct": 18.8
+      "pct": 21.4
+     },
+     {
+      "item": "Swampertite",
+      "ability": "Torrent",
+      "nature": "Adamant",
+      "moves": [
+       "Wave Crash",
+       "Earthquake",
+       "Ice Punch",
+       "Protect"
+      ],
+      "teams": 3,
+      "pct": 21.4
+     }
+    ]
+   },
+   {
+    "species": "Annihilape",
+    "teams": 13,
+    "usage": 1.964,
+    "sets": [
+     {
+      "item": "Sitrus Berry",
+      "ability": "Defiant",
+      "nature": "Adamant",
+      "moves": [
+       "Rage Fist",
+       "Drain Punch",
+       "Bulk Up",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 15.4
+     },
+     {
+      "item": "Spell Tag",
+      "ability": "Defiant",
+      "nature": "Adamant",
+      "moves": [
+       "Rage Fist",
+       "Drain Punch",
+       "Bulk Up",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 15.4
+     }
+    ]
+   },
+   {
+    "species": "Armarouge",
+    "teams": 13,
+    "usage": 1.964,
+    "sets": [
+     {
+      "item": "Sitrus Berry",
+      "ability": "Flash Fire",
+      "nature": "Modest",
+      "moves": [
+       "Psyshock",
+       "Armor Cannon",
+       "Wide Guard",
+       "Trick Room"
+      ],
+      "teams": 2,
+      "pct": 15.4
+     }
+    ]
+   },
+   {
+    "species": "Blaziken",
+    "teams": 13,
+    "usage": 1.964,
+    "sets": [
+     {
+      "item": "Blazikenite",
+      "ability": "Speed Boost",
+      "nature": "Adamant",
+      "moves": [
+       "Flare Blitz",
+       "Close Combat",
+       "Rock Slide",
+       "Detect"
+      ],
+      "teams": 6,
+      "pct": 46.2
+     },
+     {
+      "item": "Blazikenite",
+      "ability": "Speed Boost",
+      "nature": "Adamant",
+      "moves": [
+       "Close Combat",
+       "Flare Blitz",
+       "Protect",
+       "Rock Slide"
+      ],
+      "teams": 3,
+      "pct": 23.1
+     }
+    ]
+   },
+   {
+    "species": "Hisuian Arcanine",
+    "teams": 13,
+    "usage": 1.964,
+    "sets": [
+     {
+      "item": "Focus Sash",
+      "ability": "Rock Head",
+      "nature": "Jolly",
+      "moves": [
+       "Extreme Speed",
+       "Flare Blitz",
+       "Head Smash",
+       "Protect"
+      ],
+      "teams": 6,
+      "pct": 46.2
      }
     ]
    },
    {
     "species": "Meowscarada",
-    "teams": 15,
-    "usage": 1.908,
+    "teams": 13,
+    "usage": 1.964,
     "sets": [
      {
       "item": "X",
@@ -10288,7 +10495,7 @@
        "X"
       ],
       "teams": 5,
-      "pct": 33.3
+      "pct": 38.5
      },
      {
       "item": "x",
@@ -10301,7 +10508,7 @@
        "x"
       ],
       "teams": 4,
-      "pct": 26.7
+      "pct": 30.8
      },
      {
       "item": "Miracle Seed",
@@ -10314,87 +10521,47 @@
        "U-turn"
       ],
       "teams": 2,
-      "pct": 13.3
-     }
-    ]
-   },
-   {
-    "species": "Hisuian Arcanine",
-    "teams": 14,
-    "usage": 1.781,
-    "sets": [
-     {
-      "item": "Focus Sash",
-      "ability": "Rock Head",
-      "nature": "Jolly",
-      "moves": [
-       "Extreme Speed",
-       "Flare Blitz",
-       "Head Smash",
-       "Protect"
-      ],
-      "teams": 7,
-      "pct": 50.0
-     }
-    ]
-   },
-   {
-    "species": "Hisuian Zoroark",
-    "teams": 13,
-    "usage": 1.654,
-    "sets": [
-     {
-      "item": "X",
-      "ability": "Illusion",
-      "nature": "X",
-      "moves": [
-       "Bitter Malice",
-       "X",
-       "X",
-       "X"
-      ],
-      "teams": 2,
-      "pct": 15.4
-     },
-     {
-      "item": "X",
-      "ability": "Illusion",
-      "nature": "X",
-      "moves": [
-       "Shadow Ball",
-       "X",
-       "X",
-       "X"
-      ],
-      "teams": 2,
       "pct": 15.4
      }
     ]
    },
    {
-    "species": "Latios",
+    "species": "Sceptile",
     "teams": 13,
-    "usage": 1.654,
+    "usage": 1.964,
     "sets": [
      {
-      "item": "Life Orb",
-      "ability": "Levitate",
+      "item": "Sceptilite",
+      "ability": "Overgrow",
       "nature": "Timid",
       "moves": [
-       "Tailwind",
-       "Protect",
-       "Draco Meteor",
-       "Luster Purge"
+       "Dragon Pulse",
+       "Earth Power",
+       "Energy Ball",
+       "Detect"
       ],
-      "teams": 5,
-      "pct": 38.5
+      "teams": 3,
+      "pct": 23.1
+     },
+     {
+      "item": "Sceptilite",
+      "ability": "Unburden",
+      "nature": "Timid",
+      "moves": [
+       "Energy Ball",
+       "Earth Power",
+       "Dragon Pulse",
+       "Detect"
+      ],
+      "teams": 2,
+      "pct": 15.4
      }
     ]
    },
    {
     "species": "Toxapex",
     "teams": 13,
-    "usage": 1.654,
+    "usage": 1.964,
     "sets": [
      {
       "item": "Leftovers",
@@ -10427,7 +10594,7 @@
    {
     "species": "Greninja",
     "teams": 12,
-    "usage": 1.527,
+    "usage": 1.813,
     "sets": [
      {
       "item": "Focus Sash",
@@ -10444,9 +10611,42 @@
     ]
    },
    {
+    "species": "Hisuian Zoroark",
+    "teams": 12,
+    "usage": 1.813,
+    "sets": [
+     {
+      "item": "X",
+      "ability": "Illusion",
+      "nature": "X",
+      "moves": [
+       "Bitter Malice",
+       "X",
+       "X",
+       "X"
+      ],
+      "teams": 2,
+      "pct": 16.7
+     },
+     {
+      "item": "X",
+      "ability": "Illusion",
+      "nature": "X",
+      "moves": [
+       "Shadow Ball",
+       "X",
+       "X",
+       "X"
+      ],
+      "teams": 2,
+      "pct": 16.7
+     }
+    ]
+   },
+   {
     "species": "Lopunny",
     "teams": 12,
-    "usage": 1.527,
+    "usage": 1.813,
     "sets": [
      {
       "item": "Lopunnite",
@@ -10490,121 +10690,9 @@
     ]
    },
    {
-    "species": "Meganium",
-    "teams": 12,
-    "usage": 1.527,
-    "sets": [
-     {
-      "item": "Meganiumite",
-      "ability": "Leaf Guard",
-      "nature": "Modest",
-      "moves": [
-       "Protect",
-       "Weather Ball",
-       "Earth Power",
-       "Solar Beam"
-      ],
-      "teams": 3,
-      "pct": 25.0
-     },
-     {
-      "item": "Meganiumite",
-      "ability": "Leaf Guard",
-      "nature": "Modest",
-      "moves": [
-       "Solar Beam",
-       "Dazzling Gleam",
-       "Weather Ball",
-       "Protect"
-      ],
-      "teams": 2,
-      "pct": 16.7
-     },
-     {
-      "item": "Meganiumite",
-      "ability": "Overgrow",
-      "nature": "Modest",
-      "moves": [
-       "Solar Beam",
-       "Dazzling Gleam",
-       "Weather Ball",
-       "Protect"
-      ],
-      "teams": 2,
-      "pct": 16.7
-     }
-    ]
-   },
-   {
-    "species": "Torkoal",
-    "teams": 12,
-    "usage": 1.527,
-    "sets": [
-     {
-      "item": "Choice Specs",
-      "ability": "Drought",
-      "nature": "Quiet",
-      "moves": [
-       "Eruption",
-       "Heat Wave",
-       "Weather Ball",
-       "Earth Power"
-      ],
-      "teams": 4,
-      "pct": 33.3
-     },
-     {
-      "item": "Choice Specs",
-      "ability": "Drought",
-      "nature": "Quiet",
-      "moves": [
-       "Eruption",
-       "Solar Beam",
-       "Weather Ball",
-       "Earth Power"
-      ],
-      "teams": 2,
-      "pct": 16.7
-     }
-    ]
-   },
-   {
-    "species": "Zangoose",
-    "teams": 12,
-    "usage": 1.527,
-    "sets": [
-     {
-      "item": "Toxic Orb",
-      "ability": "Toxic Boost",
-      "nature": "Jolly",
-      "moves": [
-       "Fake Out",
-       "Facade",
-       "Close Combat",
-       "Protect"
-      ],
-      "teams": 2,
-      "pct": 16.7
-     },
-     {
-      "item": "X",
-      "ability": "Toxic Boost",
-      "nature": "X",
-      "moves": [
-       "Protect",
-       "X",
-       "X",
-       "X"
-      ],
-      "teams": 2,
-      "pct": 16.7
-     }
-    ]
-   },
-   {
     "species": "Flamigo",
     "teams": 11,
-    "usage": 1.399,
+    "usage": 1.662,
     "sets": [
      {
       "item": "Focus Sash",
@@ -10635,9 +10723,55 @@
     ]
    },
    {
-    "species": "Gliscor",
+    "species": "Meganium",
     "teams": 11,
-    "usage": 1.399,
+    "usage": 1.662,
+    "sets": [
+     {
+      "item": "Meganiumite",
+      "ability": "Leaf Guard",
+      "nature": "Modest",
+      "moves": [
+       "Solar Beam",
+       "Dazzling Gleam",
+       "Weather Ball",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 18.2
+     },
+     {
+      "item": "Meganiumite",
+      "ability": "Leaf Guard",
+      "nature": "Modest",
+      "moves": [
+       "Protect",
+       "Weather Ball",
+       "Earth Power",
+       "Solar Beam"
+      ],
+      "teams": 2,
+      "pct": 18.2
+     },
+     {
+      "item": "Meganiumite",
+      "ability": "Overgrow",
+      "nature": "Modest",
+      "moves": [
+       "Solar Beam",
+       "Dazzling Gleam",
+       "Weather Ball",
+       "Protect"
+      ],
+      "teams": 2,
+      "pct": 18.2
+     }
+    ]
+   },
+   {
+    "species": "Gliscor",
+    "teams": 10,
+    "usage": 1.511,
     "sets": [
      {
       "item": "Toxic Orb",
@@ -10645,8 +10779,8 @@
       "nature": "X",
       "moves": [
        "Protect",
-       "High Horsepower",
        "Earthquake",
+       "High Horsepower",
        "x"
       ],
       "composite": true
@@ -10655,8 +10789,8 @@
    },
    {
     "species": "Hydreigon",
-    "teams": 11,
-    "usage": 1.399,
+    "teams": 10,
+    "usage": 1.511,
     "sets": [
      {
       "item": "x",
@@ -10669,167 +10803,43 @@
        "x"
       ],
       "teams": 2,
-      "pct": 18.2
+      "pct": 20.0
      }
     ]
    },
    {
-    "species": "Indeedee",
-    "teams": 11,
-    "usage": 1.399,
+    "species": "Latios",
+    "teams": 10,
+    "usage": 1.511,
     "sets": [
      {
-      "item": "Choice Scarf",
-      "ability": "Psychic Surge",
-      "nature": "Modest",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
       "moves": [
-       "Expanding Force",
+       "Tailwind",
        "Protect",
-       "Helping Hand",
-       "Trick"
-      ],
-      "composite": true
-     }
-    ]
-   },
-   {
-    "species": "Mamoswine",
-    "teams": 11,
-    "usage": 1.399,
-    "sets": [
-     {
-      "item": "Choice Scarf",
-      "ability": "Oblivious",
-      "nature": "Jolly",
-      "moves": [
-       "Icicle Crash",
-       "Rock Slide",
-       "High Horsepower",
-       "Earthquake"
-      ],
-      "teams": 2,
-      "pct": 18.2
-     },
-     {
-      "item": "Focus Sash",
-      "ability": "Oblivious",
-      "nature": "Adamant",
-      "moves": [
-       "High Horsepower",
-       "Icicle Crash",
-       "Ice Shard",
-       "Protect"
-      ],
-      "teams": 2,
-      "pct": 18.2
-     }
-    ]
-   },
-   {
-    "species": "Registeel",
-    "teams": 11,
-    "usage": 1.399,
-    "sets": [
-     {
-      "item": "Leftovers",
-      "ability": "Clear Body",
-      "nature": "Impish",
-      "moves": [
-       "Body Press",
-       "Heavy Slam",
-       "Iron Defense",
-       "Protect"
-      ],
-      "teams": 5,
-      "pct": 45.5
-     },
-     {
-      "item": "Leftovers",
-      "ability": "Clear Body",
-      "nature": "Impish",
-      "moves": [
-       "Body Press",
-       "Iron Head",
-       "Iron Defense",
-       "Protect"
+       "Draco Meteor",
+       "Luster Purge"
       ],
       "teams": 3,
-      "pct": 27.3
-     },
-     {
-      "item": "Leftovers",
-      "ability": "Clear Body",
-      "nature": "Careful",
-      "moves": [
-       "Protect",
-       "Body Press",
-       "Iron Defense",
-       "Heavy Slam"
-      ],
-      "teams": 2,
-      "pct": 18.2
+      "pct": 30.0
      }
     ]
    },
    {
-    "species": "Scrafty",
-    "teams": 11,
-    "usage": 1.399,
-    "sets": [
-     {
-      "item": "Assault Vest",
-      "ability": "Intimidate",
-      "nature": "Adamant",
-      "moves": [
-       "Knock Off",
-       "Close Combat",
-       "Poison Jab",
-       "Fake Out"
-      ],
-      "teams": 5,
-      "pct": 45.5
-     },
-     {
-      "item": "Chople Berry",
-      "ability": "Intimidate",
-      "nature": "Careful",
-      "moves": [
-       "Close Combat",
-       "Knock Off",
-       "Fake Out",
-       "Protect"
-      ],
-      "teams": 2,
-      "pct": 18.2
-     },
-     {
-      "item": "x",
-      "ability": "Intimidate",
-      "nature": "x",
-      "moves": [
-       "Drain Punch",
-       "x",
-       "x",
-       "x"
-      ],
-      "teams": 2,
-      "pct": 18.2
-     }
-    ]
-   },
-   {
-    "species": "Maushold",
+    "species": "Starmie",
     "teams": 10,
-    "usage": 1.272,
+    "usage": 1.511,
     "sets": [
      {
-      "item": "X",
-      "ability": "Technician",
-      "nature": "X",
+      "item": "Starminite",
+      "ability": "Natural Cure",
+      "nature": "Jolly",
       "moves": [
-       "X",
-       "X",
-       "X",
+       "Liquidation",
+       "Psycho Cut",
+       "Ice Spinner",
        "Protect"
       ],
       "teams": 2,
@@ -10838,59 +10848,32 @@
     ]
    },
    {
-    "species": "Politoed",
+    "species": "Torkoal",
     "teams": 10,
-    "usage": 1.272,
+    "usage": 1.511,
     "sets": [
      {
-      "item": "Sitrus Berry",
-      "ability": "Drizzle",
-      "nature": "Calm",
+      "item": "Choice Specs",
+      "ability": "Drought",
+      "nature": "Quiet",
       "moves": [
+       "Eruption",
+       "Heat Wave",
        "Weather Ball",
-       "Ice Beam",
-       "Haze",
-       "Protect"
+       "Earth Power"
       ],
       "teams": 4,
       "pct": 40.0
-     }
-    ]
-   },
-   {
-    "species": "Sceptile",
-    "teams": 10,
-    "usage": 1.272,
-    "sets": [
+     },
      {
-      "item": "Sceptilite",
-      "ability": "Overgrow",
-      "nature": "Timid",
+      "item": "Choice Specs",
+      "ability": "Drought",
+      "nature": "Quiet",
       "moves": [
-       "Energy Ball",
-       "Dragon Pulse",
-       "Detect",
+       "Eruption",
+       "Solar Beam",
+       "Weather Ball",
        "Earth Power"
-      ],
-      "teams": 2,
-      "pct": 20.0
-     }
-    ]
-   },
-   {
-    "species": "Terrakion",
-    "teams": 10,
-    "usage": 1.272,
-    "sets": [
-     {
-      "item": "x",
-      "ability": "Justified",
-      "nature": "x",
-      "moves": [
-       "Sacred Sword",
-       "x",
-       "x",
-       "x"
       ],
       "teams": 2,
       "pct": 20.0
